@@ -19,21 +19,18 @@ import net.neoforged.neoforge.server.permission.handler.IPermissionHandler;
 import net.neoforged.neoforge.server.permission.handler.IPermissionHandlerFactory;
 import net.neoforged.neoforge.server.permission.nodes.PermissionNode;
 
-/**
- * Fired to gather information for the permissions API, such as the {@link IPermissionHandler} and {@link PermissionNode}s.
- *
- * <p>
- * {@link Handler} allows to set a new PermissionHandler<br/>
- * {@link Nodes} allows you to register new PermissionNodes</p>
- *
- * <p><strong>Note:</strong> All PermissionNodes that you want to use, <strong>must</strong> be registered!</p>
- */
+/// Fired to gather information for the permissions API, such as the [IPermissionHandler] and [PermissionNode]s.
+///
+/// [Handler] allows to set a new PermissionHandler
+///
+/// [Nodes] allows you to register new PermissionNodes
+///
+/// **Note:** All PermissionNodes that you want to use, **must** be registered!
 public abstract class PermissionGatherEvent extends Event {
-    /**
-     * Used to register a new PermissionHandler, a server config value exists to choose which one to use.
-     * <p>Note: Create a new instance when registering a PermissionHandler.
-     * If you cache it, make sure that your PermissionHandler is actually used after this event.</p>
-     */
+    /// Used to register a new PermissionHandler, a server config value exists to choose which one to use.
+    ///
+    /// Note: Create a new instance when registering a PermissionHandler.
+    /// If you cache it, make sure that your PermissionHandler is actually used after this event.
     public static class Handler extends PermissionGatherEvent {
         private Map<Identifier, IPermissionHandlerFactory> availableHandlers = new HashMap<>();
 
@@ -54,9 +51,7 @@ public abstract class PermissionGatherEvent extends Event {
         }
     }
 
-    /**
-     * Used to register your PermissionNodes, <strong>every node that you want to use, must be registered!</strong>
-     */
+    /// Used to register your PermissionNodes, **every node that you want to use, must be registered!**
     public static class Nodes extends PermissionGatherEvent {
         private final Set<PermissionNode<?>> nodes = new HashSet<>();
 

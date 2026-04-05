@@ -20,11 +20,9 @@ import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.neoforged.bus.api.Event;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Base class for {@link AddServerReloadListenersEvent} and {@code AddClientReloadListenersEvent}.
- * <p>
- * This class holds the sorting logic that allows for the creation of dependency ordering.
- */
+/// Base class for [AddServerReloadListenersEvent] and `AddClientReloadListenersEvent`.
+///
+/// This class holds the sorting logic that allows for the creation of dependency ordering.
 public abstract class SortedReloadListenerEvent extends Event {
     private final Map<Identifier, PreparableReloadListener> registry = new LinkedHashMap<>();
     private final Map<PreparableReloadListener, Identifier> keys = new IdentityHashMap<>();
@@ -49,16 +47,14 @@ public abstract class SortedReloadListenerEvent extends Event {
         this.lastVanilla = vanillaListeners.getLast();
     }
 
-    /**
-     * Adds a new {@link PreparableReloadListener reload listener} to the resource manager.
-     * <p>
-     * Unless explicitly specified, this listener will run after all vanilla listeners, in the order it was registered.
-     * 
-     * @param key      The resource location that identifies the reload listener for dependency sorting.
-     * @param listener The listener to add.
-     * 
-     * @throws IllegalArgumentException if another listener with that key was already registered.
-     */
+    /// Adds a new [`reload listener`][PreparableReloadListener] to the resource manager.
+    ///
+    /// Unless explicitly specified, this listener will run after all vanilla listeners, in the order it was registered.
+    ///
+    /// @param key      The resource location that identifies the reload listener for dependency sorting.
+    /// @param listener The listener to add.
+    ///
+    /// @throws IllegalArgumentException if another listener with that key was already registered.
     public void addListener(Identifier key, PreparableReloadListener listener) {
         if (this.registry.containsKey(key) || this.registry.containsValue(listener)) {
             throw new IllegalArgumentException("Attempted to register two reload listeners for the same key: " + key);
@@ -68,50 +64,40 @@ public abstract class SortedReloadListenerEvent extends Event {
         this.graph.addNode(listener);
     }
 
-    /**
-     * Adds a new dependency entry, such that {@code first} must run before {@code second}.
-     * <p>
-     * Introduction of dependency cycles (first->second->first) will cause an error when the event is finished.
-     * 
-     * @param first  The key of the reload listener that must run first.
-     * @param second The key of the reload listener that must run after {@code first}.
-     * 
-     * @throws IllegalArgumentException if either {@code first} or {@code second} has not been registered via {@link #addListener}.
-     * 
-     * @see {@link NeoForgeReloadListeners} for Neo's reload listener keys.
-     * @see {@link VanillaClientListeners} for the keys of vanilla client listeners.
-     * @see {@link VanillaServerListeners} for the keys of vanilla server listeners.
-     */
+    /// Adds a new dependency entry, such that `first` must run before `second`.
+    ///
+    /// Introduction of dependency cycles (first->second->first) will cause an error when the event is finished.
+    ///
+    /// @param first  The key of the reload listener that must run first.
+    /// @param second The key of the reload listener that must run after `first`.
+    ///
+    /// @throws IllegalArgumentException if either `first` or `second` has not been registered via [#addListener].
+    ///
+    /// @see [NeoForgeReloadListeners] for Neo's reload listener keys.
+    /// @see [VanillaClientListeners] for the keys of vanilla client listeners.
+    /// @see [VanillaServerListeners] for the keys of vanilla server listeners.
     public void addDependency(Identifier first, Identifier second) {
         this.graph.putEdge(this.getOrThrow(first), this.getOrThrow(second));
     }
 
-    /**
-     * Returns an immutable view of the dependency graph.
-     */
+    /// Returns an immutable view of the dependency graph.
     public Graph<PreparableReloadListener> getGraph() {
         return this.graph;
     }
 
-    /**
-     * Returns an immutable view of the reload listener registry.
-     * <p>
-     * The registry is linked, meaning the iteration order depends on the registration order.
-     */
+    /// Returns an immutable view of the reload listener registry.
+    ///
+    /// The registry is linked, meaning the iteration order depends on the registration order.
     public Map<Identifier, PreparableReloadListener> getRegistry() {
         return Collections.unmodifiableMap(this.registry);
     }
 
-    /**
-     * Returns a {@link NameLookup} for all reload listeners known by this event.
-     */
+    /// Returns a [NameLookup] for all reload listeners known by this event.
     public NameLookup getNameLookup() {
         return this::getOrThrow;
     }
 
-    /**
-     * Returns a reference to the last vanilla listener, used during the final sort.
-     */
+    /// Returns a reference to the last vanilla listener, used during the final sort.
     @ApiStatus.Internal
     public PreparableReloadListener getLastVanillaListener() {
         return this.lastVanilla;
@@ -135,11 +121,9 @@ public abstract class SortedReloadListenerEvent extends Event {
 
     @FunctionalInterface
     public interface NameLookup extends Function<PreparableReloadListener, Identifier> {
-        /**
-         * Looks up the name for a reload listener.
-         * 
-         * @throws IllegalArgumentException if there was no name for the listener.
-         */
+        /// Looks up the name for a reload listener.
+        ///
+        /// @throws IllegalArgumentException if there was no name for the listener.
         @Override
         Identifier apply(PreparableReloadListener t);
     }

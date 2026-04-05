@@ -14,62 +14,53 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * An {@code ItemCapability} gives flexible access to objects of type {@code T} from item stacks.
- *
- * <h3>Querying an item capability</h3>
- * <p>To get an object of type {@code T}, use {@link ItemStack#getCapability(ItemCapability)}.
- * For example, to query an item handler from an item stack:
- * 
- * <pre>{@code
- * ItemStack stack = ...;
- *
- * IItemHandler maybeHandler = stack.getCapability(Capabilities.ItemHandler.ITEM);
- * if (maybeHandler != null) {
- *     // Use maybeHandler
- * }
- * }</pre>
- *
- * <h3>Providing an item capability</h3>
- * <p>To provide objects of type {@code T}, register providers to {@link RegisterCapabilitiesEvent}. For example:
- * 
- * <pre>{@code
- * modBus.addListener((RegisterCapabilitiesEvent event) -> {
- *     event.registerItem(
- *         Capabilities.ItemHandler.ITEM, // capability to register for
- *         (itemStack, context) -> <return the IItemHandler for the itemStack>,
- *         MY_ITEM);
- * });
- * }</pre>
- *
- * @param <T> type of queried objects
- * @param <C> type of the additional context
- */
+/// An `ItemCapability` gives flexible access to objects of type `T` from item stacks.
+/// ### Querying an item capability
+///
+/// To get an object of type `T`, use [ItemStack#getCapability(ItemCapability)].
+/// For example, to query an item handler from an item stack:
+///
+/// ```
+/// ItemStack stack = ...;
+/// IItemHandler maybeHandler = stack.getCapability(Capabilities.ItemHandler.ITEM);
+/// if (maybeHandler != null) {
+///     // Use maybeHandler
+/// }
+/// ```
+/// ### Providing an item capability
+///
+/// To provide objects of type `T`, register providers to [RegisterCapabilitiesEvent]. For example:
+///
+/// ```
+/// modBus.addListener((RegisterCapabilitiesEvent event) -> {
+///     event.registerItem(
+///         Capabilities.ItemHandler.ITEM, // capability to register for
+///         (itemStack, context) -> <return the IItemHandler for the itemStack>,
+///         MY_ITEM);
+/// });
+/// ```
+///
+/// @param <T> type of queried objects
+/// @param <C> type of the additional context
 public final class ItemCapability<T, C extends @Nullable Object> extends BaseCapability<T, C> {
-    /**
-     * Creates a new item capability, or gets it if it already exists.
-     *
-     * @param name         name of the capability
-     * @param typeClass    type of the queried API
-     * @param contextClass type of the additional context
-     */
+    /// Creates a new item capability, or gets it if it already exists.
+    ///
+    /// @param name         name of the capability
+    /// @param typeClass    type of the queried API
+    /// @param contextClass type of the additional context
     public static <T, C extends @Nullable Object> ItemCapability<T, C> create(Identifier name, Class<T> typeClass, Class<C> contextClass) {
         return (ItemCapability<T, C>) registry.create(name, typeClass, contextClass);
     }
 
-    /**
-     * Creates a new item capability with {@code Void} context, or gets it if it already exists.
-     * This should be used for capabilities that do not require any additional context.
-     *
-     * @see #create(Identifier, Class, Class)
-     */
+    /// Creates a new item capability with `Void` context, or gets it if it already exists.
+    /// This should be used for capabilities that do not require any additional context.
+    ///
+    /// @see #create(Identifier, Class, Class)
     public static <T> ItemCapability<T, @Nullable Void> createVoid(Identifier name, Class<T> typeClass) {
         return create(name, typeClass, void.class);
     }
 
-    /**
-     * {@return a new immutable copy of all the currently known item capabilities}
-     */
+    /// {@return a new immutable copy of all the currently known item capabilities}
     public static synchronized List<ItemCapability<?, ?>> getAll() {
         return registry.getAll();
     }

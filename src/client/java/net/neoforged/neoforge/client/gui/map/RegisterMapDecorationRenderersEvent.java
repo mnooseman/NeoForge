@@ -15,16 +15,12 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Allows users to register custom {@linkplain IMapDecorationRenderer decoration renderers} for {@link MapDecoration}s
- * which require more dynamic rendering than a single texture on the map decoration atlas allows.
- *
- * <p>
- * This event is not {@linkplain ICancellableEvent cancellable}
- *
- * <p>
- * This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.
- */
+/// Allows users to register custom [decoration renderers][IMapDecorationRenderer] for [MapDecoration]s
+/// which require more dynamic rendering than a single texture on the map decoration atlas allows.
+///
+/// This event is not [cancellable][ICancellableEvent]
+///
+/// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
 public final class RegisterMapDecorationRenderersEvent extends Event implements IModBusEvent {
     private final Map<MapDecorationType, IMapDecorationRenderer> renderers;
 
@@ -33,12 +29,10 @@ public final class RegisterMapDecorationRenderersEvent extends Event implements 
         this.renderers = renderers;
     }
 
-    /**
-     * Registers a decoration renderer for the given decoration type
-     *
-     * @param type     The {@link MapDecorationType} the renderer is used for
-     * @param renderer The {@link IMapDecorationRenderer} to render the decoration type with
-     */
+    /// Registers a decoration renderer for the given decoration type
+    ///
+    /// @param type     The [MapDecorationType] the renderer is used for
+    /// @param renderer The [IMapDecorationRenderer] to render the decoration type with
     public void register(MapDecorationType type, IMapDecorationRenderer renderer) {
         IMapDecorationRenderer oldRenderer = renderers.put(type, renderer);
         if (oldRenderer != null) {

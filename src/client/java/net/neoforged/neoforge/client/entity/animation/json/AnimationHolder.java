@@ -12,10 +12,8 @@ import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
-/**
- * Holds a single {@link AnimationDefinition} loaded from resource packs. Objects of this class will be automatically updated with new
- * {@link AnimationDefinition}s on reload.
- */
+/// Holds a single [AnimationDefinition] loaded from resource packs. Objects of this class will be automatically updated with new
+/// [AnimationDefinition]s on reload.
 public final class AnimationHolder {
     public static final AnimationDefinition EMPTY_ANIMATION = new AnimationDefinition(0f, false, Map.of());
 
@@ -39,16 +37,12 @@ public final class AnimationHolder {
         this.value = value;
     }
 
-    /**
-     * Gets the key associated with this animation.
-     */
+    /// Gets the key associated with this animation.
     public Identifier key() {
         return key;
     }
 
-    /**
-     * Gets the currently loaded animation. If the animation has not been loaded, returns {@link #EMPTY_ANIMATION}.
-     */
+    /// Gets the currently loaded animation. If the animation has not been loaded, returns [#EMPTY\_ANIMATION].
     public AnimationDefinition get() {
         final var result = value;
         if (result == null) {
@@ -61,17 +55,13 @@ public final class AnimationHolder {
         return result;
     }
 
-    /**
-     * Gets the currently loaded animation or null if it has not been loaded.
-     */
+    /// Gets the currently loaded animation or null if it has not been loaded.
     @Nullable
     public AnimationDefinition getOrNull() {
         return value;
     }
 
-    /**
-     * Returns whether the animation has been loaded.
-     */
+    /// Returns whether the animation has been loaded.
     public boolean isBound() {
         return value != null;
     }

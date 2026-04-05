@@ -17,12 +17,12 @@ import java.util.ListIterator;
 import java.util.Spliterator;
 import java.util.function.Supplier;
 
-/**
- * A list that concatenates multiple other lists for efficient iteration.<p/>
- * You may use this in place of creating a new list and calling {@link List#addAll(Collection)}
- * for each of your collections.<p/>
- * This list does not support modification operations, but the underlying lists may be mutated safely externally.
- */
+/// A list that concatenates multiple other lists for efficient iteration.
+///
+/// You may use this in place of creating a new list and calling [List#addAll(Collection)]
+/// for each of your collections.
+///
+/// This list does not support modification operations, but the underlying lists may be mutated safely externally.
 public class ConcatenatedListView<T> implements List<T> {
     @SafeVarargs
     public static <T> ConcatenatedListView<T> of(List<T>... lists) {

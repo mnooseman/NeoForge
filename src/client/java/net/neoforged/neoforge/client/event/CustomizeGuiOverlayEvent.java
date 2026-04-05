@@ -15,12 +15,10 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired when an overlay is about to be rendered to the screen to allow the user to modify it.
- *
- * @see BossEventProgress
- * @see Chat
- */
+/// Fired when an overlay is about to be rendered to the screen to allow the user to modify it.
+///
+/// @see BossEventProgress
+/// @see Chat
 public abstract class CustomizeGuiOverlayEvent extends Event {
     private final Window window;
     private final GuiGraphicsExtractor guiGraphics;
@@ -45,15 +43,13 @@ public abstract class CustomizeGuiOverlayEvent extends Event {
         return partialTick;
     }
 
-    /**
-     * Fired <b>before</b> a boss health bar is rendered to the screen.
-     *
-     * <p>This event is {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.
-     * Cancelling this event will prevent the given bar from rendering.</p>
-     *
-     * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
-     * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
-     */
+    /// Fired **before** a boss health bar is rendered to the screen.
+    ///
+    /// This event is [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+    /// Cancelling this event will prevent the given bar from rendering.
+    ///
+    /// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+    /// only on the [logical client][LogicalSide#CLIENT].
     public static class BossEventProgress extends CustomizeGuiOverlayEvent implements ICancellableEvent {
         private final LerpingBossEvent bossEvent;
         private final int x;
@@ -69,52 +65,40 @@ public abstract class CustomizeGuiOverlayEvent extends Event {
             this.increment = increment;
         }
 
-        /**
-         * @return the boss health bar currently being rendered
-         */
+        /// @return the boss health bar currently being rendered
         public LerpingBossEvent getBossEvent() {
             return bossEvent;
         }
 
-        /**
-         * {@return the X position of the boss health bar}
-         */
+        /// {@return the X position of the boss health bar}
         public int getX() {
             return x;
         }
 
-        /**
-         * {@return the Y position of the boss health bar}
-         */
+        /// {@return the Y position of the boss health bar}
         public int getY() {
             return y;
         }
 
-        /**
-         * {@return the Y position increment before rendering the next boss health bar}
-         */
+        /// {@return the Y position increment before rendering the next boss health bar}
         public int getIncrement() {
             return increment;
         }
 
-        /**
-         * Sets the Y position increment before rendering the next boss health bar.
-         *
-         * @param increment the new Y position increment
-         */
+        /// Sets the Y position increment before rendering the next boss health bar.
+        ///
+        /// @param increment the new Y position increment
         public void setIncrement(int increment) {
             this.increment = increment;
         }
     }
 
-    /**
-     * Fired <b>before</b> the chat messages overlay is rendered to the screen.
-     *
-     * <p>This event is not {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.<p/>
-     *
-     * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
-     * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
-     */
+    /// Fired **before** the chat messages overlay is rendered to the screen.
+    ///
+    /// This event is not [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+    ///
+    /// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+    /// only on the [logical client][LogicalSide#CLIENT].
     public static class Chat extends CustomizeGuiOverlayEvent {
         private int posX;
         private int posY;
@@ -126,34 +110,26 @@ public abstract class CustomizeGuiOverlayEvent extends Event {
             this.setPosY(posY);
         }
 
-        /**
-         * @return the X position of the chat messages overlay
-         */
+        /// @return the X position of the chat messages overlay
         public int getPosX() {
             return posX;
         }
 
-        /**
-         * Sets the new X position for rendering the chat messages overlay
-         *
-         * @param posX the new X position
-         */
+        /// Sets the new X position for rendering the chat messages overlay
+        ///
+        /// @param posX the new X position
         public void setPosX(int posX) {
             this.posX = posX;
         }
 
-        /**
-         * @return the Y position of the chat messages overlay
-         */
+        /// @return the Y position of the chat messages overlay
         public int getPosY() {
             return posY;
         }
 
-        /**
-         * Sets the new Y position for rendering the chat messages overlay
-         *
-         * @param posY the new y position
-         */
+        /// Sets the new Y position for rendering the chat messages overlay
+        ///
+        /// @param posY the new y position
         public void setPosY(int posY) {
             this.posY = posY;
         }

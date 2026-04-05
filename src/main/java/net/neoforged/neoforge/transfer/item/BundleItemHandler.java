@@ -20,13 +20,11 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.apache.commons.lang3.math.Fraction;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Item {@link ResourceHandler} backed by an {@link ItemAccess} for use with bundle-like items.
- * The stacks are stored in a {@link BundleContents} data component.
- * <p>
- * To use this class, register a new {@link DataComponentType} which holds an {@link BundleContents} for your item.
- * Then reference that component from your {@link ICapabilityProvider} passed to {@link RegisterCapabilitiesEvent#registerItem} to create an instance of this class.
- */
+/// Item [ResourceHandler] backed by an [ItemAccess] for use with bundle-like items.
+/// The stacks are stored in a [BundleContents] data component.
+///
+/// To use this class, register a new [DataComponentType] which holds an [BundleContents] for your item.
+/// Then reference that component from your [ICapabilityProvider] passed to [RegisterCapabilitiesEvent#registerItem] to create an instance of this class.
 public class BundleItemHandler implements ResourceHandler<ItemResource> {
     protected final ItemAccess itemAccess;
     protected final Item validItem;

@@ -15,28 +15,20 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Holder for capability listeners associated to a level.
- */
+/// Holder for capability listeners associated to a level.
 // For now, we don't invalidate the cache when the level is unloaded but the chunk unload events do not fire.
 // This can be re-evaluated in the future.
 @ApiStatus.Internal
 public class CapabilityListenerHolder {
-    /**
-     * Map of chunk pos -> block pos -> listeners map.
-     *
-     * <p>We have a two-level map to efficiently invalidate entire chunks at once.
-     */
+    /// Map of chunk pos -> block pos -> listeners map.
+    ///
+    /// We have a two-level map to efficiently invalidate entire chunks at once.
     private final Long2ReferenceMap<Long2ReferenceMap<Set<ListenerReference>>> byChunkThenBlock = new Long2ReferenceOpenHashMap<>();
-    /**
-     * Reference queue for the listener references.
-     * This allows us to listen to reference garbage collection, and remove empty entries from {@link #byChunkThenBlock}.
-     */
+    /// Reference queue for the listener references.
+    /// This allows us to listen to reference garbage collection, and remove empty entries from [#byChunkThenBlock].
     private final ReferenceQueue<ICapabilityInvalidationListener> queue = new ReferenceQueue<>();
 
-    /**
-     * Adds a listener.
-     */
+    /// Adds a listener.
     public void addListener(BlockPos pos, ICapabilityInvalidationListener listener) {
         pos = pos.immutable();
         var chunkHolder = byChunkThenBlock.computeIfAbsent(ChunkPos.pack(pos), l -> new Long2ReferenceOpenHashMap<>());
@@ -49,9 +41,7 @@ public class CapabilityListenerHolder {
         }
     }
 
-    /**
-     * Invalidates listeners at a specific block position.
-     */
+    /// Invalidates listeners at a specific block position.
     public void invalidatePos(BlockPos pos) {
         var chunkHolder = byChunkThenBlock.get(ChunkPos.pack(pos));
         if (chunkHolder != null) {
@@ -61,9 +51,7 @@ public class CapabilityListenerHolder {
         }
     }
 
-    /**
-     * Invalidates listeners at a specific chunk position.
-     */
+    /// Invalidates listeners at a specific chunk position.
     public void invalidateChunk(ChunkPos chunkPos) {
         var chunkHolder = byChunkThenBlock.get(chunkPos.pack());
         if (chunkHolder != null) {
@@ -79,9 +67,7 @@ public class CapabilityListenerHolder {
         });
     }
 
-    /**
-     * Poll the reference queue, and remove garbage-collected listener references entries from {@link #byChunkThenBlock}.
-     */
+    /// Poll the reference queue, and remove garbage-collected listener references entries from [#byChunkThenBlock].
     public void clean() {
         while (true) {
             ListenerReference ref = (ListenerReference) queue.poll();

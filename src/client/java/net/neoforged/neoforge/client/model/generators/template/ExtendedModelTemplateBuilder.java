@@ -56,37 +56,29 @@ public class ExtendedModelTemplateBuilder {
         return new ExtendedModelTemplateBuilder();
     }
 
-    /**
-     * Parent model which this template will inherit its properties from.
-     */
+    /// Parent model which this template will inherit its properties from.
     public ExtendedModelTemplateBuilder parent(Identifier parent) {
         this.parent = Optional.of(parent);
         return this;
     }
 
-    /**
-     * Suffix appended onto the models file path.
-     */
+    /// Suffix appended onto the models file path.
     public ExtendedModelTemplateBuilder suffix(String suffix) {
         this.suffix = Optional.of(suffix);
         return this;
     }
 
-    /**
-     * Marks the given {@link TextureSlot slot} as required, meaning that it must be specified in the given {@link TextureMapping texture mappings}.
-     */
+    /// Marks the given [`slot`][TextureSlot] as required, meaning that it must be specified in the given [`texture mappings`][TextureMapping].
     public ExtendedModelTemplateBuilder requiredTextureSlot(TextureSlot slot) {
         this.requiredSlots.add(slot);
         return this;
     }
 
-    /**
-     * Begin building a new transform for the given perspective.
-     *
-     * @param type the perspective to create or return the builder for
-     * @return the builder for the given perspective
-     * @throws NullPointerException if {@code type} is {@code null}
-     */
+    /// Begin building a new transform for the given perspective.
+    ///
+    /// @param type the perspective to create or return the builder for
+    /// @return the builder for the given perspective
+    /// @throws NullPointerException if `type` is `null`
     public ExtendedModelTemplateBuilder transform(ItemDisplayContext type, Consumer<TransformVecBuilder> action) {
         Preconditions.checkNotNull(type, "Perspective cannot be null");
         var builder = transforms.computeIfAbsent(type, TransformVecBuilder::new);
@@ -94,32 +86,24 @@ public class ExtendedModelTemplateBuilder {
         return this;
     }
 
-    /**
-     * Sets whether or not this model should apply ambient occlusion.
-     */
+    /// Sets whether or not this model should apply ambient occlusion.
     public ExtendedModelTemplateBuilder ambientOcclusion(boolean ambientOcclusion) {
         this.ambientOcclusion = ambientOcclusion;
         return this;
     }
 
-    /**
-     * Sets the gui light style for this model.
-     *
-     * <ul>
-     * <li>{@link UnbakedModel.GuiLight#FRONT} for head on light, commonly used for items.</li>
-     * <li>{@link UnbakedModel.GuiLight#SIDE} for the model to be side lit, commonly used for blocks.</li>
-     * </ul>
-     */
+    /// Sets the gui light style for this model.
+    ///
+    ///   - [UnbakedModel.GuiLight#FRONT] for head on light, commonly used for items.
+    ///   - [UnbakedModel.GuiLight#SIDE] for the model to be side lit, commonly used for blocks.
     public ExtendedModelTemplateBuilder guiLight(UnbakedModel.GuiLight light) {
         this.guiLight = light;
         return this;
     }
 
-    /**
-     * Creates a new element for this model while also allowing mutation.
-     *
-     * @throws IllegalStateException if {@code customLoader} does not allow inline elements.
-     */
+    /// Creates a new element for this model while also allowing mutation.
+    ///
+    /// @throws IllegalStateException if `customLoader` does not allow inline elements.
     public ExtendedModelTemplateBuilder element(Consumer<ElementBuilder> action) {
         Preconditions.checkState(
                 customLoader == null || customLoader.allowInlineElements,
@@ -131,13 +115,11 @@ public class ExtendedModelTemplateBuilder {
         return this;
     }
 
-    /**
-     * Get an existing element builder
-     *
-     * @param index the index of the existing element builder
-     * @return the element builder
-     * @throws IndexOutOfBoundsException if {@code} index is out of bounds
-     */
+    /// Get an existing element builder
+    ///
+    /// @param index the index of the existing element builder
+    /// @return the element builder
+    /// @throws IndexOutOfBoundsException if `` index is out of bounds
     public ExtendedModelTemplateBuilder element(int index, Consumer<ElementBuilder> action) {
         Preconditions.checkState(
                 customLoader == null || customLoader.allowInlineElements,
@@ -148,19 +130,15 @@ public class ExtendedModelTemplateBuilder {
         return this;
     }
 
-    /**
-     * {@return the number of elements in this model builder}
-     */
+    /// {@return the number of elements in this model builder}
     public int getElementCount() {
         return elements.size();
     }
 
-    /**
-     * Use a custom loader instead of the vanilla elements.
-     *
-     * @param customLoaderFactory function that returns the custom loader to set, given this
-     * @return the custom loader builder
-     */
+    /// Use a custom loader instead of the vanilla elements.
+    ///
+    /// @param customLoaderFactory function that returns the custom loader to set, given this
+    /// @return the custom loader builder
     public <L extends CustomLoaderBuilder> ExtendedModelTemplateBuilder customLoader(Supplier<L> customLoaderFactory, Consumer<L> action) {
         Preconditions.checkNotNull(customLoaderFactory, "customLoaderFactory must not be null");
         L customLoader = customLoaderFactory.get();
@@ -173,17 +151,13 @@ public class ExtendedModelTemplateBuilder {
         return this;
     }
 
-    /**
-     * Modifies the transformation applied right before item display transformations and rotations specified in block states.
-     */
+    /// Modifies the transformation applied right before item display transformations and rotations specified in block states.
     public ExtendedModelTemplateBuilder rootTransforms(Consumer<RootTransformsBuilder> action) {
         action.accept(rootTransforms);
         return this;
     }
 
-    /**
-     * Finalizes this builder into a compiled {@link ModelTemplate}.
-     */
+    /// Finalizes this builder into a compiled [ModelTemplate].
     public ExtendedModelTemplate build() {
         return new ExtendedModelTemplate(this);
     }

@@ -8,9 +8,7 @@ package net.neoforged.neoforge.client.model.ao;
 import net.minecraft.client.renderer.block.BlockModelLighter;
 import net.minecraft.core.Direction;
 
-/**
- * Establishes the mapping between 3D world coordinates and AO faces.
- */
+/// Establishes the mapping between 3D world coordinates and AO faces.
 enum AoFace {
     DOWN,
     UP,
@@ -30,13 +28,11 @@ enum AoFace {
         };
     }
 
-    /**
-     * Computes the depth of point {@code x}, {@code y}, {@code z} wrt. this AO face.
-     * The point coordinates should be between 0 and 1.
-     * Returns 0 if the point is on the face,
-     * increasing as the point moves towards the inside of the cube,
-     * up to 1 if it's on the opposite face.
-     */
+    /// Computes the depth of point `x`, `y`, `z` wrt. this AO face.
+    /// The point coordinates should be between 0 and 1.
+    /// Returns 0 if the point is on the face,
+    /// increasing as the point moves towards the inside of the cube,
+    /// up to 1 if it's on the opposite face.
     float computeDepth(float x, float y, float z) {
         return switch (this) {
             case DOWN -> y;
@@ -48,20 +44,18 @@ enum AoFace {
         };
     }
 
-    /**
-     * Computes the contribution of each AO face corner to the AO value of a point,
-     * and writes the values to {@code out}.
-     *
-     * <p>The weights are computed for bilinear interpolation from the corners of the AO faces.
-     * They sum to 1.
-     *
-     * <p>The intent is to match vanilla's interpolation for partial quads,
-     * which it performs in {@link BlockModelLighter#prepareQuadAmbientOcclusion}
-     * using the vert weights in {@link BlockModelLighter.AdjacencyInfo},
-     * followed by remapping using {@link BlockModelLighter.AmbientVertexRemap}.
-     * Using the ambient vertex remap makes the lighting dependent on correct vertex ordering,
-     * and we don't want that.
-     */
+    /// Computes the contribution of each AO face corner to the AO value of a point,
+    /// and writes the values to `out`.
+    ///
+    /// The weights are computed for bilinear interpolation from the corners of the AO faces.
+    /// They sum to 1.
+    ///
+    /// The intent is to match vanilla's interpolation for partial quads,
+    /// which it performs in [BlockModelLighter#prepareQuadAmbientOcclusion]
+    /// using the vert weights in [BlockModelLighter.AdjacencyInfo],
+    /// followed by remapping using [BlockModelLighter.AmbientVertexRemap].
+    /// Using the ambient vertex remap makes the lighting dependent on correct vertex ordering,
+    /// and we don't want that.
     void computeCornerWeights(float[] out, float x, float y, float z) {
         // Clamp the coordinates to [0, 1] to avoid negative weights for vertices outside the cube,
         // which could lead to very bright vertices due to underflow. E.g. lectern above magma block.

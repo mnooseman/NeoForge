@@ -10,16 +10,14 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
 
-/**
- * This event is fired when a living entity attempts to get a projectile with the
- * {@link LivingEntity#getProjectile(ItemStack)} method. The item stack given is usually the item stack of a
- * {@link net.minecraft.world.item.ProjectileWeaponItem} and the item stack returned is usually the item stack of a
- * {@link net.minecraft.world.entity.projectile.Projectile}.
- * <p>
- * This event is not {@link net.neoforged.bus.api.ICancellableEvent}.
- * <p>
- * This event is fired on the {@link NeoForge#EVENT_BUS}.
- */
+/// This event is fired when a living entity attempts to get a projectile with the
+/// [LivingEntity#getProjectile(ItemStack)] method. The item stack given is usually the item stack of a
+/// [net.minecraft.world.item.ProjectileWeaponItem] and the item stack returned is usually the item stack of a
+/// [net.minecraft.world.entity.projectile.Projectile].
+///
+/// This event is not [net.neoforged.bus.api.ICancellableEvent].
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
 public class LivingGetProjectileEvent extends LivingEvent {
     private final ItemStack projectileWeaponItemStack;
     private ItemStack projectileItemStack;
@@ -30,35 +28,29 @@ public class LivingGetProjectileEvent extends LivingEvent {
         this.projectileItemStack = ammo;
     }
 
-    /**
-     * @return The itemstack of the itrm that is looking for a projectile. With vanilla behavior, this usually returns
-     *         an itemstack of a {@link net.minecraft.world.item.ProjectileWeaponItem}, but it's possible for that to not be the
-     *         case if modder uses a different implementation of {@link LivingEntity#getProjectile(ItemStack)}.
-     */
+    /// @return The itemstack of the itrm that is looking for a projectile. With vanilla behavior, this usually returns
+    ///         an itemstack of a [net.minecraft.world.item.ProjectileWeaponItem], but it's possible for that to not be the
+    ///         case if modder uses a different implementation of [LivingEntity#getProjectile(ItemStack)].
     public ItemStack getProjectileWeaponItemStack() {
         return this.projectileWeaponItemStack;
     }
 
-    /**
-     * @return The itemstack of the projectile found. Initially this is set to the projectile found by vanilla
-     *         behaviour, but it's possible for thatnot to be the case if a modder uses a different implementation of
-     *         {@link LivingEntity#getProjectile(ItemStack)}.
-     */
+    /// @return The itemstack of the projectile found. Initially this is set to the projectile found by vanilla
+    ///         behaviour, but it's possible for thatnot to be the case if a modder uses a different implementation of
+    ///         [LivingEntity#getProjectile(ItemStack)].
     public ItemStack getProjectileItemStack() {
         return this.projectileItemStack;
     }
 
-    /**
-     * Sets the projectile itemstack to be used.
-     * <p>
-     * If the entity is a player: whenever the projectile is fired/consumed the stack will be shrunk by
-     * one. To disable this behaviour you can copy the stack before giving it to the event. For bows, you can use
-     * {@link ArrowLooseEvent} to remove the arrow yourself.
-     * <p>
-     * Be aware that since this event fires every time a living entity gets a projectile, whether or not its
-     * {@link LivingEntity#level} is client-side, you will want to make a conditional to always set the item stack to
-     * what you'd want it to be to avoid client-server desyncs.
-     */
+    /// Sets the projectile itemstack to be used.
+    ///
+    /// If the entity is a player: whenever the projectile is fired/consumed the stack will be shrunk by
+    /// one. To disable this behaviour you can copy the stack before giving it to the event. For bows, you can use
+    /// [ArrowLooseEvent] to remove the arrow yourself.
+    ///
+    /// Be aware that since this event fires every time a living entity gets a projectile, whether or not its
+    /// [LivingEntity#level] is client-side, you will want to make a conditional to always set the item stack to
+    /// what you'd want it to be to avoid client-server desyncs.
     public void setProjectileItemStack(ItemStack projectileItemStack) {
         this.projectileItemStack = projectileItemStack;
     }

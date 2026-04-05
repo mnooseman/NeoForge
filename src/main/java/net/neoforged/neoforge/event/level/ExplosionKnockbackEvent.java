@@ -14,12 +14,11 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
-/**
- * ExplosionKnockbackEvent is fired once the explosion has calculated the knockback velocity to add to the entity caught in blast.<br>
- * <br>
- * This event is not {@link ICancellableEvent}.<br>
- * This event is fired on the {@link NeoForge#EVENT_BUS}.<br>
- */
+/// ExplosionKnockbackEvent is fired once the explosion has calculated the knockback velocity to add to the entity caught in blast.
+///
+/// This event is not [ICancellableEvent].
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
 public class ExplosionKnockbackEvent extends ExplosionEvent {
     private final Entity entity;
     private final List<BlockPos> blockList;
@@ -32,22 +31,22 @@ public class ExplosionKnockbackEvent extends ExplosionEvent {
         this.knockbackVelocity = knockbackVelocity;
     }
 
-    /** return the list of blocks affected by the explosion. */
+    /// return the list of blocks affected by the explosion.
     public List<BlockPos> getAffectedBlocks() {
         return this.blockList;
     }
 
-    /** return the entity affected by the explosion knockback. */
+    /// return the entity affected by the explosion knockback.
     public Entity getAffectedEntity() {
         return entity;
     }
 
-    /** return the explosion knockback velocity to apply to entity. */
+    /// return the explosion knockback velocity to apply to entity.
     public Vec3 getKnockbackVelocity() {
         return knockbackVelocity;
     }
 
-    /** Sets the explosion knockback velocity to add to the entity's existing velocity. */
+    /// Sets the explosion knockback velocity to add to the entity's existing velocity.
     public void setKnockbackVelocity(Vec3 newKnockbackVelocity) {
         this.knockbackVelocity = newKnockbackVelocity;
     }

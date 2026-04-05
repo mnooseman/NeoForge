@@ -31,14 +31,10 @@ import net.neoforged.neoforge.client.entity.animation.AnimationTarget;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
-/**
- * A parser for parsing JSON-based entity animation files.
- */
+/// A parser for parsing JSON-based entity animation files.
 public final class AnimationParser {
-    /**
-     * {@snippet lang = JSON : "minecraft:rotation"
-     * }
-     */
+    /// {@snippet lang = JSON : "minecraft:rotation"
+    ///  }
     private static final Codec<AnimationTarget> TARGET_CODEC = Identifier.CODEC
             .flatXmap(
                     name -> Optional.ofNullable(AnimationTypeManager.getTarget(name))
@@ -52,10 +48,8 @@ public final class AnimationParser {
                                     Locale.ENGLISH, "Unregistered animation target '%s'. Registered targets: %s",
                                     target, AnimationTypeManager.getTargetList()))));
 
-    /**
-     * {@snippet lang = JSON : "minecraft:linear"
-     * }
-     */
+    /// {@snippet lang = JSON : "minecraft:linear"
+    ///  }
     private static final Codec<AnimationChannel.Interpolation> INTERPOLATION_CODEC = Identifier.CODEC
             .flatXmap(
                     name -> Optional.ofNullable(AnimationTypeManager.getInterpolation(name))
@@ -69,20 +63,18 @@ public final class AnimationParser {
                                     Locale.ENGLISH, "Unregistered animation interpolation '%s'. Registered interpolations: %s",
                                     target, AnimationTypeManager.getInterpolationList()))));
 
-    /**
-     * {@snippet lang = JSON :
-     * {
-     *   "keyframes": [
-     *     {
-     *       "timestamp": 0.5,
-     *       "target": [22.5, 0.0, 0.0],
-     *       "interpolation": "minecraft:linear"
-     *     }
-     *   ],
-     *   "target": "minecraft:rotation"
-     * }
-     * }
-     */
+    /// {@snippet lang = JSON :
+    ///  {
+    ///    "keyframes": [
+    ///      {
+    ///        "timestamp": 0.5,
+    ///        "target": [22.5, 0.0, 0.0],
+    ///        "interpolation": "minecraft:linear"
+    ///      }
+    ///    ],
+    ///    "target": "minecraft:rotation"
+    ///  }
+    ///  }
     public static final MapCodec<AnimationChannel> CHANNEL_CODEC = new KeyDispatchCodec<>(
             TARGET_CODEC.fieldOf("target"),
             channel -> Optional.ofNullable(AnimationTypeManager.getTargetFromChannelTarget(channel.target()))
@@ -99,46 +91,42 @@ public final class AnimationParser {
                                     channel -> Arrays.asList(channel.keyframes()))
                             .fieldOf("keyframes")));
 
-    /**
-     * {@snippet lang = JSON :
-     * {
-     *   "bone": "head",
-     *   "keyframes": [
-     *     {
-     *       "timestamp": 0.5,
-     *       "target": [22.5, 0.0, 0.0],
-     *       "interpolation": "minecraft:linear"
-     *     }
-     *   ],
-     *   "target": "minecraft:rotation"
-     * }
-     * }
-     */
+    /// {@snippet lang = JSON :
+    ///  {
+    ///    "bone": "head",
+    ///    "keyframes": [
+    ///      {
+    ///        "timestamp": 0.5,
+    ///        "target": [22.5, 0.0, 0.0],
+    ///        "interpolation": "minecraft:linear"
+    ///      }
+    ///    ],
+    ///    "target": "minecraft:rotation"
+    ///  }
+    ///  }
     private static final Codec<Pair<String, AnimationChannel>> NAMED_CHANNEL_CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
                     Codec.STRING.fieldOf("bone").forGetter(Pair::getFirst),
                     CHANNEL_CODEC.forGetter(Pair::getSecond)).apply(instance, Pair::of));
 
-    /**
-     * {@snippet lang = JSON :
-     * {
-     *   "length": 1.125,
-     *   "loop": true,
-     *   "animations": [
-     *     {
-     *       "bone": "head",
-     *       "keyframes": [
-     *         {
-     *           "timestamp": 0.5,
-     *           "target": [22.5, 0.0, 0.0],
-     *           "interpolation": "minecraft:linear"
-     *         }
-     *       ]
-     *     }
-     *   ]
-     * }
-     * }
-     */
+    /// {@snippet lang = JSON :
+    ///  {
+    ///    "length": 1.125,
+    ///    "loop": true,
+    ///    "animations": [
+    ///      {
+    ///        "bone": "head",
+    ///        "keyframes": [
+    ///          {
+    ///            "timestamp": 0.5,
+    ///            "target": [22.5, 0.0, 0.0],
+    ///            "interpolation": "minecraft:linear"
+    ///          }
+    ///        ]
+    ///      }
+    ///    ]
+    ///  }
+    ///  }
     public static final Codec<AnimationDefinition> CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
                     Codec.FLOAT.fieldOf("length").forGetter(AnimationDefinition::lengthInSeconds),
@@ -167,15 +155,13 @@ public final class AnimationParser {
 
     private AnimationParser() {}
 
-    /**
-     * {@snippet lang = JSON :
-     * {
-     *   "timestamp": 0.5,
-     *   "target": [22.5, 0.0, 0.0],
-     *   "interpolation": "minecraft:linear"
-     * }
-     * }
-     */
+    /// {@snippet lang = JSON :
+    ///  {
+    ///    "timestamp": 0.5,
+    ///    "target": [22.5, 0.0, 0.0],
+    ///    "interpolation": "minecraft:linear"
+    ///  }
+    ///  }
     static Codec<Keyframe> keyframeCodec(AnimationTarget target) {
         return RecordCodecBuilder.create(
                 instance -> instance.group(

@@ -18,9 +18,7 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemUtil;
 
-/**
- * Fills or drains a fluid container item using a Dispenser.
- */
+/// Fills or drains a fluid container item using a Dispenser.
 public final class DispenseFluidContainer extends DefaultDispenseItemBehavior {
     private static final DispenseFluidContainer INSTANCE = new DispenseFluidContainer();
 

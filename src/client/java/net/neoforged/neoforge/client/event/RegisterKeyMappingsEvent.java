@@ -20,13 +20,11 @@ import net.neoforged.fml.event.IModBusEvent;
 import org.apache.commons.lang3.ArrayUtils;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Allows users to register custom {@link KeyMapping key mappings} and {@link KeyMapping.Category key mapping categories}.
- *
- * <p>This event is not {@linkplain ICancellableEvent cancellable}.
- *
- * <p>This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- */
+/// Allows users to register custom [`key mappings`][KeyMapping] and [`key mapping categories`][KeyMapping.Category].
+///
+/// This event is not [cancellable][ICancellableEvent].
+///
+/// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
 public class RegisterKeyMappingsEvent extends Event implements IModBusEvent {
     private final Options options;
     private final Map<Identifier, KeyMapping.Category> moddedCategories = new HashMap<>();
@@ -36,16 +34,12 @@ public class RegisterKeyMappingsEvent extends Event implements IModBusEvent {
         this.options = options;
     }
 
-    /**
-     * Register a new key mapping.
-     */
+    /// Register a new key mapping.
     public void register(KeyMapping key) {
         options.keyMappings = ArrayUtils.add(options.keyMappings, key);
     }
 
-    /**
-     * Register a new key mapping category.
-     */
+    /// Register a new key mapping category.
     public void registerCategory(KeyMapping.Category category) {
         if (this.moddedCategories.putIfAbsent(category.id(), category) != null) {
             throw new IllegalArgumentException(String.format(Locale.ROOT, "KeyMapping.Category '%s' is already registered.", category.id()));

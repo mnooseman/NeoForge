@@ -20,16 +20,16 @@ import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * EntityTeleportEvent is fired when an event involving any teleportation of an Entity occurs.<br>
- * If a method utilizes this {@link Event} as its parameter, the method will
- * receive every child event of this class.<br>
- * <br>
- * {@link #getTarget()} contains the target destination.<br>
- * {@link #getPrev()} contains the entity's current position.<br>
- * <br>
- * All children of this event are fired on the {@link NeoForge#EVENT_BUS}.<br>
- **/
+/// EntityTeleportEvent is fired when an event involving any teleportation of an Entity occurs.
+///
+/// If a method utilizes this [Event] as its parameter, the method will
+/// receive every child event of this class.
+///
+/// [#getTarget()] contains the target destination.
+///
+/// [#getPrev()] contains the entity's current position.
+///
+/// All children of this event are fired on the [NeoForge#EVENT\_BUS].
 public class EntityTeleportEvent extends EntityEvent implements ICancellableEvent {
     protected final ServerLevel targetLevel;
     protected double targetX;
@@ -92,56 +92,53 @@ public class EntityTeleportEvent extends EntityEvent implements ICancellableEven
         return getEntity().position();
     }
 
-    /**
-     * EntityTeleportEvent.TeleportCommand is fired before a living entity is teleported
-     * from use of {@link net.minecraft.server.commands.TeleportCommand}.
-     * <br>
-     * This event is {@link ICancellableEvent}.<br>
-     * If the event is not canceled, the entity will be teleported.
-     * <br>
-     * This event is fired on the {@link NeoForge#EVENT_BUS}.<br>
-     * <br>
-     * This event is only fired on the {@link LogicalSide#SERVER} side.<br>
-     * <br>
-     * If this event is canceled, the entity will not be teleported.
-     */
+    /// EntityTeleportEvent.TeleportCommand is fired before a living entity is teleported
+    /// from use of [net.minecraft.server.commands.TeleportCommand].
+    ///
+    /// This event is [ICancellableEvent].
+    ///
+    /// If the event is not canceled, the entity will be teleported.
+    ///
+    /// This event is fired on the [NeoForge#EVENT\_BUS].
+    ///
+    /// This event is only fired on the [LogicalSide#SERVER] side.
+    ///
+    /// If this event is canceled, the entity will not be teleported.
     public static class TeleportCommand extends EntityTeleportEvent implements ICancellableEvent {
         public TeleportCommand(Entity entity, ServerLevel targetLevel, double targetX, double targetY, double targetZ) {
             super(entity, targetLevel, targetX, targetY, targetZ);
         }
     }
 
-    /**
-     * EntityTeleportEvent.SpreadPlayersCommand is fired before a living entity is teleported
-     * from use of {@link net.minecraft.server.commands.SpreadPlayersCommand}.
-     * <br>
-     * This event is {@link ICancellableEvent}.<br>
-     * If the event is not canceled, the entity will be teleported.
-     * <br>
-     * This event is fired on the {@link NeoForge#EVENT_BUS}.<br>
-     * <br>
-     * This event is only fired on the {@link LogicalSide#SERVER} side.<br>
-     * <br>
-     * If this event is canceled, the entity will not be teleported.
-     */
+    /// EntityTeleportEvent.SpreadPlayersCommand is fired before a living entity is teleported
+    /// from use of [net.minecraft.server.commands.SpreadPlayersCommand].
+    ///
+    /// This event is [ICancellableEvent].
+    ///
+    /// If the event is not canceled, the entity will be teleported.
+    ///
+    /// This event is fired on the [NeoForge#EVENT\_BUS].
+    ///
+    /// This event is only fired on the [LogicalSide#SERVER] side.
+    ///
+    /// If this event is canceled, the entity will not be teleported.
     public static class SpreadPlayersCommand extends EntityTeleportEvent implements ICancellableEvent {
         public SpreadPlayersCommand(Entity entity, ServerLevel targetLevel, double targetX, double targetY, double targetZ) {
             super(entity, targetLevel, targetX, targetY, targetZ);
         }
     }
 
-    /**
-     * EntityTeleportEvent.EnderEntity is fired before an Enderman or Shulker randomly teleports.
-     * <br>
-     * This event is {@link ICancellableEvent}.<br>
-     * If the event is not canceled, the entity will be teleported.
-     * <br>
-     * This event is fired on the {@link NeoForge#EVENT_BUS}.<br>
-     * <br>
-     * This event is only fired on the {@link LogicalSide#SERVER} side.<br>
-     * <br>
-     * If this event is canceled, the entity will not be teleported.
-     */
+    /// EntityTeleportEvent.EnderEntity is fired before an Enderman or Shulker randomly teleports.
+    ///
+    /// This event is [ICancellableEvent].
+    ///
+    /// If the event is not canceled, the entity will be teleported.
+    ///
+    /// This event is fired on the [NeoForge#EVENT\_BUS].
+    ///
+    /// This event is only fired on the [LogicalSide#SERVER] side.
+    ///
+    /// If this event is canceled, the entity will not be teleported.
     public static class EnderEntity extends EntityTeleportEvent implements ICancellableEvent {
         private final LivingEntity entityLiving;
 
@@ -155,18 +152,17 @@ public class EntityTeleportEvent extends EntityEvent implements ICancellableEven
         }
     }
 
-    /**
-     * EntityTeleportEvent.EnderPearl is fired before an Entity is teleported from an EnderPearlEntity.
-     * <br>
-     * This event is {@link ICancellableEvent}.<br>
-     * If the event is not canceled, the entity will be teleported.
-     * <br>
-     * This event is fired on the {@link NeoForge#EVENT_BUS}.<br>
-     * <br>
-     * This event is only fired on the {@link LogicalSide#SERVER} side.<br>
-     * <br>
-     * If this event is canceled, the entity will not be teleported.
-     */
+    /// EntityTeleportEvent.EnderPearl is fired before an Entity is teleported from an EnderPearlEntity.
+    ///
+    /// This event is [ICancellableEvent].
+    ///
+    /// If the event is not canceled, the entity will be teleported.
+    ///
+    /// This event is fired on the [NeoForge#EVENT\_BUS].
+    ///
+    /// This event is only fired on the [LogicalSide#SERVER] side.
+    ///
+    /// If this event is canceled, the entity will not be teleported.
     public static class EnderPearl extends EntityTeleportEvent implements ICancellableEvent {
         private final ServerPlayer player;
         private final ThrownEnderpearl pearlEntity;
@@ -204,18 +200,17 @@ public class EntityTeleportEvent extends EntityEvent implements ICancellableEven
         }
     }
 
-    /**
-     * EntityTeleportEvent.ChorusFruit is fired before a LivingEntity is teleported due to consuming Chorus Fruit.
-     * <br>
-     * This event is {@link ICancellableEvent}.<br>
-     * If the event is not canceled, the entity will be teleported.
-     * <br>
-     * This event is fired on the {@link NeoForge#EVENT_BUS}.<br>
-     * <br>
-     * This event is only fired on the {@link LogicalSide#SERVER} side.<br>
-     * <br>
-     * If this event is canceled, the entity will not be teleported.
-     */
+    /// EntityTeleportEvent.ChorusFruit is fired before a LivingEntity is teleported due to consuming Chorus Fruit.
+    ///
+    /// This event is [ICancellableEvent].
+    ///
+    /// If the event is not canceled, the entity will be teleported.
+    ///
+    /// This event is fired on the [NeoForge#EVENT\_BUS].
+    ///
+    /// This event is only fired on the [LogicalSide#SERVER] side.
+    ///
+    /// If this event is canceled, the entity will not be teleported.
     public static class ItemConsumption extends EntityTeleportEvent implements ICancellableEvent {
         private final LivingEntity entityLiving;
         private final ItemStack itemStack;

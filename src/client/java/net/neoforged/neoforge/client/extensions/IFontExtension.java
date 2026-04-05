@@ -8,21 +8,17 @@ package net.neoforged.neoforge.client.extensions;
 import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.FormattedText;
 
-/**
- * Extension interface for {@link Font}.
- */
+/// Extension interface for [Font].
 public interface IFontExtension {
     FormattedText ELLIPSIS = FormattedText.of("...");
 
     Font self();
 
-    /**
-     * If the width of the text exceeds {@code maxWidth}, an ellipse is added and the text is substringed.
-     *
-     * @param text     the text to ellipsize if needed
-     * @param maxWidth the maximum width of the text
-     * @return the ellipsized text
-     */
+    /// If the width of the text exceeds `maxWidth`, an ellipse is added and the text is substringed.
+    ///
+    /// @param text     the text to ellipsize if needed
+    /// @param maxWidth the maximum width of the text
+    /// @return the ellipsized text
     default FormattedText ellipsize(FormattedText text, int maxWidth) {
         final Font self = self();
         final int strWidth = self.width(text);

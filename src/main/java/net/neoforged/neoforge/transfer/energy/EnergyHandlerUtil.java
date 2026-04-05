@@ -16,30 +16,25 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Utility class for handling various {@link EnergyHandler} interactions
- */
+/// Utility class for handling various [EnergyHandler] interactions
 public final class EnergyHandlerUtil {
-    /**
-     * Checks if an {@link EnergyHandler} is full.
-     * <p>
-     * An energy handler is considered full if its {@linkplain EnergyHandler#getAmountAsLong() amount}
-     * is greater than or equal to its {@linkplain EnergyHandler#getCapacityAsLong() capacity}.
-     *
-     * @param handler the {@link EnergyHandler} to check
-     * @return {@code true} if the {@link EnergyHandler} is full, {@code false} otherwise
-     */
+    /// Checks if an [EnergyHandler] is full.
+    ///
+    /// An energy handler is considered full if its [amount][EnergyHandler#getAmountAsLong()]
+    /// is greater than or equal to its [capacity][EnergyHandler#getCapacityAsLong()].
+    ///
+    /// @param handler the [EnergyHandler] to check
+    /// @return `true` if the [EnergyHandler] is full, `false` otherwise
     public static boolean isFull(EnergyHandler handler) {
         return handler.getAmountAsLong() >= handler.getCapacityAsLong();
     }
 
-    /**
-     * Calculates the redstone signal strength based on the given energy handler's content. This value is between 0 and 15.
-     * <p>This method is based on {@link AbstractContainerMenu#getRedstoneSignalFromContainer(Container)}.
-     *
-     * @param handler the energy handler to calculate the signal from
-     * @return the redstone signal strength
-     */
+    /// Calculates the redstone signal strength based on the given energy handler's content. This value is between 0 and 15.
+    ///
+    /// This method is based on [AbstractContainerMenu#getRedstoneSignalFromContainer(Container)].
+    ///
+    /// @param handler the energy handler to calculate the signal from
+    /// @return the redstone signal strength
     public static int getRedstoneSignalFromEnergyHandler(EnergyHandler handler) {
         long amount = handler.getAmountAsLong();
         if (amount == 0) {
@@ -55,17 +50,15 @@ public final class EnergyHandlerUtil {
                 Redstone.SIGNAL_NONE, Redstone.SIGNAL_MAX);
     }
 
-    /**
-     * Moves energy between two handlers, and return the amount that was successfully transferred.
-     *
-     * @param from        The source handler. Will no-op if null.
-     * @param to          The target handler. Will no-op if null.
-     * @param amount      The maximum amount that will be transferred.
-     * @param transaction The transaction this transfer is part of, or {@code null} if a transaction should be opened just for this transfer.
-     * @return The total amount of energy that was successfully transferred.
-     * @throws IllegalStateException    If no transaction is passed.
-     * @throws IllegalArgumentException If amount is negative.
-     */
+    /// Moves energy between two handlers, and return the amount that was successfully transferred.
+    ///
+    /// @param from        The source handler. Will no-op if null.
+    /// @param to          The target handler. Will no-op if null.
+    /// @param amount      The maximum amount that will be transferred.
+    /// @param transaction The transaction this transfer is part of, or `null` if a transaction should be opened just for this transfer.
+    /// @return The total amount of energy that was successfully transferred.
+    /// @throws IllegalStateException    If no transaction is passed.
+    /// @throws IllegalArgumentException If amount is negative.
     public static int move(
             @Nullable EnergyHandler from, @Nullable EnergyHandler to,
             int amount,

@@ -32,21 +32,15 @@ import net.neoforged.neoforge.transfer.resource.DataComponentHolderResource;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
-/**
- * Immutable combination of an {@link Item} and data components.
- * Similar to an {@link ItemStack}, but immutable and without a count.
- */
+/// Immutable combination of an [Item] and data components.
+/// Similar to an [ItemStack], but immutable and without a count.
 public final class ItemResource implements DataComponentHolderResource<Item> {
     private static final Logger LOGGER = LogUtils.getLogger();
-    /**
-     * The empty resource instance of a {@link ItemResource}
-     */
+    /// The empty resource instance of a [ItemResource]
     public static final ItemResource EMPTY = new ItemResource(ItemStack.EMPTY);
 
-    /**
-     * Codec for an item resource.
-     * Does <b>not</b> accept empty resources.
-     */
+    /// Codec for an item resource.
+    /// Does **not** accept empty resources.
     public static final Codec<ItemResource> CODEC = Codec.lazyInitialized(
             () -> RecordCodecBuilder.create(
                     i -> i.group(
@@ -54,27 +48,21 @@ public final class ItemResource implements DataComponentHolderResource<Item> {
                             DataComponentPatch.CODEC.optionalFieldOf("components", DataComponentPatch.EMPTY).forGetter(ItemResource::getComponentsPatch))
                             .apply(i, ItemResource::of)));
 
-    /**
-     * Codec for an item resource. Same format as {@link #CODEC}, and also accepts empty resources.
-     */
+    /// Codec for an item resource. Same format as [#CODEC], and also accepts empty resources.
     public static final Codec<ItemResource> OPTIONAL_CODEC = ExtraCodecs.optionalEmptyMap(CODEC).xmap(
             optional -> optional.orElse(ItemResource.EMPTY),
             itemResource -> itemResource.isEmpty() ? Optional.empty() : Optional.of(itemResource));
 
-    /**
-     * Stream codec for an item resource. Accepts empty resources.
-     */
+    /// Stream codec for an item resource. Accepts empty resources.
     public static final StreamCodec<RegistryFriendlyByteBuf, ItemResource> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.holderRegistry(Registries.ITEM), ItemResource::typeHolder,
             DataComponentPatch.STREAM_CODEC, ItemResource::getComponentsPatch,
             ItemResource::of);
 
-    /**
-     * Creates an ItemResource using the default or copy of the passed in item stack. Note the count is lost.
-     *
-     * @param stack stack to copy with a size of 1
-     * @return If there were no patches on the stack's data components, the item's default resource will be returned, otherwise a new instance with the copied stack.
-     */
+    /// Creates an ItemResource using the default or copy of the passed in item stack. Note the count is lost.
+    ///
+    /// @param stack stack to copy with a size of 1
+    /// @return If there were no patches on the stack's data components, the item's default resource will be returned, otherwise a new instance with the copied stack.
     public static ItemResource of(ItemStack stack) {
         if (stack.isEmpty() || stack.isComponentsPatchEmpty()) {
             return of(stack.getItem());
@@ -82,13 +70,11 @@ public final class ItemResource implements DataComponentHolderResource<Item> {
         return new ItemResource(stack.copyWithCount(1));
     }
 
-    /**
-     * Creates an ItemResource using the default or copy of the passed in item stack. Note the count is lost.
-     *
-     * @param template stack to copy with a size of 1
-     * @return If null was given, an empty resource is returned.
-     *         If there were no patches on the stack's data components, the item's default resource will be returned, otherwise a new instance with the copied stack.
-     */
+    /// Creates an ItemResource using the default or copy of the passed in item stack. Note the count is lost.
+    ///
+    /// @param template stack to copy with a size of 1
+    /// @return If null was given, an empty resource is returned.
+    ///         If there were no patches on the stack's data components, the item's default resource will be returned, otherwise a new instance with the copied stack.
     public static ItemResource of(@Nullable ItemStackTemplate template) {
         if (template == null) {
             return EMPTY;
@@ -102,50 +88,42 @@ public final class ItemResource implements DataComponentHolderResource<Item> {
         return new ItemResource(stack);
     }
 
-    /**
-     * <strong>Note:</strong> This cannot be called before your item is registered
-     *
-     * @throws IllegalStateException If the backing registry is unavailable or not yet ready.
-     * @throws NullPointerException  If the underlying Holder has not been populated (the target object is not registered).
-     */
+    /// **Note:** This cannot be called before your item is registered
+    ///
+    /// @throws IllegalStateException If the backing registry is unavailable or not yet ready.
+    /// @throws NullPointerException  If the underlying Holder has not been populated (the target object is not registered).
     public static ItemResource of(ItemLike item) {
         Item value = item.asItem();
         if (value == Items.AIR) return EMPTY;
         return value.computeDefaultResource(i -> new ItemResource(new ItemStack(i)));
     }
 
-    /**
-     * <strong>Note:</strong> This cannot be called before your item is registered
-     *
-     * @param item  Item to create the resource with.
-     * @param patch Data components that should be on the resource instance.
-     * @return a new {@link ItemResource}. If the item is empty, then {@link #EMPTY} will be returned; If the patch matches the default values the default instance of that item will be provided.
-     * @throws IllegalStateException If the backing registry is unavailable or not yet ready.
-     * @throws NullPointerException  If the underlying Holder has not been populated (the target object is not registered).
-     */
+    /// **Note:** This cannot be called before your item is registered
+    ///
+    /// @param item  Item to create the resource with.
+    /// @param patch Data components that should be on the resource instance.
+    /// @return a new [ItemResource]. If the item is empty, then [#EMPTY] will be returned; If the patch matches the default values the default instance of that item will be provided.
+    /// @throws IllegalStateException If the backing registry is unavailable or not yet ready.
+    /// @throws NullPointerException  If the underlying Holder has not been populated (the target object is not registered).
     public static ItemResource of(ItemLike item, DataComponentPatch patch) {
         return of(item.asItem().builtInRegistryHolder(), patch);
     }
 
-    /**
-     * <strong>Note:</strong> This cannot be called before your item is registered
-     *
-     * @throws IllegalStateException If the backing registry is unavailable or not yet ready.
-     * @throws NullPointerException  If the underlying Holder has not been populated (the target object is not registered).
-     */
+    /// **Note:** This cannot be called before your item is registered
+    ///
+    /// @throws IllegalStateException If the backing registry is unavailable or not yet ready.
+    /// @throws NullPointerException  If the underlying Holder has not been populated (the target object is not registered).
     public static ItemResource of(Holder<Item> holder) {
         return of(holder.value());
     }
 
-    /**
-     * <strong>Note:</strong> This cannot be called before your item is registered
-     *
-     * @param holder Item holder to create the resource with.
-     * @param patch  Data components that should be on the resource instance.
-     * @return a new {@link ItemResource}. If the item is empty, then {@link #EMPTY} will be returned; If the patch matches the default values the default instance of that item will be provided.
-     * @throws IllegalStateException If the backing registry is unavailable or not yet ready.
-     * @throws NullPointerException  If the underlying Holder has not been populated (the target object is not registered).
-     */
+    /// **Note:** This cannot be called before your item is registered
+    ///
+    /// @param holder Item holder to create the resource with.
+    /// @param patch  Data components that should be on the resource instance.
+    /// @return a new [ItemResource]. If the item is empty, then [#EMPTY] will be returned; If the patch matches the default values the default instance of that item will be provided.
+    /// @throws IllegalStateException If the backing registry is unavailable or not yet ready.
+    /// @throws NullPointerException  If the underlying Holder has not been populated (the target object is not registered).
     public static ItemResource of(Holder<Item> holder, DataComponentPatch patch) {
         if (holder.value() == Items.AIR || patch.isEmpty()) {
             return of(holder.value());
@@ -162,10 +140,8 @@ public final class ItemResource implements DataComponentHolderResource<Item> {
         return new ItemResource(stack);
     }
 
-    /**
-     * A wrapped {@link ItemStack} which must never be modified or exposed. This will be a size of 1 so that we can make use
-     * of the fact it is already an instance with a data component map.
-     */
+    /// A wrapped [ItemStack] which must never be modified or exposed. This will be a size of 1 so that we can make use
+    /// of the fact it is already an instance with a data component map.
     private final ItemStack innerStack;
 
     private ItemResource(ItemStack stack) {
@@ -177,9 +153,7 @@ public final class ItemResource implements DataComponentHolderResource<Item> {
         return innerStack.getItem();
     }
 
-    /**
-     * @return The {@link Item} of the resource from the inner {@link ItemStack}
-     */
+    /// @return The [Item] of the resource from the inner [ItemStack]
     public Item getItem() {
         return value();
     }
@@ -194,39 +168,31 @@ public final class ItemResource implements DataComponentHolderResource<Item> {
         return innerStack.isEmpty();
     }
 
-    /**
-     * {@return true if this resource matches the item and components of the passed stack}
-     *
-     * @param stack the item stack to check
-     */
+    /// {@return true if this resource matches the item and components of the passed stack}
+    ///
+    /// @param stack the item stack to check
     public boolean matches(ItemStack stack) {
         return ItemStack.isSameItemSameComponents(stack, innerStack);
     }
 
-    /**
-     * {@return true if this resource matches the item and components of the passed template}
-     *
-     * @param template the item stack template to check
-     */
+    /// {@return true if this resource matches the item and components of the passed template}
+    ///
+    /// @param template the item stack template to check
     public boolean matches(@Nullable ItemStackTemplate template) {
         return ItemStack.isSameItemSameComponents(innerStack, template);
     }
 
-    /**
-     * {@return true if the item instance matches the backing instance value}
-     *
-     * @param item the item to check
-     */
+    /// {@return true if the item instance matches the backing instance value}
+    ///
+    /// @param item the item to check
     public boolean is(ItemLike item) {
         return is(item.asItem());
     }
 
-    /**
-     * Tests an {@link ItemStack} predicate with the inner stack.
-     *
-     * @param predicate Predicate to perform the test with
-     * @return {@code true} if the test passed
-     */
+    /// Tests an [ItemStack] predicate with the inner stack.
+    ///
+    /// @param predicate Predicate to perform the test with
+    /// @return `true` if the test passed
     public boolean test(Predicate<ItemStack> predicate) {
         return predicate.test(innerStack);
     }
@@ -289,37 +255,29 @@ public final class ItemResource implements DataComponentHolderResource<Item> {
         return innerStack.getComponentsPatch();
     }
 
-    /**
-     * Creates an {@link ItemStack} of the specified count.
-     *
-     * @param count The amount of the item the stack should have. Must be non-negative.
-     * @throws IllegalArgumentException when count is negative.
-     */
+    /// Creates an [ItemStack] of the specified count.
+    ///
+    /// @param count The amount of the item the stack should have. Must be non-negative.
+    /// @throws IllegalArgumentException when count is negative.
     public ItemStack toStack(int count) {
         TransferPreconditions.checkNonNegative(count);
         if (count == 0) return ItemStack.EMPTY;
         return this.innerStack.copyWithCount(count);
     }
 
-    /**
-     * Creates an {@link ItemStack} with a count of 1.
-     */
+    /// Creates an [ItemStack] with a count of 1.
     public ItemStack toStack() {
         return this.innerStack.copyWithCount(1);
     }
 
-    /**
-     * @see ItemStack#getMaxStackSize()
-     */
+    /// @see ItemStack#getMaxStackSize()
     public int getMaxStackSize() {
         return innerStack.getMaxStackSize();
     }
 
-    /**
-     * Returns the hover name of the {@link ItemStack}.
-     *
-     * @return The hover name of the {@link ItemStack}
-     */
+    /// Returns the hover name of the [ItemStack].
+    ///
+    /// @return The hover name of the [ItemStack]
     public Component getHoverName() {
         return innerStack.getHoverName();
     }

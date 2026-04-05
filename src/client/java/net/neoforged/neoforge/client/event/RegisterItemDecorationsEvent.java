@@ -17,13 +17,11 @@ import net.neoforged.fml.event.IModBusEvent;
 import net.neoforged.neoforge.client.IItemDecorator;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Allows users to register custom {@linkplain IItemDecorator IItemDecorator} to Items.
- *
- * <p>This event is not {@linkplain ICancellableEvent cancelable}, and does not {@linkplain HasResult have a result}.
- *
- * <p>This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- */
+/// Allows users to register custom [IItemDecorator][IItemDecorator] to Items.
+///
+/// This event is not [cancelable][ICancellableEvent], and does not [have a result][HasResult].
+///
+/// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
 public class RegisterItemDecorationsEvent extends Event implements IModBusEvent {
     private final Map<Item, List<IItemDecorator>> decorators;
 
@@ -32,9 +30,7 @@ public class RegisterItemDecorationsEvent extends Event implements IModBusEvent 
         this.decorators = decorators;
     }
 
-    /**
-     * Register an ItemDecorator to an Item
-     */
+    /// Register an ItemDecorator to an Item
     public void register(ItemLike itemLike, IItemDecorator decorator) {
         List<IItemDecorator> itemDecoratorList = decorators.computeIfAbsent(itemLike.asItem(), item -> new ArrayList<>());
         itemDecoratorList.add(decorator);

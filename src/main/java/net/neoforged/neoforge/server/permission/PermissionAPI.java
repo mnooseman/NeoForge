@@ -36,54 +36,48 @@ public final class PermissionAPI {
 
     private PermissionAPI() {}
 
-    /**
-     * @return the Identifier of the currently active permission handler
-     */
+    /// @return the Identifier of the currently active permission handler
     @Nullable
     public static Identifier getActivePermissionHandler() {
         return activeHandler == null ? null : activeHandler.getIdentifier();
     }
 
-    /**
-     * <p>Queries a player's permission for a given node and contexts</p>
-     * <p><strong>Warning:</strong> PermissionNodes <strong>must</strong> be registered using the
-     * {@link PermissionGatherEvent.Nodes} event before querying.</p>
-     *
-     * @param player  player for which you want to check permissions
-     * @param node    the PermissionNode for which you want to query
-     * @param context optional array of PermissionDynamicContext, single entries will be ignored if they weren't
-     *                registered to the node
-     * @param <T>     type of the queried PermissionNode
-     * @return a value of type {@code <T>}, that the combination of Player and PermissionNode map to, defaults to the
-     *         PermissionNodes default handler.
-     * @throws UnregisteredPermissionException when the PermissionNode wasn't registered properly
-     */
+    /// Queries a player's permission for a given node and contexts
+    ///
+    /// **Warning:** PermissionNodes **must** be registered using the
+    /// [PermissionGatherEvent.Nodes] event before querying.
+    ///
+    /// @param player  player for which you want to check permissions
+    /// @param node    the PermissionNode for which you want to query
+    /// @param context optional array of PermissionDynamicContext, single entries will be ignored if they weren't
+    ///                registered to the node
+    /// @param <T>     type of the queried PermissionNode
+    /// @return a value of type `<T>`, that the combination of Player and PermissionNode map to, defaults to the
+    ///         PermissionNodes default handler.
+    /// @throws UnregisteredPermissionException when the PermissionNode wasn't registered properly
     public static <T> T getPermission(ServerPlayer player, PermissionNode<T> node, PermissionDynamicContext<?>... context) {
         if (!activeHandler.getRegisteredNodes().contains(node)) throw new UnregisteredPermissionException(node);
         return activeHandler.getPermission(player, node, context);
     }
 
-    /**
-     * See {@link PermissionAPI#getPermission(ServerPlayer, PermissionNode, PermissionDynamicContext[])}
-     *
-     * @param player  offline player for which you want to check permissions
-     * @param node    the PermissionNode for which you want to query
-     * @param context optional array of PermissionDynamicContext, single entries will be ignored if they weren't
-     *                registered to the node
-     * @param <T>     type of the queried PermissionNode
-     * @return a value of type {@code <T>}, that the combination of Player and PermissionNode map to, defaults to the
-     *         PermissionNodes default handler.
-     * @throws UnregisteredPermissionException when the PermissionNode wasn't registered properly
-     */
+    /// See [PermissionAPI#getPermission(ServerPlayer, PermissionNode, PermissionDynamicContext\[\])]
+    ///
+    /// @param player  offline player for which you want to check permissions
+    /// @param node    the PermissionNode for which you want to query
+    /// @param context optional array of PermissionDynamicContext, single entries will be ignored if they weren't
+    ///                registered to the node
+    /// @param <T>     type of the queried PermissionNode
+    /// @return a value of type `<T>`, that the combination of Player and PermissionNode map to, defaults to the
+    ///         PermissionNodes default handler.
+    /// @throws UnregisteredPermissionException when the PermissionNode wasn't registered properly
     public static <T> T getOfflinePermission(UUID player, PermissionNode<T> node, PermissionDynamicContext<?>... context) {
         if (!activeHandler.getRegisteredNodes().contains(node)) throw new UnregisteredPermissionException(node);
         return activeHandler.getOfflinePermission(player, node, context);
     }
 
-    /**
-     * <p>Helper method for internal use only!</p>
-     * <p>Initializes the active permission handler based on the users config.</p>
-     */
+    /// Helper method for internal use only!
+    ///
+    /// Initializes the active permission handler based on the users config.
     public static void initializePermissionAPI() {
         Class<?> callerClass = StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).getCallerClass();
         if (callerClass != ServerLifecycleHooks.class) {

@@ -14,11 +14,9 @@ import net.neoforged.neoforge.transfer.StacksResourceHandler;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.world.inventory.StackCopySlot;
 
-/**
- * Base implementation for a {@link Slot} backed by a {@code ResourceHandler<ItemResource>}.
- * Requires the handler to expose a {@linkplain IndexModifier direct mutation function},
- * such as {@link StacksResourceHandler#set}.
- */
+/// Base implementation for a [Slot] backed by a `ResourceHandler<ItemResource>`.
+/// Requires the handler to expose a [direct mutation function][IndexModifier],
+/// such as [StacksResourceHandler#set].
 public class ResourceHandlerSlot extends StackCopySlot {
     private final ResourceHandler<ItemResource> handler;
     private final IndexModifier<ItemResource> slotModifier;

@@ -17,17 +17,13 @@ import net.neoforged.neoforge.common.world.NeoForgeEnvironmentAttributes;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Manager for custom renderers referred to by {@link net.minecraft.world.attribute.EnvironmentAttribute}.
- */
+/// Manager for custom renderers referred to by [net.minecraft.world.attribute.EnvironmentAttribute].
 public final class CustomEnvironmentEffectsRendererManager {
     private static @Nullable Map<Identifier, CustomCloudsRenderer> CUSTOM_CLOUD_RENDERERS;
     private static @Nullable Map<Identifier, CustomSkyboxRenderer> CUSTOM_SKYBOX_RENDERERS;
     private static @Nullable Map<Identifier, CustomWeatherEffectRenderer> CUSTOM_WEATHER_EFFECT_RENDERERS;
 
-    /**
-     * Finds the {@link CustomCloudsRenderer} for a given identifier, or null if none is registered.
-     */
+    /// Finds the [CustomCloudsRenderer] for a given identifier, or null if none is registered.
     public static @Nullable CustomCloudsRenderer getCustomCloudsRenderer(Identifier id) {
         if (NeoForgeEnvironmentAttributes.DEFAULT_CUSTOM_CLOUDS.equals(id)) {
             return null;
@@ -35,17 +31,13 @@ public final class CustomEnvironmentEffectsRendererManager {
         return Objects.requireNonNull(CUSTOM_CLOUD_RENDERERS).get(id);
     }
 
-    /**
-     * Finds the {@link CustomCloudsRenderer} to use for the given position in the given level.
-     */
+    /// Finds the [CustomCloudsRenderer] to use for the given position in the given level.
     public static @Nullable CustomCloudsRenderer getCustomCloudsRenderer(Level level, Vec3 position) {
         var id = level.environmentAttributes().getValue(NeoForgeEnvironmentAttributes.CUSTOM_CLOUDS, position);
         return getCustomCloudsRenderer(id);
     }
 
-    /**
-     * Finds the {@link CustomSkyboxRenderer} for a given identifier, or null if none is registered.
-     */
+    /// Finds the [CustomSkyboxRenderer] for a given identifier, or null if none is registered.
     public static @Nullable CustomSkyboxRenderer getCustomSkyboxRenderer(Identifier id) {
         if (NeoForgeEnvironmentAttributes.DEFAULT_CUSTOM_SKYBOX.equals(id)) {
             return null;
@@ -53,17 +45,13 @@ public final class CustomEnvironmentEffectsRendererManager {
         return Objects.requireNonNull(CUSTOM_SKYBOX_RENDERERS).get(id);
     }
 
-    /**
-     * Finds the {@link CustomSkyboxRenderer} to use for the given position in the given level.
-     */
+    /// Finds the [CustomSkyboxRenderer] to use for the given position in the given level.
     public static @Nullable CustomSkyboxRenderer getCustomSkyboxRenderer(Level level, Vec3 position) {
         var id = level.environmentAttributes().getValue(NeoForgeEnvironmentAttributes.CUSTOM_SKYBOX, position);
         return getCustomSkyboxRenderer(id);
     }
 
-    /**
-     * Finds the {@link CustomWeatherEffectRenderer} for a given identifier, or null if none is registered.
-     */
+    /// Finds the [CustomWeatherEffectRenderer] for a given identifier, or null if none is registered.
     public static @Nullable CustomWeatherEffectRenderer getCustomWeatherEffectRenderer(Identifier id) {
         if (NeoForgeEnvironmentAttributes.DEFAULT_CUSTOM_WEATHER_EFFECTS.equals(id)) {
             return null;
@@ -71,9 +59,7 @@ public final class CustomEnvironmentEffectsRendererManager {
         return Objects.requireNonNull(CUSTOM_WEATHER_EFFECT_RENDERERS).get(id);
     }
 
-    /**
-     * Finds the {@link CustomWeatherEffectRenderer} to use for the given position in the given level.
-     */
+    /// Finds the [CustomWeatherEffectRenderer] to use for the given position in the given level.
     public static @Nullable CustomWeatherEffectRenderer getCustomWeatherEffectRenderer(Level level, Vec3 position) {
         var id = level.environmentAttributes().getValue(NeoForgeEnvironmentAttributes.CUSTOM_WEATHER_EFFECTS, position);
         return getCustomWeatherEffectRenderer(id);

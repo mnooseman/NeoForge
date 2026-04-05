@@ -17,33 +17,23 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired before a block texture will be overlaid on the player's view.
- *
- * <p>This event is {@linkplain ICancellableEvent cancellable}.
- * If this event is cancelled, then the overlay will not be rendered.</p>
- *
- * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
- * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- */
+/// Fired before a block texture will be overlaid on the player's view.
+///
+/// This event is [cancellable][ICancellableEvent].
+/// If this event is cancelled, then the overlay will not be rendered.
+///
+/// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+/// only on the [logical client][LogicalSide#CLIENT].
 public class RenderBlockScreenEffectEvent extends Event implements ICancellableEvent {
-    /**
-     * The type of the block overlay to be rendered.
-     *
-     * @see RenderBlockScreenEffectEvent
-     */
+    /// The type of the block overlay to be rendered.
+    ///
+    /// @see RenderBlockScreenEffectEvent
     public enum OverlayType {
-        /**
-         * The type of the overlay when the player is burning / on fire.
-         */
+        /// The type of the overlay when the player is burning / on fire.
         FIRE,
-        /**
-         * The type of overlay when the player is suffocating inside a solid block.
-         */
+        /// The type of overlay when the player is suffocating inside a solid block.
         BLOCK,
-        /**
-         * The type of overlay when the player is underwater.
-         */
+        /// The type of overlay when the player is underwater.
         WATER
     }
 
@@ -66,51 +56,37 @@ public class RenderBlockScreenEffectEvent extends Event implements ICancellableE
         this.bufferSource = bufferSource;
     }
 
-    /**
-     * {@return the player which the overlay will apply to}
-     */
+    /// {@return the player which the overlay will apply to}
     public Player getPlayer() {
         return player;
     }
 
-    /**
-     * {@return the pose stack used for rendering}
-     */
+    /// {@return the pose stack used for rendering}
     public PoseStack getPoseStack() {
         return poseStack;
     }
 
-    /**
-     * {@return the type of the overlay}
-     */
+    /// {@return the type of the overlay}
     public OverlayType getOverlayType() {
         return overlayType;
     }
 
-    /**
-     * {@return the block which the overlay is gotten from}
-     */
+    /// {@return the block which the overlay is gotten from}
     public BlockState getBlockState() {
         return blockState;
     }
 
-    /**
-     * {@return the position of the block which the overlay is gotten from}
-     */
+    /// {@return the position of the block which the overlay is gotten from}
     public BlockPos getBlockPos() {
         return blockPos;
     }
 
-    /**
-     * {@return the materials used in rendering}
-     */
+    /// {@return the materials used in rendering}
     public SpriteGetter getSprites() {
         return sprites;
     }
 
-    /**
-     * {@return the buffer source used in rendering}
-     */
+    /// {@return the buffer source used in rendering}
     public MultiBufferSource getBufferSource() {
         return bufferSource;
     }

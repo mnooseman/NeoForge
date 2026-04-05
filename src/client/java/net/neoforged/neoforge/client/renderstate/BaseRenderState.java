@@ -13,10 +13,8 @@ import net.neoforged.neoforge.client.extensions.IRenderStateExtension;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Extension class for RenderState objects (ie {@link EntityRenderState}).
- * Allows modders to add arbitrary data onto render states for use in custom rendering.
- */
+/// Extension class for RenderState objects (ie [EntityRenderState]).
+/// Allows modders to add arbitrary data onto render states for use in custom rendering.
 public abstract class BaseRenderState implements IRenderStateExtension {
     protected final Map<ContextKey<?>, Object> extensions = new Reference2ObjectOpenHashMap<>();
 

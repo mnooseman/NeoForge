@@ -25,9 +25,7 @@ import net.neoforged.neoforge.resource.ContextAwareReloadListener;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
-/**
- * A loader for entity animations written in JSON. You can also get parsed animations from this class.
- */
+/// A loader for entity animations written in JSON. You can also get parsed animations from this class.
 public final class AnimationLoader extends ContextAwareReloadListener implements PreparableReloadListener {
     private static final Logger LOGGER = LogUtils.getLogger();
 
@@ -41,19 +39,15 @@ public final class AnimationLoader extends ContextAwareReloadListener implements
 
     private AnimationLoader() {}
 
-    /**
-     * Gets a loaded {@link AnimationDefinition} with the specified {@code key}.
-     */
+    /// Gets a loaded [AnimationDefinition] with the specified `key`.
     @Nullable
     public AnimationDefinition getAnimation(Identifier key) {
         final var holder = animations.get(key);
         return holder != null ? holder.getOrNull() : null;
     }
 
-    /**
-     * Returns an {@link AnimationHolder} for an animation. If the specified animation has not been loaded, the holder
-     * will be unbound, but may be bound in the future.
-     */
+    /// Returns an [AnimationHolder] for an animation. If the specified animation has not been loaded, the holder
+    /// will be unbound, but may be bound in the future.
     public AnimationHolder getAnimationHolder(Identifier key) {
         return animations.computeIfAbsent(key, AnimationHolder::new);
     }

@@ -26,11 +26,10 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
-/**
- * Exposes the content of an arbitrary {@link JarContents} as data/resource pack resources.
- * <p>In general, you should use the factory {@link ResourcePackLoader#createPackForJarContents(JarContents)} instead,
- * since it will try to create a more optimal implementation based on the actual underlying Jar storage.
- */
+/// Exposes the content of an arbitrary [JarContents] as data/resource pack resources.
+///
+/// In general, you should use the factory [ResourcePackLoader#createPackForJarContents(JarContents)] instead,
+/// since it will try to create a more optimal implementation based on the actual underlying Jar storage.
 @ApiStatus.Internal
 public class JarContentsPackResources extends AbstractPackResources {
     static final Logger LOGGER = LogUtils.getLogger();

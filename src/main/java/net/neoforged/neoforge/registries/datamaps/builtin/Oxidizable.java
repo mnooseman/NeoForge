@@ -10,12 +10,10 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 
-/**
- * Data map value for {@linkplain NeoForgeDataMaps#OXIDIZABLES oxidizable blocks} allowing mods to easily register basic
- * oxidizing interactions for their blocks.
- *
- * @param nextOxidationStage the block that the key value will transform into when its oxidation stage changes
- */
+/// Data map value for [oxidizable blocks][NeoForgeDataMaps#OXIDIZABLES] allowing mods to easily register basic
+/// oxidizing interactions for their blocks.
+///
+/// @param nextOxidationStage the block that the key value will transform into when its oxidation stage changes
 public record Oxidizable(Block nextOxidationStage) {
     public static final Codec<Oxidizable> OXIDIZABLE_CODEC = BuiltInRegistries.BLOCK.byNameCodec()
             .xmap(Oxidizable::new, Oxidizable::nextOxidationStage);

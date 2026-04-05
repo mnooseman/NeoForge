@@ -22,18 +22,14 @@ import net.neoforged.neoforge.transfer.resource.Resource;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
-/**
- * @deprecated Use {@link ResourceHandler} with an {@link ItemResource} instead of {@link IItemHandler}.
- *             For available utils, see {@link ResourceHandlerUtil} as well as {@link ItemUtil}.
- */
+/// @deprecated Use [ResourceHandler] with an [ItemResource] instead of [IItemHandler].
+///             For available utils, see [ResourceHandlerUtil] as well as [ItemUtil].
 @Deprecated(since = "1.21.9", forRemoval = true)
 public class ItemHandlerHelper {
-    /**
-     * @deprecated Use {@link ResourceHandler#insert(Resource, int, TransactionContext)} instead.
-     *             Note that {@code ResourceHandler.insert} returns <strong>how much was inserted</strong>,
-     *             unlike this method which returns the leftover (i.e. how much was <strong>not</strong> inserted).
-     *             Alternatively use the {@link ItemUtil#insertItemReturnRemaining} helper.
-     */
+    /// @deprecated Use [ResourceHandler#insert(Resource, int, TransactionContext)] instead.
+    ///             Note that `ResourceHandler.insert` returns **how much was inserted**,
+    ///             unlike this method which returns the leftover (i.e. how much was **not** inserted).
+    ///             Alternatively use the [ItemUtil#insertItemReturnRemaining] helper.
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static ItemStack insertItem(IItemHandler dest, ItemStack stack, boolean simulate) {
         if (dest == null || stack.isEmpty())
@@ -49,15 +45,13 @@ public class ItemHandlerHelper {
         return stack;
     }
 
-    /**
-     * Inserts the ItemStack into the inventory, filling up already present stacks first.
-     * This is equivalent to the behaviour of a player picking up an item.
-     * Note: This function stacks items without subtypes with different metadata together.
-     *
-     * @deprecated Use {@link ResourceHandlerUtil#insertStacking(ResourceHandler, Resource, int, TransactionContext)} instead.
-     *             Note that {@code ResourceHandlerUtil.insertStacking} returns <strong>how much was inserted</strong>,
-     *             unlike this method which returns the leftover (i.e. how much was <strong>not</strong> inserted).
-     */
+    /// Inserts the ItemStack into the inventory, filling up already present stacks first.
+    /// This is equivalent to the behaviour of a player picking up an item.
+    /// Note: This function stacks items without subtypes with different metadata together.
+    ///
+    /// @deprecated Use [ResourceHandlerUtil#insertStacking(ResourceHandler, Resource, int, TransactionContext)] instead.
+    ///             Note that `ResourceHandlerUtil.insertStacking` returns **how much was inserted**,
+    ///             unlike this method which returns the leftover (i.e. how much was **not** inserted).
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static ItemStack insertItemStacked(IItemHandler inventory, ItemStack stack, boolean simulate) {
         if (inventory == null || stack.isEmpty())
@@ -98,20 +92,18 @@ public class ItemHandlerHelper {
         return stack;
     }
 
-    /** giveItemToPlayer without preferred slot */
+    /// giveItemToPlayer without preferred slot
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static void giveItemToPlayer(Player player, ItemStack stack) {
         giveItemToPlayer(player, stack, -1);
     }
 
-    /**
-     * Inserts the given itemstack into the players inventory.
-     * If the inventory can't hold it, the item will be dropped in the world at the players position.
-     *
-     * @param player The player to give the item to
-     * @param stack  The itemstack to insert
-     * @deprecated Use {@link Inventory#placeItemBackInInventory} or {@link Inventory#add} instead.
-     */
+    /// Inserts the given itemstack into the players inventory.
+    /// If the inventory can't hold it, the item will be dropped in the world at the players position.
+    ///
+    /// @param player The player to give the item to
+    /// @param stack  The itemstack to insert
+    /// @deprecated Use [Inventory#placeItemBackInInventory] or [Inventory#add] instead.
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static void giveItemToPlayer(Player player, ItemStack stack, int preferredSlot) {
         if (stack.isEmpty()) return;
@@ -146,14 +138,12 @@ public class ItemHandlerHelper {
         }
     }
 
-    /**
-     * This method uses the standard vanilla algorithm to calculate a comparator output for how "full" the inventory is.
-     * This method is an adaptation of Container#calcRedstoneFromInventory(IInventory).
-     * 
-     * @param inv The inventory handler to test.
-     * @return A redstone value in the range [0,15] representing how "full" this inventory is.
-     * @deprecated Use {@link ResourceHandlerUtil#getRedstoneSignalFromResourceHandler} instead.
-     */
+    /// This method uses the standard vanilla algorithm to calculate a comparator output for how "full" the inventory is.
+    /// This method is an adaptation of Container#calcRedstoneFromInventory(IInventory).
+    ///
+    /// @param inv The inventory handler to test.
+    /// @return A redstone value in the range [0,15] representing how "full" this inventory is.
+    /// @deprecated Use [ResourceHandlerUtil#getRedstoneSignalFromResourceHandler] instead.
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static int calcRedstoneFromInventory(@Nullable IItemHandler inv) {
         if (inv == null) {

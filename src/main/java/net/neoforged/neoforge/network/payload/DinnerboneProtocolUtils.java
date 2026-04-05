@@ -14,9 +14,7 @@ import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.ApiStatus;
 import org.slf4j.Logger;
 
-/**
- * Protocol utilities for communicating over Dinnerbone's protocol.
- */
+/// Protocol utilities for communicating over Dinnerbone's protocol.
 @ApiStatus.Internal
 public final class DinnerboneProtocolUtils {
     public static final Logger LOGGER = LogUtils.getLogger();
@@ -29,14 +27,12 @@ public final class DinnerboneProtocolUtils {
             DinnerboneProtocolUtils::writeChannels,
             DinnerboneProtocolUtils::readChannels);
 
-    /**
-     * Reads a set of channels from the buffer.
-     * Each channel is a null-terminated string.
-     * If a string is not a valid channel, it is ignored.
-     *
-     * @param buf the buffer
-     * @return the channels
-     */
+    /// Reads a set of channels from the buffer.
+    /// Each channel is a null-terminated string.
+    /// If a string is not a valid channel, it is ignored.
+    ///
+    /// @param buf the buffer
+    /// @return the channels
     private static Set<Identifier> readChannels(FriendlyByteBuf buf) {
         final StringBuilder builder = new StringBuilder();
         final Set<Identifier> channels = new HashSet<>();
@@ -70,13 +66,11 @@ public final class DinnerboneProtocolUtils {
         }
     }
 
-    /**
-     * Writes a set of channels to the buffer.
-     * Each channel is a null-terminated string.
-     *
-     * @param buf      the buffer
-     * @param channels the channels
-     */
+    /// Writes a set of channels to the buffer.
+    /// Each channel is a null-terminated string.
+    ///
+    /// @param buf      the buffer
+    /// @param channels the channels
     private static void writeChannels(FriendlyByteBuf buf, Set<Identifier> channels) {
         for (Identifier channel : channels) {
             for (char c : channel.toString().toCharArray()) {

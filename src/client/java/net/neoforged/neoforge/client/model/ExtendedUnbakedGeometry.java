@@ -14,10 +14,8 @@ import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.util.context.ContextMap;
 import net.neoforged.neoforge.client.extensions.UnbakedModelExtension;
 
-/**
- * Base interface for unbaked models that wish to support the NeoForge-added {@code bake} method
- * that receives {@linkplain UnbakedModelExtension#fillAdditionalProperties(ContextMap.Builder) additional properties}.
- */
+/// Base interface for unbaked models that wish to support the NeoForge-added `bake` method
+/// that receives [additional properties][UnbakedModelExtension#fillAdditionalProperties(ContextMap.Builder)].
 @FunctionalInterface
 public interface ExtendedUnbakedGeometry extends UnbakedGeometry {
     @Override

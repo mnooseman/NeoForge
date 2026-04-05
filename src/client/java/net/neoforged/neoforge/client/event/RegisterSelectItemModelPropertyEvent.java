@@ -12,14 +12,12 @@ import net.neoforged.bus.api.Event;
 import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Event fired when item model property selectors are registered.
- * <p>
- * This event is fired during the model registration process for item model property selectors.
- * It is used to register custom selector types which can be used to create custom item model property selectors.
- * <p>
- * This event is fired on the mod event bus.
- */
+/// Event fired when item model property selectors are registered.
+///
+/// This event is fired during the model registration process for item model property selectors.
+/// It is used to register custom selector types which can be used to create custom item model property selectors.
+///
+/// This event is fired on the mod event bus.
 public class RegisterSelectItemModelPropertyEvent extends Event implements IModBusEvent {
     private final ExtraCodecs.LateBoundIdMapper<Identifier, SelectItemModelProperty.Type<?, ?>> idMapper;
 

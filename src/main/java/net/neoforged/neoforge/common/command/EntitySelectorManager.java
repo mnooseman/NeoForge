@@ -13,18 +13,15 @@ import java.util.HashMap;
 import net.minecraft.commands.arguments.selector.EntitySelector;
 import net.minecraft.commands.arguments.selector.EntitySelectorParser;
 
-/**
- * Allows modders to register custom entity selectors by assigning an {@link IEntitySelectorType} to a String token. <br>
- * The token "test", for example, corresponds to @test[...] in a command.
- */
+/// Allows modders to register custom entity selectors by assigning an [IEntitySelectorType] to a String token.
+///
+/// The token "test", for example, corresponds to @test[...] in a command.
 public class EntitySelectorManager {
     private static final HashMap<String, IEntitySelectorType> REGISTRY = new HashMap<>();
 
-    /**
-     * Registers a new {@link IEntitySelectorType} for the given {@code token}.<br>
-     *
-     * @param token Defines the name of the selector
-     */
+    /// Registers a new [IEntitySelectorType] for the given `token`.
+    ///
+    /// @param token Defines the name of the selector
     public static void register(String token, IEntitySelectorType type) {
         if (token.isEmpty()) {
             throw new IllegalArgumentException("Token must not be empty");
@@ -43,12 +40,10 @@ public class EntitySelectorManager {
         REGISTRY.put(token, type);
     }
 
-    /**
-     * This method is called in {@link EntitySelectorParser#parse()} <br>
-     *
-     * If the REGISTRY does not contain a custom selector for the command being parsed,
-     * this method returns {@code null} and the vanilla logic in {@code EntitySelectorParser#parseSelector()} is used.
-     */
+    /// This method is called in [EntitySelectorParser#parse()]
+    ///
+    /// If the REGISTRY does not contain a custom selector for the command being parsed,
+    /// this method returns `null` and the vanilla logic in `EntitySelectorParser#parseSelector()` is used.
     public static EntitySelector parseSelector(EntitySelectorParser parser) throws CommandSyntaxException {
         if (parser.getReader().canRead()) {
             int i = parser.getReader().getCursor();
@@ -64,9 +59,7 @@ public class EntitySelectorManager {
         return null;
     }
 
-    /**
-     * This method is called in {@code EntitySelectorParser#fillSelectorSuggestions(SuggestionsBuilder)}
-     */
+    /// This method is called in `EntitySelectorParser#fillSelectorSuggestions(SuggestionsBuilder)`
     public static void fillSelectorSuggestions(SuggestionsBuilder suggestionBuilder) {
         REGISTRY.forEach((token, type) -> suggestionBuilder.suggest("@" + token, type.getSuggestionTooltip()));
     }

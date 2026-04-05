@@ -14,31 +14,23 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBundlePacket;
 import net.minecraft.network.protocol.game.ServerGamePacketListener;
 
-/**
- * Extension class for {@link ServerGamePacketListener}
- */
+/// Extension class for [ServerGamePacketListener]
 public interface IServerGamePacketListenerExtension extends IServerCommonPacketListenerExtension {
-    /**
-     * {@return the listener this extension is attached to}
-     */
+    /// {@return the listener this extension is attached to}
     private ServerGamePacketListener self() {
         return (ServerGamePacketListener) this;
     }
 
-    /**
-     * Sends all given payloads as a bundle to the client.
-     *
-     * @param payloads the payloads to send
-     */
+    /// Sends all given payloads as a bundle to the client.
+    ///
+    /// @param payloads the payloads to send
     default void sendBundled(CustomPacketPayload... payloads) {
         this.sendBundled(List.of(payloads));
     }
 
-    /**
-     * Sends all given payloads as a bundle to the client.
-     *
-     * @param payloads the payloads to send
-     */
+    /// Sends all given payloads as a bundle to the client.
+    ///
+    /// @param payloads the payloads to send
     default void sendBundled(Iterable<CustomPacketPayload> payloads) {
         final List<Packet<? super ClientGamePacketListener>> packets = new ArrayList<>();
         for (CustomPacketPayload payload : payloads) {

@@ -10,18 +10,15 @@ import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
-/**
- * This event gets fired whenever a entity mounts/dismounts another entity.<br>
- * <b>entityBeingMounted can be null</b>, be sure to check for that.
- * <br>
- * <br>
- * This event is {@link net.neoforged.bus.api.ICancellableEvent}.<br>
- * If this event is canceled, the entity does not mount/dismount the other entity.<br>
- * <br>
- * This event is fired on the {@link NeoForge#EVENT_BUS}.
- *
- */
-
+/// This event gets fired whenever a entity mounts/dismounts another entity.
+///
+/// **entityBeingMounted can be null**, be sure to check for that.
+///
+/// This event is [net.neoforged.bus.api.ICancellableEvent].
+///
+/// If this event is canceled, the entity does not mount/dismount the other entity.
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
 public class EntityMountEvent extends EntityEvent implements ICancellableEvent {
     private final Entity entityMounting;
     private final Entity entityBeingMounted;

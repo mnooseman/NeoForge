@@ -10,18 +10,14 @@ import net.minecraft.util.context.ContextKeySet;
 import net.minecraft.util.context.ContextMap;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Extension for {@link ResolvedModel}.
- */
+/// Extension for [ResolvedModel].
 public interface ResolvedModelExtension {
     private ResolvedModel self() {
         return (ResolvedModel) this;
     }
 
-    /**
-     * Resolves additional properties by walking the model child-parent chain,
-     * and calling {@link UnbakedModelExtension#fillAdditionalProperties(ContextMap.Builder)}.
-     */
+    /// Resolves additional properties by walking the model child-parent chain,
+    /// and calling [UnbakedModelExtension#fillAdditionalProperties(ContextMap.Builder)].
     static ContextMap findTopAdditionalProperties(ResolvedModel topModel) {
         var builder = new ContextMap.Builder();
         fillAdditionalProperties(topModel, builder);

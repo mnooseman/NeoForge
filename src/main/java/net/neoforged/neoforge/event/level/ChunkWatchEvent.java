@@ -14,17 +14,15 @@ import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.common.NeoForge;
 
-/**
- * This event is fired whenever a chunk has a watch-related action.
- * <p>
- * The {@linkplain #getPlayer() player}'s level may not be the same as the {@linkplain #getLevel() level of the chunk}
- * when the player is teleporting to another dimension.
- * <p>
- * This event is not {@linkplain ICancellableEvent cancellable} and does not {@linkplain HasResult have a result}.
- * <p>
- * This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus}
- * only on the {@linkplain LogicalSide#SERVER logical server}.
- **/
+/// This event is fired whenever a chunk has a watch-related action.
+///
+/// The [player][#getPlayer()]'s level may not be the same as the [level of the chunk][#getLevel()]
+/// when the player is teleporting to another dimension.
+///
+/// This event is not [cancellable][ICancellableEvent] and does not [have a result][HasResult].
+///
+/// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS]
+/// only on the [logical server][LogicalSide#SERVER].
 public abstract class ChunkWatchEvent extends Event {
     private final ServerLevel level;
     private final ServerPlayer player;
@@ -36,39 +34,31 @@ public abstract class ChunkWatchEvent extends Event {
         this.level = level;
     }
 
-    /**
-     * {@return the server player involved with the watch action}
-     */
+    /// {@return the server player involved with the watch action}
     public ServerPlayer getPlayer() {
         return this.player;
     }
 
-    /**
-     * {@return the chunk position this watch event is affecting}
-     */
+    /// {@return the chunk position this watch event is affecting}
     public ChunkPos getPos() {
         return this.pos;
     }
 
-    /**
-     * {@return the server level containing the chunk}
-     */
+    /// {@return the server level containing the chunk}
     public ServerLevel getLevel() {
         return this.level;
     }
 
-    /**
-     * This event is fired whenever a {@link ServerPlayer} begins watching a chunk and the chunk is queued up for
-     * sending to the client (see {@link net.minecraft.server.level.ChunkMap#markChunkPendingToSend(ServerPlayer, LevelChunk)}).
-     * <p>
-     * This event must NOT be used to send additional chunk-related data to the client as the client will not be aware
-     * of the chunk yet when this event fires. {@link ChunkWatchEvent.Sent} should be used for this purpose instead
-     * <p>
-     * This event is not {@linkplain ICancellableEvent cancellable} and does not {@linkplain HasResult have a result}.
-     * <p>
-     * This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus}
-     * only on the {@linkplain LogicalSide#SERVER logical server}.
-     **/
+    /// This event is fired whenever a [ServerPlayer] begins watching a chunk and the chunk is queued up for
+    /// sending to the client (see [net.minecraft.server.level.ChunkMap#markChunkPendingToSend(ServerPlayer, LevelChunk)]).
+    ///
+    /// This event must NOT be used to send additional chunk-related data to the client as the client will not be aware
+    /// of the chunk yet when this event fires. [ChunkWatchEvent.Sent] should be used for this purpose instead
+    ///
+    /// This event is not [cancellable][ICancellableEvent] and does not [have a result][HasResult].
+    ///
+    /// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS]
+    /// only on the [logical server][LogicalSide#SERVER].
     public static class Watch extends ChunkWatchEvent {
         private final LevelChunk chunk;
 
@@ -82,17 +72,15 @@ public abstract class ChunkWatchEvent extends Event {
         }
     }
 
-    /**
-     * This event is fired whenever a chunk being watched by a {@link ServerPlayer} is transmitted to their client
-     * (see {@link net.minecraft.server.network.PlayerChunkSender#sendNextChunks(ServerPlayer)}).
-     * <p>
-     * This event may be used to send additional chunk-related data to the client.
-     * <p>
-     * This event is not {@linkplain ICancellableEvent cancellable} and does not {@linkplain HasResult have a result}.
-     * <p>
-     * This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus}
-     * only on the {@linkplain LogicalSide#SERVER logical server}.
-     **/
+    /// This event is fired whenever a chunk being watched by a [ServerPlayer] is transmitted to their client
+    /// (see [net.minecraft.server.network.PlayerChunkSender#sendNextChunks(ServerPlayer)]).
+    ///
+    /// This event may be used to send additional chunk-related data to the client.
+    ///
+    /// This event is not [cancellable][ICancellableEvent] and does not [have a result][HasResult].
+    ///
+    /// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS]
+    /// only on the [logical server][LogicalSide#SERVER].
     public static class Sent extends ChunkWatchEvent {
         private final LevelChunk chunk;
 
@@ -106,19 +94,17 @@ public abstract class ChunkWatchEvent extends Event {
         }
     }
 
-    /**
-     * This event is fired whenever a {@link ServerPlayer} stops watching a chunk. The chunk this event fires for
-     * may never have actually been known to the client if the chunk goes out of range before being sent due to
-     * slow pacing of chunk sync on slow connections or to slow clients.
-     * <p>
-     * This event is fired when a chunk is removed from the watched chunks of an {@link ServerPlayer}
-     * in {@link net.minecraft.server.level.ChunkMap#dropChunk(ServerPlayer, ChunkPos)}.
-     * <p>
-     * This event is not {@linkplain ICancellableEvent cancellable} and does not {@linkplain HasResult have a result}.
-     * <p>
-     * This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus}
-     * only on the {@linkplain LogicalSide#SERVER logical server}.
-     **/
+    /// This event is fired whenever a [ServerPlayer] stops watching a chunk. The chunk this event fires for
+    /// may never have actually been known to the client if the chunk goes out of range before being sent due to
+    /// slow pacing of chunk sync on slow connections or to slow clients.
+    ///
+    /// This event is fired when a chunk is removed from the watched chunks of an [ServerPlayer]
+    /// in [net.minecraft.server.level.ChunkMap#dropChunk(ServerPlayer, ChunkPos)].
+    ///
+    /// This event is not [cancellable][ICancellableEvent] and does not [have a result][HasResult].
+    ///
+    /// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS]
+    /// only on the [logical server][LogicalSide#SERVER].
     public static class UnWatch extends ChunkWatchEvent {
         public UnWatch(ServerPlayer player, ChunkPos pos, ServerLevel level) {
             super(player, pos, level);

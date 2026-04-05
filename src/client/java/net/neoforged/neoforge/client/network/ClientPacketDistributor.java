@@ -10,15 +10,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
-/**
- * Means to distribute serverbound packets
- */
+/// Means to distribute serverbound packets
 public final class ClientPacketDistributor {
     private ClientPacketDistributor() {}
 
-    /**
-     * Send the given payload(s) to the server
-     */
+    /// Send the given payload(s) to the server
     public static void sendToServer(CustomPacketPayload payload, CustomPacketPayload... payloads) {
         ClientPacketListener listener = Objects.requireNonNull(Minecraft.getInstance().getConnection());
         Objects.requireNonNull(payload, "Cannot send null payload");

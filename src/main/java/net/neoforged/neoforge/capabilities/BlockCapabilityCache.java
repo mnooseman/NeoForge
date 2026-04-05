@@ -12,50 +12,43 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
-/**
- * A cache for block capabilities, to be used to track capabilities at a specific position, with a specific context.
- *
- * <p>The cache is invalidated when the level is notified of a change via {@link Level#invalidateCapabilities(BlockPos)}.
- *
- * <p>Instances are automatically cleared by the garbage collector when they are no longer in use.
- */
+/// A cache for block capabilities, to be used to track capabilities at a specific position, with a specific context.
+///
+/// The cache is invalidated when the level is notified of a change via [Level#invalidateCapabilities(BlockPos)].
+///
+/// Instances are automatically cleared by the garbage collector when they are no longer in use.
 public final class BlockCapabilityCache<T, C extends @Nullable Object> {
-    /**
-     * Creates a new cache instance and registers it to the level.
-     *
-     * @param capability the capability
-     * @param level      the level
-     * @param pos        the position
-     * @param context    extra context for the query
-     */
+    /// Creates a new cache instance and registers it to the level.
+    ///
+    /// @param capability the capability
+    /// @param level      the level
+    /// @param pos        the position
+    /// @param context    extra context for the query
     public static <T, C extends @Nullable Object> BlockCapabilityCache<T, C> create(BlockCapability<T, C> capability, ServerLevel level, BlockPos pos, C context) {
         return create(capability, level, pos, context, () -> true, () -> {});
     }
 
-    /**
-     * Creates a new cache instance with an invalidation listener, and registers it to the level.
-     *
-     * <p>A few details regarding the system:
-     * <ul>
-     * <li>Calling {@link #getCapability()} from the invalidation listener is not supported,
-     * as the block being invalidated might not be ready to be queried again yet.
-     * If you receive an invalidation notification, you should wait for some time
-     * (e.g. until your own tick) before checking {@link #getCapability()} again.</li>
-     * <li>In general, do not perform any level access for the listener.
-     * The listener itself might be in a chunk that is being unloaded, for example.</li>
-     * <li>The listener does not receive notifications before {@link #getCapability()} is called.
-     * After each invalidation, {@link #getCapability()} must be called again to enable further notifications.</li>
-     * </ul>
-     *
-     * @param capability           the capability
-     * @param level                the level
-     * @param pos                  the position
-     * @param context              extra context for the query
-     * @param isValid              a function to check if the listener still wants to receive notifications.
-     *                             A typical example would be {@code () -> !this.isRemoved()} for a block entity
-     *                             that should not receive invalidation notifications anymore once it is removed.
-     * @param invalidationListener the invalidation listener. Will be called whenever the capability of the cache might have changed.
-     */
+    /// Creates a new cache instance with an invalidation listener, and registers it to the level.
+    ///
+    /// A few details regarding the system:
+    ///
+    ///   - Calling [#getCapability()] from the invalidation listener is not supported,
+    ///     as the block being invalidated might not be ready to be queried again yet.
+    ///     If you receive an invalidation notification, you should wait for some time
+    ///     (e.g. until your own tick) before checking [#getCapability()] again.
+    ///   - In general, do not perform any level access for the listener.
+    ///     The listener itself might be in a chunk that is being unloaded, for example.
+    ///   - The listener does not receive notifications before [#getCapability()] is called.
+    ///     After each invalidation, [#getCapability()] must be called again to enable further notifications.
+    ///
+    /// @param capability           the capability
+    /// @param level                the level
+    /// @param pos                  the position
+    /// @param context              extra context for the query
+    /// @param isValid              a function to check if the listener still wants to receive notifications.
+    ///                             A typical example would be `() -> !this.isRemoved()` for a block entity
+    ///                             that should not receive invalidation notifications anymore once it is removed.
+    /// @param invalidationListener the invalidation listener. Will be called whenever the capability of the cache might have changed.
     public static <T, C extends @Nullable Object> BlockCapabilityCache<T, C> create(BlockCapability<T, C> capability, ServerLevel level, BlockPos pos, C context, BooleanSupplier isValid, Runnable invalidationListener) {
         Objects.requireNonNull(capability);
         Objects.requireNonNull(isValid);
@@ -72,11 +65,9 @@ public final class BlockCapabilityCache<T, C extends @Nullable Object> {
     private final BlockPos pos;
     private final C context;
 
-    /**
-     * {@code true} if notifications received by the cache will be forwarded to {@link #listener}.
-     * By default and after each invalidation, this is set to {@code false}.
-     * Calling {@link #getCapability()} sets it to {@code true}.
-     */
+    /// `true` if notifications received by the cache will be forwarded to [#listener].
+    /// By default and after each invalidation, this is set to `false`.
+    /// Calling [#getCapability()] sets it to `true`.
     private boolean cacheValid = false;
     @Nullable
     private T cachedCap = null;
@@ -128,11 +119,9 @@ public final class BlockCapabilityCache<T, C extends @Nullable Object> {
         return context;
     }
 
-    /**
-     * Gets the capability instance, or {@code null} if the capability is not present.
-     *
-     * <p>If {@linkplain #pos() the target position} is not loaded, this method will return {@code null}.
-     */
+    /// Gets the capability instance, or `null` if the capability is not present.
+    ///
+    /// If [the target position][#pos()] is not loaded, this method will return `null`.
     @Nullable
     public T getCapability() {
         if (!canQuery)

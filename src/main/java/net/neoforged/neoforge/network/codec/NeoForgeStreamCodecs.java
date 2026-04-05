@@ -73,9 +73,7 @@ public final class NeoForgeStreamCodecs {
         };
     }
 
-    /**
-     * Creates a stream codec to encode and decode a {@link ResourceKey} that identifies a registry.
-     */
+    /// Creates a stream codec to encode and decode a [ResourceKey] that identifies a registry.
     public static <B extends FriendlyByteBuf> StreamCodec<B, ResourceKey<? extends Registry<?>>> registryKey() {
         return new StreamCodec<>() {
             @Override
@@ -90,10 +88,8 @@ public final class NeoForgeStreamCodecs {
         };
     }
 
-    /**
-     * Creates a stream codec that uses different implementation depending on the {@link net.neoforged.neoforge.network.connection.ConnectionType}.
-     * Should be used to keep vanilla connection compatibility.
-     */
+    /// Creates a stream codec that uses different implementation depending on the [net.neoforged.neoforge.network.connection.ConnectionType].
+    /// Should be used to keep vanilla connection compatibility.
     public static <V> StreamCodec<RegistryFriendlyByteBuf, V> connectionAware(
             StreamCodec<? super RegistryFriendlyByteBuf, V> neoForgeCodec,
             StreamCodec<? super RegistryFriendlyByteBuf, V> otherCodec) {
@@ -116,9 +112,7 @@ public final class NeoForgeStreamCodecs {
         };
     }
 
-    /**
-     * Similar to {@link StreamCodec#unit(Object)}, but without checks for the value to be encoded.
-     */
+    /// Similar to [StreamCodec#unit(Object)], but without checks for the value to be encoded.
     public static <B, V> StreamCodec<B, V> uncheckedUnit(final V defaultValue) {
         return new StreamCodec<>() {
             @Override

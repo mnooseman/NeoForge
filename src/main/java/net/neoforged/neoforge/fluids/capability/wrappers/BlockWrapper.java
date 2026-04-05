@@ -15,11 +15,9 @@ import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.templates.VoidFluidHandler;
 
-/**
- * Wrapper around any block, only accounts for fluid placement, otherwise the block acts a void.
- *
- * @deprecated Use {@link net.neoforged.neoforge.transfer.fluid.FluidUtil#tryPlaceFluid} instead.
- */
+/// Wrapper around any block, only accounts for fluid placement, otherwise the block acts a void.
+///
+/// @deprecated Use [net.neoforged.neoforge.transfer.fluid.FluidUtil#tryPlaceFluid] instead.
 @Deprecated(since = "1.21.9", forRemoval = true)
 public class BlockWrapper extends VoidFluidHandler {
     protected final BlockState state;

@@ -12,15 +12,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Called from {@link ServerPlayer#startSleepInBed(BlockPos)} when a player attempts to sleep.
- * <p>
- * This event receives the result of vanilla checking if the sleep attempt is valid, and permits overriding it.
- * <p>
- * This event is only fired on the logical server.
- * 
- * @see {@link CanContinueSleepingEvent} for per-tick sleeping checks.
- */
+/// Called from [ServerPlayer#startSleepInBed(BlockPos)] when a player attempts to sleep.
+///
+/// This event receives the result of vanilla checking if the sleep attempt is valid, and permits overriding it.
+///
+/// This event is only fired on the logical server.
+///
+/// @see [CanContinueSleepingEvent] for per-tick sleeping checks.
 public class CanPlayerSleepEvent extends PlayerEvent {
     private final BlockPos pos;
     private final BlockState state;
@@ -55,26 +53,20 @@ public class CanPlayerSleepEvent extends PlayerEvent {
         return state;
     }
 
-    /**
-     * {@return the current sleeping problem}
-     */
+    /// {@return the current sleeping problem}
     @Nullable
     public BedSleepingProblem getProblem() {
         return this.problem;
     }
 
-    /**
-     * Sets a new sleeping problem. If the new problem is null, the player is allowed to sleep here.
-     */
+    /// Sets a new sleeping problem. If the new problem is null, the player is allowed to sleep here.
     public void setProblem(@Nullable BedSleepingProblem problem) {
         this.problem = problem;
     }
 
-    /**
-     * Returns the default sleeping problem based on the vanilla checks.
-     * 
-     * @see ServerPlayer#startSleepInBed(BlockPos) to identify the cause of a problem.
-     */
+    /// Returns the default sleeping problem based on the vanilla checks.
+    ///
+    /// @see ServerPlayer#startSleepInBed(BlockPos) to identify the cause of a problem.
     @Nullable
     public BedSleepingProblem getVanillaProblem() {
         return vanillaProblem;

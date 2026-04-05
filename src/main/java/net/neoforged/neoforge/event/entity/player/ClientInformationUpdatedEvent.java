@@ -9,12 +9,10 @@ import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.common.NeoForge;
 
-/**
- * ClientInformationUpdatedEvent is fired when a player changes server-synced client options,
- * specifically those in {@link net.minecraft.server.level.ClientInformation}.
- * <p>
- * This event is fired on the {@link NeoForge#EVENT_BUS}.
- **/
+/// ClientInformationUpdatedEvent is fired when a player changes server-synced client options,
+/// specifically those in [net.minecraft.server.level.ClientInformation].
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
 public class ClientInformationUpdatedEvent extends PlayerEvent {
     private final ClientInformation oldInformation;
     private final ClientInformation updatedInformation;
@@ -30,24 +28,20 @@ public class ClientInformationUpdatedEvent extends PlayerEvent {
         return (ServerPlayer) super.getEntity();
     }
 
-    /**
-     * Returns the new client info to be applied to the player.
-     * Sometimes the client resends unchanged options, so if that matters
-     * for your use case, check equality with {@link #getOldInformation()}.
-     *
-     * @return updated information
-     */
+    /// Returns the new client info to be applied to the player.
+    /// Sometimes the client resends unchanged options, so if that matters
+    /// for your use case, check equality with [#getOldInformation()].
+    ///
+    /// @return updated information
     public ClientInformation getUpdatedInformation() {
         return this.updatedInformation;
     }
 
-    /**
-     * Returns the existing client info from to the player.
-     * <p>
-     * May be blank or defaulted initial data on first event call for a player instance.
-     *
-     * @return updated information
-     */
+    /// Returns the existing client info from to the player.
+    ///
+    /// May be blank or defaulted initial data on first event call for a player instance.
+    ///
+    /// @return updated information
     public ClientInformation getOldInformation() {
         return this.oldInformation;
     }

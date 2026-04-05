@@ -9,14 +9,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-/**
- * Fired when the enchantment level is set for each of the three potential enchantments in the enchanting table.
- * The {@link #level} is set to the vanilla value and can be modified by this event handler.
- *
- * The {@link #enchantRow} is used to determine which enchantment level is being set, 1, 2, or 3. The {@link #power} is a number
- * from 0-15 and indicates how many bookshelves surround the enchanting table. The {@link #itemStack} representing the item being
- * enchanted is also available.
- */
+/// Fired when the enchantment level is set for each of the three potential enchantments in the enchanting table.
+/// The [#level] is set to the vanilla value and can be modified by this event handler.
+/// The [#enchantRow] is used to determine which enchantment level is being set, 1, 2, or 3. The [#power] is a number
+/// from 0-15 and indicates how many bookshelves surround the enchanting table. The [#itemStack] representing the item being
+/// enchanted is also available.
 public class EnchantmentLevelSetEvent extends net.neoforged.bus.api.Event {
     private final Level level;
     private final BlockPos pos;
@@ -36,74 +33,58 @@ public class EnchantmentLevelSetEvent extends net.neoforged.bus.api.Event {
         this.enchantLevel = enchantLevel;
     }
 
-    /**
-     * Get the world object
-     *
-     * @return the world object
-     */
+    /// Get the world object
+    ///
+    /// @return the world object
     public Level getLevel() {
         return level;
     }
 
-    /**
-     * Get the pos of the enchantment table
-     *
-     * @return the pos of the enchantment table
-     */
+    /// Get the pos of the enchantment table
+    ///
+    /// @return the pos of the enchantment table
     public BlockPos getPos() {
         return pos;
     }
 
-    /**
-     * Get the row for which the enchantment level is being set
-     *
-     * @return the row for which the enchantment level is being set
-     */
+    /// Get the row for which the enchantment level is being set
+    ///
+    /// @return the row for which the enchantment level is being set
     public int getEnchantRow() {
         return enchantRow;
     }
 
-    /**
-     * Get the power (# of bookshelves) for the enchanting table
-     *
-     * @return the power (# of bookshelves) for the enchanting table
-     */
+    /// Get the power (# of bookshelves) for the enchanting table
+    ///
+    /// @return the power (# of bookshelves) for the enchanting table
     public int getPower() {
         return power;
     }
 
-    /**
-     * Get the item being enchanted
-     *
-     * @return the item being enchanted
-     */
+    /// Get the item being enchanted
+    ///
+    /// @return the item being enchanted
     public ItemStack getItem() {
         return itemStack;
     }
 
-    /**
-     * Get the original level of the enchantment for this row (0-30)
-     *
-     * @return the original level of the enchantment for this row (0-30)
-     */
+    /// Get the original level of the enchantment for this row (0-30)
+    ///
+    /// @return the original level of the enchantment for this row (0-30)
     public int getOriginalLevel() {
         return originalLevel;
     }
 
-    /**
-     * Get the level of the enchantment for this row (0-30)
-     *
-     * @return the level of the enchantment for this row (0-30)
-     */
+    /// Get the level of the enchantment for this row (0-30)
+    ///
+    /// @return the level of the enchantment for this row (0-30)
     public int getEnchantLevel() {
         return enchantLevel;
     }
 
-    /**
-     * Set the new level of the enchantment (0-30)
-     *
-     * @param level the new level of the enchantment (0-30)
-     */
+    /// Set the new level of the enchantment (0-30)
+    ///
+    /// @param level the new level of the enchantment (0-30)
     public void setEnchantLevel(int level) {
         this.enchantLevel = level;
     }

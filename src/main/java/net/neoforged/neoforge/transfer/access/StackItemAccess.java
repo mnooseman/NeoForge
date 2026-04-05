@@ -13,12 +13,10 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
-/**
- * Implementation of {@link ItemAccess} that will mutate a stack directly,
- * possibly changing the components and the count, but never the underlying Item as it's final.
- *
- * <p>This can be used when it is known that the resource handler will not change the underlying Item.
- */
+/// Implementation of [ItemAccess] that will mutate a stack directly,
+/// possibly changing the components and the count, but never the underlying Item as it's final.
+///
+/// This can be used when it is known that the resource handler will not change the underlying Item.
 class StackItemAccess implements ItemAccess {
     private final Item item;
     // We essentially reuse the ability of the Container wrappers to mutate the original stack.

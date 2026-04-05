@@ -29,56 +29,42 @@ import net.minecraft.world.level.material.Fluid;
 public class Tags {
     public static class Blocks {
         // `neoforge` tags for functional behavior provided by NeoForge
-        /**
-         * Controls what blocks Endermen cannot place blocks onto.
-         * <p>
-         * This is patched into the following method: {@link net.minecraft.world.entity.monster.EnderMan.EndermanLeaveBlockGoal#canPlaceBlock(Level, BlockPos, BlockState, BlockState, BlockState, BlockPos)}
-         */
+        /// Controls what blocks Endermen cannot place blocks onto.
+        ///
+        /// This is patched into the following method: [net.minecraft.world.entity.monster.EnderMan.EndermanLeaveBlockGoal#canPlaceBlock(Level, BlockPos, BlockState, BlockState, BlockState, BlockPos)]
         public static final TagKey<Block> ENDERMAN_PLACE_ON_BLACKLIST = neoforgeTag("enderman_place_on_blacklist");
 
-        /**
-         * For denoting blocks that need tools that are Wood or higher to mine.
-         * By default, this is not added to any Minecraft tag since Wood is in the lowest "tier".
-         */
+        /// For denoting blocks that need tools that are Wood or higher to mine.
+        /// By default, this is not added to any Minecraft tag since Wood is in the lowest "tier".
         public static final TagKey<Block> NEEDS_WOOD_TOOL = neoforgeTag("needs_wood_tool");
 
-        /**
-         * For denoting blocks that need tools that are Gold or higher to mine.
-         * By default, this is not added to any Minecraft tag since Gold is in the lowest "tier".
-         */
+        /// For denoting blocks that need tools that are Gold or higher to mine.
+        /// By default, this is not added to any Minecraft tag since Gold is in the lowest "tier".
         public static final TagKey<Block> NEEDS_GOLD_TOOL = neoforgeTag("needs_gold_tool");
 
-        /**
-         * For denoting blocks that need tools that are Netherite or higher to mine.
-         * Blocks in this tag gets added to the following Minecraft tags:
-         * {@link BlockTags#INCORRECT_FOR_WOODEN_TOOL}
-         * {@link BlockTags#INCORRECT_FOR_STONE_TOOL}
-         * {@link BlockTags#INCORRECT_FOR_IRON_TOOL}
-         * {@link BlockTags#INCORRECT_FOR_GOLD_TOOL}
-         * {@link BlockTags#INCORRECT_FOR_DIAMOND_TOOL}
-         */
+        /// For denoting blocks that need tools that are Netherite or higher to mine.
+        /// Blocks in this tag gets added to the following Minecraft tags:
+        /// [BlockTags#INCORRECT\_FOR\_WOODEN\_TOOL]
+        /// [BlockTags#INCORRECT\_FOR\_STONE\_TOOL]
+        /// [BlockTags#INCORRECT\_FOR\_IRON\_TOOL]
+        /// [BlockTags#INCORRECT\_FOR\_GOLD\_TOOL]
+        /// [BlockTags#INCORRECT\_FOR\_DIAMOND\_TOOL]
         public static final TagKey<Block> NEEDS_NETHERITE_TOOL = neoforgeTag("needs_netherite_tool");
 
         // `c` tags for common conventions
         public static final TagKey<Block> BARRELS = tag("barrels");
         public static final TagKey<Block> BARRELS_WOODEN = tag("barrels/wooden");
         public static final TagKey<Block> BOOKSHELVES = tag("bookshelves");
-        /**
-         * For blocks that are similar to amethyst where their budding block produces buds and cluster blocks
-         */
+        /// For blocks that are similar to amethyst where their budding block produces buds and cluster blocks
         public static final TagKey<Block> BUDDING_BLOCKS = tag("budding_blocks");
-        /**
-         * For blocks that are similar to amethyst where they have buddings forming from budding blocks
-         */
+        /// For blocks that are similar to amethyst where they have buddings forming from budding blocks
         public static final TagKey<Block> BUDS = tag("buds");
         public static final TagKey<Block> CHAINS = tag("chains");
         public static final TagKey<Block> CHESTS = tag("chests");
         public static final TagKey<Block> CHESTS_ENDER = tag("chests/ender");
         public static final TagKey<Block> CHESTS_TRAPPED = tag("chests/trapped");
         public static final TagKey<Block> CHESTS_WOODEN = tag("chests/wooden");
-        /**
-         * For blocks that are similar to amethyst where they have clusters forming from budding blocks
-         */
+        /// For blocks that are similar to amethyst where they have clusters forming from budding blocks
         public static final TagKey<Block> CLUSTERS = tag("clusters");
         public static final TagKey<Block> COBBLESTONES = tag("cobblestones");
         public static final TagKey<Block> COBBLESTONES_NORMAL = tag("cobblestones/normal");
@@ -87,10 +73,8 @@ public class Tags {
         public static final TagKey<Block> COBBLESTONES_DEEPSLATE = tag("cobblestones/deepslate");
         public static final TagKey<Block> CONCRETES = tag("concretes");
 
-        /**
-         * Tag that holds all blocks that can be dyed a specific color.
-         * (Does not include color blending blocks that would behave similar to leather armor item)
-         */
+        /// Tag that holds all blocks that can be dyed a specific color.
+        /// (Does not include color blending blocks that would behave similar to leather armor item)
         public static final TagKey<Block> DYED = tag("dyed");
         public static final TagKey<Block> DYED_BLACK = tag("dyed/black");
         public static final TagKey<Block> DYED_BLUE = tag("dyed/blue");
@@ -114,27 +98,19 @@ public class Tags {
         public static final TagKey<Block> FENCES = tag("fences");
         public static final TagKey<Block> FENCES_NETHER_BRICK = tag("fences/nether_brick");
         public static final TagKey<Block> FENCES_WOODEN = tag("fences/wooden");
-        /**
-         * Contains living ground-based flowers that are 1 block tall such as Dandelions or Poppy.
-         * Equivalent to the "minecraft:small_flowers" block tag.
-         */
+        /// Contains living ground-based flowers that are 1 block tall such as Dandelions or Poppy.
+        /// Equivalent to the "minecraft:small\_flowers" block tag.
         public static final TagKey<Block> FLOWERS_SMALL = tag("flowers/small");
-        /**
-         * Contains living ground-based flowers that are 2 block tall such as Rose Bush or Peony.
-         * Equivalent to the "minecraft:tall_flowers" block tag in past Minecraft version.
-         */
+        /// Contains living ground-based flowers that are 2 block tall such as Rose Bush or Peony.
+        /// Equivalent to the "minecraft:tall\_flowers" block tag in past Minecraft version.
         public static final TagKey<Block> FLOWERS_TALL = tag("flowers/tall");
-        /**
-         * Contains any living plant block that contains flowers or is a flower itself.
-         * Equivalent to the "minecraft:flowers" block tag.
-         */
+        /// Contains any living plant block that contains flowers or is a flower itself.
+        /// Equivalent to the "minecraft:flowers" block tag.
         public static final TagKey<Block> FLOWERS = tag("flowers");
 
         public static final TagKey<Block> GLASS_BLOCKS = tag("glass_blocks");
         public static final TagKey<Block> GLASS_BLOCKS_COLORLESS = tag("glass_blocks/colorless");
-        /**
-         * Glass which is made from cheap resources like sand and only minor additional ingredients like dyes
-         */
+        /// Glass which is made from cheap resources like sand and only minor additional ingredients like dyes
         public static final TagKey<Block> GLASS_BLOCKS_CHEAP = tag("glass_blocks/cheap");
         public static final TagKey<Block> GLASS_BLOCKS_TINTED = tag("glass_blocks/tinted");
 
@@ -143,48 +119,32 @@ public class Tags {
         public static final TagKey<Block> GLAZED_TERRACOTTAS = tag("glazed_terracottas");
 
         public static final TagKey<Block> GRAVELS = tag("gravels");
-        /**
-         * Tag that holds all blocks that recipe viewers should not show to users.
-         * Recipe viewers may use this to automatically find the corresponding BlockItem to hide.
-         */
+        /// Tag that holds all blocks that recipe viewers should not show to users.
+        /// Recipe viewers may use this to automatically find the corresponding BlockItem to hide.
         public static final TagKey<Block> HIDDEN_FROM_RECIPE_VIEWERS = tag("hidden_from_recipe_viewers");
         public static final TagKey<Block> NETHERRACKS = tag("netherracks");
         public static final TagKey<Block> OBSIDIANS = tag("obsidians");
-        /**
-         * For common obsidian that has no special quirks or behaviors. Ideal for recipe use.
-         * Crying Obsidian, for example, is a light block and harder to obtain. So it gets its own tag instead of being under normal tag.
-         */
+        /// For common obsidian that has no special quirks or behaviors. Ideal for recipe use.
+        /// Crying Obsidian, for example, is a light block and harder to obtain. So it gets its own tag instead of being under normal tag.
         public static final TagKey<Block> OBSIDIANS_NORMAL = tag("obsidians/normal");
         public static final TagKey<Block> OBSIDIANS_CRYING = tag("obsidians/crying");
-        /**
-         * Blocks which are often replaced by deepslate ores, i.e. the ores in the tag {@link #ORES_IN_GROUND_DEEPSLATE}, during world generation.
-         * (The block's registry name is used as the tag name)
-         */
+        /// Blocks which are often replaced by deepslate ores, i.e. the ores in the tag [#ORES\_IN\_GROUND\_DEEPSLATE], during world generation.
+        /// (The block's registry name is used as the tag name)
         public static final TagKey<Block> ORE_BEARING_GROUND_DEEPSLATE = tag("ore_bearing_ground/deepslate");
-        /**
-         * Blocks which are often replaced by netherrack ores, i.e. the ores in the tag {@link #ORES_IN_GROUND_NETHERRACK}, during world generation.
-         * (The block's registry name is used as the tag name)
-         */
+        /// Blocks which are often replaced by netherrack ores, i.e. the ores in the tag [#ORES\_IN\_GROUND\_NETHERRACK], during world generation.
+        /// (The block's registry name is used as the tag name)
         public static final TagKey<Block> ORE_BEARING_GROUND_NETHERRACK = tag("ore_bearing_ground/netherrack");
-        /**
-         * Blocks which are often replaced by stone ores, i.e. the ores in the tag {@link #ORES_IN_GROUND_STONE}, during world generation.
-         * (The block's registry name is used as the tag name)
-         */
+        /// Blocks which are often replaced by stone ores, i.e. the ores in the tag [#ORES\_IN\_GROUND\_STONE], during world generation.
+        /// (The block's registry name is used as the tag name)
         public static final TagKey<Block> ORE_BEARING_GROUND_STONE = tag("ore_bearing_ground/stone");
-        /**
-         * Ores which on average result in more than one resource worth of materials ignoring fortune and other modifiers.
-         * (example, Copper Ore)
-         */
+        /// Ores which on average result in more than one resource worth of materials ignoring fortune and other modifiers.
+        /// (example, Copper Ore)
         public static final TagKey<Block> ORE_RATES_DENSE = tag("ore_rates/dense");
-        /**
-         * Ores which on average result in one resource worth of materials ignoring fortune and other modifiers.
-         * (Example, Iron Ore)
-         */
+        /// Ores which on average result in one resource worth of materials ignoring fortune and other modifiers.
+        /// (Example, Iron Ore)
         public static final TagKey<Block> ORE_RATES_SINGULAR = tag("ore_rates/singular");
-        /**
-         * Ores which on average result in less than one resource worth of materials ignoring fortune and other modifiers.
-         * (Example, Nether Gold Ore as it drops 2 to 6 Gold Nuggets which is less than normal Gold Ore's Raw Gold drop)
-         */
+        /// Ores which on average result in less than one resource worth of materials ignoring fortune and other modifiers.
+        /// (Example, Nether Gold Ore as it drops 2 to 6 Gold Nuggets which is less than normal Gold Ore's Raw Gold drop)
         public static final TagKey<Block> ORE_RATES_SPARSE = tag("ore_rates/sparse");
         public static final TagKey<Block> ORES = tag("ores");
         public static final TagKey<Block> ORES_COAL = tag("ores/coal");
@@ -197,43 +157,29 @@ public class Tags {
         public static final TagKey<Block> ORES_NETHERITE_SCRAP = tag("ores/netherite_scrap");
         public static final TagKey<Block> ORES_QUARTZ = tag("ores/quartz");
         public static final TagKey<Block> ORES_REDSTONE = tag("ores/redstone");
-        /**
-         * Ores in deepslate (or in equivalent blocks in the tag {@link #ORE_BEARING_GROUND_DEEPSLATE}) which could logically use deepslate as recipe input or output.
-         * (The block's registry name is used as the tag name)
-         */
+        /// Ores in deepslate (or in equivalent blocks in the tag [#ORE\_BEARING\_GROUND\_DEEPSLATE]) which could logically use deepslate as recipe input or output.
+        /// (The block's registry name is used as the tag name)
         public static final TagKey<Block> ORES_IN_GROUND_DEEPSLATE = tag("ores_in_ground/deepslate");
-        /**
-         * Ores in netherrack (or in equivalent blocks in the tag {@link #ORE_BEARING_GROUND_NETHERRACK}) which could logically use netherrack as recipe input or output.
-         * (The block's registry name is used as the tag name)
-         */
+        /// Ores in netherrack (or in equivalent blocks in the tag [#ORE\_BEARING\_GROUND\_NETHERRACK]) which could logically use netherrack as recipe input or output.
+        /// (The block's registry name is used as the tag name)
         public static final TagKey<Block> ORES_IN_GROUND_NETHERRACK = tag("ores_in_ground/netherrack");
-        /**
-         * Ores in stone (or in equivalent blocks in the tag {@link #ORE_BEARING_GROUND_STONE}) which could logically use stone as recipe input or output.
-         * (The block's registry name is used as the tag name)
-         */
+        /// Ores in stone (or in equivalent blocks in the tag [#ORE\_BEARING\_GROUND\_STONE]) which could logically use stone as recipe input or output.
+        /// (The block's registry name is used as the tag name)
         public static final TagKey<Block> ORES_IN_GROUND_STONE = tag("ores_in_ground/stone");
         public static final TagKey<Block> PUMPKINS = tag("pumpkins");
-        /**
-         * For pumpkins that are not carved.
-         */
+        /// For pumpkins that are not carved.
         public static final TagKey<Block> PUMPKINS_NORMAL = tag("pumpkins/normal");
-        /**
-         * For pumpkins that are already carved but not a light source.
-         */
+        /// For pumpkins that are already carved but not a light source.
         public static final TagKey<Block> PUMPKINS_CARVED = tag("pumpkins/carved");
 
-        /**
-         * For pumpkins that are already carved and a light source.
-         */
+        /// For pumpkins that are already carved and a light source.
         public static final TagKey<Block> PUMPKINS_JACK_O_LANTERNS = tag("pumpkins/jack_o_lanterns");
         public static final TagKey<Block> PLAYER_WORKSTATIONS_CRAFTING_TABLES = tag("player_workstations/crafting_tables");
         public static final TagKey<Block> PLAYER_WORKSTATIONS_FURNACES = tag("player_workstations/furnaces");
-        /**
-         * Blocks should be included in this tag if their movement/relocation can cause serious issues such
-         * as world corruption upon being moved or for balance reason where the block should not be able to be relocated.
-         * Example: Chunk loaders or pipes where other mods that move blocks do not respect
-         * {@link BlockBehaviour.BlockStateBase#getPistonPushReaction}.
-         */
+        /// Blocks should be included in this tag if their movement/relocation can cause serious issues such
+        /// as world corruption upon being moved or for balance reason where the block should not be able to be relocated.
+        /// Example: Chunk loaders or pipes where other mods that move blocks do not respect
+        /// [BlockBehaviour.BlockStateBase#getPistonPushReaction].
         public static final TagKey<Block> RELOCATION_NOT_SUPPORTED = tag("relocation_not_supported");
         public static final TagKey<Block> ROPES = tag("ropes");
 
@@ -250,21 +196,15 @@ public class Tags {
         public static final TagKey<Block> SANDSTONE_UNCOLORED_BLOCKS = tag("sandstone/uncolored_blocks");
         public static final TagKey<Block> SANDSTONE_UNCOLORED_SLABS = tag("sandstone/uncolored_slabs");
         public static final TagKey<Block> SANDSTONE_UNCOLORED_STAIRS = tag("sandstone/uncolored_stairs");
-        /**
-         * Tag that holds all head based blocks such as Skeleton Skull or Player Head. (Named skulls to match minecraft:skulls item tag)
-         */
+        /// Tag that holds all head based blocks such as Skeleton Skull or Player Head. (Named skulls to match minecraft:skulls item tag)
         public static final TagKey<Block> SKULLS = tag("skulls");
-        /**
-         * Natural stone-like blocks that can be used as a base ingredient in recipes that takes stone.
-         */
+        /// Natural stone-like blocks that can be used as a base ingredient in recipes that takes stone.
         public static final TagKey<Block> STONES = tag("stones");
-        /**
-         * A storage block is generally a block that has a recipe to craft a bulk of 1 kind of resource to a block
-         * and has a mirror recipe to reverse the crafting with no loss in resources.
-         * <p>
-         * Honey Block is special in that the reversing recipe is not a perfect mirror of the crafting recipe
-         * and so, it is considered a special case and not given a storage block tag.
-         */
+        /// A storage block is generally a block that has a recipe to craft a bulk of 1 kind of resource to a block
+        /// and has a mirror recipe to reverse the crafting with no loss in resources.
+        ///
+        /// Honey Block is special in that the reversing recipe is not a perfect mirror of the crafting recipe
+        /// and so, it is considered a special case and not given a storage block tag.
         public static final TagKey<Block> STORAGE_BLOCKS = tag("storage_blocks");
         public static final TagKey<Block> STORAGE_BLOCKS_BONE_MEAL = tag("storage_blocks/bone_meal");
         public static final TagKey<Block> STORAGE_BLOCKS_COAL = tag("storage_blocks/coal");
@@ -283,36 +223,22 @@ public class Tags {
         public static final TagKey<Block> STORAGE_BLOCKS_RESIN = tag("storage_blocks/resin");
         public static final TagKey<Block> STORAGE_BLOCKS_SLIME = tag("storage_blocks/slime");
         public static final TagKey<Block> STORAGE_BLOCKS_WHEAT = tag("storage_blocks/wheat");
-        /**
-         * For logs found naturally in the Overworld, does not include Stripped Logs.
-         * Contains {@link BlockTags#OVERWORLD_NATURAL_LOGS} for consistency.
-         */
+        /// For logs found naturally in the Overworld, does not include Stripped Logs.
+        /// Contains [BlockTags#OVERWORLD\_NATURAL\_LOGS] for consistency.
         public static final TagKey<Block> OVERWORLD_NATURAL_LOGS = tag("natural_logs/overworld");
-        /**
-         * For logs, including Stems, found naturally in the Nether, does not include Stripped Logs.
-         */
+        /// For logs, including Stems, found naturally in the Nether, does not include Stripped Logs.
         public static final TagKey<Block> NETHER_NATURAL_LOGS = tag("natural_logs/nether");
-        /**
-         * For logs, including Stems, found naturally that have not been stripped.
-         */
+        /// For logs, including Stems, found naturally that have not been stripped.
         public static final TagKey<Block> NATURAL_LOGS = tag("natural_logs");
-        /**
-         * For six-sided wood blocks, including Hyphae, found naturally that have not been stripped.
-         */
+        /// For six-sided wood blocks, including Hyphae, found naturally that have not been stripped.
         public static final TagKey<Block> NATURAL_WOODS = tag("natural_woods");
-        /**
-         * For logs, including Stems, found naturally that have been stripped.
-         */
+        /// For logs, including Stems, found naturally that have been stripped.
         public static final TagKey<Block> STRIPPED_LOGS = tag("stripped_logs");
-        /**
-         * For six-sided wood blocks, including Hyphae, found naturally that have been stripped.
-         */
+        /// For six-sided wood blocks, including Hyphae, found naturally that have been stripped.
         public static final TagKey<Block> STRIPPED_WOODS = tag("stripped_woods");
         public static final TagKey<Block> VILLAGER_JOB_SITES = tag("villager_job_sites");
 
-        /**
-         * Blocks tagged here will be tracked by Farmer Villagers who will attempt to plant crops on top.
-         */
+        /// Blocks tagged here will be tracked by Farmer Villagers who will attempt to plant crops on top.
         public static final TagKey<Block> VILLAGER_FARMLANDS = neoforgeTag("villager_farmlands");
 
         private static TagKey<Block> tag(String name) {
@@ -333,18 +259,14 @@ public class Tags {
         /// that can be placed on the surfaces of blocks to display an item.
         public static final TagKey<EntityType<?>> ITEM_FRAMES = tag("item_frames");
 
-        /**
-         * Entities should be included in this tag if they are not allowed to be picked up by items or grabbed in a way
-         * that a player can easily move the entity to anywhere they want. Ideal for special entities that should not
-         * be able to be put into a mob jar for example.
-         */
+        /// Entities should be included in this tag if they are not allowed to be picked up by items or grabbed in a way
+        /// that a player can easily move the entity to anywhere they want. Ideal for special entities that should not
+        /// be able to be put into a mob jar for example.
         public static final TagKey<EntityType<?>> CAPTURING_NOT_SUPPORTED = tag("capturing_not_supported");
 
-        /**
-         * Entities should be included in this tag if they are not allowed to be teleported in any way.
-         * This is more for mods that allow teleporting entities within the same dimension. Any mod that is
-         * teleporting entities to new dimensions should be checking canChangeDimensions method on the entity itself.
-         */
+        /// Entities should be included in this tag if they are not allowed to be teleported in any way.
+        /// This is more for mods that allow teleporting entities within the same dimension. Any mod that is
+        /// teleporting entities to new dimensions should be checking canChangeDimensions method on the entity itself.
         public static final TagKey<EntityType<?>> TELEPORTING_NOT_SUPPORTED = tag("teleporting_not_supported");
 
         private static TagKey<EntityType<?>> tag(String name) {
@@ -354,25 +276,17 @@ public class Tags {
 
     public static class Items {
         // `neoforge` tags for functional behavior provided by NeoForge
-        /**
-         * Controls what items can be consumed for enchanting such as Enchanting Tables.
-         * This tag defaults to {@link net.minecraft.world.item.Items#LAPIS_LAZULI} when not present in any datapacks, including forge client on vanilla server
-         */
+        /// Controls what items can be consumed for enchanting such as Enchanting Tables.
+        /// This tag defaults to [net.minecraft.world.item.Items#LAPIS\_LAZULI] when not present in any datapacks, including forge client on vanilla server
         public static final TagKey<Item> ENCHANTING_FUELS = neoforgeTag("enchanting_fuels");
-        /**
-         * Controls what items Piglins can use as default as a valid crossbow
-         * This tag defaults to {@link net.minecraft.world.item.Items#CROSSBOW} when not present in any datapacks, including forge client on vanilla server
-         */
+        /// Controls what items Piglins can use as default as a valid crossbow
+        /// This tag defaults to [net.minecraft.world.item.Items#CROSSBOW] when not present in any datapacks, including forge client on vanilla server
         public static final TagKey<Item> PIGLIN_USABLE_CROSSBOWS = neoforgeTag("piglin_usable_crossbows");
-        /**
-         * Controls what items Pillagers can use as default as a valid crossbow
-         * This tag defaults to {@link net.minecraft.world.item.Items#CROSSBOW} when not present in any datapacks, including forge client on vanilla server
-         */
+        /// Controls what items Pillagers can use as default as a valid crossbow
+        /// This tag defaults to [net.minecraft.world.item.Items#CROSSBOW] when not present in any datapacks, including forge client on vanilla server
         public static final TagKey<Item> PILLAGER_USABLE_CROSSBOWS = neoforgeTag("pillager_usable_crossbows");
-        /**
-         * Controls what items Skeletons can use as default as a valid bow
-         * This tag defaults to {@link net.minecraft.world.item.Items#BOW} when not present in any datapacks, including forge client on vanilla server
-         */
+        /// Controls what items Skeletons can use as default as a valid bow
+        /// This tag defaults to [net.minecraft.world.item.Items#BOW] when not present in any datapacks, including forge client on vanilla server
         public static final TagKey<Item> SKELETON_USABLE_BOWS = neoforgeTag("skeleton_usable_bows");
 
         // `c` tags for common conventions
@@ -386,25 +300,17 @@ public class Tags {
         public static final TagKey<Item> BRICKS_RESIN = tag("bricks/resin");
         public static final TagKey<Item> BUCKETS = tag("buckets");
         public static final TagKey<Item> BUCKETS_EMPTY = tag("buckets/empty");
-        /**
-         * Does not include entity water buckets.
-         * If checking for the fluid this bucket holds in code, please use {@link net.neoforged.neoforge.fluids.capability.wrappers.FluidBucketWrapper#getFluid} instead.
-         */
+        /// Does not include entity water buckets.
+        /// If checking for the fluid this bucket holds in code, please use [net.neoforged.neoforge.fluids.capability.wrappers.FluidBucketWrapper#getFluid] instead.
         public static final TagKey<Item> BUCKETS_WATER = tag("buckets/water");
-        /**
-         * If checking for the fluid this bucket holds in code, please use {@link net.neoforged.neoforge.fluids.capability.wrappers.FluidBucketWrapper#getFluid} instead.
-         */
+        /// If checking for the fluid this bucket holds in code, please use [net.neoforged.neoforge.fluids.capability.wrappers.FluidBucketWrapper#getFluid] instead.
         public static final TagKey<Item> BUCKETS_LAVA = tag("buckets/lava");
         public static final TagKey<Item> BUCKETS_MILK = tag("buckets/milk");
         public static final TagKey<Item> BUCKETS_POWDER_SNOW = tag("buckets/powder_snow");
         public static final TagKey<Item> BUCKETS_ENTITY_WATER = tag("buckets/entity_water");
-        /**
-         * For blocks that are similar to amethyst where their budding block produces buds and cluster blocks
-         */
+        /// For blocks that are similar to amethyst where their budding block produces buds and cluster blocks
         public static final TagKey<Item> BUDDING_BLOCKS = tag("budding_blocks");
-        /**
-         * For blocks that are similar to amethyst where they have buddings forming from budding blocks
-         */
+        /// For blocks that are similar to amethyst where they have buddings forming from budding blocks
         public static final TagKey<Item> BUDS = tag("buds");
         public static final TagKey<Item> CHAINS = tag("chains");
         public static final TagKey<Item> CHESTS = tag("chests");
@@ -417,20 +323,14 @@ public class Tags {
         public static final TagKey<Item> COBBLESTONES_MOSSY = tag("cobblestones/mossy");
         public static final TagKey<Item> COBBLESTONES_DEEPSLATE = tag("cobblestones/deepslate");
         public static final TagKey<Item> CONCRETES = tag("concretes");
-        /**
-         * Block tag equivalent is {@link BlockTags#CONCRETE_POWDER}
-         */
+        /// Block tag equivalent is [BlockTags#CONCRETE\_POWDER]
         public static final TagKey<Item> CONCRETE_POWDERS = tag("concrete_powders");
-        /**
-         * For blocks that are similar to amethyst where they have clusters forming from budding blocks
-         */
+        /// For blocks that are similar to amethyst where they have clusters forming from budding blocks
         public static final TagKey<Item> CLUSTERS = tag("clusters");
         public static final TagKey<Item> CLUMPS = tag("clumps");
         public static final TagKey<Item> CLUMPS_RESIN = tag("clumps/resin");
-        /**
-         * For raw materials harvested from growable plants. Crop items can be edible like carrots or
-         * non-edible like wheat and cocoa beans.
-         */
+        /// For raw materials harvested from growable plants. Crop items can be edible like carrots or
+        /// non-edible like wheat and cocoa beans.
         public static final TagKey<Item> CROPS = tag("crops");
         public static final TagKey<Item> CROPS_BEETROOT = tag("crops/beetroot");
         public static final TagKey<Item> CROPS_CACTUS = tag("crops/cactus");
@@ -443,67 +343,49 @@ public class Tags {
         public static final TagKey<Item> CROPS_SUGAR_CANE = tag("crops/sugar_cane");
         public static final TagKey<Item> CROPS_WHEAT = tag("crops/wheat");
 
-        /**
-         * Drinks are defined as (1) consumable items that (2) use the
-         * {@linkplain net.minecraft.world.item.ItemUseAnimation#DRINK drink item use animation}, (3) can be consumed regardless of the
-         * player's current hunger.
-         *
-         * <p>Drinks may provide nutrition and saturation, but are not required to do so.
-         *
-         * <p>More specific types of drinks, such as Water, Milk, or Juice should be placed in a sub-tag, such as
-         * {@code #c:drinks/water}, {@code #c:drinks/milk}, and {@code #c:drinks/juice}.
-         */
+        /// Drinks are defined as (1) consumable items that (2) use the
+        /// [drink item use animation][net.minecraft.world.item.ItemUseAnimation#DRINK], (3) can be consumed regardless of the
+        /// player's current hunger.
+        ///
+        /// Drinks may provide nutrition and saturation, but are not required to do so.
+        ///
+        /// More specific types of drinks, such as Water, Milk, or Juice should be placed in a sub-tag, such as
+        /// `#c:drinks/water`, `#c:drinks/milk`, and `#c:drinks/juice`.
         public static final TagKey<Item> DRINKS = tag("drinks");
-        /**
-         * For consumable drinks that contain only water.
-         */
+        /// For consumable drinks that contain only water.
         public static final TagKey<Item> DRINKS_WATER = tag("drinks/water");
-        /**
-         * For consumable drinks that are generally watery (such as potions).
-         */
+        /// For consumable drinks that are generally watery (such as potions).
         public static final TagKey<Item> DRINKS_WATERY = tag("drinks/watery");
         public static final TagKey<Item> DRINKS_MILK = tag("drinks/milk");
         public static final TagKey<Item> DRINKS_HONEY = tag("drinks/honey");
-        /**
-         * For consumable drinks that are magic in nature and usually grant at least one
-         * {@link net.minecraft.world.effect.MobEffect} when consumed.
-         */
+        /// For consumable drinks that are magic in nature and usually grant at least one
+        /// [net.minecraft.world.effect.MobEffect] when consumed.
         public static final TagKey<Item> DRINKS_MAGIC = tag("drinks/magic");
-        /**
-         * For drinks that always grant the {@linkplain net.minecraft.world.effect.MobEffects#BAD_OMEN Bad Omen} effect.
-         */
+        /// For drinks that always grant the [Bad Omen][net.minecraft.world.effect.MobEffects#BAD\_OMEN] effect.
         public static final TagKey<Item> DRINKS_OMINOUS = tag("drinks/ominous");
-        /**
-         * Plant based fruit and vegetable juices belong in this tag, for example apple juice and carrot juice.
-         *
-         * <p>If tags for specific types of juices are desired, they may go in a sub-tag, using their regular name such as
-         * {@code #c:drinks/apple_juice}.
-         */
+        /// Plant based fruit and vegetable juices belong in this tag, for example apple juice and carrot juice.
+        ///
+        /// If tags for specific types of juices are desired, they may go in a sub-tag, using their regular name such as
+        /// `#c:drinks/apple_juice`.
         public static final TagKey<Item> DRINKS_JUICE = tag("drinks/juice");
 
-        /**
-         * For non-empty bottles that are {@linkplain #DRINKS drinkable}.
-         */
+        /// For non-empty bottles that are [drinkable][#DRINKS].
         public static final TagKey<Item> DRINK_CONTAINING_BOTTLE = tag("drink_containing/bottle");
-        /**
-         * For non-empty buckets that are {@linkplain #DRINKS drinkable}.
-         */
+        /// For non-empty buckets that are [drinkable][#DRINKS].
         public static final TagKey<Item> DRINK_CONTAINING_BUCKET = tag("drink_containing/bucket");
 
         public static final TagKey<Item> DUSTS = tag("dusts");
         public static final TagKey<Item> DUSTS_REDSTONE = tag("dusts/redstone");
         public static final TagKey<Item> DUSTS_GLOWSTONE = tag("dusts/glowstone");
 
-        /**
-         * Tag that holds all blocks and items that can be dyed a specific color.
-         * (Does not include color blending items like leather armor
-         * Use {@link net.minecraft.tags.ItemTags#DYEABLE} tag instead for color blending items)
-         * <p>
-         * Note: Use custom ingredients in recipes to do tag intersections and/or tag exclusions
-         * to make more powerful recipes utilizing multiple tags such as dyed tags for an ingredient.
-         * See {@link net.neoforged.neoforge.common.crafting.DifferenceIngredient} and {@link net.neoforged.neoforge.common.crafting.CompoundIngredient}
-         * for various custom ingredients available that can also be used in data generation.
-         */
+        /// Tag that holds all blocks and items that can be dyed a specific color.
+        /// (Does not include color blending items like leather armor
+        /// Use [net.minecraft.tags.ItemTags#DYEABLE] tag instead for color blending items)
+        ///
+        /// Note: Use custom ingredients in recipes to do tag intersections and/or tag exclusions
+        /// to make more powerful recipes utilizing multiple tags such as dyed tags for an ingredient.
+        /// See [net.neoforged.neoforge.common.crafting.DifferenceIngredient] and [net.neoforged.neoforge.common.crafting.CompoundIngredient]
+        /// for various custom ingredients available that can also be used in data generation.
         public static final TagKey<Item> DYED = tag("dyed");
         public static final TagKey<Item> DYED_BLACK = tag("dyed/black");
         public static final TagKey<Item> DYED_BLUE = tag("dyed/blue");
@@ -540,9 +422,7 @@ public class Tags {
         public static final TagKey<Item> DYES_ORANGE = DyeColor.ORANGE.getTag();
         public static final TagKey<Item> DYES_WHITE = DyeColor.WHITE.getTag();
 
-        /**
-         * For eggs to use for culinary purposes in recipes such as baking a cake.
-         */
+        /// For eggs to use for culinary purposes in recipes such as baking a cake.
         public static final TagKey<Item> EGGS = tag("eggs");
         public static final TagKey<Item> END_STONES = tag("end_stones");
         public static final TagKey<Item> ENDER_PEARLS = tag("ender_pearls");
@@ -552,90 +432,67 @@ public class Tags {
         public static final TagKey<Item> FENCES = tag("fences");
         public static final TagKey<Item> FENCES_NETHER_BRICK = tag("fences/nether_brick");
         public static final TagKey<Item> FENCES_WOODEN = tag("fences/wooden");
-        /**
-         * For bonemeal-like items that can grow plants.
-         * (Note: Could include durability-based modded bonemeal-like items. Check for durability {@link net.minecraft.core.component.DataComponents#DAMAGE} DataComponent to handle them properly)
-         */
+        /// For bonemeal-like items that can grow plants.
+        /// (Note: Could include durability-based modded bonemeal-like items. Check for durability [net.minecraft.core.component.DataComponents#DAMAGE] DataComponent to handle them properly)
         public static final TagKey<Item> FERTILIZERS = tag("fertilizers");
-        /**
-         * Contains living ground-based flowers that are 1 block tall such as Dandelions or Poppy.
-         * Equivalent to the "minecraft:small_flowers" item tag.
-         */
+        /// Contains living ground-based flowers that are 1 block tall such as Dandelions or Poppy.
+        /// Equivalent to the "minecraft:small\_flowers" item tag.
         public static final TagKey<Item> FLOWERS_SMALL = tag("flowers/small");
-        /**
-         * Contains living ground-based flowers that are 2 block tall such as Rose Bush or Peony.
-         * Equivalent to the "minecraft:tall_flowers" item tag in past Minecraft version.
-         */
+        /// Contains living ground-based flowers that are 2 block tall such as Rose Bush or Peony.
+        /// Equivalent to the "minecraft:tall\_flowers" item tag in past Minecraft version.
         public static final TagKey<Item> FLOWERS_TALL = tag("flowers/tall");
-        /**
-         * Contains any living plant block that contains flowers or is a flower itself.
-         * Equivalent to the "minecraft:flowers" item tag in past minecraft versions.
-         */
+        /// Contains any living plant block that contains flowers or is a flower itself.
+        /// Equivalent to the "minecraft:flowers" item tag in past minecraft versions.
         public static final TagKey<Item> FLOWERS = tag("flowers");
         public static final TagKey<Item> FOODS = tag("foods");
-        /**
-         * Apples and other foods that are considered fruits in the culinary field belong in this tag.
-         * Cherries would go here as they are considered a "stone fruit" within culinary fields.
-         */
+        /// Apples and other foods that are considered fruits in the culinary field belong in this tag.
+        /// Cherries would go here as they are considered a "stone fruit" within culinary fields.
         public static final TagKey<Item> FOODS_FRUIT = tag("foods/fruit");
-        /**
-         * Tomatoes and other foods that are considered vegetables in the culinary field belong in this tag.
-         */
+        /// Tomatoes and other foods that are considered vegetables in the culinary field belong in this tag.
         public static final TagKey<Item> FOODS_VEGETABLE = tag("foods/vegetable");
-        /**
-         * Strawberries, raspberries, and other berry foods belong in this tag.
-         * Cherries would NOT go here as they are considered a "stone fruit" within culinary fields.
-         */
+        /// Strawberries, raspberries, and other berry foods belong in this tag.
+        /// Cherries would NOT go here as they are considered a "stone fruit" within culinary fields.
         public static final TagKey<Item> FOODS_BERRY = tag("foods/berry");
         public static final TagKey<Item> FOODS_BREAD = tag("foods/bread");
         public static final TagKey<Item> FOODS_COOKIE = tag("foods/cookie");
-        /**
-         * For all doughs regardless of type, specific types of dough should fall under their respective sub-tag.<br/>
-         * For example:<br/>
-         * - Wheat dough (which generally results in bread) would go in "#c:foods/dough/wheat"<br/>
-         * - Rye dough (which has rye as it's main ingredient) would go in "#c:foods/dough/rye"<br/>
-         * - Sub-tags should also be added to this tag, for example: "#c:foods/dough/wheat" should be added to "#c:foods/dough"<br/>
-         * <br/>
-         * There are some important assumptions that should be kept in mind.<br/>
-         * - It is assumed that "1 dough = result", which in the case of wheat dough would be "1 dough = 1 bread"<br/>
-         * - It is assumed that this dough can be baked into another item<br/>
-         * - It is *not* assumed that all doughs result in bread, there can be doughs in this tag that result in things like pizza, etc.
-         * This means that this tag should *not* be used for furnace recipes, mods should add their own dough to result recipes for their respective items.
-         */
+        /// For all doughs regardless of type, specific types of dough should fall under their respective sub-tag.
+        ///
+        /// For example:
+        ///
+        /// - Wheat dough (which generally results in bread) would go in "#c:foods/dough/wheat"
+        ///
+        /// - Rye dough (which has rye as it's main ingredient) would go in "#c:foods/dough/rye"
+        ///
+        /// - Sub-tags should also be added to this tag, for example: "#c:foods/dough/wheat" should be added to "#c:foods/dough"
+        ///
+        /// There are some important assumptions that should be kept in mind.
+        ///
+        /// - It is assumed that "1 dough = result", which in the case of wheat dough would be "1 dough = 1 bread"
+        ///
+        /// - It is assumed that this dough can be baked into another item
+        ///
+        /// - It is \*not\* assumed that all doughs result in bread, there can be doughs in this tag that result in things like pizza, etc.
+        /// This means that this tag should \*not\* be used for furnace recipes, mods should add their own dough to result recipes for their respective items.
         public static final TagKey<Item> FOODS_DOUGH = tag("foods/dough");
         public static final TagKey<Item> FOODS_RAW_MEAT = tag("foods/raw_meat");
         public static final TagKey<Item> FOODS_COOKED_MEAT = tag("foods/cooked_meat");
         public static final TagKey<Item> FOODS_RAW_FISH = tag("foods/raw_fish");
         public static final TagKey<Item> FOODS_COOKED_FISH = tag("foods/cooked_fish");
-        /**
-         * Soups, stews, and other liquid food in bowls belongs in this tag.
-         */
+        /// Soups, stews, and other liquid food in bowls belongs in this tag.
         public static final TagKey<Item> FOODS_SOUP = tag("foods/soup");
-        /**
-         * Sweets and candies like lollipops or chocolate belong in this tag.
-         */
+        /// Sweets and candies like lollipops or chocolate belong in this tag.
         public static final TagKey<Item> FOODS_CANDY = tag("foods/candy");
-        /**
-         * Pies and other pie-like foods belong in this tag.
-         */
+        /// Pies and other pie-like foods belong in this tag.
         public static final TagKey<Item> FOODS_PIE = tag("foods/pie");
-        /**
-         * Any gold-based foods would go in this tag. Such as Golden Apples or Glistering Melon Slice.
-         */
+        /// Any gold-based foods would go in this tag. Such as Golden Apples or Glistering Melon Slice.
         public static final TagKey<Item> FOODS_GOLDEN = tag("foods/golden");
-        /**
-         * Foods like cake that can be eaten when placed in the world belong in this tag.
-         */
+        /// Foods like cake that can be eaten when placed in the world belong in this tag.
         public static final TagKey<Item> FOODS_EDIBLE_WHEN_PLACED = tag("foods/edible_when_placed");
-        /**
-         * For foods that inflict food poisoning-like effects.
-         * Examples are Rotten Flesh's Hunger or Pufferfish's Nausea, or Poisonous Potato's Poison.
-         */
+        /// For foods that inflict food poisoning-like effects.
+        /// Examples are Rotten Flesh's Hunger or Pufferfish's Nausea, or Poisonous Potato's Poison.
         public static final TagKey<Item> FOODS_FOOD_POISONING = tag("foods/food_poisoning");
-        /**
-         * All foods edible by animals excluding poisonous foods.
-         * (Does not include {@link ItemTags#PARROT_POISONOUS_FOOD})
-         */
+        /// All foods edible by animals excluding poisonous foods.
+        /// (Does not include [ItemTags#PARROT\_POISONOUS\_FOOD])
         public static final TagKey<Item> ANIMAL_FOODS = tag("animal_foods");
         public static final TagKey<Item> GEMS = tag("gems");
         public static final TagKey<Item> GEMS_DIAMOND = tag("gems/diamond");
@@ -647,9 +504,7 @@ public class Tags {
 
         public static final TagKey<Item> GLASS_BLOCKS = tag("glass_blocks");
         public static final TagKey<Item> GLASS_BLOCKS_COLORLESS = tag("glass_blocks/colorless");
-        /**
-         * Glass which is made from cheap resources like sand and only minor additional ingredients like dyes
-         */
+        /// Glass which is made from cheap resources like sand and only minor additional ingredients like dyes
         public static final TagKey<Item> GLASS_BLOCKS_CHEAP = tag("glass_blocks/cheap");
         public static final TagKey<Item> GLASS_BLOCKS_TINTED = tag("glass_blocks/tinted");
 
@@ -659,9 +514,7 @@ public class Tags {
 
         public static final TagKey<Item> GRAVELS = tag("gravels");
         public static final TagKey<Item> GUNPOWDERS = tag("gunpowders");
-        /**
-         * Tag that holds all items that recipe viewers should not show to users.
-         */
+        /// Tag that holds all items that recipe viewers should not show to users.
         public static final TagKey<Item> HIDDEN_FROM_RECIPE_VIEWERS = tag("hidden_from_recipe_viewers");
         public static final TagKey<Item> INGOTS = tag("ingots");
         public static final TagKey<Item> INGOTS_COPPER = tag("ingots/copper");
@@ -669,14 +522,10 @@ public class Tags {
         public static final TagKey<Item> INGOTS_IRON = tag("ingots/iron");
         public static final TagKey<Item> INGOTS_NETHERITE = tag("ingots/netherite");
         public static final TagKey<Item> LEATHERS = tag("leathers");
-        /**
-         * Small mushroom items. Not the full block forms.
-         */
+        /// Small mushroom items. Not the full block forms.
         public static final TagKey<Item> MUSHROOMS = tag("mushrooms");
-        /**
-         * For music disc-like materials to be used in recipes.
-         * A pancake with a JUKEBOX_PLAYABLE component attached to play in Jukeboxes as an Easter Egg is not a music disc and would not go in this tag.
-         */
+        /// For music disc-like materials to be used in recipes.
+        /// A pancake with a JUKEBOX\_PLAYABLE component attached to play in Jukeboxes as an Easter Egg is not a music disc and would not go in this tag.
         public static final TagKey<Item> MUSIC_DISCS = tag("music_discs");
         public static final TagKey<Item> NETHER_STARS = tag("nether_stars");
         public static final TagKey<Item> NETHERRACKS = tag("netherracks");
@@ -685,41 +534,27 @@ public class Tags {
         public static final TagKey<Item> NUGGETS_IRON = tag("nuggets/iron");
         public static final TagKey<Item> NUGGETS_COPPER = tag("nuggets/copper");
         public static final TagKey<Item> OBSIDIANS = tag("obsidians");
-        /**
-         * For common obsidian that has no special quirks or behaviors. Ideal for recipe use.
-         * Crying Obsidian, for example, is a light block and harder to obtain. So it gets its own tag instead of being under normal tag.
-         */
+        /// For common obsidian that has no special quirks or behaviors. Ideal for recipe use.
+        /// Crying Obsidian, for example, is a light block and harder to obtain. So it gets its own tag instead of being under normal tag.
         public static final TagKey<Item> OBSIDIANS_NORMAL = tag("obsidians/normal");
         public static final TagKey<Item> OBSIDIANS_CRYING = tag("obsidians/crying");
-        /**
-         * Blocks which are often replaced by deepslate ores, i.e. the ores in the tag {@link #ORES_IN_GROUND_DEEPSLATE}, during world generation.
-         * (The block's registry name is used as the tag name)
-         */
+        /// Blocks which are often replaced by deepslate ores, i.e. the ores in the tag [#ORES\_IN\_GROUND\_DEEPSLATE], during world generation.
+        /// (The block's registry name is used as the tag name)
         public static final TagKey<Item> ORE_BEARING_GROUND_DEEPSLATE = tag("ore_bearing_ground/deepslate");
-        /**
-         * Blocks which are often replaced by netherrack ores, i.e. the ores in the tag {@link #ORES_IN_GROUND_NETHERRACK}, during world generation.
-         * (The block's registry name is used as the tag name)
-         */
+        /// Blocks which are often replaced by netherrack ores, i.e. the ores in the tag [#ORES\_IN\_GROUND\_NETHERRACK], during world generation.
+        /// (The block's registry name is used as the tag name)
         public static final TagKey<Item> ORE_BEARING_GROUND_NETHERRACK = tag("ore_bearing_ground/netherrack");
-        /**
-         * Blocks which are often replaced by stone ores, i.e. the ores in the tag {@link #ORES_IN_GROUND_STONE}, during world generation.
-         * (The block's registry name is used as the tag name)
-         */
+        /// Blocks which are often replaced by stone ores, i.e. the ores in the tag [#ORES\_IN\_GROUND\_STONE], during world generation.
+        /// (The block's registry name is used as the tag name)
         public static final TagKey<Item> ORE_BEARING_GROUND_STONE = tag("ore_bearing_ground/stone");
-        /**
-         * Ores which on average result in more than one resource worth of materials ignoring fortune and other modifiers.
-         * (example, Copper Ore)
-         */
+        /// Ores which on average result in more than one resource worth of materials ignoring fortune and other modifiers.
+        /// (example, Copper Ore)
         public static final TagKey<Item> ORE_RATES_DENSE = tag("ore_rates/dense");
-        /**
-         * Ores which on average result in one resource worth of materials ignoring fortune and other modifiers.
-         * (Example, Iron Ore)
-         */
+        /// Ores which on average result in one resource worth of materials ignoring fortune and other modifiers.
+        /// (Example, Iron Ore)
         public static final TagKey<Item> ORE_RATES_SINGULAR = tag("ore_rates/singular");
-        /**
-         * Ores which on average result in less than one resource worth of materials ignoring fortune and other modifiers.
-         * (Example, Nether Gold Ore as it drops 2 to 6 Gold Nuggets which is less than normal Gold Ore's Raw Gold drop)
-         */
+        /// Ores which on average result in less than one resource worth of materials ignoring fortune and other modifiers.
+        /// (Example, Nether Gold Ore as it drops 2 to 6 Gold Nuggets which is less than normal Gold Ore's Raw Gold drop)
         public static final TagKey<Item> ORE_RATES_SPARSE = tag("ore_rates/sparse");
         public static final TagKey<Item> ORES = tag("ores");
         public static final TagKey<Item> ORES_COAL = tag("ores/coal");
@@ -732,63 +567,43 @@ public class Tags {
         public static final TagKey<Item> ORES_NETHERITE_SCRAP = tag("ores/netherite_scrap");
         public static final TagKey<Item> ORES_QUARTZ = tag("ores/quartz");
         public static final TagKey<Item> ORES_REDSTONE = tag("ores/redstone");
-        /**
-         * Ores in deepslate (or in equivalent blocks in the tag {@link #ORE_BEARING_GROUND_DEEPSLATE}) which could logically use deepslate as recipe input or output.
-         * (The block's registry name is used as the tag name)
-         */
+        /// Ores in deepslate (or in equivalent blocks in the tag [#ORE\_BEARING\_GROUND\_DEEPSLATE]) which could logically use deepslate as recipe input or output.
+        /// (The block's registry name is used as the tag name)
         public static final TagKey<Item> ORES_IN_GROUND_DEEPSLATE = tag("ores_in_ground/deepslate");
-        /**
-         * Ores in netherrack (or in equivalent blocks in the tag {@link #ORE_BEARING_GROUND_NETHERRACK}) which could logically use netherrack as recipe input or output.
-         * (The block's registry name is used as the tag name)
-         */
+        /// Ores in netherrack (or in equivalent blocks in the tag [#ORE\_BEARING\_GROUND\_NETHERRACK]) which could logically use netherrack as recipe input or output.
+        /// (The block's registry name is used as the tag name)
         public static final TagKey<Item> ORES_IN_GROUND_NETHERRACK = tag("ores_in_ground/netherrack");
-        /**
-         * Ores in stone (or in equivalent blocks in the tag {@link #ORE_BEARING_GROUND_STONE}) which could logically use stone as recipe input or output.
-         * (The block's registry name is used as the tag name)
-         */
+        /// Ores in stone (or in equivalent blocks in the tag [#ORE\_BEARING\_GROUND\_STONE]) which could logically use stone as recipe input or output.
+        /// (The block's registry name is used as the tag name)
         public static final TagKey<Item> ORES_IN_GROUND_STONE = tag("ores_in_ground/stone");
         public static final TagKey<Item> PLAYER_WORKSTATIONS_CRAFTING_TABLES = tag("player_workstations/crafting_tables");
         public static final TagKey<Item> PLAYER_WORKSTATIONS_FURNACES = tag("player_workstations/furnaces");
-        /**
-         * Items that can hold various potion effects by making use of {@link net.minecraft.core.component.DataComponents#POTION_CONTENTS}.
-         * Contents of this tag may not always be a kind of bottle. Buckets of potions could go here.
-         * The subtags would be the name of the container that is holding the potion effects such as `c:potions/bucket` or `c:potions/vial` as examples.
-         */
+        /// Items that can hold various potion effects by making use of [net.minecraft.core.component.DataComponents#POTION\_CONTENTS].
+        /// Contents of this tag may not always be a kind of bottle. Buckets of potions could go here.
+        /// The subtags would be the name of the container that is holding the potion effects such as \`c:potions/bucket\` or \`c:potions/vial\` as examples.
         public static final TagKey<Item> POTIONS = tag("potions");
-        /**
-         * Variations of the potion bottle that can hold various effects by using {@link net.minecraft.core.component.DataComponents#POTION_CONTENTS}.
-         * Examples are splash and lingering potions from vanilla.
-         * If a mod adds a new variant like a seeking potion that applies effect to the closest entity at impact, that would in this tag.
-         */
+        /// Variations of the potion bottle that can hold various effects by using [net.minecraft.core.component.DataComponents#POTION\_CONTENTS].
+        /// Examples are splash and lingering potions from vanilla.
+        /// If a mod adds a new variant like a seeking potion that applies effect to the closest entity at impact, that would in this tag.
         public static final TagKey<Item> POTIONS_BOTTLE = tag("potions/bottle");
         public static final TagKey<Item> PUMPKINS = tag("pumpkins");
-        /**
-         * For pumpkins that are not carved.
-         */
+        /// For pumpkins that are not carved.
         public static final TagKey<Item> PUMPKINS_NORMAL = tag("pumpkins/normal");
-        /**
-         * For pumpkins that are already carved but not a light source.
-         */
+        /// For pumpkins that are already carved but not a light source.
         public static final TagKey<Item> PUMPKINS_CARVED = tag("pumpkins/carved");
 
-        /**
-         * For pumpkins that are already carved and a light source.
-         */
+        /// For pumpkins that are already carved and a light source.
         public static final TagKey<Item> PUMPKINS_JACK_O_LANTERNS = tag("pumpkins/jack_o_lanterns");
         public static final TagKey<Item> RAW_MATERIALS = tag("raw_materials");
         public static final TagKey<Item> RAW_MATERIALS_COPPER = tag("raw_materials/copper");
         public static final TagKey<Item> RAW_MATERIALS_GOLD = tag("raw_materials/gold");
         public static final TagKey<Item> RAW_MATERIALS_IRON = tag("raw_materials/iron");
-        /**
-         * For rod-like materials to be used in recipes.
-         */
+        /// For rod-like materials to be used in recipes.
         public static final TagKey<Item> RODS = tag("rods");
         public static final TagKey<Item> RODS_BLAZE = tag("rods/blaze");
         public static final TagKey<Item> RODS_BREEZE = tag("rods/breeze");
-        /**
-         * For stick-like materials to be used in recipes.
-         * One example is a mod adds stick variants such as Spruce Sticks but would like stick recipes to be able to use it.
-         */
+        /// For stick-like materials to be used in recipes.
+        /// One example is a mod adds stick variants such as Spruce Sticks but would like stick recipes to be able to use it.
         public static final TagKey<Item> RODS_WOODEN = tag("rods/wooden");
         public static final TagKey<Item> ROPES = tag("ropes");
 
@@ -806,9 +621,7 @@ public class Tags {
         public static final TagKey<Item> SANDSTONE_UNCOLORED_SLABS = tag("sandstone/uncolored_slabs");
         public static final TagKey<Item> SANDSTONE_UNCOLORED_STAIRS = tag("sandstone/uncolored_stairs");
 
-        /**
-         * For items that are explicitly seeds for use cases such as refilling a bird feeder block or certain seed-based recipes.
-         */
+        /// For items that are explicitly seeds for use cases such as refilling a bird feeder block or certain seed-based recipes.
         public static final TagKey<Item> SEEDS = tag("seeds");
         public static final TagKey<Item> SEEDS_BEETROOT = tag("seeds/beetroot");
         public static final TagKey<Item> SEEDS_MELON = tag("seeds/melon");
@@ -816,22 +629,16 @@ public class Tags {
         public static final TagKey<Item> SEEDS_TORCHFLOWER = tag("seeds/torchflower");
         public static final TagKey<Item> SEEDS_PITCHER_PLANT = tag("seeds/pitcher_plant");
         public static final TagKey<Item> SEEDS_WHEAT = tag("seeds/wheat");
-        /**
-         * Block tag equivalent is {@link BlockTags#SHULKER_BOXES}
-         */
+        /// Block tag equivalent is [BlockTags#SHULKER\_BOXES]
         public static final TagKey<Item> SHULKER_BOXES = tag("shulker_boxes");
         public static final TagKey<Item> SLIME_BALLS = tag("slime_balls");
-        /**
-         * Natural stone-like blocks that can be used as a base ingredient in recipes that takes stone.
-         */
+        /// Natural stone-like blocks that can be used as a base ingredient in recipes that takes stone.
         public static final TagKey<Item> STONES = tag("stones");
-        /**
-         * A storage block is generally a block that has a recipe to craft a bulk of 1 kind of resource to a block
-         * and has a mirror recipe to reverse the crafting with no loss in resources.
-         * <p>
-         * Honey Block is special in that the reversing recipe is not a perfect mirror of the crafting recipe
-         * and so, it is considered a special case and not given a storage block tag.
-         */
+        /// A storage block is generally a block that has a recipe to craft a bulk of 1 kind of resource to a block
+        /// and has a mirror recipe to reverse the crafting with no loss in resources.
+        ///
+        /// Honey Block is special in that the reversing recipe is not a perfect mirror of the crafting recipe
+        /// and so, it is considered a special case and not given a storage block tag.
         public static final TagKey<Item> STORAGE_BLOCKS = tag("storage_blocks");
         public static final TagKey<Item> STORAGE_BLOCKS_BONE_MEAL = tag("storage_blocks/bone_meal");
         public static final TagKey<Item> STORAGE_BLOCKS_COAL = tag("storage_blocks/coal");
@@ -851,181 +658,129 @@ public class Tags {
         public static final TagKey<Item> STORAGE_BLOCKS_SLIME = tag("storage_blocks/slime");
         public static final TagKey<Item> STORAGE_BLOCKS_WHEAT = tag("storage_blocks/wheat");
         public static final TagKey<Item> STRINGS = tag("strings");
-        /**
-         * For logs found naturally in the Overworld, does not include Stripped Logs.
-         * Contains {@link BlockTags#OVERWORLD_NATURAL_LOGS} for consistency.
-         */
+        /// For logs found naturally in the Overworld, does not include Stripped Logs.
+        /// Contains [BlockTags#OVERWORLD\_NATURAL\_LOGS] for consistency.
         public static final TagKey<Item> OVERWORLD_NATURAL_LOGS = tag("natural_logs/overworld");
-        /**
-         * For logs, including Stems, found naturally in the Nether, does not include Stripped Logs.
-         */
+        /// For logs, including Stems, found naturally in the Nether, does not include Stripped Logs.
         public static final TagKey<Item> NETHER_NATURAL_LOGS = tag("natural_logs/nether");
-        /**
-         * For logs, including Stems, found naturally that have not been stripped.
-         */
+        /// For logs, including Stems, found naturally that have not been stripped.
         public static final TagKey<Item> NATURAL_LOGS = tag("natural_logs");
-        /**
-         * For six-sided wood blocks, including Hyphae, found naturally that have not been stripped.
-         */
+        /// For six-sided wood blocks, including Hyphae, found naturally that have not been stripped.
         public static final TagKey<Item> NATURAL_WOODS = tag("natural_woods");
-        /**
-         * For logs, including Stems, found naturally that have been stripped.
-         */
+        /// For logs, including Stems, found naturally that have been stripped.
         public static final TagKey<Item> STRIPPED_LOGS = tag("stripped_logs");
-        /**
-         * For six-sided wood blocks, including Hyphae, found naturally that have been stripped.
-         */
+        /// For six-sided wood blocks, including Hyphae, found naturally that have been stripped.
         public static final TagKey<Item> STRIPPED_WOODS = tag("stripped_woods");
         public static final TagKey<Item> VILLAGER_JOB_SITES = tag("villager_job_sites");
 
         // Tools and Armors
-        /**
-         * A tag containing all existing tools. Do not use this tag for determining a tool's behavior.
-         * Please use {@link ItemAbilities} instead for what action a tool can do.
-         *
-         * @see ItemAbility
-         * @see ItemAbilities
-         */
+        /// A tag containing all existing tools. Do not use this tag for determining a tool's behavior.
+        /// Please use [ItemAbilities] instead for what action a tool can do.
+        ///
+        /// @see ItemAbility
+        /// @see ItemAbilities
         public static final TagKey<Item> TOOLS = tag("tools");
-        /**
-         * A tag containing all existing shields. Do not use this tag for determining a tool's behavior.
-         * Please use {@link ItemAbilities} instead for what action a tool can do.
-         *
-         * @see ItemAbility
-         * @see ItemAbilities
-         */
+        /// A tag containing all existing shields. Do not use this tag for determining a tool's behavior.
+        /// Please use [ItemAbilities] instead for what action a tool can do.
+        ///
+        /// @see ItemAbility
+        /// @see ItemAbilities
         public static final TagKey<Item> TOOLS_SHIELD = tag("tools/shield");
-        /**
-         * A tag containing all existing bows. Do not use this tag for determining a tool's behavior.
-         * Please use {@link ItemAbilities} instead for what action a tool can do.
-         *
-         * @see ItemAbility
-         * @see ItemAbilities
-         */
+        /// A tag containing all existing bows. Do not use this tag for determining a tool's behavior.
+        /// Please use [ItemAbilities] instead for what action a tool can do.
+        ///
+        /// @see ItemAbility
+        /// @see ItemAbilities
         public static final TagKey<Item> TOOLS_BOW = tag("tools/bow");
-        /**
-         * A tag containing all existing crossbows. Do not use this tag for determining a tool's behavior.
-         * Please use {@link ItemAbilities} instead for what action a tool can do.
-         *
-         * @see ItemAbility
-         * @see ItemAbilities
-         */
+        /// A tag containing all existing crossbows. Do not use this tag for determining a tool's behavior.
+        /// Please use [ItemAbilities] instead for what action a tool can do.
+        ///
+        /// @see ItemAbility
+        /// @see ItemAbilities
         public static final TagKey<Item> TOOLS_CROSSBOW = tag("tools/crossbow");
-        /**
-         * A tag containing all existing fishing rods. Do not use this tag for determining a tool's behavior.
-         * Please use {@link ItemAbilities} instead for what action a tool can do.
-         *
-         * @see ItemAbility
-         * @see ItemAbilities
-         */
+        /// A tag containing all existing fishing rods. Do not use this tag for determining a tool's behavior.
+        /// Please use [ItemAbilities] instead for what action a tool can do.
+        ///
+        /// @see ItemAbility
+        /// @see ItemAbilities
         public static final TagKey<Item> TOOLS_FISHING_ROD = tag("tools/fishing_rod");
-        /**
-         * A tag containing all existing throwable stick-like weapons like tridents.
-         * Other tools such as throwing knives or boomerangs should not be put into
-         * this tag and should be put into their own tool tags.
-         * Do not use this tag for determining a tool's behavior.
-         * Please use {@link ItemAbilities} instead for what action a tool can do.
-         *
-         * @see ItemAbility
-         * @see ItemAbilities
-         */
+        /// A tag containing all existing throwable stick-like weapons like tridents.
+        /// Other tools such as throwing knives or boomerangs should not be put into
+        /// this tag and should be put into their own tool tags.
+        /// Do not use this tag for determining a tool's behavior.
+        /// Please use [ItemAbilities] instead for what action a tool can do.
+        ///
+        /// @see ItemAbility
+        /// @see ItemAbilities
         public static final TagKey<Item> TOOLS_TRIDENT = tag("tools/trident");
-        /**
-         * A tag containing all existing shears. Do not use this tag for determining a tool's behavior.
-         * Please use {@link ItemAbilities} instead for what action a tool can do.
-         *
-         * @see ItemAbility
-         * @see ItemAbilities
-         */
+        /// A tag containing all existing shears. Do not use this tag for determining a tool's behavior.
+        /// Please use [ItemAbilities] instead for what action a tool can do.
+        ///
+        /// @see ItemAbility
+        /// @see ItemAbilities
         public static final TagKey<Item> TOOLS_SHEAR = tag("tools/shear");
-        /**
-         * A tag containing all existing brushes. Do not use this tag for determining a tool's behavior.
-         * Please use {@link ItemAbilities} instead for what action a tool can do.
-         *
-         * @see ItemAbility
-         * @see ItemAbilities
-         */
+        /// A tag containing all existing brushes. Do not use this tag for determining a tool's behavior.
+        /// Please use [ItemAbilities] instead for what action a tool can do.
+        ///
+        /// @see ItemAbility
+        /// @see ItemAbilities
         public static final TagKey<Item> TOOLS_BRUSH = tag("tools/brush");
-        /**
-         * A tag containing all existing fire starting tools such as Flint and Steel.
-         * Fire Charge is not a tool (no durability) and thus, does not go in this tag.
-         * Do not use this tag for determining a tool's behavior.
-         * Please use {@link ItemAbilities} instead for what action a tool can do.
-         *
-         * @see ItemAbility
-         * @see ItemAbilities
-         */
+        /// A tag containing all existing fire starting tools such as Flint and Steel.
+        /// Fire Charge is not a tool (no durability) and thus, does not go in this tag.
+        /// Do not use this tag for determining a tool's behavior.
+        /// Please use [ItemAbilities] instead for what action a tool can do.
+        ///
+        /// @see ItemAbility
+        /// @see ItemAbilities
         public static final TagKey<Item> TOOLS_IGNITER = tag("tools/igniter");
-        /**
-         * A tag containing all existing maces. Do not use this tag for determining a tool's behavior.
-         * Please use {@link ItemAbilities} instead for what action a tool can do.
-         *
-         * @see ItemAbility
-         * @see ItemAbilities
-         */
+        /// A tag containing all existing maces. Do not use this tag for determining a tool's behavior.
+        /// Please use [ItemAbilities] instead for what action a tool can do.
+        ///
+        /// @see ItemAbility
+        /// @see ItemAbilities
         public static final TagKey<Item> TOOLS_MACE = tag("tools/mace");
-        /**
-         * A tag containing all existing wrenches. Do not use this tag for determining a tool's behavior.
-         * Please use {@link ItemAbilities} instead for what action a tool can do.
-         *
-         * @see ItemAbility
-         * @see ItemAbilities
-         */
+        /// A tag containing all existing wrenches. Do not use this tag for determining a tool's behavior.
+        /// Please use [ItemAbilities] instead for what action a tool can do.
+        ///
+        /// @see ItemAbility
+        /// @see ItemAbilities
         public static final TagKey<Item> TOOLS_WRENCH = tag("tools/wrench");
-        /**
-         * A tag containing melee-based weapons for recipes and loot tables.
-         * Tools are considered melee if they are intentionally intended to be used for melee attack as a primary purpose.
-         * (In other words, Pickaxes are not melee weapons as they are not intended to be a weapon as a primary purpose)
-         * Do not use this tag for determining a tool's behavior in-code.
-         * Please use {@link ItemAbilities} instead for what action a tool can do.
-         *
-         * @see ItemAbility
-         * @see ItemAbilities
-         */
+        /// A tag containing melee-based weapons for recipes and loot tables.
+        /// Tools are considered melee if they are intentionally intended to be used for melee attack as a primary purpose.
+        /// (In other words, Pickaxes are not melee weapons as they are not intended to be a weapon as a primary purpose)
+        /// Do not use this tag for determining a tool's behavior in-code.
+        /// Please use [ItemAbilities] instead for what action a tool can do.
+        ///
+        /// @see ItemAbility
+        /// @see ItemAbilities
         public static final TagKey<Item> MELEE_WEAPON_TOOLS = tag("tools/melee_weapon");
-        /**
-         * A tag containing ranged-based weapons for recipes and loot tables.
-         * Tools are considered ranged if they can damage entities beyond the weapon's and player's melee attack range.
-         * Do not use this tag for determining a tool's behavior in-code.
-         * Please use {@link ItemAbilities} instead for what action a tool can do.
-         *
-         * @see ItemAbility
-         * @see ItemAbilities
-         */
+        /// A tag containing ranged-based weapons for recipes and loot tables.
+        /// Tools are considered ranged if they can damage entities beyond the weapon's and player's melee attack range.
+        /// Do not use this tag for determining a tool's behavior in-code.
+        /// Please use [ItemAbilities] instead for what action a tool can do.
+        ///
+        /// @see ItemAbility
+        /// @see ItemAbilities
         public static final TagKey<Item> RANGED_WEAPON_TOOLS = tag("tools/ranged_weapon");
-        /**
-         * A tag containing mining-based tools for recipes and loot tables.
-         * Do not use this tag for determining a tool's behavior in-code.
-         * Please use {@link ItemAbilities} instead for what action a tool can do.
-         *
-         * @see ItemAbility
-         * @see ItemAbilities
-         */
+        /// A tag containing mining-based tools for recipes and loot tables.
+        /// Do not use this tag for determining a tool's behavior in-code.
+        /// Please use [ItemAbilities] instead for what action a tool can do.
+        ///
+        /// @see ItemAbility
+        /// @see ItemAbilities
         public static final TagKey<Item> MINING_TOOL_TOOLS = tag("tools/mining_tool");
-        /**
-         * A tag containing all conventional armor tags.
-         * Note that this can contain armor that does not necessarily fit on a player. For that, see {@link Tags.Items#ARMORS_HUMANOID}
-         */
+        /// A tag containing all conventional armor tags.
+        /// Note that this can contain armor that does not necessarily fit on a player. For that, see [Tags.Items#ARMORS\_HUMANOID]
         public static final TagKey<Item> ARMORS = tag("armors");
-        /**
-         * Armor that can fit on a humanoid mob like the Player. This tag collects the 4 vanilla armor tags into one parent collection for ease.
-         */
+        /// Armor that can fit on a humanoid mob like the Player. This tag collects the 4 vanilla armor tags into one parent collection for ease.
         public static final TagKey<Item> ARMORS_HUMANOID = tag("armors/humanoid");
-        /**
-         * A tag containing armor that can fit on a Horse.
-         */
+        /// A tag containing armor that can fit on a Horse.
         public static final TagKey<Item> ARMORS_HORSE = tag("armors/horse");
-        /**
-         * A tag containing armor that can fit on a Nautilus.
-         */
+        /// A tag containing armor that can fit on a Nautilus.
         public static final TagKey<Item> ARMORS_NAUTILUS = tag("armors/nautilus");
-        /**
-         * A tag containing armor that can fit on a Wolf.
-         */
+        /// A tag containing armor that can fit on a Wolf.
         public static final TagKey<Item> ARMORS_WOLF = tag("armors/wolf");
-        /**
-         * Collects the many enchantable tags into one parent collection for ease.
-         */
+        /// Collects the many enchantable tags into one parent collection for ease.
         public static final TagKey<Item> ENCHANTABLES = tag("enchantables");
 
         private static TagKey<Item> tag(String name) {
@@ -1037,78 +792,54 @@ public class Tags {
         }
     }
 
-    /**
-     * Note, fluid tags should not be plural to match the vanilla standard.
-     * This is the only tag category exempted from many-different-types plural rule.
-     */
+    /// Note, fluid tags should not be plural to match the vanilla standard.
+    /// This is the only tag category exempted from many-different-types plural rule.
     public static class Fluids {
-        /**
-         * Holds all fluids related to water.<p>
-         * This tag is done to help out multi-loader mods/datapacks where the vanilla water tag has attached behaviors outside Neo.
-         */
+        /// Holds all fluids related to water.
+        ///
+        /// This tag is done to help out multi-loader mods/datapacks where the vanilla water tag has attached behaviors outside Neo.
         public static final TagKey<Fluid> WATER = tag("water");
-        /**
-         * Holds all fluids related to lava.<p>
-         * This tag is done to help out multi-loader mods/datapacks where the vanilla lava tag has attached behaviors outside Neo.
-         */
+        /// Holds all fluids related to lava.
+        ///
+        /// This tag is done to help out multi-loader mods/datapacks where the vanilla lava tag has attached behaviors outside Neo.
         public static final TagKey<Fluid> LAVA = tag("lava");
-        /**
-         * Holds all fluids related to milk.
-         */
+        /// Holds all fluids related to milk.
         public static final TagKey<Fluid> MILK = tag("milk");
-        /**
-         * Holds all fluids that are gaseous at room temperature.
-         */
+        /// Holds all fluids that are gaseous at room temperature.
         public static final TagKey<Fluid> GASEOUS = tag("gaseous");
-        /**
-         * Holds all fluids related to honey.
-         * <p>
-         * (Standard unit for honey bottle is 250mb per bottle)
-         */
+        /// Holds all fluids related to honey.
+        ///
+        /// (Standard unit for honey bottle is 250mb per bottle)
         public static final TagKey<Fluid> HONEY = tag("honey");
-        /**
-         * Holds all fluids related to experience.
-         * <p>
-         * (Standard unit for experience is 20mb per 1 experience. However, extraction from Bottle o' Enchanting should yield 250mb while smashing yields less)
-         */
+        /// Holds all fluids related to experience.
+        ///
+        /// (Standard unit for experience is 20mb per 1 experience. However, extraction from Bottle o' Enchanting should yield 250mb while smashing yields less)
         public static final TagKey<Fluid> EXPERIENCE = tag("experience");
-        /**
-         * Holds all fluids related to potions. The effects of the potion fluid should be read from DataComponents.
-         * The effects and color of the potion fluid should be read from {@link net.minecraft.core.component.DataComponents#POTION_CONTENTS}
-         * component that people should be attaching to the fluidstack of this fluid.
-         * <p>
-         * (Standard unit for potions is 250mb per bottle)
-         */
+        /// Holds all fluids related to potions. The effects of the potion fluid should be read from DataComponents.
+        /// The effects and color of the potion fluid should be read from [net.minecraft.core.component.DataComponents#POTION\_CONTENTS]
+        /// component that people should be attaching to the fluidstack of this fluid.
+        ///
+        /// (Standard unit for potions is 250mb per bottle)
         public static final TagKey<Fluid> POTION = tag("potion");
-        /**
-         * Holds all fluids related to Suspicious Stew.
-         * The effects of the suspicious stew fluid should be read from {@link net.minecraft.core.component.DataComponents#SUSPICIOUS_STEW_EFFECTS}
-         * component that people should be attaching to the fluidstack of this fluid.
-         * <p>
-         * (Standard unit for suspicious stew is 250mb per bowl)
-         */
+        /// Holds all fluids related to Suspicious Stew.
+        /// The effects of the suspicious stew fluid should be read from [net.minecraft.core.component.DataComponents#SUSPICIOUS\_STEW\_EFFECTS]
+        /// component that people should be attaching to the fluidstack of this fluid.
+        ///
+        /// (Standard unit for suspicious stew is 250mb per bowl)
         public static final TagKey<Fluid> SUSPICIOUS_STEW = tag("suspicious_stew");
-        /**
-         * Holds all fluids related to Mushroom Stew.
-         * <p>
-         * (Standard unit for mushroom stew is 250mb per bowl)
-         */
+        /// Holds all fluids related to Mushroom Stew.
+        ///
+        /// (Standard unit for mushroom stew is 250mb per bowl)
         public static final TagKey<Fluid> MUSHROOM_STEW = tag("mushroom_stew");
-        /**
-         * Holds all fluids related to Rabbit Stew.
-         * <p>
-         * (Standard unit for rabbit stew is 250mb per bowl)
-         */
+        /// Holds all fluids related to Rabbit Stew.
+        ///
+        /// (Standard unit for rabbit stew is 250mb per bowl)
         public static final TagKey<Fluid> RABBIT_STEW = tag("rabbit_stew");
-        /**
-         * Holds all fluids related to Beetroot Soup.
-         * <p>
-         * (Standard unit for beetroot soup is 250mb per bowl)
-         */
+        /// Holds all fluids related to Beetroot Soup.
+        ///
+        /// (Standard unit for beetroot soup is 250mb per bowl)
         public static final TagKey<Fluid> BEETROOT_SOUP = tag("beetroot_soup");
-        /**
-         * Tag that holds all fluids that recipe viewers should not show to users.
-         */
+        /// Tag that holds all fluids that recipe viewers should not show to users.
         public static final TagKey<Fluid> HIDDEN_FROM_RECIPE_VIEWERS = tag("hidden_from_recipe_viewers");
 
         private static TagKey<Fluid> tag(String name) {
@@ -1117,32 +848,20 @@ public class Tags {
     }
 
     public static class Enchantments {
-        /**
-         * A tag containing enchantments that increase the amount or
-         * quality of drops from blocks, such as {@link net.minecraft.world.item.enchantment.Enchantments#FORTUNE}.
-         */
+        /// A tag containing enchantments that increase the amount or
+        /// quality of drops from blocks, such as [net.minecraft.world.item.enchantment.Enchantments#FORTUNE].
         public static final TagKey<Enchantment> INCREASE_BLOCK_DROPS = tag("increase_block_drops");
-        /**
-         * A tag containing enchantments that increase the amount or
-         * quality of drops from entities, such as {@link net.minecraft.world.item.enchantment.Enchantments#LOOTING}.
-         */
+        /// A tag containing enchantments that increase the amount or
+        /// quality of drops from entities, such as [net.minecraft.world.item.enchantment.Enchantments#LOOTING].
         public static final TagKey<Enchantment> INCREASE_ENTITY_DROPS = tag("increase_entity_drops");
-        /**
-         * For enchantments that increase the damage dealt by an item.
-         */
+        /// For enchantments that increase the damage dealt by an item.
         public static final TagKey<Enchantment> WEAPON_DAMAGE_ENHANCEMENTS = tag("weapon_damage_enhancements");
-        /**
-         * For enchantments that increase movement speed for entity wearing armor enchanted with it.
-         */
+        /// For enchantments that increase movement speed for entity wearing armor enchanted with it.
         public static final TagKey<Enchantment> ENTITY_SPEED_ENHANCEMENTS = tag("entity_speed_enhancements");
-        /**
-         * For enchantments that applies movement-based benefits unrelated to speed for the entity wearing armor enchanted with it.
-         * Example: Reducing falling speeds ({@link net.minecraft.world.item.enchantment.Enchantments#FEATHER_FALLING}) or allowing walking on water ({@link net.minecraft.world.item.enchantment.Enchantments#FROST_WALKER})
-         */
+        /// For enchantments that applies movement-based benefits unrelated to speed for the entity wearing armor enchanted with it.
+        /// Example: Reducing falling speeds ([net.minecraft.world.item.enchantment.Enchantments#FEATHER\_FALLING]) or allowing walking on water ([net.minecraft.world.item.enchantment.Enchantments#FROST\_WALKER])
         public static final TagKey<Enchantment> ENTITY_AUXILIARY_MOVEMENT_ENHANCEMENTS = tag("entity_auxiliary_movement_enhancements");
-        /**
-         * For enchantments that decrease damage taken or otherwise benefit, in regard to damage, the entity wearing armor enchanted with it.
-         */
+        /// For enchantments that decrease damage taken or otherwise benefit, in regard to damage, the entity wearing armor enchanted with it.
         public static final TagKey<Enchantment> ENTITY_DEFENSE_ENHANCEMENTS = tag("entity_defense_enhancements");
 
         private static TagKey<Enchantment> tag(String name) {
@@ -1151,54 +870,40 @@ public class Tags {
     }
 
     public static class Biomes {
-        /**
-         * For biomes that should not spawn monsters over time the normal way.
-         * In other words, their Spawners and Spawn Cost entries have the monster category empty.
-         * Example: Mushroom Biomes not having Zombies, Creepers, Skeleton, nor any other normal monsters.
-         */
+        /// For biomes that should not spawn monsters over time the normal way.
+        /// In other words, their Spawners and Spawn Cost entries have the monster category empty.
+        /// Example: Mushroom Biomes not having Zombies, Creepers, Skeleton, nor any other normal monsters.
         public static final TagKey<Biome> NO_DEFAULT_MONSTERS = tag("no_default_monsters");
-        /**
-         * Biomes that should not be locatable/selectable by modded biome-locating items or abilities.
-         */
+        /// Biomes that should not be locatable/selectable by modded biome-locating items or abilities.
         public static final TagKey<Biome> HIDDEN_FROM_LOCATOR_SELECTION = tag("hidden_from_locator_selection");
 
         public static final TagKey<Biome> IS_VOID = tag("is_void");
 
-        /**
-         * Biomes that are above 0.8 temperature. (Excluding 0.8)
-         */
+        /// Biomes that are above 0.8 temperature. (Excluding 0.8)
         public static final TagKey<Biome> IS_HOT = tag("is_hot");
         public static final TagKey<Biome> IS_HOT_OVERWORLD = tag("is_hot/overworld");
         public static final TagKey<Biome> IS_HOT_NETHER = tag("is_hot/nether");
         public static final TagKey<Biome> IS_HOT_END = tag("is_hot/end");
 
-        /**
-         * Biomes that are between 0.5 and 0.8 temperature range. (Including 0.5 and 0.8)
-         */
+        /// Biomes that are between 0.5 and 0.8 temperature range. (Including 0.5 and 0.8)
         public static final TagKey<Biome> IS_TEMPERATE = tag("is_temperate");
         public static final TagKey<Biome> IS_TEMPERATE_OVERWORLD = tag("is_temperate/overworld");
         public static final TagKey<Biome> IS_TEMPERATE_NETHER = tag("is_temperate/nether");
         public static final TagKey<Biome> IS_TEMPERATE_END = tag("is_temperate/end");
 
-        /**
-         * Biomes that are below 0.5 temperature. (Excluding 0.5)
-         */
+        /// Biomes that are below 0.5 temperature. (Excluding 0.5)
         public static final TagKey<Biome> IS_COLD = tag("is_cold");
         public static final TagKey<Biome> IS_COLD_OVERWORLD = tag("is_cold/overworld");
         public static final TagKey<Biome> IS_COLD_NETHER = tag("is_cold/nether");
         public static final TagKey<Biome> IS_COLD_END = tag("is_cold/end");
 
-        /**
-         * If a biome has trees but spawn infrequently like a Savanna or Sparse Jungle, then the biome is considered having sparse vegetation. It does NOT mean no trees.
-         */
+        /// If a biome has trees but spawn infrequently like a Savanna or Sparse Jungle, then the biome is considered having sparse vegetation. It does NOT mean no trees.
         public static final TagKey<Biome> IS_SPARSE_VEGETATION = tag("is_sparse_vegetation");
         public static final TagKey<Biome> IS_SPARSE_VEGETATION_OVERWORLD = tag("is_sparse_vegetation/overworld");
         public static final TagKey<Biome> IS_SPARSE_VEGETATION_NETHER = tag("is_sparse_vegetation/nether");
         public static final TagKey<Biome> IS_SPARSE_VEGETATION_END = tag("is_sparse_vegetation/end");
-        /**
-         * If a biome has more vegetation than a regular Forest biome, then it is considered having dense vegetation.
-         * This is more subjective so simply do your best with classifying your biomes.
-         */
+        /// If a biome has more vegetation than a regular Forest biome, then it is considered having dense vegetation.
+        /// This is more subjective so simply do your best with classifying your biomes.
         public static final TagKey<Biome> IS_DENSE_VEGETATION = tag("is_dense_vegetation");
         public static final TagKey<Biome> IS_DENSE_VEGETATION_OVERWORLD = tag("is_dense_vegetation/overworld");
         public static final TagKey<Biome> IS_DENSE_VEGETATION_NETHER = tag("is_dense_vegetation/nether");
@@ -1213,16 +918,13 @@ public class Tags {
         public static final TagKey<Biome> IS_DRY_NETHER = tag("is_dry/nether");
         public static final TagKey<Biome> IS_DRY_END = tag("is_dry/end");
 
-        /**
-         * Biomes that are primarily composed of a specific wood type.
-         * For example, normal Forest biomes are mostly Oak Trees with a few Birch Trees. This biome would be in `c:primary_wood_type/oak` tag due to Oak dominance.
-         * For biomes that are composed of multiple wood types but in equal proportions, put the biome into multiple wood type tags. Biomes with very few trees like Plains are skipped.
-         *
-         * <p>
-         * If a mod introduces a new wood type, create a new tag under the `c:primary_wood_type/` folder.
-         * Multiple mods introducing the same new wood type will both be sticking their biomes in same tag.
-         * For example, two mods providing Willow wood types would add their biomes to `c:primary_wood_type/willow` as it is the same kind of wood, despite different blocks.
-         */
+        /// Biomes that are primarily composed of a specific wood type.
+        /// For example, normal Forest biomes are mostly Oak Trees with a few Birch Trees. This biome would be in \`c:primary\_wood\_type/oak\` tag due to Oak dominance.
+        /// For biomes that are composed of multiple wood types but in equal proportions, put the biome into multiple wood type tags. Biomes with very few trees like Plains are skipped.
+        ///
+        /// If a mod introduces a new wood type, create a new tag under the \`c:primary\_wood\_type/\` folder.
+        /// Multiple mods introducing the same new wood type will both be sticking their biomes in same tag.
+        /// For example, two mods providing Willow wood types would add their biomes to \`c:primary\_wood\_type/willow\` as it is the same kind of wood, despite different blocks.
         public static final TagKey<Biome> PRIMARY_WOOD_TYPE = tag("primary_wood_type");
         public static final TagKey<Biome> PRIMARY_WOOD_TYPE_OAK = tag("primary_wood_type/oak");
         public static final TagKey<Biome> PRIMARY_WOOD_TYPE_BIRCH = tag("primary_wood_type/birch");
@@ -1237,247 +939,155 @@ public class Tags {
         public static final TagKey<Biome> PRIMARY_WOOD_TYPE_CRIMSON = tag("primary_wood_type/crimson");
         public static final TagKey<Biome> PRIMARY_WOOD_TYPE_WARPED = tag("primary_wood_type/warped");
 
-        /**
-         * Biomes that spawn in the Overworld.
-         * (This is for people who want to tag their biomes without getting
-         * side effects from {@link net.minecraft.tags.BiomeTags#IS_OVERWORLD}
-         * <p>
-         * NOTE: If you do not add to the vanilla Overworld tag, be sure to add to
-         * {@link net.minecraft.tags.BiomeTags#HAS_STRONGHOLD} so some Strongholds do not go missing.)
-         */
+        /// Biomes that spawn in the Overworld.
+        /// (This is for people who want to tag their biomes without getting
+        /// side effects from [net.minecraft.tags.BiomeTags#IS\_OVERWORLD]
+        ///
+        /// NOTE: If you do not add to the vanilla Overworld tag, be sure to add to
+        /// [net.minecraft.tags.BiomeTags#HAS\_STRONGHOLD] so some Strongholds do not go missing.)
         public static final TagKey<Biome> IS_OVERWORLD = tag("is_overworld");
 
-        /**
-         * Biomes whose trees are a kind of Conifer-like tree.
-         * May not necessarily be a Spruce wood type.
-         */
+        /// Biomes whose trees are a kind of Conifer-like tree.
+        /// May not necessarily be a Spruce wood type.
         public static final TagKey<Biome> IS_CONIFEROUS_TREE = tag("is_tree/coniferous");
-        /**
-         * Biomes whose trees are a kind of Savanna-like tree.
-         * May not necessarily be a Savanna wood type.
-         */
+        /// Biomes whose trees are a kind of Savanna-like tree.
+        /// May not necessarily be a Savanna wood type.
         public static final TagKey<Biome> IS_SAVANNA_TREE = tag("is_tree/savanna");
-        /**
-         * Biomes whose trees are a kind of Jungle-like tree.
-         * May not necessarily be a Jungle wood type.
-         */
+        /// Biomes whose trees are a kind of Jungle-like tree.
+        /// May not necessarily be a Jungle wood type.
         public static final TagKey<Biome> IS_JUNGLE_TREE = tag("is_tree/jungle");
-        /**
-         * Biomes whose trees are a kind of Deciduous-like tree.
-         * May not necessarily be an Oak or Birch wood type.
-         */
+        /// Biomes whose trees are a kind of Deciduous-like tree.
+        /// May not necessarily be an Oak or Birch wood type.
         public static final TagKey<Biome> IS_DECIDUOUS_TREE = tag("is_tree/deciduous");
 
-        /**
-         * Biomes that spawn as part of giant mountains.
-         * (This is for people who want to tag their biomes without getting
-         * side effects from {@link net.minecraft.tags.BiomeTags#IS_MOUNTAIN})
-         */
+        /// Biomes that spawn as part of giant mountains.
+        /// (This is for people who want to tag their biomes without getting
+        /// side effects from [net.minecraft.tags.BiomeTags#IS\_MOUNTAIN])
         public static final TagKey<Biome> IS_MOUNTAIN = tag("is_mountain");
         public static final TagKey<Biome> IS_MOUNTAIN_PEAK = tag("is_mountain/peak");
         public static final TagKey<Biome> IS_MOUNTAIN_SLOPE = tag("is_mountain/slope");
 
-        /**
-         * For temperate or warmer plains-like biomes.
-         * For snowy plains-like biomes, see {@link #IS_SNOWY_PLAINS}.
-         */
+        /// For temperate or warmer plains-like biomes.
+        /// For snowy plains-like biomes, see [#IS\_SNOWY\_PLAINS].
         public static final TagKey<Biome> IS_PLAINS = tag("is_plains");
-        /**
-         * For snowy plains-like biomes.
-         * For warmer plains-like biomes, see {@link #IS_PLAINS}.
-         */
+        /// For snowy plains-like biomes.
+        /// For warmer plains-like biomes, see [#IS\_PLAINS].
         public static final TagKey<Biome> IS_SNOWY_PLAINS = tag("is_snowy_plains");
-        /**
-         * Biomes densely populated with deciduous trees.
-         * (This is for people who want to tag their biomes without getting
-         * side effects from {@link net.minecraft.tags.BiomeTags#IS_FOREST})
-         */
+        /// Biomes densely populated with deciduous trees.
+        /// (This is for people who want to tag their biomes without getting
+        /// side effects from [net.minecraft.tags.BiomeTags#IS\_FOREST])
         public static final TagKey<Biome> IS_FOREST = tag("is_forest");
-        /**
-         * For biomes that are a variant of Birch Forest (has mostly birch trees)
-         */
+        /// For biomes that are a variant of Birch Forest (has mostly birch trees)
         public static final TagKey<Biome> IS_BIRCH_FOREST = tag("is_birch_forest");
-        /**
-         * For biomes that are a variant of Dark Forest. (Has roofed trees that are reminiscent of Dark Forest's style)
-         * Pale Gardens is included in this tag because according to Mojang's blog post, they state it is a variation of the Dark Forest biome.
-         * <a href="https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-4#pale_garden:~:text=The%20Pale%20Garden%20is%20a%20biome%20variation%20of%20Dark%20Forest">...</a>.
-         */
+        /// For biomes that are a variant of Dark Forest. (Has roofed trees that are reminiscent of Dark Forest's style)
+        /// Pale Gardens is included in this tag because according to Mojang's blog post, they state it is a variation of the Dark Forest biome.
+        /// [...](https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-4#pale_garden:~:text=The%20Pale%20Garden%20is%20a%20biome%20variation%20of%20Dark%20Forest).
         public static final TagKey<Biome> IS_DARK_FOREST = tag("is_dark_forest");
-        /**
-         * For biomes that are a variant of Flower Forest (Is very dense in variety of flowers)
-         */
+        /// For biomes that are a variant of Flower Forest (Is very dense in variety of flowers)
         public static final TagKey<Biome> IS_FLOWER_FOREST = tag("is_flower_forest");
-        /**
-         * Biomes that spawn as a taiga.
-         * (This is for people who want to tag their biomes without getting
-         * side effects from {@link net.minecraft.tags.BiomeTags#IS_TAIGA})
-         */
+        /// Biomes that spawn as a taiga.
+        /// (This is for people who want to tag their biomes without getting
+        /// side effects from [net.minecraft.tags.BiomeTags#IS\_TAIGA])
         public static final TagKey<Biome> IS_TAIGA = tag("is_taiga");
-        /**
-         * For biomes that are an "old growth" variant of a regular biome.
-         * Usually this includes taller or different tree styles as if the biome is older.
-         */
+        /// For biomes that are an "old growth" variant of a regular biome.
+        /// Usually this includes taller or different tree styles as if the biome is older.
         public static final TagKey<Biome> IS_OLD_GROWTH = tag("is_old_growth");
-        /**
-         * Biomes that spawn as a hills biome. (Previously was called Extreme Hills biome in past)
-         * (This is for people who want to tag their biomes without getting
-         * side effects from {@link net.minecraft.tags.BiomeTags#IS_HILL})
-         */
+        /// Biomes that spawn as a hills biome. (Previously was called Extreme Hills biome in past)
+        /// (This is for people who want to tag their biomes without getting
+        /// side effects from [net.minecraft.tags.BiomeTags#IS\_HILL])
         public static final TagKey<Biome> IS_HILL = tag("is_hill");
-        /**
-         * For biomes that are a "windswept" variant of a regular biome.
-         * Usually these biomes includes fewer trees than normal and more exposed stone on hilly terrain.
-         */
+        /// For biomes that are a "windswept" variant of a regular biome.
+        /// Usually these biomes includes fewer trees than normal and more exposed stone on hilly terrain.
         public static final TagKey<Biome> IS_WINDSWEPT = tag("is_windswept");
-        /**
-         * Biomes that spawn as a jungle.
-         * (This is for people who want to tag their biomes without getting
-         * side effects from {@link net.minecraft.tags.BiomeTags#IS_JUNGLE})
-         */
+        /// Biomes that spawn as a jungle.
+        /// (This is for people who want to tag their biomes without getting
+        /// side effects from [net.minecraft.tags.BiomeTags#IS\_JUNGLE])
         public static final TagKey<Biome> IS_JUNGLE = tag("is_jungle");
-        /**
-         * Biomes that spawn as a savanna.
-         * (This is for people who want to tag their biomes without getting
-         * side effects from {@link net.minecraft.tags.BiomeTags#IS_SAVANNA})
-         */
+        /// Biomes that spawn as a savanna.
+        /// (This is for people who want to tag their biomes without getting
+        /// side effects from [net.minecraft.tags.BiomeTags#IS\_SAVANNA])
         public static final TagKey<Biome> IS_SAVANNA = tag("is_savanna");
-        /**
-         * For biomes that are considered a swamp such as Swamp or Mangrove Swamp.
-         */
+        /// For biomes that are considered a swamp such as Swamp or Mangrove Swamp.
         public static final TagKey<Biome> IS_SWAMP = tag("is_swamp");
-        /**
-         * For biomes that are considered a regular desert.
-         * Badlands have their own tag to better separate them from this tag.
-         */
+        /// For biomes that are considered a regular desert.
+        /// Badlands have their own tag to better separate them from this tag.
         public static final TagKey<Biome> IS_DESERT = tag("is_desert");
-        /**
-         * Biomes that spawn as a badlands.
-         * (This is for people who want to tag their biomes without getting
-         * side effects from {@link net.minecraft.tags.BiomeTags#IS_BADLANDS})
-         */
+        /// Biomes that spawn as a badlands.
+        /// (This is for people who want to tag their biomes without getting
+        /// side effects from [net.minecraft.tags.BiomeTags#IS\_BADLANDS])
         public static final TagKey<Biome> IS_BADLANDS = tag("is_badlands");
-        /**
-         * Non-stony biomes that are dedicated to spawning on the shoreline of a body of water.
-         * (This is for people who want to tag their biomes without getting
-         * side effects from {@link net.minecraft.tags.BiomeTags#IS_BEACH})
-         */
+        /// Non-stony biomes that are dedicated to spawning on the shoreline of a body of water.
+        /// (This is for people who want to tag their biomes without getting
+        /// side effects from [net.minecraft.tags.BiomeTags#IS\_BEACH])
         public static final TagKey<Biome> IS_BEACH = tag("is_beach");
-        /**
-         * Stony biomes that are dedicated to spawning on the shoreline of a body of water.
-         */
+        /// Stony biomes that are dedicated to spawning on the shoreline of a body of water.
         public static final TagKey<Biome> IS_STONY_SHORES = tag("is_stony_shores");
-        /**
-         * For biomes that spawn primarily mushrooms.
-         */
+        /// For biomes that spawn primarily mushrooms.
         public static final TagKey<Biome> IS_MUSHROOM = tag("is_mushroom");
 
-        /**
-         * Biomes that spawn as a river.
-         * (This is for people who want to tag their biomes without getting
-         * side effects from {@link net.minecraft.tags.BiomeTags#IS_RIVER})
-         */
+        /// Biomes that spawn as a river.
+        /// (This is for people who want to tag their biomes without getting
+        /// side effects from [net.minecraft.tags.BiomeTags#IS\_RIVER])
         public static final TagKey<Biome> IS_RIVER = tag("is_river");
-        /**
-         * Biomes that spawn as part of the world's oceans.
-         * (This is for people who want to tag their biomes without getting
-         * side effects from {@link net.minecraft.tags.BiomeTags#IS_OCEAN})
-         */
+        /// Biomes that spawn as part of the world's oceans.
+        /// (This is for people who want to tag their biomes without getting
+        /// side effects from [net.minecraft.tags.BiomeTags#IS\_OCEAN])
         public static final TagKey<Biome> IS_OCEAN = tag("is_ocean");
-        /**
-         * Biomes that spawn as part of the world's oceans that have low depth.
-         * (This is for people who want to tag their biomes without getting
-         * side effects from {@link net.minecraft.tags.BiomeTags#IS_DEEP_OCEAN})
-         */
+        /// Biomes that spawn as part of the world's oceans that have low depth.
+        /// (This is for people who want to tag their biomes without getting
+        /// side effects from [net.minecraft.tags.BiomeTags#IS\_DEEP\_OCEAN])
         public static final TagKey<Biome> IS_DEEP_OCEAN = tag("is_deep_ocean");
-        /**
-         * Biomes that spawn as part of the world's oceans that have shallow depth.
-         */
+        /// Biomes that spawn as part of the world's oceans that have shallow depth.
         public static final TagKey<Biome> IS_SHALLOW_OCEAN = tag("is_shallow_ocean");
 
-        /**
-         * Biomes that spawn primarily underground. (Not necessarily always a cave)
-         */
+        /// Biomes that spawn primarily underground. (Not necessarily always a cave)
         public static final TagKey<Biome> IS_UNDERGROUND = tag("is_underground");
-        /**
-         * Biomes dedicated to decorating caves such as Lush Caves or Dripstone Caves.
-         */
+        /// Biomes dedicated to decorating caves such as Lush Caves or Dripstone Caves.
         public static final TagKey<Biome> IS_CAVE = tag("is_cave");
 
-        /**
-         * Biomes whose flora primarily consists of vibrant thick vegetation and pools of water. Think of Lush Caves as an example.
-         */
+        /// Biomes whose flora primarily consists of vibrant thick vegetation and pools of water. Think of Lush Caves as an example.
         public static final TagKey<Biome> IS_LUSH = tag("is_lush");
-        /**
-         * Biomes whose theme revolves around magic. Like a forest full of fairies or plants of magical abilities.
-         */
+        /// Biomes whose theme revolves around magic. Like a forest full of fairies or plants of magical abilities.
         public static final TagKey<Biome> IS_MAGICAL = tag("is_magical");
-        /**
-         * Intended for biomes that spawns infrequently and can be difficult to find.
-         */
+        /// Intended for biomes that spawns infrequently and can be difficult to find.
         public static final TagKey<Biome> IS_RARE = tag("is_rare");
-        /**
-         * Biomes that spawn as a flat-topped hill often.
-         */
+        /// Biomes that spawn as a flat-topped hill often.
         public static final TagKey<Biome> IS_PLATEAU = tag("is_plateau");
-        /**
-         * For biomes that are intended to be creepy or scary. For example, see Deep Dark biome or Dark Forest biome.
-         */
+        /// For biomes that are intended to be creepy or scary. For example, see Deep Dark biome or Dark Forest biome.
         public static final TagKey<Biome> IS_SPOOKY = tag("is_spooky");
-        /**
-         * Biomes that lack any natural life or vegetation.
-         * (Example, land destroyed and sterilized by nuclear weapons)
-         */
+        /// Biomes that lack any natural life or vegetation.
+        /// (Example, land destroyed and sterilized by nuclear weapons)
         public static final TagKey<Biome> IS_WASTELAND = tag("is_wasteland");
-        /**
-         * Biomes whose flora primarily consists of dead or decaying vegetation.
-         */
+        /// Biomes whose flora primarily consists of dead or decaying vegetation.
         public static final TagKey<Biome> IS_DEAD = tag("is_dead");
-        /**
-         * Biomes with a large amount of flowers.
-         */
+        /// Biomes with a large amount of flowers.
         public static final TagKey<Biome> IS_FLORAL = tag("is_floral");
-        /**
-         * Biomes that are able to spawn sand-based blocks on the surface.
-         */
+        /// Biomes that are able to spawn sand-based blocks on the surface.
         public static final TagKey<Biome> IS_SANDY = tag("is_sandy");
-        /**
-         * For biomes that contains lots of naturally spawned snow.
-         * For biomes where lot of ice is present, see {@link #IS_ICY}.
-         * Biome with lots of both snow and ice may be in both tags.
-         */
+        /// For biomes that contains lots of naturally spawned snow.
+        /// For biomes where lot of ice is present, see [#IS\_ICY].
+        /// Biome with lots of both snow and ice may be in both tags.
         public static final TagKey<Biome> IS_SNOWY = tag("is_snowy");
-        /**
-         * For land biomes where ice naturally spawns.
-         * For biomes where snow alone spawns, see {@link #IS_SNOWY}.
-         */
+        /// For land biomes where ice naturally spawns.
+        /// For biomes where snow alone spawns, see [#IS\_SNOWY].
         public static final TagKey<Biome> IS_ICY = tag("is_icy");
-        /**
-         * Biomes consisting primarily of water.
-         */
+        /// Biomes consisting primarily of water.
         public static final TagKey<Biome> IS_AQUATIC = tag("is_aquatic");
-        /**
-         * For water biomes where ice naturally spawns.
-         * For biomes where snow alone spawns, see {@link #IS_SNOWY}.
-         */
+        /// For water biomes where ice naturally spawns.
+        /// For biomes where snow alone spawns, see [#IS\_SNOWY].
         public static final TagKey<Biome> IS_AQUATIC_ICY = tag("is_aquatic_icy");
 
-        /**
-         * Biomes that spawn in the Nether.
-         * (This is for people who want to tag their biomes without getting
-         * side effects from {@link net.minecraft.tags.BiomeTags#IS_NETHER})
-         */
+        /// Biomes that spawn in the Nether.
+        /// (This is for people who want to tag their biomes without getting
+        /// side effects from [net.minecraft.tags.BiomeTags#IS\_NETHER])
         public static final TagKey<Biome> IS_NETHER = tag("is_nether");
         public static final TagKey<Biome> IS_NETHER_FOREST = tag("is_nether_forest");
 
-        /**
-         * Biomes that spawn in the End.
-         * (This is for people who want to tag their biomes without getting
-         * side effects from {@link net.minecraft.tags.BiomeTags#IS_END})
-         */
+        /// Biomes that spawn in the End.
+        /// (This is for people who want to tag their biomes without getting
+        /// side effects from [net.minecraft.tags.BiomeTags#IS\_END])
         public static final TagKey<Biome> IS_END = tag("is_end");
-        /**
-         * Biomes that spawn as part of the large islands outside the center island in The End dimension.
-         */
+        /// Biomes that spawn as part of the large islands outside the center island in The End dimension.
         public static final TagKey<Biome> IS_OUTER_END_ISLAND = tag("is_outer_end_island");
 
         private static TagKey<Biome> tag(String name) {
@@ -1486,16 +1096,12 @@ public class Tags {
     }
 
     public static class Structures {
-        /**
-         * Structures that should not show up on minimaps or world map views from mods/sites.
-         * No effect on vanilla map items.
-         */
+        /// Structures that should not show up on minimaps or world map views from mods/sites.
+        /// No effect on vanilla map items.
         public static final TagKey<Structure> HIDDEN_FROM_DISPLAYERS = tag("hidden_from_displayers");
 
-        /**
-         * Structures that should not be locatable/selectable by modded structure-locating items or abilities.
-         * No effect on vanilla map items.
-         */
+        /// Structures that should not be locatable/selectable by modded structure-locating items or abilities.
+        /// No effect on vanilla map items.
         public static final TagKey<Structure> HIDDEN_FROM_LOCATOR_SELECTION = tag("hidden_from_locator_selection");
 
         private static TagKey<Structure> tag(String name) {
@@ -1504,45 +1110,34 @@ public class Tags {
     }
 
     public static class DamageTypes {
-        /**
-         * Damage types representing magic damage.
-         */
+        /// Damage types representing magic damage.
         public static final TagKey<DamageType> IS_MAGIC = neoforgeTag("is_magic");
 
-        /**
-         * Damage types representing poison damage.
-         */
+        /// Damage types representing poison damage.
         public static final TagKey<DamageType> IS_POISON = neoforgeTag("is_poison");
 
-        /**
-         * Damage types representing damage that can be attributed to withering or the wither.
-         */
+        /// Damage types representing damage that can be attributed to withering or the wither.
         public static final TagKey<DamageType> IS_WITHER = neoforgeTag("is_wither");
 
-        /**
-         * Damage types representing environmental damage, such as fire, lava, magma, cactus, lightning, etc.
-         */
+        /// Damage types representing environmental damage, such as fire, lava, magma, cactus, lightning, etc.
         public static final TagKey<DamageType> IS_ENVIRONMENT = neoforgeTag("is_environment");
 
-        /**
-         * Damage types representing physical damage.<br>
-         * These are types that do not fit other #is_x tags (except #is_fall)
-         * and would meet the general definition of physical damage.
-         */
+        /// Damage types representing physical damage.
+        ///
+        /// These are types that do not fit other #is\_x tags (except #is\_fall)
+        /// and would meet the general definition of physical damage.
         public static final TagKey<DamageType> IS_PHYSICAL = neoforgeTag("is_physical");
 
-        /**
-         * Damage types representing damage from commands or other non-gameplay sources.<br>
-         * Damage from these types should not be reduced, and bypasses invulnerability.
-         */
+        /// Damage types representing damage from commands or other non-gameplay sources.
+        ///
+        /// Damage from these types should not be reduced, and bypasses invulnerability.
         public static final TagKey<DamageType> IS_TECHNICAL = neoforgeTag("is_technical");
 
-        /**
-         * Damage types that will not cause the red flashing effect.<br>
-         * This tag is empty by default.
-         *
-         * @see GameRenderer#bobHurt
-         */
+        /// Damage types that will not cause the red flashing effect.
+        ///
+        /// This tag is empty by default.
+        ///
+        /// @see GameRenderer#bobHurt
         public static final TagKey<DamageType> NO_FLINCH = neoforgeTag("no_flinch");
 
         private static TagKey<DamageType> neoforgeTag(String name) {
@@ -1550,11 +1145,9 @@ public class Tags {
         }
     }
 
-    /**
-     * Use this to get a TagKey's translation key safely on any side.
-     *
-     * @return the translation key for a TagKey.
-     */
+    /// Use this to get a TagKey's translation key safely on any side.
+    ///
+    /// @return the translation key for a TagKey.
     public static String getTagTranslationKey(TagKey<?> tagKey) {
         StringBuilder stringBuilder = new StringBuilder();
         stringBuilder.append("tag.");

@@ -8,9 +8,7 @@ package net.neoforged.neoforge.transfer.energy;
 import net.neoforged.neoforge.transfer.TransferPreconditions;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
-/**
- * An energy handler that destroys any energy inserted into it.
- */
+/// An energy handler that destroys any energy inserted into it.
 public class VoidingEnergyHandler implements EnergyHandler {
     public static final VoidingEnergyHandler INSTANCE = new VoidingEnergyHandler();
 

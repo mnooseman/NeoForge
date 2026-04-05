@@ -15,16 +15,14 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * This event is fired whenever a {@link ServerboundChatPacket} is received from a client
- * who has submitted their chat message.
- * <p>
- * This event is {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.
- * If the event is cancelled, the message will not be sent to clients.
- * <p>
- * This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
- * only on the {@linkplain LogicalSide#SERVER logical server}.
- **/
+/// This event is fired whenever a [ServerboundChatPacket] is received from a client
+/// who has submitted their chat message.
+///
+/// This event is [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+/// If the event is cancelled, the message will not be sent to clients.
+///
+/// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+/// only on the [logical server][LogicalSide#SERVER].
 public class ServerChatEvent extends Event implements ICancellableEvent {
     private final ServerPlayer player;
     private final String username;
@@ -39,37 +37,27 @@ public class ServerChatEvent extends Event implements ICancellableEvent {
         this.message = message;
     }
 
-    /**
-     * {@return the player who initiated the chat action}
-     */
+    /// {@return the player who initiated the chat action}
     public ServerPlayer getPlayer() {
         return this.player;
     }
 
-    /**
-     * {@return the username of the player who initiated the chat action}
-     */
+    /// {@return the username of the player who initiated the chat action}
     public String getUsername() {
         return this.username;
     }
 
-    /**
-     * {@return the original raw text of the player chat message}
-     */
+    /// {@return the original raw text of the player chat message}
     public String getRawText() {
         return this.rawText;
     }
 
-    /**
-     * Set the message to be sent to the relevant clients.
-     */
+    /// Set the message to be sent to the relevant clients.
     public void setMessage(Component message) {
         this.message = Objects.requireNonNull(message);
     }
 
-    /**
-     * {@return the message that will be sent to the relevant clients, if the event is not cancelled}
-     */
+    /// {@return the message that will be sent to the relevant clients, if the event is not cancelled}
     public Component getMessage() {
         return this.message;
     }

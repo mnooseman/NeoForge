@@ -20,10 +20,8 @@ import net.minecraft.world.level.ChunkPos;
 import net.neoforged.neoforge.server.command.generation.GenerationBar;
 import net.neoforged.neoforge.server.command.generation.GenerationTask;
 
-/**
- * Special thanks to Jasmine and Gegy for allowing us to use their pregenerator mod as a model to use in NeoForge!
- * Original code: <a href="https://github.com/jaskarth/fabric-chunkpregenerator">https://github.com/jaskarth/fabric-chunkpregenerator</a>
- */
+/// Special thanks to Jasmine and Gegy for allowing us to use their pregenerator mod as a model to use in NeoForge!
+/// Original code: [https://github.com/jaskarth/fabric-chunkpregenerator](https://github.com/jaskarth/fabric-chunkpregenerator)
 class GenerateCommand {
     private static GenerationTask activeTask;
     private static GenerationBar generationBar;

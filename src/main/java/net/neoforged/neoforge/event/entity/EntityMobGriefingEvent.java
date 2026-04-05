@@ -9,10 +9,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.gamerules.GameRules;
 
-/**
- * EntityMobGriefingEvent is fired when mob griefing is about to occur and allows an event listener to specify whether it should or not.<br>
- * This event is fired when ever the {@linkplain GameRules#MOB_GRIEFING mob griefing game rule} is checked.<br>
- */
+/// EntityMobGriefingEvent is fired when mob griefing is about to occur and allows an event listener to specify whether it should or not.
+///
+/// This event is fired when ever the [mob griefing game rule][GameRules#MOB\_GRIEFING] is checked.
 public class EntityMobGriefingEvent extends EntityEvent {
     private final boolean isMobGriefingEnabled;
     private boolean canGrief;
@@ -23,27 +22,21 @@ public class EntityMobGriefingEvent extends EntityEvent {
         this.canGrief = this.isMobGriefingEnabled;
     }
 
-    /**
-     * Returns if the {@linkplain GameRules#MOB_GRIEFING mob griefing game rule} is enabled.
-     * <p>
-     * The default state of this event is equivalent to this value.
-     */
+    /// Returns if the [mob griefing game rule][GameRules#MOB\_GRIEFING] is enabled.
+    ///
+    /// The default state of this event is equivalent to this value.
     public boolean isMobGriefingEnabled() {
         return this.isMobGriefingEnabled;
     }
 
-    /**
-     * Changes if the entity is allowed to perform the griefing action.
-     * 
-     * @param canGrief True if the action should be allowed, false otherwise.
-     */
+    /// Changes if the entity is allowed to perform the griefing action.
+    ///
+    /// @param canGrief True if the action should be allowed, false otherwise.
     public void setCanGrief(boolean canGrief) {
         this.canGrief = canGrief;
     }
 
-    /**
-     * {@return if the entity is allowed to perform the griefing action}
-     */
+    /// {@return if the entity is allowed to perform the griefing action}
     public boolean canGrief() {
         return this.canGrief;
     }

@@ -20,25 +20,19 @@ public final class ItemAbility {
     public static Codec<ItemAbility> CODEC = Codec.STRING.xmap(ItemAbility::get, ItemAbility::name);
     public static StreamCodec<ByteBuf, ItemAbility> STREAM_CODEC = ByteBufCodecs.STRING_UTF8.map(ItemAbility::get, ItemAbility::name);
 
-    /**
-     * Returns all registered actions.
-     * This collection can be kept around, and will update itself in response to changes to the map.
-     * See {@link ConcurrentHashMap#values()} for details.
-     */
+    /// Returns all registered actions.
+    /// This collection can be kept around, and will update itself in response to changes to the map.
+    /// See [ConcurrentHashMap#values()] for details.
     public static Collection<ItemAbility> getActions() {
         return Collections.unmodifiableCollection(actions.values());
     }
 
-    /**
-     * Gets or creates a new ItemAbility for the given name.
-     */
+    /// Gets or creates a new ItemAbility for the given name.
     public static ItemAbility get(String name) {
         return actions.computeIfAbsent(name, ItemAbility::new);
     }
 
-    /**
-     * Returns the name of this item ability
-     */
+    /// Returns the name of this item ability
     public String name() {
         return name;
     }
@@ -50,9 +44,7 @@ public final class ItemAbility {
 
     private final String name;
 
-    /**
-     * Use {@link #get(String)} to get or create a ItemAbility
-     */
+    /// Use [#get(String)] to get or create a ItemAbility
     private ItemAbility(String name) {
         this.name = name;
     }

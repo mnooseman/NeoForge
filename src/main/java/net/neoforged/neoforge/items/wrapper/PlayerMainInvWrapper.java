@@ -10,12 +10,10 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper;
 
-/**
- * Exposes the player inventory WITHOUT the armor inventory as IItemHandler.
- * Also takes core of inserting/extracting having the same logic as picking up items.
- *
- * @deprecated Use {@link PlayerInventoryWrapper} instead, in particular {@link PlayerInventoryWrapper#getMainSlots()} for the main slots only.
- */
+/// Exposes the player inventory WITHOUT the armor inventory as IItemHandler.
+/// Also takes core of inserting/extracting having the same logic as picking up items.
+///
+/// @deprecated Use [PlayerInventoryWrapper] instead, in particular [PlayerInventoryWrapper#getMainSlots()] for the main slots only.
 @Deprecated(since = "1.21.9", forRemoval = true)
 public class PlayerMainInvWrapper extends RangedWrapper {
     private final Inventory inventoryPlayer;

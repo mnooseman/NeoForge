@@ -8,7 +8,7 @@ package net.neoforged.neoforge.common.world;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
 
-/** Implement this interface in a {@link net.minecraft.world.level.levelgen.structure.StructurePiece} class extension to modify its {@link net.minecraft.world.level.levelgen.Beardifier} behavior. */
+/// Implement this interface in a [net.minecraft.world.level.levelgen.structure.StructurePiece] class extension to modify its [net.minecraft.world.level.levelgen.Beardifier] behavior.
 public interface PieceBeardifierModifier {
     BoundingBox getBeardifierBox();
 

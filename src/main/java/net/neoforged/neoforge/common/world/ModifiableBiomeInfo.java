@@ -22,11 +22,9 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
-/**
- * Holds lazy-evaluable modified biome info.
- * Memoizers are not used because it's important to return null
- * without evaluating the biome info if it's accessed outside of a server context.
- */
+/// Holds lazy-evaluable modified biome info.
+/// Memoizers are not used because it's important to return null
+/// without evaluating the biome info if it's accessed outside of a server context.
 public class ModifiableBiomeInfo {
     private static final Logger LOGGER = LogUtils.getLogger();
 
@@ -34,46 +32,36 @@ public class ModifiableBiomeInfo {
     @Nullable
     private BiomeInfo modifiedBiomeInfo = null;
 
-    /**
-     * @param originalBiomeInfo BiomeInfo representing the original state of a biome when the biome was constructed.
-     */
+    /// @param originalBiomeInfo BiomeInfo representing the original state of a biome when the biome was constructed.
     public ModifiableBiomeInfo(final BiomeInfo originalBiomeInfo) {
         this.originalBiomeInfo = originalBiomeInfo;
     }
 
-    /**
-     * {@return The modified biome info if modified biome info has been generated, otherwise gets original biome info}
-     */
+    /// {@return The modified biome info if modified biome info has been generated, otherwise gets original biome info}
     public BiomeInfo get() {
         return this.modifiedBiomeInfo == null
                 ? originalBiomeInfo
                 : modifiedBiomeInfo;
     }
 
-    /**
-     * {@return The original biome info that the associated biome was created with}
-     */
+    /// {@return The original biome info that the associated biome was created with}
     public BiomeInfo getOriginalBiomeInfo() {
         return this.originalBiomeInfo;
     }
 
-    /**
-     * {@return Modified biome info; null if it hasn't been set yet}
-     */
+    /// {@return Modified biome info; null if it hasn't been set yet}
     @Nullable
     public BiomeInfo getModifiedBiomeInfo() {
         return this.modifiedBiomeInfo;
     }
 
-    /**
-     * Internal NeoForge method. Will do nothing if this modifier had already been applied.
-     * Creates and caches the modified biome info.
-     * 
-     * @param biome          named biome with original data.
-     * @param biomeModifiers biome modifiers to apply.
-     *
-     * @return whether the biome's network-synced data was modified
-     */
+    /// Internal NeoForge method. Will do nothing if this modifier had already been applied.
+    /// Creates and caches the modified biome info.
+    ///
+    /// @param biome          named biome with original data.
+    /// @param biomeModifiers biome modifiers to apply.
+    ///
+    /// @return whether the biome's network-synced data was modified
     @ApiStatus.Internal
     public boolean applyBiomeModifiers(final Holder<Biome> biome, final List<BiomeModifier> biomeModifiers, RegistryAccess registryAccess) {
         if (this.modifiedBiomeInfo != null)
@@ -97,14 +85,12 @@ public class ModifiableBiomeInfo {
         return !originalJson.equals(modifiedJson);
     }
 
-    /**
-     * Record containing raw biome data.
-     * 
-     * @param climateSettings    Weather and temperature settings.
-     * @param effects            Client-relevant effects for rendering and sound.
-     * @param generationSettings Worldgen features and carvers.
-     * @param mobSpawnSettings   Mob spawn settings.
-     */
+    /// Record containing raw biome data.
+    ///
+    /// @param climateSettings    Weather and temperature settings.
+    /// @param effects            Client-relevant effects for rendering and sound.
+    /// @param generationSettings Worldgen features and carvers.
+    /// @param mobSpawnSettings   Mob spawn settings.
     public record BiomeInfo(ClimateSettings climateSettings, BiomeSpecialEffects effects, BiomeGenerationSettings generationSettings, MobSpawnSettings mobSpawnSettings) {
         public static class Builder {
             private ClimateSettingsBuilder climateSettings;
@@ -112,10 +98,8 @@ public class ModifiableBiomeInfo {
             private BiomeGenerationSettingsBuilder generationSettings;
             private MobSpawnSettingsBuilder mobSpawnSettings;
 
-            /**
-             * @param original the biome to copy
-             * @return A ModifiedBiomeInfo.Builder with a copy of the biome's data
-             */
+            /// @param original the biome to copy
+            /// @return A ModifiedBiomeInfo.Builder with a copy of the biome's data
             public static Builder copyOf(final BiomeInfo original) {
                 final ClimateSettingsBuilder climateBuilder = ClimateSettingsBuilder.copyOf(original.climateSettings());
                 final BiomeSpecialEffectsBuilder effectsBuilder = BiomeSpecialEffectsBuilder.copyOf(original.effects());

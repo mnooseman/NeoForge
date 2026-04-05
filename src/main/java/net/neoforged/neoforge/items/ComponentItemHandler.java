@@ -16,33 +16,29 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.MutableDataComponentHolder;
 import net.neoforged.neoforge.transfer.item.ItemAccessItemHandler;
 
-/**
- * Variant of {@link ItemStackHandler} for use with data components.
- * <p>
- * The actual data storage is managed by a data component, and all changes will write back to that component.
- * <p>
- * To use this class, register a new {@link DataComponentType} which holds an {@link ItemContainerContents} for your item.
- * Then reference that component from your {@link ICapabilityProvider} passed to {@link RegisterCapabilitiesEvent#registerItem} to create an instance of this class.
- * <p>
- * Since data components are immutable, this will not work nicely with vanilla's container methods which expect the stack to be mutable.
- * Use {@link ItemHandlerCopySlot} to get around this issue.
- * 
- * @implNote All functions in this class should attempt to minimize component read/writes to avoid unnecessary churn, noting that the component can never be cached.
- * @deprecated Use {@link ItemAccessItemHandler} instead.
- */
+/// Variant of [ItemStackHandler] for use with data components.
+///
+/// The actual data storage is managed by a data component, and all changes will write back to that component.
+///
+/// To use this class, register a new [DataComponentType] which holds an [ItemContainerContents] for your item.
+/// Then reference that component from your [ICapabilityProvider] passed to [RegisterCapabilitiesEvent#registerItem] to create an instance of this class.
+///
+/// Since data components are immutable, this will not work nicely with vanilla's container methods which expect the stack to be mutable.
+/// Use [ItemHandlerCopySlot] to get around this issue.
+///
+/// @implNote All functions in this class should attempt to minimize component read/writes to avoid unnecessary churn, noting that the component can never be cached.
+/// @deprecated Use [ItemAccessItemHandler] instead.
 @Deprecated(since = "1.21.9", forRemoval = true)
 public class ComponentItemHandler implements IItemHandlerModifiable {
     protected final MutableDataComponentHolder parent;
     protected final DataComponentType<ItemContainerContents> component;
     protected final int size;
 
-    /**
-     * Creates a new {@link ComponentItemHandler} with target size. If the existing component is smaller than the given size, it will be expanded on write.
-     * 
-     * @param parent    The parent component holder, such as an {@link ItemStack}
-     * @param component The data component referencing the stored inventory of the item stack
-     * @param size      The number of slots. Must be less than 256 due to limitations of {@link ItemContainerContents}
-     */
+    /// Creates a new [ComponentItemHandler] with target size. If the existing component is smaller than the given size, it will be expanded on write.
+    ///
+    /// @param parent    The parent component holder, such as an [ItemStack]
+    /// @param component The data component referencing the stored inventory of the item stack
+    /// @param size      The number of slots. Must be less than 256 due to limitations of [ItemContainerContents]
     public ComponentItemHandler(MutableDataComponentHolder parent, DataComponentType<ItemContainerContents> component, int size) {
         this.parent = parent;
         this.component = component;
@@ -146,47 +142,39 @@ public class ComponentItemHandler implements IItemHandlerModifiable {
         return stack.canFitInsideContainerItems();
     }
 
-    /**
-     * Called from {@link #updateContents} after the stack stored in a slot has been updated.
-     * <p>
-     * Modifications to the stacks used as parameters here will not write-back to the stored data.
-     * 
-     * @param slot     The slot that changed
-     * @param oldStack The old stack that was present in the slot
-     * @param newStack The new stack that is now present in the slot
-     */
+    /// Called from [#updateContents] after the stack stored in a slot has been updated.
+    ///
+    /// Modifications to the stacks used as parameters here will not write-back to the stored data.
+    ///
+    /// @param slot     The slot that changed
+    /// @param oldStack The old stack that was present in the slot
+    /// @param newStack The new stack that is now present in the slot
     protected void onContentsChanged(int slot, ItemStack oldStack, ItemStack newStack) {}
 
-    /**
-     * Retrieves the {@link ItemContainerContents} from the parent object's data component map.
-     */
+    /// Retrieves the [ItemContainerContents] from the parent object's data component map.
     protected ItemContainerContents getContents() {
         return this.parent.getOrDefault(this.component, ItemContainerContents.EMPTY);
     }
 
-    /**
-     * Retrieves a copy of a single stack from the underlying data component, returning {@link ItemStack#EMPTY} if the component does not have a slot present.
-     * <p>
-     * Throws an exception if the slot is out-of-bounds for this capability.
-     * 
-     * @param contents The existing contents from {@link #getContents()}
-     * @param slot     The target slot
-     * @return A copy of the stack in the target slot
-     */
+    /// Retrieves a copy of a single stack from the underlying data component, returning [ItemStack#EMPTY] if the component does not have a slot present.
+    ///
+    /// Throws an exception if the slot is out-of-bounds for this capability.
+    ///
+    /// @param contents The existing contents from [#getContents()]
+    /// @param slot     The target slot
+    /// @return A copy of the stack in the target slot
     protected ItemStack getStackFromContents(ItemContainerContents contents, int slot) {
         this.validateSlotIndex(slot);
         return contents.getSlots() <= slot ? ItemStack.EMPTY : contents.getStackInSlot(slot);
     }
 
-    /**
-     * Performs a copy and write operation on the underlying data component, changing the stack in the target slot.
-     * <p>
-     * If the existing component is larger than {@link #getSlots()}, additional slots will <b>not</b> be truncated.
-     * 
-     * @param contents The existing contents from {@link #getContents()}
-     * @param stack    The new stack to set to the slot
-     * @param slot     The target slot
-     */
+    /// Performs a copy and write operation on the underlying data component, changing the stack in the target slot.
+    ///
+    /// If the existing component is larger than [#getSlots()], additional slots will **not** be truncated.
+    ///
+    /// @param contents The existing contents from [#getContents()]
+    /// @param stack    The new stack to set to the slot
+    /// @param slot     The target slot
     protected void updateContents(ItemContainerContents contents, ItemStack stack, int slot) {
         this.validateSlotIndex(slot);
         // Use the max of the contents slots and the capability slots to avoid truncating
@@ -198,9 +186,7 @@ public class ComponentItemHandler implements IItemHandlerModifiable {
         this.onContentsChanged(slot, oldStack, stack);
     }
 
-    /**
-     * Throws {@link UnsupportedOperationException} if the provided slot index is invalid.
-     */
+    /// Throws [UnsupportedOperationException] if the provided slot index is invalid.
     protected final void validateSlotIndex(int slot) {
         if (slot < 0 || slot >= getSlots()) {
             throw new RuntimeException("Slot " + slot + " not in valid range - [0," + getSlots() + ")");

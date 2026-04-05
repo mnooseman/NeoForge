@@ -15,11 +15,9 @@ import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * This event is fired when an interaction between a {@link LivingEntity} and {@link MobEffectInstance} happens.
- * <p>
- * All children of this event are fired on the {@link NeoForge#EVENT_BUS}.
- */
+/// This event is fired when an interaction between a [LivingEntity] and [MobEffectInstance] happens.
+///
+/// All children of this event are fired on the [NeoForge#EVENT\_BUS].
 public abstract class MobEffectEvent extends LivingEvent {
     @Nullable
     protected final MobEffectInstance effectInstance;
@@ -34,11 +32,9 @@ public abstract class MobEffectEvent extends LivingEvent {
         return effectInstance;
     }
 
-    /**
-     * This Event is fired when a {@link MobEffect} is about to get removed from an Entity.
-     * This Event is {@link ICancellableEvent}. If canceled, the effect will not be removed.
-     * This Event does not have a result.
-     */
+    /// This Event is fired when a [MobEffect] is about to get removed from an Entity.
+    /// This Event is [ICancellableEvent]. If canceled, the effect will not be removed.
+    /// This Event does not have a result.
     public static class Remove extends MobEffectEvent implements ICancellableEvent {
         private final Holder<MobEffect> effect;
 
@@ -54,16 +50,12 @@ public abstract class MobEffectEvent extends LivingEvent {
             this.effect = effectInstance.getEffect();
         }
 
-        /**
-         * @return the {@link MobEffect} which is being removed from the entity
-         */
+        /// @return the [MobEffect] which is being removed from the entity
         public Holder<MobEffect> getEffect() {
             return this.effect;
         }
 
-        /**
-         * @return the {@link MobEffectInstance}. In the remove event, this can be null if the entity does not have a {@link MobEffect} of the right type active.
-         */
+        /// @return the [MobEffectInstance]. In the remove event, this can be null if the entity does not have a [MobEffect] of the right type active.
         @Override
         @Nullable
         public MobEffectInstance getEffectInstance() {
@@ -71,13 +63,10 @@ public abstract class MobEffectEvent extends LivingEvent {
         }
     }
 
-    /**
-     * This event is fired to check if a {@link MobEffectInstance} can be applied to an entity.
-     * <p>
-     * It will be fired whenever {@link LivingEntity#canBeAffected(MobEffectInstance)} would be invoked.
-     * <p>
-     * 
-     */
+    /// This event is fired to check if a [MobEffectInstance] can be applied to an entity.
+    ///
+    /// It will be fired whenever [LivingEntity#canBeAffected(MobEffectInstance)] would be invoked.
+    ///
     public static class Applicable extends MobEffectEvent {
         protected Result result = Result.DEFAULT;
         @Nullable
@@ -94,33 +83,25 @@ public abstract class MobEffectEvent extends LivingEvent {
             return super.getEffectInstance();
         }
 
-        /**
-         * Changes the result of this event.
-         * 
-         * @see {@link Result} for the possible states.
-         */
+        /// Changes the result of this event.
+        ///
+        /// @see [Result] for the possible states.
         public void setResult(Result result) {
             this.result = result;
         }
 
-        /**
-         * {@return the result of this event, which controls if the mob effect will be applied}
-         */
+        /// {@return the result of this event, which controls if the mob effect will be applied}
         public Result getResult() {
             return this.result;
         }
 
-        /**
-         * @return the entity source of the effect, or {@code null} if none exists
-         */
+        /// @return the entity source of the effect, or `null` if none exists
         @Nullable
         public Entity getEffectSource() {
             return source;
         }
 
-        /**
-         * {@return If the mob effect should be applied or not, based on the current event result}
-         */
+        /// {@return If the mob effect should be applied or not, based on the current event result}
         @SuppressWarnings("deprecation") // Expected as the single call site for canBeAffected
         public boolean getApplicationResult() {
             if (this.result == Result.APPLY) {
@@ -130,31 +111,23 @@ public abstract class MobEffectEvent extends LivingEvent {
         }
 
         public static enum Result {
-            /**
-             * Forces the event to apply the mob effect to the target entity.
-             */
+            /// Forces the event to apply the mob effect to the target entity.
             APPLY,
 
-            /**
-             * The result of {@link LivingEntity#canBeAffected(MobEffectInstance)} will be used to determine if the mob effect will be applied.
-             * 
-             * @see {@link Post#wasClickHandled()}
-             */
+            /// The result of [LivingEntity#canBeAffected(MobEffectInstance)] will be used to determine if the mob effect will be applied.
+            ///
+            /// @see [Post#wasClickHandled()]
             DEFAULT,
 
-            /**
-             * Forces the event to not apply the mob effect.
-             */
+            /// Forces the event to not apply the mob effect.
             DO_NOT_APPLY;
         }
     }
 
-    /**
-     * This event is fired when a new {@link MobEffectInstance} is added to an entity.
-     * This event is also fired if an entity already has the effect but with a different duration or amplifier.
-     * This event is not {@link ICancellableEvent}.
-     * This event does not have a result.
-     */
+    /// This event is fired when a new [MobEffectInstance] is added to an entity.
+    /// This event is also fired if an entity already has the effect but with a different duration or amplifier.
+    /// This event is not [ICancellableEvent].
+    /// This event does not have a result.
     public static class Added extends MobEffectEvent {
         private final MobEffectInstance oldEffectInstance;
         private final Entity source;
@@ -166,36 +139,28 @@ public abstract class MobEffectEvent extends LivingEvent {
             this.source = source;
         }
 
-        /**
-         * @return the added {@link MobEffectInstance}. This is the unmerged MobEffectInstance if the old MobEffectInstance is not null.
-         */
+        /// @return the added [MobEffectInstance]. This is the unmerged MobEffectInstance if the old MobEffectInstance is not null.
         @Override
         public MobEffectInstance getEffectInstance() {
             return super.getEffectInstance();
         }
 
-        /**
-         * @return the old {@link MobEffectInstance}. This can be null if the entity did not have an effect of this kind before.
-         */
+        /// @return the old [MobEffectInstance]. This can be null if the entity did not have an effect of this kind before.
         @Nullable
         public MobEffectInstance getOldEffectInstance() {
             return oldEffectInstance;
         }
 
-        /**
-         * @return the entity source of the effect, or {@code null} if none exists
-         */
+        /// @return the entity source of the effect, or `null` if none exists
         @Nullable
         public Entity getEffectSource() {
             return source;
         }
     }
 
-    /**
-     * This event is fired when a {@link MobEffectInstance} expires on an entity.
-     * This event is {@link ICancellableEvent}.
-     * This event does not have a result.
-     */
+    /// This event is fired when a [MobEffectInstance] expires on an entity.
+    /// This event is [ICancellableEvent].
+    /// This event does not have a result.
     public static class Expired extends MobEffectEvent implements ICancellableEvent {
         @ApiStatus.Internal
         public Expired(LivingEntity living, MobEffectInstance effectInstance) {

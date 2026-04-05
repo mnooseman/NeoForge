@@ -39,15 +39,13 @@ import org.jspecify.annotations.Nullable;
 @ApiStatus.Internal
 @EventBusSubscriber(modid = NeoForgeMod.MOD_ID)
 public final class AttachmentSync {
-    /**
-     * Contains all entries added to {@link NeoForgeRegistries#ATTACHMENT_TYPES} with a sync handler.
-     * This ensures that non-synced attachments can be used freely on either side,
-     * but synced attachments must match across client and server.
-     * This also ensures that we can use the raw ids for network syncing.
-     *
-     * <p>Should never be registered against directly.
-     * Entries are automatically added with {@link #ATTACHMENT_TYPE_ADD_CALLBACK}.
-     */
+    /// Contains all entries added to [NeoForgeRegistries#ATTACHMENT\_TYPES] with a sync handler.
+    /// This ensures that non-synced attachments can be used freely on either side,
+    /// but synced attachments must match across client and server.
+    /// This also ensures that we can use the raw ids for network syncing.
+    ///
+    /// Should never be registered against directly.
+    /// Entries are automatically added with [#ATTACHMENT\_TYPE\_ADD\_CALLBACK].
     public static final Registry<AttachmentType<?>> SYNCED_ATTACHMENT_TYPES = new RegistryBuilder<>(
             ResourceKey.<AttachmentType<?>>createRegistryKey(
                     Identifier.fromNamespaceAndPath(NeoForgeMod.MOD_ID, "synced_attachment_types")))
@@ -78,9 +76,7 @@ public final class AttachmentSync {
         };
     }
 
-    /**
-     * Syncs the update (possibly removal) of a single attachment type to a list of players.
-     */
+    /// Syncs the update (possibly removal) of a single attachment type to a list of players.
     private static <T> void syncUpdate(AttachmentHolder holder, AttachmentType<T> type, List<ServerPlayer> players) {
         RegistryAccess registryAccess = null;
         for (var player : players) {
@@ -155,9 +151,7 @@ public final class AttachmentSync {
         syncUpdate(level, type, level.players());
     }
 
-    /**
-     * Constructs a payload to sync all syncable attachments to a player, if any.
-     */
+    /// Constructs a payload to sync all syncable attachments to a player, if any.
     @Nullable
     private static SyncAttachmentsPayload syncInitialAttachments(AttachmentHolder holder, ServerPlayer to) {
         if (holder.attachments == null) {
@@ -196,9 +190,7 @@ public final class AttachmentSync {
         return new SyncAttachmentsPayload(syncTarget(holder), syncedTypes, data);
     }
 
-    /**
-     * Handles initial syncing of block entity and chunk attachments.
-     */
+    /// Handles initial syncing of block entity and chunk attachments.
     @SubscribeEvent
     public static void onChunkSent(ChunkWatchEvent.Sent event) {
         List<Packet<? super ClientGamePacketListener>> packets = new ArrayList<>();
@@ -217,9 +209,7 @@ public final class AttachmentSync {
         }
     }
 
-    /**
-     * Handles initial syncing of entity attachments, except for a player's own attachments.
-     */
+    /// Handles initial syncing of entity attachments, except for a player's own attachments.
     public static void syncInitialEntityAttachments(Entity entity, ServerPlayer to, Consumer<Packet<? super ClientGamePacketListener>> packetConsumer) {
         var packet = syncInitialAttachments(entity, to);
         if (packet != null) {
@@ -227,9 +217,7 @@ public final class AttachmentSync {
         }
     }
 
-    /**
-     * Handles initial syncing of a player's own attachments.
-     */
+    /// Handles initial syncing of a player's own attachments.
     public static void syncInitialPlayerAttachments(ServerPlayer player) {
         var packet = syncInitialAttachments(player, player);
         if (packet != null) {
@@ -237,9 +225,7 @@ public final class AttachmentSync {
         }
     }
 
-    /**
-     * Handles initial syncing of level attachments. Needs to be called for login, respawn and teleports.
-     */
+    /// Handles initial syncing of level attachments. Needs to be called for login, respawn and teleports.
     public static void syncInitialLevelAttachments(ServerLevel level, ServerPlayer to) {
         var packet = syncInitialAttachments(level, to);
         if (packet != null) {

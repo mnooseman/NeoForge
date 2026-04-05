@@ -15,17 +15,15 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Holds the information needed to describe a registered payload.
- * 
- * @param type      The type of the payload
- * @param codec     The codec for the payload
- * @param protocols The protocols this payload supports
- * @param flow      The flow this payload supports (empty if both)
- * @param version   The version of the payload
- * @param optional  If the payload is optional
- * @param <T>       The type of the payload
- */
+/// Holds the information needed to describe a registered payload.
+///
+/// @param type      The type of the payload
+/// @param codec     The codec for the payload
+/// @param protocols The protocols this payload supports
+/// @param flow      The flow this payload supports (empty if both)
+/// @param version   The version of the payload
+/// @param optional  If the payload is optional
+/// @param <T>       The type of the payload
 @ApiStatus.Internal
 public record PayloadRegistration<T extends CustomPacketPayload>(
         CustomPacketPayload.Type<T> type,
@@ -38,9 +36,7 @@ public record PayloadRegistration<T extends CustomPacketPayload>(
         return this.type().id();
     }
 
-    /**
-     * {@return true if the registered flow is compatible with the passed flow}
-     */
+    /// {@return true if the registered flow is compatible with the passed flow}
     public boolean matchesFlow(PacketFlow flow) {
         return this.flow.isEmpty() || this.flow.get() == flow;
     }

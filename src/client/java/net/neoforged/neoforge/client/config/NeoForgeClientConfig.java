@@ -15,9 +15,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Client specific configuration - only loaded clientside from neoforge-client.toml
- */
+/// Client specific configuration - only loaded clientside from neoforge-client.toml
 public final class NeoForgeClientConfig {
     @ApiStatus.Internal
     public static final ModConfigSpec SPEC;

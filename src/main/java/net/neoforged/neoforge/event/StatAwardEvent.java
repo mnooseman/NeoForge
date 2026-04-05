@@ -11,15 +11,13 @@ import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired when a {@link Player} is awarded a {@link Stat}. This event is fired in {@link Player#awardStat(Stat, int)}
- * <p>
- * This event is {@link ICancellableEvent cancelable}.
- * <p>
- * This event does not have a result.
- * <p>
- * This event is fired on the {@link NeoForge#EVENT_BUS}.
- */
+/// Fired when a [Player] is awarded a [Stat]. This event is fired in [Player#awardStat(Stat, int)]
+///
+/// This event is [`cancelable`][ICancellableEvent].
+///
+/// This event does not have a result.
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
 public class StatAwardEvent extends PlayerEvent implements ICancellableEvent {
     private Stat<?> stat;
     private int value;
@@ -31,22 +29,22 @@ public class StatAwardEvent extends PlayerEvent implements ICancellableEvent {
         this.value = value;
     }
 
-    /** {@return the {@link Stat} being awarded} */
+    /// {@return the {@link Stat} being awarded}
     public Stat<?> getStat() {
         return stat;
     }
 
-    /** Replaces the {@link Stat} to be awarded */
+    /// Replaces the [Stat] to be awarded
     public void setStat(Stat<?> stat) {
         this.stat = stat;
     }
 
-    /** {@return the current value to be awarded to the {@link Stat}} */
+    /// {@return the current value to be awarded to the {@link Stat}}
     public int getValue() {
         return value;
     }
 
-    /** Replaces the value to be awarded. */
+    /// Replaces the value to be awarded.
     public void setValue(int value) {
         this.value = value;
     }

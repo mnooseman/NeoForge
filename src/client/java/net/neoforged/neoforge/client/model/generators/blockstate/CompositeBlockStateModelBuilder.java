@@ -12,15 +12,11 @@ import net.minecraft.client.renderer.block.dispatch.VariantMutator;
 import net.neoforged.neoforge.client.model.block.CompositeBlockModel;
 import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
 
-/**
- * This builder creates a {@link CompositeBlockModel.Unbaked}.
- */
+/// This builder creates a [CompositeBlockModel.Unbaked].
 public class CompositeBlockStateModelBuilder extends CustomBlockStateModelBuilder {
     private final List<BlockStateModel.Unbaked> models = new ArrayList<>();
 
-    /**
-     * Add a part model to this composite model
-     */
+    /// Add a part model to this composite model
     public void addPartModel(BlockStateModel.Unbaked partModel) {
         this.models.add(partModel);
     }

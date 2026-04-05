@@ -21,10 +21,8 @@ import net.minecraft.sounds.SoundEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/**
- * Data provider for the {@code sounds.json} file, which identifies sound definitions
- * for the various sound events in Minecraft.
- */
+/// Data provider for the `sounds.json` file, which identifies sound definitions
+/// for the various sound events in Minecraft.
 public abstract class SoundDefinitionsProvider implements DataProvider {
     private static final Logger LOGGER = LogManager.getLogger();
     private final PackOutput output;
@@ -32,20 +30,16 @@ public abstract class SoundDefinitionsProvider implements DataProvider {
 
     private final Map<String, SoundDefinition> sounds = new LinkedHashMap<>();
 
-    /**
-     * Creates a new instance of this data provider.
-     *
-     * @param output The {@linkplain PackOutput} instance provided by the data generator.
-     * @param modId  The mod ID of the current mod.
-     */
+    /// Creates a new instance of this data provider.
+    ///
+    /// @param output The [PackOutput][PackOutput] instance provided by the data generator.
+    /// @param modId  The mod ID of the current mod.
     protected SoundDefinitionsProvider(final PackOutput output, final String modId) {
         this.output = output;
         this.modId = modId;
     }
 
-    /**
-     * Registers the sound definitions that should be generated via one of the {@code add} methods.
-     */
+    /// Registers the sound definitions that should be generated via one of the `add` methods.
     public abstract void registerSounds();
 
     @Override
@@ -66,106 +60,88 @@ public abstract class SoundDefinitionsProvider implements DataProvider {
     }
 
     // Quick helpers
-    /**
-     * Creates a new {@link SoundDefinition}, which will host a set of
-     * {@link SoundDefinition.Sound}s and the necessary parameters.
-     */
+    /// Creates a new [SoundDefinition], which will host a set of
+    /// [SoundDefinition.Sound]s and the necessary parameters.
     protected static SoundDefinition definition() {
         return SoundDefinition.definition();
     }
 
-    /**
-     * Creates a new sound with the given name and type.
-     *
-     * @param name The name of the sound to create.
-     * @param type The type of sound to create.
-     */
+    /// Creates a new sound with the given name and type.
+    ///
+    /// @param name The name of the sound to create.
+    /// @param type The type of sound to create.
     protected static SoundDefinition.Sound sound(final Identifier name, final SoundDefinition.SoundType type) {
         return SoundDefinition.Sound.sound(name, type);
     }
 
-    /**
-     * Creates a new sound with the given name and {@link SoundDefinition.SoundType#SOUND} as
-     * sound type.
-     *
-     * @param name The name of the sound to create.
-     */
+    /// Creates a new sound with the given name and [SoundDefinition.SoundType#SOUND] as
+    /// sound type.
+    ///
+    /// @param name The name of the sound to create.
     protected static SoundDefinition.Sound sound(final Identifier name) {
         return sound(name, SoundDefinition.SoundType.SOUND);
     }
 
-    /**
-     * Creates a new sound with the given name and type.
-     *
-     * @param name The name of the sound to create.
-     * @param type The type of sound to create.
-     */
+    /// Creates a new sound with the given name and type.
+    ///
+    /// @param name The name of the sound to create.
+    /// @param type The type of sound to create.
     protected static SoundDefinition.Sound sound(final String name, final SoundDefinition.SoundType type) {
         return sound(Identifier.parse(name), type);
     }
 
-    /**
-     * Creates a new sound with the given name and {@link SoundDefinition.SoundType#SOUND} as
-     * sound type.
-     *
-     * @param name The name of the sound to create.
-     */
+    /// Creates a new sound with the given name and [SoundDefinition.SoundType#SOUND] as
+    /// sound type.
+    ///
+    /// @param name The name of the sound to create.
     protected static SoundDefinition.Sound sound(final String name) {
         return sound(Identifier.parse(name));
     }
 
     // Addition methods
-    /**
-     * Adds the entry name associated with the supplied {@link SoundEvent} with the given
-     * {@link SoundDefinition} to the list.
-     *
-     * <p>This method should be preferred when dealing with a {@code DeferredHolder}.</p>
-     *
-     * @param soundEvent A {@code Holder} for the given {@link SoundEvent}.
-     * @param definition A {@link SoundDefinition} that defines the given sound.
-     */
+    /// Adds the entry name associated with the supplied [SoundEvent] with the given
+    /// [SoundDefinition] to the list.
+    ///
+    /// This method should be preferred when dealing with a `DeferredHolder`.
+    ///
+    /// @param soundEvent A `Holder` for the given [SoundEvent].
+    /// @param definition A [SoundDefinition] that defines the given sound.
     protected void add(final Holder<SoundEvent> soundEvent, final SoundDefinition definition) {
         this.add(soundEvent.value(), definition);
     }
 
-    /**
-     * Adds the entry name associated with the given {@link SoundEvent} with the
-     * {@link SoundDefinition} to the list.
-     *
-     * <p>This method should be preferred when a {@code SoundEvent} is already
-     * available in the method context. If you already have a {@code Holder} for
-     * it, refer to {@link #add(Holder, SoundDefinition)}.</p>
-     *
-     * @param soundEvent A {@link SoundEvent}.
-     * @param definition The {@link SoundDefinition} that defines the given event.
-     */
+    /// Adds the entry name associated with the given [SoundEvent] with the
+    /// [SoundDefinition] to the list.
+    ///
+    /// This method should be preferred when a `SoundEvent` is already
+    /// available in the method context. If you already have a `Holder` for
+    /// it, refer to [#add(Holder, SoundDefinition)].
+    ///
+    /// @param soundEvent A [SoundEvent].
+    /// @param definition The [SoundDefinition] that defines the given event.
     protected void add(final SoundEvent soundEvent, final SoundDefinition definition) {
         this.add(soundEvent.location(), definition);
     }
 
-    /**
-     * Adds the {@link SoundEvent} referenced by the given {@link Identifier} with the
-     * {@link SoundDefinition} to the list.
-     *
-     * @param soundEvent The {@link Identifier} that identifies the event.
-     * @param definition The {@link SoundDefinition} that defines the given event.
-     */
+    /// Adds the [SoundEvent] referenced by the given [Identifier] with the
+    /// [SoundDefinition] to the list.
+    ///
+    /// @param soundEvent The [Identifier] that identifies the event.
+    /// @param definition The [SoundDefinition] that defines the given event.
     protected void add(final Identifier soundEvent, final SoundDefinition definition) {
         this.addSounds(soundEvent.getPath(), definition);
     }
 
-    /**
-     * Adds the {@link SoundEvent} with the specified name along with its {@link SoundDefinition}
-     * to the list.
-     *
-     * <p>The given sound event must NOT contain the namespace the name is a part of, since
-     * the sound definition specification doesn't allow sounds to be defined outside the
-     * namespace they're in. For this reason, any namespace will automatically be stripped
-     * from the name.</p>
-     *
-     * @param soundEvent The name of the {@link SoundEvent}.
-     * @param definition The {@link SoundDefinition} that defines the given event.
-     */
+    /// Adds the [SoundEvent] with the specified name along with its [SoundDefinition]
+    /// to the list.
+    ///
+    /// The given sound event must NOT contain the namespace the name is a part of, since
+    /// the sound definition specification doesn't allow sounds to be defined outside the
+    /// namespace they're in. For this reason, any namespace will automatically be stripped
+    /// from the name.
+    ///
+    /// @param soundEvent The name of the [SoundEvent].
+    /// @param definition The [SoundDefinition] that defines the given event.
     protected void add(final String soundEvent, final SoundDefinition definition) {
         this.add(Identifier.parse(soundEvent), definition);
     }

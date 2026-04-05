@@ -13,12 +13,10 @@ import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
-/**
- * Base implementation of a simple fluid {@link ResourceHandler} backed by an {@link ItemAccess}.
- * Data is stored in a {@link SimpleFluidContent} component.
- *
- * <p>This class allows the backing items to contain any partial level of fluid up to its capacity.
- */
+/// Base implementation of a simple fluid [ResourceHandler] backed by an [ItemAccess].
+/// Data is stored in a [SimpleFluidContent] component.
+///
+/// This class allows the backing items to contain any partial level of fluid up to its capacity.
 public class ItemAccessFluidHandler extends ItemAccessResourceHandler<FluidResource> {
     protected final Item validItem;
     protected final DataComponentType<SimpleFluidContent> component;

@@ -12,11 +12,9 @@ import net.minecraft.world.level.material.FluidState;
 import net.neoforged.neoforge.common.extensions.IFluidStateExtension;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
-/**
- * Fired when a fluid checks if nearby blocks can convert it to a source block.
- * <p>
- * This can be used to manipulate if fluids are allowed to create sources dynamically.
- */
+/// Fired when a fluid checks if nearby blocks can convert it to a source block.
+///
+/// This can be used to manipulate if fluids are allowed to create sources dynamically.
 public class CreateFluidSourceEvent extends BlockEvent {
     private final boolean vanillaResult;
     private boolean canConvert;
@@ -36,27 +34,21 @@ public class CreateFluidSourceEvent extends BlockEvent {
         return this.getState().getFluidState();
     }
 
-    /**
-     * Returns if the fluid would normally be converted to a source block.
-     * <p>
-     * This is computed by calling {@link IFluidStateExtension#canConvertToSource(ServerLevel, BlockPos)}.
-     */
+    /// Returns if the fluid would normally be converted to a source block.
+    ///
+    /// This is computed by calling [IFluidStateExtension#canConvertToSource(ServerLevel, BlockPos)].
     public boolean getVanillaResult() {
         return this.vanillaResult;
     }
 
-    /**
-     * {@return if the fluid will be converted to a source block}
-     */
+    /// {@return if the fluid will be converted to a source block}
     public boolean canConvert() {
         return this.canConvert;
     }
 
-    /**
-     * Sets if the fluid will be converted to a source block.
-     * 
-     * @param convert True to permit the conversion, false otherwise.
-     */
+    /// Sets if the fluid will be converted to a source block.
+    ///
+    /// @param convert True to permit the conversion, false otherwise.
     public void setCanConvert(boolean convert) {
         this.canConvert = convert;
     }

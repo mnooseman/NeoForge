@@ -80,11 +80,9 @@ class TrackCommand {
     }
 
     private static class TrackResults {
-        /**
-         * Returns the time objects recorded by the time tracker sorted by average time
-         *
-         * @return A list of time objects
-         */
+        /// Returns the time objects recorded by the time tracker sorted by average time
+        ///
+        /// @return A list of time objects
         private static <T> List<ObjectTimings<T>> getSortedTimings(TimeTracker<T> tracker) {
             ArrayList<ObjectTimings<T>> list = new ArrayList<>();
 

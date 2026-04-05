@@ -14,14 +14,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
-/**
- * Fired when the ender dragon or wither attempts to destroy a block and when ever a zombie attempts to break a door. Basically a event version of {@link Block#canEntityDestroy(BlockState, BlockGetter, BlockPos, Entity)}<br>
- * <br>
- * This event is {@link ICancellableEvent}.<br>
- * If this event is canceled, the block will not be destroyed.<br>
- * <br>
- * This event is fired on the {@link NeoForge#EVENT_BUS}.
- **/
+/// Fired when the ender dragon or wither attempts to destroy a block and when ever a zombie attempts to break a door. Basically a event version of [Block#canEntityDestroy(BlockState, BlockGetter, BlockPos, Entity)]
+///
+/// This event is [ICancellableEvent].
+///
+/// If this event is canceled, the block will not be destroyed.
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
 public class LivingDestroyBlockEvent extends LivingEvent implements ICancellableEvent {
     private final BlockPos pos;
     private final BlockState state;

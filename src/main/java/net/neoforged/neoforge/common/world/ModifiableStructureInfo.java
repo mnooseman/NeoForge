@@ -12,54 +12,42 @@ import net.minecraft.world.level.levelgen.structure.Structure.StructureSettings;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Holds lazy-evaluable modified structure info.
- * Memoizers are not used because it's important to return null
- * without evaluating the structure info if it's accessed outside of a server context.
- */
+/// Holds lazy-evaluable modified structure info.
+/// Memoizers are not used because it's important to return null
+/// without evaluating the structure info if it's accessed outside of a server context.
 public class ModifiableStructureInfo {
     private final StructureInfo originalStructureInfo;
     @Nullable
     private StructureInfo modifiedStructureInfo = null;
 
-    /**
-     * @param originalStructureInfo StructureInfo representing the original state of a structure when the structure was constructed.
-     */
+    /// @param originalStructureInfo StructureInfo representing the original state of a structure when the structure was constructed.
     public ModifiableStructureInfo(final StructureInfo originalStructureInfo) {
         this.originalStructureInfo = originalStructureInfo;
     }
 
-    /**
-     * {@return The modified structure info if modified structure info has been generated, otherwise gets original structure info}
-     */
+    /// {@return The modified structure info if modified structure info has been generated, otherwise gets original structure info}
     public StructureInfo get() {
         return this.modifiedStructureInfo == null
                 ? originalStructureInfo
                 : modifiedStructureInfo;
     }
 
-    /**
-     * {@return The original structure info that the associated structure was created with}
-     */
+    /// {@return The original structure info that the associated structure was created with}
     public StructureInfo getOriginalStructureInfo() {
         return this.originalStructureInfo;
     }
 
-    /**
-     * {@return Modified structure info; null if it hasn't been set yet}
-     */
+    /// {@return Modified structure info; null if it hasn't been set yet}
     @Nullable
     public StructureInfo getModifiedStructureInfo() {
         return this.modifiedStructureInfo;
     }
 
-    /**
-     * Internal NeoForge method. Will do nothing if this modifier had already been applied.
-     * Creates and caches the modified structure info.
-     * 
-     * @param structure          named structure with original data.
-     * @param structureModifiers structure modifiers to apply.
-     */
+    /// Internal NeoForge method. Will do nothing if this modifier had already been applied.
+    /// Creates and caches the modified structure info.
+    ///
+    /// @param structure          named structure with original data.
+    /// @param structureModifiers structure modifiers to apply.
     @ApiStatus.Internal
     public void applyStructureModifiers(final Holder<Structure> structure, final List<StructureModifier> structureModifiers) {
         if (this.modifiedStructureInfo != null)
@@ -75,19 +63,15 @@ public class ModifiableStructureInfo {
         this.modifiedStructureInfo = builder.build();
     }
 
-    /**
-     * Record containing raw structure data.
-     * 
-     * @param structureSettings Structure settings.
-     */
+    /// Record containing raw structure data.
+    ///
+    /// @param structureSettings Structure settings.
     public record StructureInfo(StructureSettings structureSettings) {
         public static class Builder {
             private StructureSettingsBuilder structureSettings;
 
-            /**
-             * @param original Original structure information
-             * @return A ModifiedStructureInfo.StructureInfo.Builder with a copy of the structure's data
-             */
+            /// @param original Original structure information
+            /// @return A ModifiedStructureInfo.StructureInfo.Builder with a copy of the structure's data
             public static Builder copyOf(final StructureInfo original) {
                 final StructureSettingsBuilder structureBuilder = StructureSettingsBuilder.copyOf(original.structureSettings());
                 return new Builder(structureBuilder);

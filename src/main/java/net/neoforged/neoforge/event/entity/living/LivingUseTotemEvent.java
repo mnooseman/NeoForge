@@ -13,15 +13,13 @@ import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.common.NeoForge;
 
-/**
- * Fired when an Entity attempts to use a totem to prevent its death.
- *
- * <p>This event is {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.
- * If this event is cancelled, the totem will not prevent the entity's death.</p>
- *
- * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS Forge event bus},
- * only on the {@linkplain LogicalSide#SERVER logical server}.</p>
- */
+/// Fired when an Entity attempts to use a totem to prevent its death.
+///
+/// This event is [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+/// If this event is cancelled, the totem will not prevent the entity's death.
+///
+/// This event is fired on the [Forge event bus][NeoForge#EVENT\_BUS],
+/// only on the [logical server][LogicalSide#SERVER].
 public class LivingUseTotemEvent extends LivingEvent implements ICancellableEvent {
     private final DamageSource source;
     private final ItemStack totem;
@@ -34,23 +32,17 @@ public class LivingUseTotemEvent extends LivingEvent implements ICancellableEven
         this.hand = hand;
     }
 
-    /**
-     * {@return the damage source that caused the entity to die}
-     */
+    /// {@return the damage source that caused the entity to die}
     public DamageSource getSource() {
         return source;
     }
 
-    /**
-     * {@return the totem of undying being used from the entity's inventory}
-     */
+    /// {@return the totem of undying being used from the entity's inventory}
     public ItemStack getTotem() {
         return totem;
     }
 
-    /**
-     * {@return the hand holding the totem}
-     */
+    /// {@return the hand holding the totem}
     public InteractionHand getHandHolding() {
         return hand;
     }

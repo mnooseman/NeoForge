@@ -23,12 +23,10 @@ import org.jspecify.annotations.Nullable;
 
 @ApiStatus.Internal
 public class VanillaInventoryCodeHooks {
-    /**
-     * Tries to extract items from an item handler and insert them in the hopper.
-     *
-     * @param handler target item handler
-     * @return {@code true} if we moved an item, {@code false} if we moved no items
-     */
+    /// Tries to extract items from an item handler and insert them in the hopper.
+    ///
+    /// @param handler target item handler
+    /// @return `true` if we moved an item, `false` if we moved no items
     public static boolean extractHook(Hopper dest, ResourceHandler<ItemResource> handler) {
         int size = handler.size();
         for (int index = 0; index < size; index++) {
@@ -61,12 +59,10 @@ public class VanillaInventoryCodeHooks {
         return false;
     }
 
-    /**
-     * Tries to insert a hopper's items into an item handler.
-     *
-     * @param itemHandler target item handler
-     * @return {@code true} if we moved an item, {@code false} if we moved no items
-     */
+    /// Tries to insert a hopper's items into an item handler.
+    ///
+    /// @param itemHandler target item handler
+    /// @return `true` if we moved an item, `false` if we moved no items
     public static boolean insertHook(HopperBlockEntity hopper, ResourceHandler<ItemResource> itemHandler) {
         if (ResourceHandlerUtil.isFull(itemHandler)) {
             return false;

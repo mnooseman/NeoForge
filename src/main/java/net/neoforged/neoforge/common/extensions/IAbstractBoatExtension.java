@@ -14,22 +14,18 @@ public interface IAbstractBoatExtension {
         return (AbstractBoat) this;
     }
 
-    /**
-     * Returns whether the boat can be used on the fluid.
-     *
-     * @param state the state of the fluid
-     * @return {@code true} if the boat can be used, {@code false} otherwise
-     */
+    /// Returns whether the boat can be used on the fluid.
+    ///
+    /// @param state the state of the fluid
+    /// @return `true` if the boat can be used, `false` otherwise
     default boolean canBoatInFluid(FluidState state) {
         return state.supportsBoating(self());
     }
 
-    /**
-     * Returns whether the boat can be used on the fluid.
-     *
-     * @param type the type of the fluid
-     * @return {@code true} if the boat can be used, {@code false} otherwise
-     */
+    /// Returns whether the boat can be used on the fluid.
+    ///
+    /// @param type the type of the fluid
+    /// @return `true` if the boat can be used, `false` otherwise
     default boolean canBoatInFluid(FluidType type) {
         return type.supportsBoating(self());
     }

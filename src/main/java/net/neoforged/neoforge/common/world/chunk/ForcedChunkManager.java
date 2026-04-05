@@ -64,22 +64,18 @@ public class ForcedChunkManager {
         ForcedChunkManager.controllers = Map.copyOf(controllers);
     }
 
-    /**
-     * Checks if a level has any custom forced chunks. Mainly used for seeing if a level should continue ticking with no players in it.
-     */
+    /// Checks if a level has any custom forced chunks. Mainly used for seeing if a level should continue ticking with no players in it.
     public static boolean hasForcedChunks(ServerLevel level) {
         TicketStorage data = level.getDataStorage().get(TicketStorage.TYPE);
         if (data == null) return false;
         return !data.getBlockForcedChunks().isEmpty() || !data.getEntityForcedChunks().isEmpty();
     }
 
-    /**
-     * Forces a chunk to be loaded for the given mod with the given "owner".
-     *
-     * @param add {@code true} to force the chunk, {@code false} to unforce the chunk.
-     *
-     * @implNote Based on {@link ServerLevel#setChunkForced(int, int, boolean)}
-     */
+    /// Forces a chunk to be loaded for the given mod with the given "owner".
+    ///
+    /// @param add`true` to force the chunk, `false` to unforce the chunk.
+    ///
+    /// @implNote Based on [ServerLevel#setChunkForced(int, int, boolean)]
     static <T extends Comparable<? super T>> boolean forceChunk(ServerLevel level, Identifier id, T owner, int chunkX, int chunkZ, boolean add,
             boolean forceNaturalSpawning, Function<TicketStorage, TicketTracker<T>> ticketGetter) {
         if (!controllers.containsKey(id)) {
@@ -100,10 +96,8 @@ public class ForcedChunkManager {
         return tickets.remove(ticketOwner, chunk, forceNaturalSpawning, false);
     }
 
-    /**
-     * Reinstates NeoForge's forced chunks when vanilla initially loads a level and reinstates their forced chunks. This method also will validate all the forced
-     * chunks with the registered {@link LoadingValidationCallback}s.
-     */
+    /// Reinstates NeoForge's forced chunks when vanilla initially loads a level and reinstates their forced chunks. This method also will validate all the forced
+    /// chunks with the registered [LoadingValidationCallback]s.
     @ApiStatus.Internal
     public static void activateAllDeactivatedTickets(ServerLevel level, TicketStorage saveData) {
         TicketTracker<BlockPos> blockForcedChunks = saveData.getBlockForcedChunks();
@@ -137,9 +131,7 @@ public class ForcedChunkManager {
         entityForcedChunks.activateAllDeactivatedSources();
     }
 
-    /**
-     * Gathers tickets into an ID filtered map for use in providing all tickets a controller has registered to its {@link LoadingValidationCallback}.
-     */
+    /// Gathers tickets into an ID filtered map for use in providing all tickets a controller has registered to its [LoadingValidationCallback].
     private static <T extends Comparable<? super T>> Map<Identifier, Map<T, TicketSet>> gatherTicketsById(TicketTracker<T> tickets, boolean includeLoaded,
             boolean includeDeactivated) {
         Map<Identifier, Map<T, TicketSet>> modSortedOwnedChunks = new HashMap<>();
@@ -154,9 +146,7 @@ public class ForcedChunkManager {
         return modSortedOwnedChunks;
     }
 
-    /**
-     * Gathers tickets into an ID filtered map for use in providing all tickets a controller has registered to its {@link LoadingValidationCallback}.
-     */
+    /// Gathers tickets into an ID filtered map for use in providing all tickets a controller has registered to its [LoadingValidationCallback].
     private static <T extends Comparable<? super T>> void gatherTicketsById(Long2ObjectMap<Set<TicketOwner<T>>> tickets, Function<TicketSet, LongSet> typeGetter,
             Map<Identifier, Map<T, TicketSet>> modSortedOwnedChunks) {
         for (Long2ObjectMap.Entry<Set<TicketOwner<T>>> entry : Long2ObjectMaps.fastIterable(tickets)) {
@@ -179,9 +169,7 @@ public class ForcedChunkManager {
                 ENTITY_CHUNK_CODEC.optionalFieldOf("entity_chunks", Map.of()).forGetter(OwnedChunks::entityChunks)).apply(instance, OwnedChunks::new));
     }
 
-    /**
-     * Defines any extra parameters we are adding via a P1#add call
-     */
+    /// Defines any extra parameters we are adding via a P1#add call
     @ApiStatus.Internal
     public static App<Mu<TicketStorage>, List<OwnedChunks>> defineExtraStorageParams() {
         return OwnedChunks.CODEC.listOf().optionalFieldOf("neo_ticket_data", List.of()).forGetter(storage -> {
@@ -206,9 +194,7 @@ public class ForcedChunkManager {
         });
     }
 
-    /**
-     * Reads any forced chunks we might have previously saved.
-     */
+    /// Reads any forced chunks we might have previously saved.
     @ApiStatus.Internal
     public static TicketStorage readStoredTickets(Function<List<Pair<ChunkPos, Ticket>>, TicketStorage> vanillaInitializer, List<Pair<ChunkPos, Ticket>> tickets,
             List<OwnedChunks> ownedChunks) {
@@ -231,9 +217,7 @@ public class ForcedChunkManager {
         return ticketStorage;
     }
 
-    /**
-     * Helper class to keep track of a ticket owner by controller ID and owner object
-     */
+    /// Helper class to keep track of a ticket owner by controller ID and owner object
     static class TicketOwner<T extends Comparable<? super T>> implements Comparable<TicketOwner<T>> {
         private final Identifier id;
         private final T owner;
@@ -263,9 +247,7 @@ public class ForcedChunkManager {
         }
     }
 
-    /**
-     * Helper class to manage tracking and handling loaded tickets.
-     */
+    /// Helper class to manage tracking and handling loaded tickets.
     public static class TicketTracker<T extends Comparable<? super T>> {
         private final Long2ObjectMap<Set<TicketOwner<T>>> sourcesLoading = new Long2ObjectOpenHashMap<>();
         private final Long2ObjectMap<Set<TicketOwner<T>>> sourcesLoadingNaturalSpawning = new Long2ObjectOpenHashMap<>();
@@ -312,20 +294,16 @@ public class ForcedChunkManager {
             fromSource.clear();
         }
 
-        /**
-         * Checks if this tracker has no deactivated tickets.
-         *
-         * @return {@code true} if there are no tickets that are currently deactivated.
-         */
+        /// Checks if this tracker has no deactivated tickets.
+        ///
+        /// @return `true` if there are no tickets that are currently deactivated.
         public boolean hasNoDeactivatedTickets() {
             return deactivatedSourcesLoading.isEmpty() && deactivatedSourcesLoadingNaturalSpawning.isEmpty();
         }
 
-        /**
-         * Checks if this tracker is empty.
-         *
-         * @return {@code true} if there are no chunks or chunks with forced natural spawning being tracked.
-         */
+        /// Checks if this tracker is empty.
+        ///
+        /// @return `true` if there are no chunks or chunks with forced natural spawning being tracked.
         public boolean isEmpty() {
             return sourcesLoading.isEmpty() && sourcesLoadingNaturalSpawning.isEmpty();
         }
@@ -342,9 +320,7 @@ public class ForcedChunkManager {
             return new Ticket(type.value(), ChunkMap.FORCED_TICKET_LEVEL);
         }
 
-        /**
-         * @return {@code true} if the state changed.
-         */
+        /// @return `true` if the state changed.
         public boolean remove(TicketOwner<T> owner, long chunk, boolean forceNaturalSpawning, boolean targetDeactivated) {
             Long2ObjectMap<Set<TicketOwner<T>>> sourcesLoading = getSourcesLoading(forceNaturalSpawning, targetDeactivated);
             Set<TicketOwner<T>> sources = sourcesLoading.get(chunk);
@@ -364,9 +340,7 @@ public class ForcedChunkManager {
             return false;
         }
 
-        /**
-         * @return {@code true} if the state changed.
-         */
+        /// @return `true` if the state changed.
         private boolean add(TicketOwner<T> owner, long chunk, boolean forceNaturalSpawning) {
             Long2ObjectMap<Set<TicketOwner<T>>> sourcesLoading = getSourcesLoading(forceNaturalSpawning, false);
             Set<TicketOwner<T>> sources = sourcesLoading.computeIfAbsent(chunk, c -> new HashSet<>());

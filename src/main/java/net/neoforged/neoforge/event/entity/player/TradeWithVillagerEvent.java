@@ -11,14 +11,12 @@ import net.minecraft.world.item.trading.MerchantOffer;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired when a player trades with an {@link AbstractVillager}.
- *
- * <p>This event is not {@linkplain ICancellableEvent cancellable}, and does not {@linkplain Event.HasResult have a result}.</p>
- *
- * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
- * only on the {@linkplain LogicalSide#SERVER logical server}.</p>
- */
+/// Fired when a player trades with an [AbstractVillager].
+///
+/// This event is not [cancellable][ICancellableEvent], and does not [have a result][Event.HasResult].
+///
+/// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+/// only on the [logical server][LogicalSide#SERVER].
 public class TradeWithVillagerEvent extends PlayerEvent {
     private final MerchantOffer offer;
     private final AbstractVillager abstractVillager;
@@ -30,16 +28,12 @@ public class TradeWithVillagerEvent extends PlayerEvent {
         this.abstractVillager = abstractVillager;
     }
 
-    /**
-     * {@return the {@link MerchantOffer} selected by the player to trade with}
-     */
+    /// {@return the {@link MerchantOffer} selected by the player to trade with}
     public MerchantOffer getMerchantOffer() {
         return offer;
     }
 
-    /**
-     * {@return the villager the player traded with}
-     */
+    /// {@return the villager the player traded with}
     public AbstractVillager getAbstractVillager() {
         return abstractVillager;
     }

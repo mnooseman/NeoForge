@@ -15,27 +15,21 @@ import java.util.List;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Contains all the data to completely define a sound event.
- */
+/// Contains all the data to completely define a sound event.
 public final class SoundDefinition {
-    /**
-     * Identifies a specific sound that has to be played in a sound event, along with
-     * all the necessary parameters.
-     *
-     * <p>If any of the optional parameters (i.e. the ones that aren't required to
-     * obtain an instance of this class) are unset, their default values will be
-     * used instead. The list of defaults is available in the text that follows:</p>
-     *
-     * <ul>
-     * <li>Volume: 1.0F</li>
-     * <li>Pitch: 1.0F</li>
-     * <li>Weight: 1</li>
-     * <li>Stream: false</li>
-     * <li>Attenuation Distance: 16</li>
-     * <li>Preload: false</li>
-     * </ul>
-     */
+    /// Identifies a specific sound that has to be played in a sound event, along with
+    /// all the necessary parameters.
+    ///
+    /// If any of the optional parameters (i.e. the ones that aren't required to
+    /// obtain an instance of this class) are unset, their default values will be
+    /// used instead. The list of defaults is available in the text that follows:
+    ///
+    ///   - Volume: 1.0F
+    ///   - Pitch: 1.0F
+    ///   - Weight: 1
+    ///   - Stream: false
+    ///   - Attenuation Distance: 16
+    ///   - Preload: false
     public static final class Sound {
         private static final SoundType DEFAULT_TYPE = SoundType.SOUND;
         private static final float DEFAULT_VOLUME = 1.0F;
@@ -61,36 +55,30 @@ public final class SoundDefinition {
             this.type = type;
         }
 
-        /**
-         * Creates a new sound with the given name and type.
-         *
-         * @param name The name of the sound to create.
-         * @param type The type of sound to create.
-         */
+        /// Creates a new sound with the given name and type.
+        ///
+        /// @param name The name of the sound to create.
+        /// @param type The type of sound to create.
         public static Sound sound(final Identifier name, final SoundType type) {
             return new Sound(name, type);
         }
 
-        /**
-         * Sets the volume of this specific sound.
-         *
-         * <p>The volume of a sound represents how <strong>loud</strong> the sound is when played.</p>
-         *
-         * @param volume The volume to set. It must be higher than 0.
-         * @return This sound for chaining.
-         */
+        /// Sets the volume of this specific sound.
+        ///
+        /// The volume of a sound represents how **loud** the sound is when played.
+        ///
+        /// @param volume The volume to set. It must be higher than 0.
+        /// @return This sound for chaining.
         public Sound volume(final double volume) {
             return this.volume((float) volume);
         }
 
-        /**
-         * Sets the volume of this specific sound.
-         *
-         * <p>The volume of a sound represents how <strong>loud</strong> the sound is when played.</p>
-         *
-         * @param volume The volume to set. It must be higher than 0.
-         * @return This sound for chaining.
-         */
+        /// Sets the volume of this specific sound.
+        ///
+        /// The volume of a sound represents how **loud** the sound is when played.
+        ///
+        /// @param volume The volume to set. It must be higher than 0.
+        /// @return This sound for chaining.
         public Sound volume(final float volume) {
             // Wiki specifies that volume cannot be higher than 1.0F, but I don't see any checks in vanilla nor in the
             // original specs (https://www.reddit.com/r/Minecraft/comments/1ont25/snapshot_13w42a_has_been_released/cctryvp/)
@@ -102,28 +90,24 @@ public final class SoundDefinition {
             return this;
         }
 
-        /**
-         * Sets the pitch of this specific sound.
-         *
-         * <p>The pitch of a sound represents how <strong>high</strong> or <strong>low</strong> the sound is
-         * when played.</p>
-         *
-         * @param pitch The pitch to set. It must be higher than 0.
-         * @return This sound for chaining.
-         */
+        /// Sets the pitch of this specific sound.
+        ///
+        /// The pitch of a sound represents how **high** or **low** the sound is
+        /// when played.
+        ///
+        /// @param pitch The pitch to set. It must be higher than 0.
+        /// @return This sound for chaining.
         public Sound pitch(final double pitch) {
             return this.pitch((float) pitch);
         }
 
-        /**
-         * Sets the pitch of this specific sound.
-         *
-         * <p>The pitch of a sound represents how <strong>high</strong> or <strong>low</strong> the sound is
-         * when played.</p>
-         *
-         * @param pitch The pitch to set. It must be higher than 0.
-         * @return This sound for chaining.
-         */
+        /// Sets the pitch of this specific sound.
+        ///
+        /// The pitch of a sound represents how **high** or **low** the sound is
+        /// when played.
+        ///
+        /// @param pitch The pitch to set. It must be higher than 0.
+        /// @return This sound for chaining.
         public Sound pitch(final float pitch) {
             if (pitch <= 0.0F) {
                 throw new IllegalArgumentException("Pitch must be positive for sound " + this.name + ", but instead got " + pitch);
@@ -132,15 +116,13 @@ public final class SoundDefinition {
             return this;
         }
 
-        /**
-         * Sets the weight of this specific sound.
-         *
-         * <p>The weight represents how likely it is for this sound to be played when the respective
-         * event is triggered. This value is ignored when there is only one sound per event.</p>
-         *
-         * @param weight The weight to set. It must be higher than 0.
-         * @return This sound for chaining.
-         */
+        /// Sets the weight of this specific sound.
+        ///
+        /// The weight represents how likely it is for this sound to be played when the respective
+        /// event is triggered. This value is ignored when there is only one sound per event.
+        ///
+        /// @param weight The weight to set. It must be higher than 0.
+        /// @return This sound for chaining.
         public Sound weight(final int weight) {
             if (weight <= 0) {
                 throw new IllegalArgumentException("Weight has to be a positive number in sound " + this.name + ", but instead got " + weight);
@@ -149,77 +131,67 @@ public final class SoundDefinition {
             return this;
         }
 
-        /**
-         * Sets this sound to a streamed sound.
-         *
-         * <p>In this context, streaming refers to reading the file on disk as needed instead of
-         * loading the whole set in memory. This is useful in case of longer sounds, like records
-         * and music (usually more than a minute).</p>
-         *
-         * <p>This is equivalent to a call to {@link #stream(boolean)} with a value of true.</p>
-         *
-         * @return This sound for chaining
-         */
+        /// Sets this sound to a streamed sound.
+        ///
+        /// In this context, streaming refers to reading the file on disk as needed instead of
+        /// loading the whole set in memory. This is useful in case of longer sounds, like records
+        /// and music (usually more than a minute).
+        ///
+        /// This is equivalent to a call to [#stream(boolean)] with a value of true.
+        ///
+        /// @return This sound for chaining
         public Sound stream() {
             return this.stream(true);
         }
 
-        /**
-         * Sets whether this sound should be streamed or not.
-         *
-         * <p>In this context, streaming refers to reading the file on disk as needed instead of
-         * loading the whole set in memory. This is useful in case of longer sounds, like records
-         * and music (usually more than a minute).</p>
-         *
-         * @param stream Whether the sound should be streamed or not.
-         * @return This sound for chaining.
-         */
+        /// Sets whether this sound should be streamed or not.
+        ///
+        /// In this context, streaming refers to reading the file on disk as needed instead of
+        /// loading the whole set in memory. This is useful in case of longer sounds, like records
+        /// and music (usually more than a minute).
+        ///
+        /// @param stream Whether the sound should be streamed or not.
+        /// @return This sound for chaining.
         public Sound stream(final boolean stream) {
             this.stream = stream;
             return this;
         }
 
-        /**
-         * Sets the attenuation distance of the sound.
-         *
-         * <p>This represents how far this sound will be heard, in blocks. While the specs don't
-         * require so, it is suggested to keep this value positive.</p>
-         *
-         * @param attenuationDistance The attenuation distance to set.
-         * @return This sound for chaining.
-         */
+        /// Sets the attenuation distance of the sound.
+        ///
+        /// This represents how far this sound will be heard, in blocks. While the specs don't
+        /// require so, it is suggested to keep this value positive.
+        ///
+        /// @param attenuationDistance The attenuation distance to set.
+        /// @return This sound for chaining.
         public Sound attenuationDistance(final int attenuationDistance) {
             this.attenuationDistance = attenuationDistance;
             return this;
         }
 
-        /**
-         * Marks this sound as needing to be preloaded.
-         *
-         * <p>A preloaded sound identifies a sound that is loaded in memory as soon as the resource
-         * pack is loaded, without having to wait for the sound to be ready to stream. It is suggested
-         * to keep this to {@code false}, unless you are using it for a highly recurring sound (e.g.
-         * underwater ambient sounds).</p>
-         *
-         * <p>This is equivalent to a call to {@link #preload(boolean)} with a value of true.</p>
-         *
-         * @return This sound for chaining.
-         */
+        /// Marks this sound as needing to be preloaded.
+        ///
+        /// A preloaded sound identifies a sound that is loaded in memory as soon as the resource
+        /// pack is loaded, without having to wait for the sound to be ready to stream. It is suggested
+        /// to keep this to `false`, unless you are using it for a highly recurring sound (e.g.
+        /// underwater ambient sounds).
+        ///
+        /// This is equivalent to a call to [#preload(boolean)] with a value of true.
+        ///
+        /// @return This sound for chaining.
         public Sound preload() {
             return this.preload(true);
         }
 
-        /**
-         * Sets whether this sound should be preloaded or not.
-         *
-         * <p>A preloaded sound identifies a sound that is loaded in memory as soon as the resource
-         * pack is loaded, without having to wait for the sound to be ready to stream. It is suggested
-         * to keep this to {@code false}, unless you are using it for a highly recurring sound (e.g.
-         * underwater ambient sounds).</p>
-         *
-         * @param preload Whether the sound should be preloaded or not.
-         * @return This sound for chaining.
-         */
+        /// Sets whether this sound should be preloaded or not.
+        ///
+        /// A preloaded sound identifies a sound that is loaded in memory as soon as the resource
+        /// pack is loaded, without having to wait for the sound to be ready to stream. It is suggested
+        /// to keep this to `false`, unless you are using it for a highly recurring sound (e.g.
+        /// underwater ambient sounds).
+        ///
+        /// @param preload Whether the sound should be preloaded or not.
+        /// @return This sound for chaining.
         public Sound preload(final boolean preload) {
             this.preload = preload;
             return this;
@@ -265,24 +237,18 @@ public final class SoundDefinition {
         }
     }
 
-    /**
-     * Represents the type of sound that the {@link Sound} object represents.
-     */
+    /// Represents the type of sound that the [Sound] object represents.
     public enum SoundType {
-        /**
-         * Identifies a "normal" sound.
-         *
-         * <p>In a "normal" sound, the {@code name} is considered a file name, which
-         * the game attempts to load from the currently loaded resource packs.</p>
-         */
+        /// Identifies a "normal" sound.
+        ///
+        /// In a "normal" sound, the `name` is considered a file name, which
+        /// the game attempts to load from the currently loaded resource packs.
         SOUND("sound"),
-        /**
-         * Identifies a "redirect" sound.
-         *
-         * <p>In a "redirect" sound, the {@code name} of the sound is treated as the
-         * name of another {@code SoundEvent}, which will be queried. Processing is
-         * then deferred to that specific sound event, recursively as needed.</p>
-         */
+        /// Identifies a "redirect" sound.
+        ///
+        /// In a "redirect" sound, the `name` of the sound is treated as the
+        /// name of another `SoundEvent`, which will be queried. Processing is
+        /// then deferred to that specific sound event, recursively as needed.
         EVENT("event");
 
         private final String jsonString;
@@ -298,58 +264,48 @@ public final class SoundDefinition {
 
     private SoundDefinition() {}
 
-    /**
-     * Creates a new {@link SoundDefinition}, which will host a set of
-     * {@link Sound}s and the necessary parameters.
-     */
+    /// Creates a new [SoundDefinition], which will host a set of
+    /// [Sound]s and the necessary parameters.
     public static SoundDefinition definition() {
         return new SoundDefinition();
     }
 
-    /**
-     * Sets whether this definition should replace any other definition for the
-     * same sound event previously applied, rather than overwriting it.
-     *
-     * @param replace Whether this definition replaces or not.
-     * @return This definition for chaining.
-     */
+    /// Sets whether this definition should replace any other definition for the
+    /// same sound event previously applied, rather than overwriting it.
+    ///
+    /// @param replace Whether this definition replaces or not.
+    /// @return This definition for chaining.
     public SoundDefinition replace(final boolean replace) {
         this.replace = replace;
         return this;
     }
 
-    /**
-     * Sets the language key for the subtitle that will be displayed whenever this
-     * sound is being played.
-     *
-     * <p>The subtitle is optional and the game will skip displaying it if it
-     * isn't present.</p>
-     *
-     * @param subtitle The subtitle to display, or null to disable.
-     * @return This definition for chaining.
-     */
+    /// Sets the language key for the subtitle that will be displayed whenever this
+    /// sound is being played.
+    ///
+    /// The subtitle is optional and the game will skip displaying it if it
+    /// isn't present.
+    ///
+    /// @param subtitle The subtitle to display, or null to disable.
+    /// @return This definition for chaining.
     public SoundDefinition subtitle(@Nullable final String subtitle) {
         this.subtitle = subtitle;
         return this;
     }
 
-    /**
-     * Adds the given sound to this sound definition.
-     *
-     * @param sound The sound to add.
-     * @return This definition for chaining.
-     */
+    /// Adds the given sound to this sound definition.
+    ///
+    /// @param sound The sound to add.
+    /// @return This definition for chaining.
     public SoundDefinition with(final Sound sound) {
         this.sounds.add(sound);
         return this;
     }
 
-    /**
-     * Adds the given sounds to this sound definition.
-     *
-     * @param sounds The sounds to add.
-     * @return This definition for chaining.
-     */
+    /// Adds the given sounds to this sound definition.
+    ///
+    /// @param sounds The sounds to add.
+    /// @return This definition for chaining.
     public SoundDefinition with(final Sound... sounds) {
         this.sounds.addAll(Arrays.asList(sounds));
         return this;

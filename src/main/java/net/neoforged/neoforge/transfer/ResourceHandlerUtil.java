@@ -19,34 +19,28 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Utility methods for dealing with {@link ResourceHandler}.
- */
+/// Utility methods for dealing with [ResourceHandler].
 public final class ResourceHandlerUtil {
     private ResourceHandlerUtil() {}
 
-    /**
-     * Determines if either the given resource or amount is classified as empty: if either {@link Resource#isEmpty()} is {@code true},
-     * or the amount is zero (or negative) then the resource is considered empty.
-     *
-     * @param resource The resource to check.
-     * @param amount   An amount to check.
-     * @return {@code true} if either {@link Resource#isEmpty()} returns {@code true}, or the amount is {@code <= 0}.
-     */
+    /// Determines if either the given resource or amount is classified as empty: if either [Resource#isEmpty()] is `true`,
+    /// or the amount is zero (or negative) then the resource is considered empty.
+    ///
+    /// @param resource The resource to check.
+    /// @param amount   An amount to check.
+    /// @return `true` if either [Resource#isEmpty()] returns `true`, or the amount is `<= 0`.
     public static boolean isEmpty(Resource resource, int amount) {
         return amount <= 0 || resource.isEmpty();
     }
 
-    /**
-     * Checks if a {@link ResourceHandler} is empty.
-     *
-     * <p>A {@link ResourceHandler} is considered empty if it has an amount of zero at all its indices.
-     *
-     * <p>A handler of size zero will always be considered empty.
-     *
-     * @param handler the {@link ResourceHandler} to check for emptiness
-     * @return {@code true} if the {@link ResourceHandler} is empty, {@code false} otherwise
-     */
+    /// Checks if a [ResourceHandler] is empty.
+    ///
+    /// A [ResourceHandler] is considered empty if it has an amount of zero at all its indices.
+    ///
+    /// A handler of size zero will always be considered empty.
+    ///
+    /// @param handler the [ResourceHandler] to check for emptiness
+    /// @return `true` if the [ResourceHandler] is empty, `false` otherwise
     public static boolean isEmpty(ResourceHandler<? extends Resource> handler) {
         int size = handler.size();
         for (int i = 0; i < size; i++) {
@@ -57,16 +51,15 @@ public final class ResourceHandlerUtil {
         return true;
     }
 
-    /**
-     * Checks if a {@link ResourceHandler} is full.
-     * <p>
-     * A {@code IResourceHandler} is considered full if all of its indices contain resources with amounts
-     * greater than or equal to their respective {@linkplain ResourceHandler#getCapacityAsLong(int, Resource) capacity}.
-     * <p>A handler of size zero is always considered full.
-     *
-     * @param handler the {@link ResourceHandler} to check
-     * @return {@code true} if the {@link ResourceHandler} is full, {@code false} otherwise
-     */
+    /// Checks if a [ResourceHandler] is full.
+    ///
+    /// A `IResourceHandler` is considered full if all of its indices contain resources with amounts
+    /// greater than or equal to their respective [capacity][ResourceHandler#getCapacityAsLong(int, Resource)].
+    ///
+    /// A handler of size zero is always considered full.
+    ///
+    /// @param handler the [ResourceHandler] to check
+    /// @return `true` if the [ResourceHandler] is full, `false` otherwise
     public static <T extends Resource> boolean isFull(ResourceHandler<T> handler) {
         int size = handler.size();
         for (int i = 0; i < size; i++) {
@@ -77,14 +70,12 @@ public final class ResourceHandlerUtil {
         return true;
     }
 
-    /**
-     * Returns whether the given resource {@link ResourceHandler#isValid is valid} for any index of the given resource handler.
-     *
-     * @param handler  the {@link ResourceHandler} to check
-     * @param resource the resource to check. <strong>Must be non-empty.</strong>
-     * @return {@code true} if the resource is valid in any index of the handler.
-     * @see ResourceHandler#isValid(int, Resource)
-     */
+    /// Returns whether the given resource [`is valid`][ResourceHandler#isValid] for any index of the given resource handler.
+    ///
+    /// @param handler  the [ResourceHandler] to check
+    /// @param resource the resource to check. **Must be non-empty.**
+    /// @return `true` if the resource is valid in any index of the handler.
+    /// @see ResourceHandler#isValid(int, Resource)
     public static <T extends Resource> boolean isValid(ResourceHandler<T> handler, T resource) {
         TransferPreconditions.checkNonEmpty(resource);
 
@@ -97,14 +88,13 @@ public final class ResourceHandlerUtil {
         return false;
     }
 
-    /**
-     * Calculates the redstone signal strength based on the given resource handler's content. This value is between 0 and 15.
-     * <p>This method is based on {@link AbstractContainerMenu#getRedstoneSignalFromContainer(Container)}.
-     *
-     * @param handler the resource handler to calculate the signal from
-     * @param <T>     the type of resource handled by the handler
-     * @return the redstone signal strength
-     */
+    /// Calculates the redstone signal strength based on the given resource handler's content. This value is between 0 and 15.
+    ///
+    /// This method is based on [AbstractContainerMenu#getRedstoneSignalFromContainer(Container)].
+    ///
+    /// @param handler the resource handler to calculate the signal from
+    /// @param <T>     the type of resource handled by the handler
+    /// @return the redstone signal strength
     public static <T extends Resource> int getRedstoneSignalFromResourceHandler(ResourceHandler<T> handler) {
         float proportion = 0.0F;
         int sampleCount = 0; // Number of samples in proportion
@@ -129,17 +119,15 @@ public final class ResourceHandlerUtil {
         return Mth.lerpDiscrete(proportion, Redstone.SIGNAL_NONE, Redstone.SIGNAL_MAX);
     }
 
-    /**
-     * Tries to insert up to some amount of a resource into the handler,
-     * using stacking logic: resources will be inserted into filled indices first, then empty indices.
-     *
-     * @param handler     the {@link ResourceHandler} to insert the resource into. can be {@code null}, which makes this method a no-op.
-     * @param resource    The resource to insert. <strong>Must be non-empty.</strong>
-     * @param amount      The maximum amount of the resource to insert. <strong>Must be non-negative.</strong>
-     * @param transaction The transaction that this operation is part of.
-     *                    Passing in {@code null} will open a root transaction, and commit it at the end of the method.
-     * @return the amount of the resource that was inserted
-     */
+    /// Tries to insert up to some amount of a resource into the handler,
+    /// using stacking logic: resources will be inserted into filled indices first, then empty indices.
+    ///
+    /// @param handler     the [ResourceHandler] to insert the resource into. can be `null`, which makes this method a no-op.
+    /// @param resource    The resource to insert. **Must be non-empty.**
+    /// @param amount      The maximum amount of the resource to insert. **Must be non-negative.**
+    /// @param transaction The transaction that this operation is part of.
+    ///                    Passing in `null` will open a root transaction, and commit it at the end of the method.
+    /// @return the amount of the resource that was inserted
     public static <T extends Resource> int insertStacking(
             @Nullable ResourceHandler<T> handler,
             T resource,
@@ -174,18 +162,16 @@ public final class ResourceHandlerUtil {
         }
     }
 
-    /**
-     * Extracts the first resource from a {@link ResourceHandler} that is not empty and matches the given filter.
-     *
-     * @param <T>         The type of resource handled by the handler
-     * @param handler     The {@link ResourceHandler} to extract the resource from. Can be {@code null}, which makes this method a no-op.
-     * @param filter      The first non-empty resource for which this filter returns {@code true} will be extracted.
-     * @param amount      The desired amount of the resource to extract
-     * @param transaction The transaction context for the operation.
-     *                    Passing in {@code null} will open a root transaction, whereas passing in a transaction will
-     *                    allow you to make the final decision to commit based on the results of this method.
-     * @return the resource and amount that was extracted or {@code null} if nothing was extracted
-     */
+    /// Extracts the first resource from a [ResourceHandler] that is not empty and matches the given filter.
+    ///
+    /// @param <T>         The type of resource handled by the handler
+    /// @param handler     The [ResourceHandler] to extract the resource from. Can be `null`, which makes this method a no-op.
+    /// @param filter      The first non-empty resource for which this filter returns `true` will be extracted.
+    /// @param amount      The desired amount of the resource to extract
+    /// @param transaction The transaction context for the operation.
+    ///                    Passing in `null` will open a root transaction, whereas passing in a transaction will
+    ///                    allow you to make the final decision to commit based on the results of this method.
+    /// @return the resource and amount that was extracted or `null` if nothing was extracted
     @Nullable
     public static <T extends Resource> ResourceStack<T> extractFirst(
             @Nullable ResourceHandler<T> handler,
@@ -214,41 +200,36 @@ public final class ResourceHandlerUtil {
         }
     }
 
-    /**
-     * Move resources matching a given filter between two resource handlers, and return the amount that was successfully moved.
-     *
-     * <h3>Usage Example</h3>
-     *
-     * <pre>{@code
-     * // Source
-     * IResourceHandler<FluidResource> source;
-     * // Target
-     * IResourceHandler<FluidResource> target;
-     *
-     * // Move exactly one bucket of water:
-     * try (Transaction transaction = Transaction.open(null)) {
-     *     int waterMoved = ResourceHandlerUtil.move(source, target, fr -> fr.is(Fluids.WATER), FluidType.BUCKET_VOLUME, transaction);
-     *     if (waterMoved == FluidType.BUCKET_VOLUME) {
-     *         // Only commit if exactly one bucket was moved.
-     *         transaction.commit();
-     *     }
-     *     // Leaving this try-block will keep changes only when the transaction was committed.
-     * }
-     * }</pre>
-     *
-     * @param from        The source handler. May be null.
-     * @param to          The target handler. May be null.
-     * @param filter      The filter for transferred resources.
-     *                    Only resources for which this filter returns {@code true} will be transferred.
-     *                    This filter will never be tested with an empty resource.
-     * @param amount      The maximum amount that will be transferred.
-     * @param transaction The transaction that this operation is part of.
-     *                    Passing in {@code null} will open a root transaction, and commit it at the end of the method.
-     *                    Passing in a transaction will allow the caller to make the final decision to commit or not,
-     *                    based on the results of this method.
-     * @return the resource and amount that was transferred or {@code null} if nothing was transferred
-     * @throws IllegalStateException If no transaction is passed and a transaction is already active on the current thread.
-     */
+    /// Move resources matching a given filter between two resource handlers, and return the amount that was successfully moved.
+    /// ### Usage Example
+    /// ```
+    /// // Source
+    /// IResourceHandler<FluidResource> source;
+    /// // Target
+    /// IResourceHandler<FluidResource> target;
+    /// // Move exactly one bucket of water:
+    /// try (Transaction transaction = Transaction.open(null)) {
+    ///     int waterMoved = ResourceHandlerUtil.move(source, target, fr -> fr.is(Fluids.WATER), FluidType.BUCKET_VOLUME, transaction);
+    ///     if (waterMoved == FluidType.BUCKET_VOLUME) {
+    ///         // Only commit if exactly one bucket was moved.
+    ///         transaction.commit();
+    ///     }
+    ///     // Leaving this try-block will keep changes only when the transaction was committed.
+    /// }
+    /// ```
+    ///
+    /// @param from        The source handler. May be null.
+    /// @param to          The target handler. May be null.
+    /// @param filter      The filter for transferred resources.
+    ///                    Only resources for which this filter returns `true` will be transferred.
+    ///                    This filter will never be tested with an empty resource.
+    /// @param amount      The maximum amount that will be transferred.
+    /// @param transaction The transaction that this operation is part of.
+    ///                    Passing in `null` will open a root transaction, and commit it at the end of the method.
+    ///                    Passing in a transaction will allow the caller to make the final decision to commit or not,
+    ///                    based on the results of this method.
+    /// @return the resource and amount that was transferred or `null` if nothing was transferred
+    /// @throws IllegalStateException If no transaction is passed and a transaction is already active on the current thread.
     public static <T extends Resource> int move(
             @Nullable ResourceHandler<T> from,
             @Nullable ResourceHandler<T> to,
@@ -258,9 +239,7 @@ public final class ResourceHandlerUtil {
         return moveInternal(from, to, filter, amount, false, transaction);
     }
 
-    /**
-     * Same as {@link #move}, but uses {@link #insertStacking} for inserting resources.
-     */
+    /// Same as [#move], but uses [#insertStacking] for inserting resources.
     public static <T extends Resource> int moveStacking(
             @Nullable ResourceHandler<T> from,
             @Nullable ResourceHandler<T> to,
@@ -336,22 +315,20 @@ public final class ResourceHandlerUtil {
         }
     }
 
-    /**
-     * Similar to {@link #move}, but transfers only the first resource that matches the filter and can be
-     * successfully transferred.
-     *
-     * @param from        The source handler. May be null.
-     * @param to          The target handler. May be null.
-     * @param filter      The filter for transferred resources.
-     *                    Only resources for which this filter returns {@code true} will be transferred.
-     *                    This filter will never be tested with an empty resource.
-     * @param amount      The maximum amount that will be transferred.
-     * @param transaction The transaction context for the operation.
-     *                    Passing in {@code null} will open a root transaction, whereas passing in a transaction will
-     *                    allow you to make the final decision to commit based on the results of this method.
-     * @param <T>         the type of resource to move.
-     * @return the resource and amount that was transferred or {@code null} if nothing was transferred
-     */
+    /// Similar to [#move], but transfers only the first resource that matches the filter and can be
+    /// successfully transferred.
+    ///
+    /// @param from        The source handler. May be null.
+    /// @param to          The target handler. May be null.
+    /// @param filter      The filter for transferred resources.
+    ///                    Only resources for which this filter returns `true` will be transferred.
+    ///                    This filter will never be tested with an empty resource.
+    /// @param amount      The maximum amount that will be transferred.
+    /// @param transaction The transaction context for the operation.
+    ///                    Passing in `null` will open a root transaction, whereas passing in a transaction will
+    ///                    allow you to make the final decision to commit based on the results of this method.
+    /// @param <T>         the type of resource to move.
+    /// @return the resource and amount that was transferred or `null` if nothing was transferred
     @Nullable
     public static <T extends Resource> ResourceStack<T> moveFirst(
             @Nullable ResourceHandler<T> from,
@@ -362,9 +339,7 @@ public final class ResourceHandlerUtil {
         return moveFirstInternal(from, to, filter, amount, false, transaction);
     }
 
-    /**
-     * Same as {@link #moveFirst}, but uses {@link #insertStacking} for inserting resources.
-     */
+    /// Same as [#moveFirst], but uses [#insertStacking] for inserting resources.
     @Nullable
     public static <T extends Resource> ResourceStack<T> moveFirstStacking(
             @Nullable ResourceHandler<T> from,
@@ -453,22 +428,18 @@ public final class ResourceHandlerUtil {
         }
     }
 
-    /**
-     * {@return {@code true} if the resource handler contains the given resource, {@code false} otherwise}
-     *
-     * @param handler  The handler to check for the resource.
-     * @param resource The resource to check for. <strong>Must be non-empty.</strong>
-     */
+    /// {@return {@code true} if the resource handler contains the given resource, {@code false} otherwise}
+    ///
+    /// @param handler  The handler to check for the resource.
+    /// @param resource The resource to check for. **Must be non-empty.**
     public static <T extends Resource> boolean contains(ResourceHandler<T> handler, T resource) {
         return indexOf(handler, resource) != -1;
     }
 
-    /**
-     * {@return the first index that contains the given resource, or -1 if no index contains it}
-     *
-     * @param handler  The handler to check for the resource.
-     * @param resource The resource to find. <strong>Must be non-empty.</strong>
-     */
+    /// {@return the first index that contains the given resource, or -1 if no index contains it}
+    ///
+    /// @param handler  The handler to check for the resource.
+    /// @param resource The resource to find. **Must be non-empty.**
     public static <T extends Resource> int indexOf(ResourceHandler<T> handler, T resource) {
         TransferPreconditions.checkNonEmpty(resource);
         int size = handler.size();
@@ -479,17 +450,15 @@ public final class ResourceHandlerUtil {
         return -1;
     }
 
-    /**
-     * Checks if the given resource handler has at least one resource that matches the given filter and can be extracted.
-     *
-     * @param handler     The handler to check for resources.
-     * @param filter      A filter that will be applied to each non-empty resource in the handler. Only resources for which this filter returns {@code true} will be considered.
-     * @param transaction The transaction that this operation is part of.
-     *                    This method will always use a nested transaction that will be rolled back.
-     *                    {@code null} can be passed to conveniently have this method open its own root transaction.
-     * @return The first non-empty resource that matches the filter and is extractable, or {@code null} otherwise.
-     * @param <T> The type of resource handled by the handler.
-     */
+    /// Checks if the given resource handler has at least one resource that matches the given filter and can be extracted.
+    ///
+    /// @param handler     The handler to check for resources.
+    /// @param filter      A filter that will be applied to each non-empty resource in the handler. Only resources for which this filter returns `true` will be considered.
+    /// @param transaction The transaction that this operation is part of.
+    ///                    This method will always use a nested transaction that will be rolled back.
+    ///                    `null` can be passed to conveniently have this method open its own root transaction.
+    /// @return The first non-empty resource that matches the filter and is extractable, or `null` otherwise.
+    /// @param <T> The type of resource handled by the handler.
     @Nullable
     public static <T extends Resource> T findExtractableResource(
             ResourceHandler<T> handler,

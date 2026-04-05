@@ -21,35 +21,29 @@ public interface ItemInstanceExtension {
         return (ItemInstance) this;
     }
 
-    /**
-     * Queries if an item can perform the given action.
-     * See {@link ItemAbilities} for a description of each stock action
-     *
-     * @param itemAbility The action being queried
-     * @return True if the stack can perform the action
-     */
+    /// Queries if an item can perform the given action.
+    /// See [ItemAbilities] for a description of each stock action
+    ///
+    /// @param itemAbility The action being queried
+    /// @return True if the stack can perform the action
     default boolean canPerformAction(ItemAbility itemAbility) {
         return self().typeHolder().value().canPerformAction(self(), itemAbility);
     }
 
-    /**
-     * Gets all enchantments from NBT. Use {@link ItemStack#getAllEnchantments} for gameplay logic.
-     */
+    /// Gets all enchantments from NBT. Use [ItemStack#getAllEnchantments] for gameplay logic.
     default ItemEnchantments getTagEnchantments() {
         return self().getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
     }
 
-    /**
-     * Gets the gameplay level of the target enchantment on this stack.
-     * <p>
-     * Use in place of {@link EnchantmentHelper#getTagEnchantmentLevel} for gameplay logic.
-     * <p>
-     * Use {@link EnchantmentHelper#getEnchantmentsForCrafting} and {@link EnchantmentHelper#setEnchantments} when modifying the item's enchantments.
-     *
-     * @param enchantment The enchantment being checked for.
-     * @return The level of the enchantment, or 0 if not present.
-     * @see {@link IItemStackExtension#getAllEnchantments} to get all gameplay enchantments
-     */
+    /// Gets the gameplay level of the target enchantment on this stack.
+    ///
+    /// Use in place of [EnchantmentHelper#getTagEnchantmentLevel] for gameplay logic.
+    ///
+    /// Use [EnchantmentHelper#getEnchantmentsForCrafting] and [EnchantmentHelper#setEnchantments] when modifying the item's enchantments.
+    ///
+    /// @param enchantment The enchantment being checked for.
+    /// @return The level of the enchantment, or 0 if not present.
+    /// @see [IItemStackExtension#getAllEnchantments] to get all gameplay enchantments
     default int getEnchantmentLevel(Holder<Enchantment> enchantment) {
         int level = self().typeHolder().value().getEnchantmentLevel(self(), enchantment);
         return EventHooks.getEnchantmentLevelSpecific(level, self(), enchantment);

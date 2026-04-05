@@ -28,12 +28,10 @@ public class MonsterRoomHooks {
         }).toList()));
     }
 
-    /**
-     * Gets a random entity type from the weighted list.
-     * 
-     * @param rand World generation random source
-     * @return The entity type
-     */
+    /// Gets a random entity type from the weighted list.
+    ///
+    /// @param rand World generation random source
+    /// @return The entity type
     public static EntityType<?> getRandomMonsterRoomMob(RandomSource rand) {
         return monsterRoomMobs.getRandomOrThrow(rand);
     }

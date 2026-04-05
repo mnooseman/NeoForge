@@ -16,9 +16,7 @@ import net.neoforged.neoforge.common.conditions.ConditionalOps;
 import net.neoforged.neoforge.common.conditions.WithConditions;
 import net.neoforged.neoforge.common.util.NeoForgeExtraCodecs;
 
-/**
- * Can be used in place of {@link OverlayMetadataSection} during datagen if you wish to generate conditions.
- */
+/// Can be used in place of [OverlayMetadataSection] during datagen if you wish to generate conditions.
 public record GeneratingOverlayMetadataSection(List<WithConditions<OverlayMetadataSection.OverlayEntry>> overlays) {
     private static final Codec<GeneratingOverlayMetadataSection> CLIENT_CODEC = codec(PackType.CLIENT_RESOURCES);
     private static final Codec<GeneratingOverlayMetadataSection> SERVER_CODEC = codec(PackType.SERVER_DATA);

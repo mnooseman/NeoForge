@@ -28,15 +28,13 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.crafting.display.FluidStackSlotDisplay;
 
-/**
- * Fluid ingredient that matches the given set of fluids, additionally performing either a
- * {@link DataComponentFluidIngredient#isStrict() strict} or partial test on the FluidStack's components.
- * <p>
- * Strict ingredients will only match fluid stacks that have <b>exactly</b> the provided components, while partial ones will
- * match if the stack's components contain all required components for the {@linkplain #components input predicate}.
- *
- * @see DataComponentIngredient DataComponentIngredient, its item equivalent
- */
+/// Fluid ingredient that matches the given set of fluids, additionally performing either a
+/// [`strict`][DataComponentFluidIngredient#isStrict()] or partial test on the FluidStack's components.
+///
+/// Strict ingredients will only match fluid stacks that have **exactly** the provided components, while partial ones will
+/// match if the stack's components contain all required components for the [input predicate][#components].
+///
+/// @see DataComponentIngredient DataComponentIngredient, its item equivalent
 public class DataComponentFluidIngredient extends FluidIngredient {
     public static final MapCodec<DataComponentFluidIngredient> CODEC = RecordCodecBuilder.mapCodec(
             builder -> builder
@@ -119,67 +117,49 @@ public class DataComponentFluidIngredient extends FluidIngredient {
         return strict;
     }
 
-    /**
-     * Creates a new ingredient matching the given fluid, containing the given components
-     */
+    /// Creates a new ingredient matching the given fluid, containing the given components
     public static FluidIngredient of(boolean strict, FluidStack stack) {
         return of(strict, stack.getComponents(), stack.getFluid());
     }
 
-    /**
-     * Creates a new ingredient matching any fluid from the list, containing the given components
-     */
+    /// Creates a new ingredient matching any fluid from the list, containing the given components
     public static <T> FluidIngredient of(boolean strict, DataComponentType<? super T> type, T value, Fluid... fluids) {
         return of(strict, DataComponentExactPredicate.builder().expect(type, value).build(), fluids);
     }
 
-    /**
-     * Creates a new ingredient matching any fluid from the list, containing the given components
-     */
+    /// Creates a new ingredient matching any fluid from the list, containing the given components
     public static <T> FluidIngredient of(boolean strict, Supplier<? extends DataComponentType<? super T>> type, T value, Fluid... fluids) {
         return of(strict, type.get(), value, fluids);
     }
 
-    /**
-     * Creates a new ingredient matching any fluid from the list, containing the given components
-     */
+    /// Creates a new ingredient matching any fluid from the list, containing the given components
     public static FluidIngredient of(boolean strict, DataComponentMap map, Fluid... fluids) {
         return of(strict, DataComponentExactPredicate.allOf(map), fluids);
     }
 
-    /**
-     * Creates a new ingredient matching any fluid from the list, containing the given components
-     */
+    /// Creates a new ingredient matching any fluid from the list, containing the given components
     @SafeVarargs
     public static FluidIngredient of(boolean strict, DataComponentMap map, Holder<Fluid>... fluids) {
         return of(strict, DataComponentExactPredicate.allOf(map), fluids);
     }
 
-    /**
-     * Creates a new ingredient matching any fluid from the list, containing the given components
-     */
+    /// Creates a new ingredient matching any fluid from the list, containing the given components
     public static FluidIngredient of(boolean strict, DataComponentMap map, HolderSet<Fluid> fluids) {
         return of(strict, DataComponentExactPredicate.allOf(map), fluids);
     }
 
-    /**
-     * Creates a new ingredient matching any fluid from the list, containing the given components
-     */
+    /// Creates a new ingredient matching any fluid from the list, containing the given components
     @SafeVarargs
     public static FluidIngredient of(boolean strict, DataComponentExactPredicate predicate, Holder<Fluid>... fluids) {
         return of(strict, predicate, HolderSet.direct(fluids));
     }
 
-    /**
-     * Creates a new ingredient matching any fluid from the list, containing the given components
-     */
+    /// Creates a new ingredient matching any fluid from the list, containing the given components
     public static FluidIngredient of(boolean strict, DataComponentExactPredicate predicate, Fluid... fluids) {
         return of(strict, predicate, HolderSet.direct(Arrays.stream(fluids).map(Fluid::builtInRegistryHolder).toList()));
     }
 
-    /**
-     * Creates a new ingredient matching any fluid from the list, containing the given components
-     */
+    /// Creates a new ingredient matching any fluid from the list, containing the given components
     public static FluidIngredient of(boolean strict, DataComponentExactPredicate predicate, HolderSet<Fluid> fluids) {
         return new DataComponentFluidIngredient(fluids, predicate, strict);
     }

@@ -18,12 +18,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.crafting.Recipe;
 
-/**
- * Data Provider class for generating the recipe_priorities.json file and adding recipe priority overrides to it.
- * These overrides allow a specified recipe to be given a certain load priority relative to another recipe, by providing the recipe ID and the integer representing the priority.
- * All recipes are treated with a priority of 0 by default. Recipes assigned with higher priority values will take precedent over lower priority values when choosing what recipe result to provide in a crafting block.
- * E.g. A recipe given the priority of 1 that has matching ingredients to a recipe with a priority of 0 will output its result instead of the result of the recipe with priority 0.
- */
+/// Data Provider class for generating the recipe\_priorities.json file and adding recipe priority overrides to it.
+/// These overrides allow a specified recipe to be given a certain load priority relative to another recipe, by providing the recipe ID and the integer representing the priority.
+/// All recipes are treated with a priority of 0 by default. Recipes assigned with higher priority values will take precedent over lower priority values when choosing what recipe result to provide in a crafting block.
+/// E.g. A recipe given the priority of 1 that has matching ingredients to a recipe with a priority of 0 will output its result instead of the result of the recipe with priority 0.
 public abstract class RecipePrioritiesProvider implements DataProvider {
     private final PackOutput output;
     private final CompletableFuture<HolderLookup.Provider> registriesLookup;
@@ -38,16 +36,12 @@ public abstract class RecipePrioritiesProvider implements DataProvider {
         this.modid = modid;
     }
 
-    /**
-     * Sets the "replace" key in recipe_priorities to true.
-     */
+    /// Sets the "replace" key in recipe\_priorities to true.
     protected void replacing() {
         this.replace = true;
     }
 
-    /**
-     * Call {@link #add} here, which will pass in the necessary information to write the jsons.
-     */
+    /// Call [#add] here, which will pass in the necessary information to write the jsons.
     protected abstract void start();
 
     @Override

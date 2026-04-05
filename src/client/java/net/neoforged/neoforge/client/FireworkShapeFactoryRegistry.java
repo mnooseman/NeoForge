@@ -11,10 +11,8 @@ import net.minecraft.client.particle.FireworkParticles;
 import net.minecraft.world.item.component.FireworkExplosion;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Keeps track of custom firework shape types, because Particle is client side only this can't be on the Shape itself.
- * So sometime during your client initalization call register.
- */
+/// Keeps track of custom firework shape types, because Particle is client side only this can't be on the Shape itself.
+/// So sometime during your client initalization call register.
 public class FireworkShapeFactoryRegistry {
     private static final Map<FireworkExplosion.Shape, Factory> factories = new HashMap<>();
 

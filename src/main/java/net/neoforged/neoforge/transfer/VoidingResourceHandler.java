@@ -9,17 +9,13 @@ import java.util.Objects;
 import net.neoforged.neoforge.transfer.resource.Resource;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
-/**
- * A resource handler that destroys any resources inserted into it.
- *
- * @param <T> The type of resource that this handler can accept.
- */
+/// A resource handler that destroys any resources inserted into it.
+///
+/// @param <T> The type of resource that this handler can accept.
 public class VoidingResourceHandler<T extends Resource> implements ResourceHandler<T> {
     protected final T emptyResource;
 
-    /**
-     * @param emptyResource The resource to return when the contents of this handler are queried.
-     */
+    /// @param emptyResource The resource to return when the contents of this handler are queried.
     public VoidingResourceHandler(T emptyResource) {
         if (!emptyResource.isEmpty()) {
             throw new IllegalArgumentException("Resource is not empty: " + emptyResource);

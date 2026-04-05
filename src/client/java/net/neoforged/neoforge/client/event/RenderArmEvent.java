@@ -15,17 +15,15 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired before the player's arm is rendered in first person. This is a more targeted version of {@link RenderHandEvent},
- * and can be used to replace the rendering of the player's arm, such as for rendering armor on the arm or outright
- * replacing the arm with armor.
- *
- * <p>This event is {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.
- * If this event is cancelled, then the arm will not be rendered.</p>
- *
- * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
- * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- */
+/// Fired before the player's arm is rendered in first person. This is a more targeted version of [RenderHandEvent],
+/// and can be used to replace the rendering of the player's arm, such as for rendering armor on the arm or outright
+/// replacing the arm with armor.
+///
+/// This event is [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+/// If this event is cancelled, then the arm will not be rendered.
+///
+/// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+/// only on the [logical client][LogicalSide#CLIENT].
 public class RenderArmEvent extends Event implements ICancellableEvent {
     private final PoseStack poseStack;
     private final SubmitNodeCollector submitNodeCollector;
@@ -42,40 +40,30 @@ public class RenderArmEvent extends Event implements ICancellableEvent {
         this.arm = arm;
     }
 
-    /**
-     * {@return the arm being rendered}
-     */
+    /// {@return the arm being rendered}
     public HumanoidArm getArm() {
         return arm;
     }
 
-    /**
-     * {@return the pose stack used for rendering}
-     */
+    /// {@return the pose stack used for rendering}
     public PoseStack getPoseStack() {
         return poseStack;
     }
 
-    /**
-     * {@return the submit node collector}
-     */
+    /// {@return the submit node collector}
     public SubmitNodeCollector getSubmitNodeCollector() {
         return submitNodeCollector;
     }
 
-    /**
-     * {@return the amount of packed (sky and block) light for rendering}
-     *
-     * @see net.minecraft.util.LightCoordsUtil
-     */
+    /// {@return the amount of packed (sky and block) light for rendering}
+    ///
+    /// @see net.minecraft.util.LightCoordsUtil
     public int getPackedLight() {
         return packedLight;
     }
 
-    /**
-     * {@return the client player that is having their arm rendered} In general, this will be the same as
-     * {@link net.minecraft.client.Minecraft#player}.
-     */
+    /// {@return the client player that is having their arm rendered} In general, this will be the same as
+    /// [net.minecraft.client.Minecraft#player].
     public AbstractClientPlayer getPlayer() {
         return player;
     }

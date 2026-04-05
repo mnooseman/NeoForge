@@ -3,9 +3,7 @@
  * SPDX-License-Identifier: LGPL-2.1-only
  */
 
-/**
- * Client-only events relating to sounds.
- */
+/// Client-only events relating to sounds.
 @NullMarked
 package net.neoforged.neoforge.client.event.sound;
 

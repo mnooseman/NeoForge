@@ -10,19 +10,19 @@ import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.EventHooks;
 
-/**
- * LivingHealEvent is fired when an Entity is set to be healed. <br>
- * This event is fired whenever an Entity is healed in {@link LivingEntity#heal(float)}<br>
- * <br>
- * This event is fired via the {@link EventHooks#onLivingHeal(LivingEntity, float)}.<br>
- * <br>
- * {@link #amount} contains the amount of healing done to the Entity that was healed. <br>
- * <br>
- * This event is {@link net.neoforged.bus.api.ICancellableEvent}.<br>
- * If this event is canceled, the Entity is not healed.<br>
- * <br>
- * This event is fired on the {@link NeoForge#EVENT_BUS}.
- **/
+/// LivingHealEvent is fired when an Entity is set to be healed.
+///
+/// This event is fired whenever an Entity is healed in [LivingEntity#heal(float)]
+///
+/// This event is fired via the [EventHooks#onLivingHeal(LivingEntity, float)].
+///
+/// [#amount] contains the amount of healing done to the Entity that was healed.
+///
+/// This event is [net.neoforged.bus.api.ICancellableEvent].
+///
+/// If this event is canceled, the Entity is not healed.
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
 public class LivingHealEvent extends LivingEvent implements ICancellableEvent {
     private float amount;
 

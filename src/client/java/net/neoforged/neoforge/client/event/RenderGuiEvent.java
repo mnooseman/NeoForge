@@ -13,13 +13,11 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired when the HUD is rendered to the screen.
- * See the two subclasses for listening to the two possible phases.
- *
- * @see Pre
- * @see Post
- */
+/// Fired when the HUD is rendered to the screen.
+/// See the two subclasses for listening to the two possible phases.
+///
+/// @see Pre
+/// @see Post
 public abstract class RenderGuiEvent extends Event {
     private final GuiGraphicsExtractor guiGraphics;
     private final DeltaTracker partialTick;
@@ -38,18 +36,16 @@ public abstract class RenderGuiEvent extends Event {
         return partialTick;
     }
 
-    /**
-     * Fired <b>before</b> the HUD is rendered to the screen.
-     *
-     * <p>This event is {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.
-     * If this event is cancelled, then the overlay will not be rendered, and the corresponding {@link Post} event will
-     * not be fired.</p>
-     *
-     * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
-     * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
-     *
-     * @see Post
-     */
+    /// Fired **before** the HUD is rendered to the screen.
+    ///
+    /// This event is [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+    /// If this event is cancelled, then the overlay will not be rendered, and the corresponding [Post] event will
+    /// not be fired.
+    ///
+    /// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+    /// only on the [logical client][LogicalSide#CLIENT].
+    ///
+    /// @see Post
     public static class Pre extends RenderGuiEvent implements ICancellableEvent {
         @ApiStatus.Internal
         public Pre(GuiGraphicsExtractor guiGraphics, DeltaTracker partialTick) {
@@ -57,14 +53,12 @@ public abstract class RenderGuiEvent extends Event {
         }
     }
 
-    /**
-     * Fired <b>after</b> the HUD is rendered to the screen, if the corresponding {@link Pre} is not cancelled.
-     *
-     * <p>This event is not {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.</p>
-     *
-     * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
-     * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
-     */
+    /// Fired **after** the HUD is rendered to the screen, if the corresponding [Pre] is not cancelled.
+    ///
+    /// This event is not [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+    ///
+    /// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+    /// only on the [logical client][LogicalSide#CLIENT].
     public static class Post extends RenderGuiEvent {
         @ApiStatus.Internal
         public Post(GuiGraphicsExtractor guiGraphics, DeltaTracker partialTick) {

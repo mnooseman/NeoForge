@@ -217,19 +217,15 @@ import org.joml.Matrix4fc;
 import org.joml.Vector4f;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Class for various client-side-only hooks.
- */
+/// Class for various client-side-only hooks.
 public class ClientHooks {
     private static final Logger LOGGER = LogManager.getLogger();
     private static final Marker CLIENTHOOKS = MarkerManager.getMarker("CLIENTHOOKS");
 
     //private static final Identifier ITEM_GLINT = Identifier.withDefaultNamespace("textures/misc/enchanted_item_glint.png");
 
-    /**
-     * Contains the *extra* GUI layers.
-     * The current top layer stays in Minecraft#currentScreen, and the rest serve as a background for it.
-     */
+    /// Contains the \*extra\* GUI layers.
+    /// The current top layer stays in Minecraft#currentScreen, and the rest serve as a background for it.
     private static final Stack<Screen> guiLayers = new Stack<>();
 
     public static void resizeGuiLayers(int width, int height) {
@@ -266,14 +262,12 @@ public class ClientHooks {
             minecraft.getNarrator().saySystemNow(minecraft.screen.getNarrationMessage());
     }
 
-    /**
-     * Called by {@link Gui.HeartType#forPlayer} to allow for modification of the displayed heart type in the
-     * health bar.
-     *
-     * @param player    The local {@link Player}
-     * @param heartType The {@link Gui.HeartType} which would be displayed by vanilla
-     * @return The heart type which should be displayed
-     */
+    /// Called by [Gui.HeartType#forPlayer] to allow for modification of the displayed heart type in the
+    /// health bar.
+    ///
+    /// @param player    The local [Player]
+    /// @param heartType The [Gui.HeartType] which would be displayed by vanilla
+    /// @return The heart type which should be displayed
     public static Gui.HeartType firePlayerHeartTypeEvent(Player player, Gui.HeartType heartType) {
         return NeoForge.EVENT_BUS.post(new PlayerHeartTypeEvent(player, heartType)).getType();
     }
@@ -304,7 +298,7 @@ public class ClientHooks {
         ModLoader.postEvent(new TextureAtlasStitchedEvent(atlas));
     }
 
-    /** Copies humanoid model properties from the original model to another, used for armor models */
+    /// Copies humanoid model properties from the original model to another, used for armor models
     public static void copyModelProperties(HumanoidModel<?> original, HumanoidModel<?> replacement) {
         copyModelPartProperties(original.head, replacement.head);
         copyModelPartProperties(original.hat, replacement.hat);
@@ -873,60 +867,48 @@ public class ClientHooks {
         ModLoader.postEvent(new InitializeClientRegistriesEvent());
     }
 
-    /**
-     * Fires {@link RenderFrameEvent.Pre}. Called just before {@link GameRenderer#render(DeltaTracker, boolean)} in {@link Minecraft#runTick(boolean)}.
-     * <p>
-     * Fired before the profiler section for "gameRenderer" is started.
-     *
-     * @param partialTick The current partial tick
-     */
+    /// Fires [RenderFrameEvent.Pre]. Called just before [GameRenderer#render(DeltaTracker, boolean)] in [Minecraft#runTick(boolean)].
+    ///
+    /// Fired before the profiler section for "gameRenderer" is started.
+    ///
+    /// @param partialTick The current partial tick
     public static void fireRenderFramePre(DeltaTracker partialTick) {
         NeoForge.EVENT_BUS.post(new RenderFrameEvent.Pre(partialTick));
     }
 
-    /**
-     * Fires {@link RenderFrameEvent.Post}. Called just after {@link GameRenderer#render(DeltaTracker, boolean)} in {@link Minecraft#runTick(boolean)}.
-     * <p>
-     * Fired after the profiler section for "gameRenderer" is ended.
-     *
-     * @param partialTick The current partial tick
-     */
+    /// Fires [RenderFrameEvent.Post]. Called just after [GameRenderer#render(DeltaTracker, boolean)] in [Minecraft#runTick(boolean)].
+    ///
+    /// Fired after the profiler section for "gameRenderer" is ended.
+    ///
+    /// @param partialTick The current partial tick
     public static void fireRenderFramePost(DeltaTracker partialTick) {
         NeoForge.EVENT_BUS.post(new RenderFrameEvent.Post(partialTick));
         RenderSystem.ensurePipelineModifiersEmpty();
     }
 
-    /**
-     * Fires {@link ClientResourceLoadFinishedEvent}.
-     */
+    /// Fires [ClientResourceLoadFinishedEvent].
     public static void fireResourceLoadFinishedEvent(boolean initial) {
         NeoForge.EVENT_BUS.post(new ClientResourceLoadFinishedEvent(initial));
     }
 
-    /**
-     * Fires {@link ClientTickEvent.Pre}. Called from the head of {@link Minecraft#tick()}.
-     */
+    /// Fires [ClientTickEvent.Pre]. Called from the head of [Minecraft#tick()].
     public static void fireClientTickPre() {
         NeoForge.EVENT_BUS.post(new ClientTickEvent.Pre());
     }
 
-    /**
-     * Fires {@link ClientTickEvent.Post}. Called from the tail of {@link Minecraft#tick()}.
-     */
+    /// Fires [ClientTickEvent.Post]. Called from the tail of [Minecraft#tick()].
     public static void fireClientTickPost() {
         NeoForge.EVENT_BUS.post(new ClientTickEvent.Post());
     }
 
-    /**
-     * Fires the {@link GatherEffectScreenTooltipsEvent} and returns the resulting tooltip lines.
-     * <p>
-     * Called from {@link EffectsInInventory#renderText(GuiGraphicsExtractor, Component, Component, Font, int, int, int, int, int, int, MobEffectInstance)} just before {@link GuiGraphicsExtractor#setTooltipForNextFrame(Font, List, Optional, int, int)} is called.
-     *
-     * @param screen     The screen rendering the tooltip.
-     * @param effectInst The effect instance whose tooltip is being rendered.
-     * @param tooltip    An immutable list containing the existing tooltip lines, which consist of the name and the duration.
-     * @return The new tooltip lines, modified by the event.
-     */
+    /// Fires the [GatherEffectScreenTooltipsEvent] and returns the resulting tooltip lines.
+    ///
+    /// Called from [EffectsInInventory#renderText(GuiGraphicsExtractor, Component, Component, Font, int, int, int, int, int, int, MobEffectInstance)] just before [GuiGraphicsExtractor#setTooltipForNextFrame(Font, List, Optional, int, int)] is called.
+    ///
+    /// @param screen     The screen rendering the tooltip.
+    /// @param effectInst The effect instance whose tooltip is being rendered.
+    /// @param tooltip    An immutable list containing the existing tooltip lines, which consist of the name and the duration.
+    /// @return The new tooltip lines, modified by the event.
     public static List<Component> getEffectTooltip(AbstractContainerScreen<?> screen, MobEffectInstance effectInst, List<Component> tooltip) {
         var event = new GatherEffectScreenTooltipsEvent(screen, effectInst, tooltip);
         NeoForge.EVENT_BUS.post(event);

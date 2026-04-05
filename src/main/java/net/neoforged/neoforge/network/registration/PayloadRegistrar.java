@@ -17,12 +17,10 @@ import net.neoforged.neoforge.network.handling.IPayloadHandler;
 import net.neoforged.neoforge.network.handling.MainThreadPayloadHandler;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Builder-style helper for registering {@link CustomPacketPayload}s, used for modded networking.
- * 
- * @see Class-level documentation on {@link RegisterPayloadHandlersEvent} for baseline rules.
- * @see Method-level documentation on {@link RegisterPayloadHandlersEvent#register} for parameter information.
- */
+/// Builder-style helper for registering [CustomPacketPayload]s, used for modded networking.
+///
+/// @see Class-level documentation on [RegisterPayloadHandlersEvent] for baseline rules.
+/// @see Method-level documentation on [RegisterPayloadHandlersEvent#register] for parameter information.
 public class PayloadRegistrar {
     private String version;
     private boolean optional = false;
@@ -38,174 +36,138 @@ public class PayloadRegistrar {
         this.thread = source.thread;
     }
 
-    /**
-     * Registers a client-bound payload for the play phase.
-     */
+    /// Registers a client-bound payload for the play phase.
     public <T extends CustomPacketPayload> PayloadRegistrar playToClient(CustomPacketPayload.Type<T> type, StreamCodec<? super RegistryFriendlyByteBuf, T> codec, IPayloadHandler<T> handler) {
         register(type, codec, null, handler, List.of(ConnectionProtocol.PLAY), Optional.of(PacketFlow.CLIENTBOUND), version, optional);
         return this;
     }
 
-    /**
-     * Registers a client-bound payload for the play phase without a handler. The missing handler must be registered via {@code RegisterClientPayloadHandlersEvent}.
-     */
+    /// Registers a client-bound payload for the play phase without a handler. The missing handler must be registered via `RegisterClientPayloadHandlersEvent`.
     public <T extends CustomPacketPayload> PayloadRegistrar playToClient(CustomPacketPayload.Type<T> type, StreamCodec<? super RegistryFriendlyByteBuf, T> codec) {
         register(type, codec, null, null, List.of(ConnectionProtocol.PLAY), Optional.of(PacketFlow.CLIENTBOUND), version, optional);
         return this;
     }
 
-    /**
-     * Registers a server-bound payload for the play phase.
-     */
+    /// Registers a server-bound payload for the play phase.
     public <T extends CustomPacketPayload> PayloadRegistrar playToServer(CustomPacketPayload.Type<T> type, StreamCodec<? super RegistryFriendlyByteBuf, T> codec, IPayloadHandler<T> handler) {
         register(type, codec, handler, null, List.of(ConnectionProtocol.PLAY), Optional.of(PacketFlow.SERVERBOUND), version, optional);
         return this;
     }
 
-    /**
-     * Registers a bidirectional payload for the play phase.
-     * <p>
-     * If the provided {@linkplain IPayloadHandler client handler} is null, it must be registered via {@code RegisterClientPayloadHandlersEvent}
-     */
+    /// Registers a bidirectional payload for the play phase.
+    ///
+    /// If the provided [client handler][IPayloadHandler] is null, it must be registered via `RegisterClientPayloadHandlersEvent`
     public <T extends CustomPacketPayload> PayloadRegistrar playBidirectional(CustomPacketPayload.Type<T> type, StreamCodec<? super RegistryFriendlyByteBuf, T> codec, IPayloadHandler<T> serverHandler, @Nullable IPayloadHandler<T> clientHandler) {
         register(type, codec, serverHandler, clientHandler, List.of(ConnectionProtocol.PLAY), Optional.empty(), version, optional);
         return this;
     }
 
-    /**
-     * Registers a bidirectional payload for the play phase.
-     * <p>
-     * The provided handler is registered for serverbound payloads and the client-side handler must be registered via {@code RegisterClientPayloadHandlersEvent}
-     */
+    /// Registers a bidirectional payload for the play phase.
+    ///
+    /// The provided handler is registered for serverbound payloads and the client-side handler must be registered via `RegisterClientPayloadHandlersEvent`
     public <T extends CustomPacketPayload> PayloadRegistrar playBidirectional(CustomPacketPayload.Type<T> type, StreamCodec<? super RegistryFriendlyByteBuf, T> codec, IPayloadHandler<T> serverHandler) {
         return this.playBidirectional(type, codec, serverHandler, null);
     }
 
-    /**
-     * Registers a client-bound payload for the configuration phase.
-     */
+    /// Registers a client-bound payload for the configuration phase.
     public <T extends CustomPacketPayload> PayloadRegistrar configurationToClient(CustomPacketPayload.Type<T> type, StreamCodec<? super FriendlyByteBuf, T> codec, IPayloadHandler<T> handler) {
         register(type, codec, null, handler, List.of(ConnectionProtocol.CONFIGURATION), Optional.of(PacketFlow.CLIENTBOUND), version, optional);
         return this;
     }
 
-    /**
-     * Registers a client-bound payload for the configuration phase without a handler. The missing handler must be registered via {@code RegisterClientPayloadHandlersEvent}.
-     */
+    /// Registers a client-bound payload for the configuration phase without a handler. The missing handler must be registered via `RegisterClientPayloadHandlersEvent`.
     public <T extends CustomPacketPayload> PayloadRegistrar configurationToClient(CustomPacketPayload.Type<T> type, StreamCodec<? super FriendlyByteBuf, T> codec) {
         register(type, codec, null, null, List.of(ConnectionProtocol.CONFIGURATION), Optional.of(PacketFlow.CLIENTBOUND), version, optional);
         return this;
     }
 
-    /**
-     * Registers a server-bound payload for the configuration phase.
-     */
+    /// Registers a server-bound payload for the configuration phase.
     public <T extends CustomPacketPayload> PayloadRegistrar configurationToServer(CustomPacketPayload.Type<T> type, StreamCodec<? super FriendlyByteBuf, T> codec, IPayloadHandler<T> handler) {
         register(type, codec, handler, null, List.of(ConnectionProtocol.CONFIGURATION), Optional.of(PacketFlow.SERVERBOUND), version, optional);
         return this;
     }
 
-    /**
-     * Registers a bidirectional payload for the configuration phase.
-     * <p>
-     * If the provided {@linkplain IPayloadHandler client handler} is null, it must be registered via {@code RegisterClientPayloadHandlersEvent}
-     */
+    /// Registers a bidirectional payload for the configuration phase.
+    ///
+    /// If the provided [client handler][IPayloadHandler] is null, it must be registered via `RegisterClientPayloadHandlersEvent`
     public <T extends CustomPacketPayload> PayloadRegistrar configurationBidirectional(CustomPacketPayload.Type<T> type, StreamCodec<? super FriendlyByteBuf, T> codec, IPayloadHandler<T> serverHandler, @Nullable IPayloadHandler<T> clientHandler) {
         register(type, codec, serverHandler, clientHandler, List.of(ConnectionProtocol.CONFIGURATION), Optional.empty(), version, optional);
         return this;
     }
 
-    /**
-     * Registers a bidirectional payload for the configuration phase.
-     * <p>
-     * The provided handler is registered for serverbound payloads and the client-side handler must be registered via {@code RegisterClientPayloadHandlersEvent}
-     */
+    /// Registers a bidirectional payload for the configuration phase.
+    ///
+    /// The provided handler is registered for serverbound payloads and the client-side handler must be registered via `RegisterClientPayloadHandlersEvent`
     public <T extends CustomPacketPayload> PayloadRegistrar configurationBidirectional(CustomPacketPayload.Type<T> type, StreamCodec<? super FriendlyByteBuf, T> codec, IPayloadHandler<T> serverHandler) {
         return this.configurationBidirectional(type, codec, serverHandler, null);
     }
 
-    /**
-     * Registers a client-bound payload for all phases.
-     */
+    /// Registers a client-bound payload for all phases.
     public <T extends CustomPacketPayload> PayloadRegistrar commonToClient(CustomPacketPayload.Type<T> type, StreamCodec<? super FriendlyByteBuf, T> codec, IPayloadHandler<T> handler) {
         register(type, codec, null, handler, List.of(ConnectionProtocol.PLAY, ConnectionProtocol.CONFIGURATION), Optional.of(PacketFlow.CLIENTBOUND), version, optional);
         return this;
     }
 
-    /**
-     * Registers a client-bound payload for all phases without a handler. The missing handler must be registered via {@code RegisterClientPayloadHandlersEvent}.
-     */
+    /// Registers a client-bound payload for all phases without a handler. The missing handler must be registered via `RegisterClientPayloadHandlersEvent`.
     public <T extends CustomPacketPayload> PayloadRegistrar commonToClient(CustomPacketPayload.Type<T> type, StreamCodec<? super FriendlyByteBuf, T> codec) {
         register(type, codec, null, null, List.of(ConnectionProtocol.PLAY, ConnectionProtocol.CONFIGURATION), Optional.of(PacketFlow.CLIENTBOUND), version, optional);
         return this;
     }
 
-    /**
-     * Registers a server-bound payload for all phases.
-     */
+    /// Registers a server-bound payload for all phases.
     public <T extends CustomPacketPayload> PayloadRegistrar commonToServer(CustomPacketPayload.Type<T> type, StreamCodec<? super FriendlyByteBuf, T> codec, IPayloadHandler<T> handler) {
         register(type, codec, handler, null, List.of(ConnectionProtocol.PLAY, ConnectionProtocol.CONFIGURATION), Optional.of(PacketFlow.SERVERBOUND), version, optional);
         return this;
     }
 
-    /**
-     * Registers a bidirectional payload for all phases.
-     * <p>
-     * If the provided {@linkplain IPayloadHandler client handler} is null, it must be registered via {@code RegisterClientPayloadHandlersEvent}
-     */
+    /// Registers a bidirectional payload for all phases.
+    ///
+    /// If the provided [client handler][IPayloadHandler] is null, it must be registered via `RegisterClientPayloadHandlersEvent`
     public <T extends CustomPacketPayload> PayloadRegistrar commonBidirectional(CustomPacketPayload.Type<T> type, StreamCodec<? super FriendlyByteBuf, T> codec, IPayloadHandler<T> serverHandler, @Nullable IPayloadHandler<T> clientHandler) {
         register(type, codec, serverHandler, clientHandler, List.of(ConnectionProtocol.PLAY, ConnectionProtocol.CONFIGURATION), Optional.empty(), version, optional);
         return this;
     }
 
-    /**
-     * Registers a bidirectional payload for all phases.
-     * <p>
-     * The provided handler is registered for serverbound payloads and the client-side handler must be registered via {@code RegisterClientPayloadHandlersEvent}
-     */
+    /// Registers a bidirectional payload for all phases.
+    ///
+    /// The provided handler is registered for serverbound payloads and the client-side handler must be registered via `RegisterClientPayloadHandlersEvent`
     public <T extends CustomPacketPayload> PayloadRegistrar commonBidirectional(CustomPacketPayload.Type<T> type, StreamCodec<? super FriendlyByteBuf, T> codec, IPayloadHandler<T> serverHandler) {
         return this.commonBidirectional(type, codec, serverHandler, null);
     }
 
-    /**
-     * Creates a copy of this registrar with a different default handling thread.
-     * <p>
-     * When the handling thread is set to {@link HandlerThread#MAIN}, all registered handlers will be wrapped in {@link MainThreadPayloadHandler}.
-     * <p>
-     * The initial handling thread is {@link HandlerThread#MAIN}.
-     * 
-     * @param thread The default handling thread.
-     * @return A new registrar, which will map payload handlers to the desired thread.
-     */
+    /// Creates a copy of this registrar with a different default handling thread.
+    ///
+    /// When the handling thread is set to [HandlerThread#MAIN], all registered handlers will be wrapped in [MainThreadPayloadHandler].
+    ///
+    /// The initial handling thread is [HandlerThread#MAIN].
+    ///
+    /// @param thread The default handling thread.
+    /// @return A new registrar, which will map payload handlers to the desired thread.
     public PayloadRegistrar executesOn(HandlerThread thread) {
         PayloadRegistrar clone = new PayloadRegistrar(this);
         clone.thread = thread;
         return clone;
     }
 
-    /**
-     * Creates a copy of this registrar with a different version. Payloads registered with the returned copy will use the passed version, instead of the version from the constructor.
-     * <p>
-     * On Neo-Neo connections, the connection will only succeed if all registered payloads have the same version.
-     * <p>
-     * On other connections, the payload version is ignored, since only Neo knows how to communicate Neo payload versions.
-     *
-     * @param version The version to use.
-     * @return A new registrar, ready to configure payloads with that version.
-     */
+    /// Creates a copy of this registrar with a different version. Payloads registered with the returned copy will use the passed version, instead of the version from the constructor.
+    ///
+    /// On Neo-Neo connections, the connection will only succeed if all registered payloads have the same version.
+    ///
+    /// On other connections, the payload version is ignored, since only Neo knows how to communicate Neo payload versions.
+    ///
+    /// @param version The version to use.
+    /// @return A new registrar, ready to configure payloads with that version.
     public PayloadRegistrar versioned(String version) {
         PayloadRegistrar clone = new PayloadRegistrar(this);
         clone.version = version;
         return clone;
     }
 
-    /**
-     * Creates a copy of this registrar with optional mode enabled. Payloads registered with the returned copy will be marked as optional.
-     * <p>
-     * If any non-optional payloads are missing during a connection attempt, the connection will fail.
-     * 
-     * @return A new registrar, ready to configure payloads as optional.
-     */
+    /// Creates a copy of this registrar with optional mode enabled. Payloads registered with the returned copy will be marked as optional.
+    ///
+    /// If any non-optional payloads are missing during a connection attempt, the connection will fail.
+    ///
+    /// @return A new registrar, ready to configure payloads as optional.
     public PayloadRegistrar optional() {
         PayloadRegistrar clone = new PayloadRegistrar(this);
         clone.optional = true;

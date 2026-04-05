@@ -18,30 +18,26 @@ import net.minecraft.client.resources.model.SimpleModelWrapper;
 import net.minecraft.client.resources.model.geometry.QuadCollection;
 import net.minecraft.resources.Identifier;
 
-/**
- * An {@link UnbakedStandaloneModel} implementation that loads a single model.
- *
- * <p>Depending on the context where it is used, different parts of a {@link ResolvedModel}s might be baked.
- * For example, block models query ambient occlusion, item models query transforms,
- * and both query baked geometry.
- * Each standalone model baker can therefore bake exactly the properties it needs,
- * and store them in an object of arbitrary type {@code T}.
- *
- * <p>The baked object can be retrieved later using {@link ModelManager#getStandaloneModel(StandaloneModelKey)}.
- *
- * @param <T> the type of the baked object, which contains some properties baked from the {@link ResolvedModel}
- * @see StandaloneModelKey
- */
+/// An [UnbakedStandaloneModel] implementation that loads a single model.
+///
+/// Depending on the context where it is used, different parts of a [ResolvedModel]s might be baked.
+/// For example, block models query ambient occlusion, item models query transforms,
+/// and both query baked geometry.
+/// Each standalone model baker can therefore bake exactly the properties it needs,
+/// and store them in an object of arbitrary type `T`.
+///
+/// The baked object can be retrieved later using [ModelManager#getStandaloneModel(StandaloneModelKey)].
+///
+/// @param <T> the type of the baked object, which contains some properties baked from the [ResolvedModel]
+/// @see StandaloneModelKey
 public final class SimpleUnbakedStandaloneModel<T> implements UnbakedStandaloneModel<T> {
     private final Identifier modelId;
     private final SimpleBaker<T> bake;
 
-    /**
-     * Construct a new {@link SimpleUnbakedStandaloneModel}.
-     *
-     * @param modelId The id of the model to load.
-     * @param bake    The function to bake the model, converting a {@link ResolvedModel} into the required type.
-     */
+    /// Construct a new [SimpleUnbakedStandaloneModel].
+    ///
+    /// @param modelId The id of the model to load.
+    /// @param bake    The function to bake the model, converting a [ResolvedModel] into the required type.
     public SimpleUnbakedStandaloneModel(Identifier modelId, SimpleBaker<T> bake) {
         this.modelId = modelId;
         this.bake = bake;
@@ -57,49 +53,37 @@ public final class SimpleUnbakedStandaloneModel<T> implements UnbakedStandaloneM
         resolver.markDependency(modelId);
     }
 
-    /**
-     * {@return an unbaked standalone model for a {@link BlockStateModelPart}, baked without additional transformations}
-     */
+    /// {@return an unbaked standalone model for a {@link BlockStateModelPart}, baked without additional transformations}
     public static SimpleUnbakedStandaloneModel<BlockStateModelPart> simpleModelWrapper(Identifier modelId) {
         return new SimpleUnbakedStandaloneModel<>(
                 modelId, (model, baker, _) -> SimpleModelWrapper.bake(baker, model, BlockModelRotation.IDENTITY));
     }
 
-    /**
-     * {@return an unbaked standalone model for a {@link BlockStateModelPart}, baked with the provided {@link ModelState} transformations}
-     */
+    /// {@return an unbaked standalone model for a {@link BlockStateModelPart}, baked with the provided {@link ModelState} transformations}
     public static SimpleUnbakedStandaloneModel<BlockStateModelPart> simpleModelWrapper(Identifier modelId, ModelState modelState) {
         return new SimpleUnbakedStandaloneModel<>(
                 modelId, (model, baker, _) -> SimpleModelWrapper.bake(baker, model, modelState));
     }
 
-    /**
-     * {@return an unbaked standalone model for a {@link BlockStateModel}, baked without additional transformations}
-     */
+    /// {@return an unbaked standalone model for a {@link BlockStateModel}, baked without additional transformations}
     public static SimpleUnbakedStandaloneModel<BlockStateModel> blockStateModel(Identifier modelId) {
         return new SimpleUnbakedStandaloneModel<>(
                 modelId, (model, baker, _) -> new SingleVariant(SimpleModelWrapper.bake(baker, model, BlockModelRotation.IDENTITY)));
     }
 
-    /**
-     * {@return an unbaked standalone model for a {@link BlockStateModel}, baked with the provided {@link ModelState} transformations}
-     */
+    /// {@return an unbaked standalone model for a {@link BlockStateModel}, baked with the provided {@link ModelState} transformations}
     public static SimpleUnbakedStandaloneModel<BlockStateModel> blockStateModel(Identifier modelId, ModelState modelState) {
         return new SimpleUnbakedStandaloneModel<>(
                 modelId, (model, baker, _) -> new SingleVariant(SimpleModelWrapper.bake(baker, model, modelState)));
     }
 
-    /**
-     * {@return an unbaked standalone model for a {@link QuadCollection}, baked without additional transformations}
-     */
+    /// {@return an unbaked standalone model for a {@link QuadCollection}, baked without additional transformations}
     public static SimpleUnbakedStandaloneModel<QuadCollection> quadCollection(Identifier modelId) {
         return new SimpleUnbakedStandaloneModel<>(
                 modelId, (model, baker, _) -> model.bakeTopGeometry(model.getTopTextureSlots(), baker, BlockModelRotation.IDENTITY));
     }
 
-    /**
-     * {@return an unbaked standalone model for a {@link QuadCollection}, baked with the provided {@link ModelState} transformations}
-     */
+    /// {@return an unbaked standalone model for a {@link QuadCollection}, baked with the provided {@link ModelState} transformations}
     public static SimpleUnbakedStandaloneModel<QuadCollection> quadCollection(Identifier modelId, ModelState modelState) {
         return new SimpleUnbakedStandaloneModel<>(
                 modelId, (model, baker, _) -> model.bakeTopGeometry(model.getTopTextureSlots(), baker, modelState));

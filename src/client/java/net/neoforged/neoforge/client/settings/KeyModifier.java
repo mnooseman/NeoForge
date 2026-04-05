@@ -17,15 +17,13 @@ import org.jspecify.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
 public enum KeyModifier {
-    /**
-     * Always matches the Control Key, even on OSX which normally uses the Command Key for hotkeys.
-     * Since 1.21.11, Mojang uses Control on OSX for hotkeys that conflict with OSX global system shortcuts.
-     * <p>
-     * For hotkeys that should use the Command key on OSX (like system hotkeys ⌘C for copy, ⌘P for paste, etc.),
-     * use {@link #CONTROL_OR_COMMAND} instead.
-     * For examples of places where Command should be used, see uses of
-     * `net.minecraft.client.input.InputWithModifiers#hasControlDownWithQuirk()`.
-     */
+    /// Always matches the Control Key, even on OSX which normally uses the Command Key for hotkeys.
+    /// Since 1.21.11, Mojang uses Control on OSX for hotkeys that conflict with OSX global system shortcuts.
+    ///
+    /// For hotkeys that should use the Command key on OSX (like system hotkeys ⌘C for copy, ⌘P for paste, etc.),
+    /// use [#CONTROL\_OR\_COMMAND] instead.
+    /// For examples of places where Command should be used, see uses of
+    /// \`net.minecraft.client.input.InputWithModifiers#hasControlDownWithQuirk()\`.
     CONTROL {
         private static final InputConstants.Key[] KEYS = new InputConstants.Key[] {
                 InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_LEFT_CONTROL),
@@ -53,21 +51,19 @@ public enum KeyModifier {
             return KEYS;
         }
     },
-    /**
-     * On Windows and Linux, this matches the {@link #CONTROL Control} Key.
-     * On OSX, this matches the Command Key (⌘).
-     * <p>
-     * This is the default behavior expected by OSX players for system hotkeys (like ⌘C for copy, ⌘P for paste, etc.),
-     * and this follows the {@link InputQuirks#REPLACE_CTRL_KEY_WITH_CMD_KEY} rule.
-     * For examples of places where Command should be used, see uses of
-     * `net.minecraft.client.input.InputWithModifiers#hasControlDownWithQuirk()`.
-     * <p>
-     * For hotkeys that should use Control even on OSX, use {@link #CONTROL} instead.
-     * <p>
-     * Since 1.21.11, Mojang uses {@link #CONTROL Control} on OSX for hotkeys that conflict with OSX global system shortcuts.
-     * Use caution when setting default hotkeys with this modifier, because it's possible to end up minimizing
-     * the window or triggering some other system behavior instead of what you intended.
-     */
+    /// On Windows and Linux, this matches the [`Control`][#CONTROL] Key.
+    /// On OSX, this matches the Command Key (⌘).
+    ///
+    /// This is the default behavior expected by OSX players for system hotkeys (like ⌘C for copy, ⌘P for paste, etc.),
+    /// and this follows the [InputQuirks#REPLACE\_CTRL\_KEY\_WITH\_CMD\_KEY] rule.
+    /// For examples of places where Command should be used, see uses of
+    /// \`net.minecraft.client.input.InputWithModifiers#hasControlDownWithQuirk()\`.
+    ///
+    /// For hotkeys that should use Control even on OSX, use [#CONTROL] instead.
+    ///
+    /// Since 1.21.11, Mojang uses [`Control`][#CONTROL] on OSX for hotkeys that conflict with OSX global system shortcuts.
+    /// Use caution when setting default hotkeys with this modifier, because it's possible to end up minimizing
+    /// the window or triggering some other system behavior instead of what you intended.
     CONTROL_OR_COMMAND {
         private static final InputConstants.Key[] COMMAND_KEYS = new InputConstants.Key[] {
                 InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_LEFT_SUPER),

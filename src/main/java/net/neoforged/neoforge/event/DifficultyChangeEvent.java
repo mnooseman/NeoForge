@@ -10,13 +10,11 @@ import net.neoforged.bus.api.Event;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.NeoForge;
 
-/**
- * DifficultyChangeEvent is fired when difficulty is changing. <br>
- * <br>
- * This event is fired via the {@link CommonHooks#onDifficultyChange(Difficulty, Difficulty)}.<br>
- * <br>
- * This event is fired on the {@link NeoForge#EVENT_BUS}.
- **/
+/// DifficultyChangeEvent is fired when difficulty is changing.
+///
+/// This event is fired via the [CommonHooks#onDifficultyChange(Difficulty, Difficulty)].
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
 public class DifficultyChangeEvent extends Event {
     private final Difficulty difficulty;
     private final Difficulty oldDifficulty;

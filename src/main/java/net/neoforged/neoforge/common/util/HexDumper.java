@@ -7,18 +7,15 @@ package net.neoforged.neoforge.common.util;
 
 import io.netty.buffer.ByteBuf;
 
-/**
- * Utility class for creating a nice human readable dump of binary data.
- *
- * It might look something like this:<BR>
- * 
- * <PRE>
- *      00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F    ................
- *      69 68 67 66 65 64 63 62 61 61 6A 6B 6C 6D 6E 00    ihgfedcbaajklmn.
- *      41 00                                              A.
- *      Length: 34
- * </PRE>
- */
+/// Utility class for creating a nice human readable dump of binary data.
+/// It might look something like this:
+///
+/// <pre>
+///      00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F    ................
+///      69 68 67 66 65 64 63 62 61 61 6A 6B 6C 6D 6E 00    ihgfedcbaajklmn.
+///      41 00                                              A.
+///      Length: 34
+/// </pre>
 public class HexDumper {
     public static String dump(ByteBuf data) {
         int current = data.readerIndex();

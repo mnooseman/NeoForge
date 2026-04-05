@@ -16,13 +16,11 @@ import org.jetbrains.annotations.ApiStatus;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * We use a "self-test" to launch a client and dedicated server from within our CI and exit.
- * This allows us to do an "end-to-end" test that actually uses the installer we produce to
- * install a client&server and test it.
- * The self-test writes a file so that the build script can detect that the game actually
- * loaded up enough to start ticking the game loop.
- */
+/// We use a "self-test" to launch a client and dedicated server from within our CI and exit.
+/// This allows us to do an "end-to-end" test that actually uses the installer we produce to
+/// install a client&server and test it.
+/// The self-test writes a file so that the build script can detect that the game actually
+/// loaded up enough to start ticking the game loop.
 @ApiStatus.Internal
 public final class SelfTest {
     private static final Logger LOGGER = LoggerFactory.getLogger(SelfTest.class);
@@ -45,10 +43,8 @@ public final class SelfTest {
         }
     }
 
-    /**
-     * This is used by our GitHub Actions pipeline to run an E2E test for PRs.
-     * It writes a small self-test report to the file indicated by the system property and exits.
-     */
+    /// This is used by our GitHub Actions pipeline to run an E2E test for PRs.
+    /// It writes a small self-test report to the file indicated by the system property and exits.
     public static void writeSelfTestReport(String path) {
         try {
             Files.createFile(Paths.get(path));

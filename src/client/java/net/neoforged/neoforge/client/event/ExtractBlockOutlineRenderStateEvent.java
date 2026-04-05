@@ -22,14 +22,12 @@ import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.client.CustomBlockOutlineRenderer;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired after the {@link BlockOutlineRenderState} is extracted.
- * <p>
- * To perform custom outline rendering, a {@link CustomBlockOutlineRenderer} needs to be added through this event.
- * <p>
- * This event is {@linkplain ICancellableEvent cancellable}. If it is canceled, then no outline render state
- * will be submitted and no outline will be rendered.
- */
+/// Fired after the [BlockOutlineRenderState] is extracted.
+///
+/// To perform custom outline rendering, a [CustomBlockOutlineRenderer] needs to be added through this event.
+///
+/// This event is [cancellable][ICancellableEvent]. If it is canceled, then no outline render state
+/// will be submitted and no outline will be rendered.
 public final class ExtractBlockOutlineRenderStateEvent extends Event implements ICancellableEvent {
     private final LevelRenderer levelRenderer;
     private final ClientLevel level;
@@ -67,65 +65,47 @@ public final class ExtractBlockOutlineRenderStateEvent extends Event implements 
         this.levelRenderState = levelRenderState;
     }
 
-    /**
-     * Add a custom outline renderer to perform non-standard outline rendering.
-     */
+    /// Add a custom outline renderer to perform non-standard outline rendering.
     public void addCustomRenderer(CustomBlockOutlineRenderer renderer) {
         this.customRenderers.add(renderer);
     }
 
-    /**
-     * {@return the {@link LevelRenderer} performing the extraction}
-     */
+    /// {@return the {@link LevelRenderer} performing the extraction}
     public LevelRenderer getLevelRenderer() {
         return this.levelRenderer;
     }
 
-    /**
-     * {@return the {@link ClientLevel} holding the block whose outline is being extracted}
-     */
+    /// {@return the {@link ClientLevel} holding the block whose outline is being extracted}
     public ClientLevel getLevel() {
         return this.level;
     }
 
-    /**
-     * {@return the position of the block whose outline is being extracted}
-     */
+    /// {@return the position of the block whose outline is being extracted}
     public BlockPos getBlockPos() {
         return this.pos;
     }
 
-    /**
-     * {@return the state of the block whose outline is being extracted}
-     */
+    /// {@return the state of the block whose outline is being extracted}
     public BlockState getBlockState() {
         return this.state;
     }
 
-    /**
-     * {@return the {@link BlockHitResult} holding the exact position the crosshair points at}
-     */
+    /// {@return the {@link BlockHitResult} holding the exact position the crosshair points at}
     public BlockHitResult getHitResult() {
         return this.hitResult;
     }
 
-    /**
-     * {@return the {@link CollisionContext} to use for resolving the block's {@link VoxelShape}s}
-     */
+    /// {@return the {@link CollisionContext} to use for resolving the block's {@link VoxelShape}s}
     public CollisionContext getCollisionContext() {
         return this.collisionContext;
     }
 
-    /**
-     * {@return whether the targeted block has translucent geometry and therefore needs to render its outline in the translucent pass}
-     */
+    /// {@return whether the targeted block has translucent geometry and therefore needs to render its outline in the translucent pass}
     public boolean isInTranslucentPass() {
         return inTranslucentPass;
     }
 
-    /**
-     * {@return whether the high-contrast outline setting is enabled in the accessibility settings}
-     */
+    /// {@return whether the high-contrast outline setting is enabled in the accessibility settings}
     public boolean isHighContrast() {
         return highContrast;
     }

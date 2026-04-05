@@ -16,15 +16,13 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.ApiStatus.Internal;
 
-/**
- * Fired to allow mods to register their own {@linkplain SpriteSource} codecs.
- * This event is fired once during the construction of the {@link Minecraft} instance or
- * before datagen when client datagen is enabled.
- *
- * <p>This event is not {@linkplain ICancellableEvent cancellable}.</p>
- *
- * <p>This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- */
+/// Fired to allow mods to register their own [SpriteSource][SpriteSource] codecs.
+/// This event is fired once during the construction of the [Minecraft] instance or
+/// before datagen when client datagen is enabled.
+///
+/// This event is not [cancellable][ICancellableEvent].
+///
+/// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
 public class RegisterSpriteSourcesEvent extends Event implements IModBusEvent {
     private final ExtraCodecs.LateBoundIdMapper<Identifier, MapCodec<? extends SpriteSource>> idMapper;
 

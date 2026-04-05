@@ -17,18 +17,16 @@ import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Fired when a screenshot is taken, but before it is written to disk.
- *
- * <p>This event is {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.
- * If this event is cancelled, then the screenshot is not written to disk, and the message in the event will be posted
- * to the player's chat.</p>
- *
- * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
- * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- *
- * @see Screenshot
- */
+/// Fired when a screenshot is taken, but before it is written to disk.
+///
+/// This event is [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+/// If this event is cancelled, then the screenshot is not written to disk, and the message in the event will be posted
+/// to the player's chat.
+///
+/// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+/// only on the [logical client][LogicalSide#CLIENT].
+///
+/// @see Screenshot
 public class ScreenshotEvent extends Event implements ICancellableEvent {
     public static final Component DEFAULT_CANCEL_REASON = Component.literal("Screenshot canceled");
 
@@ -47,55 +45,43 @@ public class ScreenshotEvent extends Event implements ICancellableEvent {
         } catch (IOException ignored) {}
     }
 
-    /**
-     * {@return the in-memory image of the screenshot}
-     */
+    /// {@return the in-memory image of the screenshot}
     public NativeImage getImage() {
         return image;
     }
 
-    /**
-     * @return the file where the screenshot will be saved to
-     */
+    /// @return the file where the screenshot will be saved to
     public File getScreenshotFile() {
         return screenshotFile;
     }
 
-    /**
-     * Sets the new file where the screenshot will be saved to.
-     *
-     * @param screenshotFile the new filepath
-     */
+    /// Sets the new file where the screenshot will be saved to.
+    ///
+    /// @param screenshotFile the new filepath
     public void setScreenshotFile(File screenshotFile) {
         this.screenshotFile = screenshotFile;
     }
 
-    /**
-     * {@return the custom cancellation message, or {@code null} if no custom message is set}
-     */
+    /// {@return the custom cancellation message, or {@code null} if no custom message is set}
     @Nullable
     public Component getResultMessage() {
         return resultMessage;
     }
 
-    /**
-     * Sets the new custom cancellation message used to inform the player.
-     * It may be {@code null}, in which case the {@linkplain #DEFAULT_CANCEL_REASON default cancel reason} will be used.
-     *
-     * @param resultMessage the new result message
-     */
+    /// Sets the new custom cancellation message used to inform the player.
+    /// It may be `null`, in which case the [default cancel reason][#DEFAULT\_CANCEL\_REASON] will be used.
+    ///
+    /// @param resultMessage the new result message
     public void setResultMessage(@Nullable Component resultMessage) {
         this.resultMessage = resultMessage;
     }
 
-    /**
-     * Returns the cancellation message to be used in informing the player.
-     *
-     * <p>If there is no custom message given ({@link #getResultMessage()} returns {@code null}), then
-     * the message will be the {@linkplain #DEFAULT_CANCEL_REASON default cancel reason message}.</p>
-     *
-     * @return the cancel message for the player
-     */
+    /// Returns the cancellation message to be used in informing the player.
+    ///
+    /// If there is no custom message given ([#getResultMessage()] returns `null`), then
+    /// the message will be the [default cancel reason message][#DEFAULT\_CANCEL\_REASON].
+    ///
+    /// @return the cancel message for the player
     public Component getCancelMessage() {
         return getResultMessage() != null ? getResultMessage() : DEFAULT_CANCEL_REASON;
     }

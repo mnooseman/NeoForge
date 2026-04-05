@@ -15,11 +15,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.neoforged.neoforge.common.NeoForgeMod;
 
-/**
- * Namespace-aware version of {@link DirectoryLister}. This version should be preferred when several textures from
- * high-traffic directories should be stitched to an atlas without adding assets from other mods that should not be
- * stitched to this atlas
- */
+/// Namespace-aware version of [DirectoryLister]. This version should be preferred when several textures from
+/// high-traffic directories should be stitched to an atlas without adding assets from other mods that should not be
+/// stitched to this atlas
 public record NamespacedDirectoryLister(String namespace, String sourcePath, String idPrefix) implements SpriteSource {
     public static final MapCodec<NamespacedDirectoryLister> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
             Codec.STRING.fieldOf("namespace").forGetter(lister -> lister.namespace),

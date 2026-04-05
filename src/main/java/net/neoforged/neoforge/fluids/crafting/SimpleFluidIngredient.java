@@ -23,13 +23,11 @@ import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.crafting.display.FluidTagSlotDisplay;
 
-/**
- * Fluid ingredient that matches the fluids specified by the given {@link HolderSet}.
- * Most commonly, this will either be a list of fluids or a fluid tag.
- * <p>
- * Unlike with ingredients, this is technically an explicit "type" of fluid ingredient,
- * though in JSON, it is still written <b>without</b> a type field, see {@link FluidIngredientCodecs#codec()}
- */
+/// Fluid ingredient that matches the fluids specified by the given [HolderSet].
+/// Most commonly, this will either be a list of fluids or a fluid tag.
+///
+/// Unlike with ingredients, this is technically an explicit "type" of fluid ingredient,
+/// though in JSON, it is still written **without** a type field, see [FluidIngredientCodecs#codec()]
 public class SimpleFluidIngredient extends FluidIngredient {
     private static final Codec<HolderSet<Fluid>> HOLDER_SET_NO_EMPTY_FLUID = HolderSetCodec.create(
             Registries.FLUID, FluidInstance.FLUID_HOLDER_CODEC, false);

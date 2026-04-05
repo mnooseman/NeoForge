@@ -15,24 +15,30 @@ import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jspecify.annotations.Nullable;
 
-/**
- * BabyEntitySpawnEvent is fired just before a baby entity is about to be spawned. <br>
- * Parents will have disengaged their relationship. {@link ICancellableEvent} <br>
- * It is possible to change the child completely by using {@link #setChild(AgeableMob)} <br>
- * This event is fired from {@link Animal#spawnChildFromBreeding(ServerLevel, Animal)} and
- * {@link Fox#spawnChildFromBreeding(ServerLevel, Animal)} <br>
- * <br>
- * {@link #parentA} contains the initiating parent entity.<br>
- * {@link #parentB} contains the secondary parent entity.<br>
- * {@link #causedByPlayer} contains the player responsible for the breading (if applicable).<br>
- * {@link #child} contains the child that will be spawned.<br>
- * <br>
- * This event is {@link ICancellableEvent}.<br>
- * If this event is canceled, the child Entity is not added to the world, and the parents <br>
- * will no longer attempt to mate.
- * <br>
- * This event is fired on the {@link NeoForge#EVENT_BUS}.
- **/
+/// BabyEntitySpawnEvent is fired just before a baby entity is about to be spawned.
+///
+/// Parents will have disengaged their relationship. [ICancellableEvent]
+///
+/// It is possible to change the child completely by using [#setChild(AgeableMob)]
+///
+/// This event is fired from [Animal#spawnChildFromBreeding(ServerLevel, Animal)] and
+/// [Fox#spawnChildFromBreeding(ServerLevel, Animal)]
+///
+/// [#parentA] contains the initiating parent entity.
+///
+/// [#parentB] contains the secondary parent entity.
+///
+/// [#causedByPlayer] contains the player responsible for the breading (if applicable).
+///
+/// [#child] contains the child that will be spawned.
+///
+/// This event is [ICancellableEvent].
+///
+/// If this event is canceled, the child Entity is not added to the world, and the parents
+///
+/// will no longer attempt to mate.
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
 public class BabyEntitySpawnEvent extends net.neoforged.bus.api.Event implements ICancellableEvent {
     private final Mob parentA;
     private final Mob parentB;

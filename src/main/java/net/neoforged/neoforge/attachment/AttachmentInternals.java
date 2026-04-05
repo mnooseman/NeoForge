@@ -19,9 +19,7 @@ import org.jetbrains.annotations.ApiStatus;
 @ApiStatus.Internal
 @EventBusSubscriber(modid = NeoForgeMod.MOD_ID)
 public final class AttachmentInternals {
-    /**
-     * Copy some attachments to another holder.
-     */
+    /// Copy some attachments to another holder.
     private static <H extends AttachmentHolder> void copyAttachments(HolderLookup.Provider provider, H from, H to, Predicate<AttachmentType<?>> filter) {
         if (from.attachments == null) {
             return;
@@ -46,9 +44,7 @@ public final class AttachmentInternals {
         copyAttachments(provider, from, to, type -> true);
     }
 
-    /**
-     * Do not call directly, use {@link IEntityExtension#copyAttachmentsFrom(Entity, boolean)}.
-     */
+    /// Do not call directly, use [IEntityExtension#copyAttachmentsFrom(Entity, boolean)].
     public static void copyEntityAttachments(Entity from, Entity to, boolean isDeath) {
         copyAttachments(from.registryAccess(), from, to, isDeath ? type -> type.copyOnDeath : type -> true);
     }

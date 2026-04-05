@@ -14,14 +14,12 @@ import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
-/**
- * A simple implementation of an {@link EnergyHandler} backed by an {@link ItemAccess}.
- * It can store any level of energy up to a given capacity, and has per-operation insertion and extraction limits.
- * The energy level is stored in an {@link Integer} data component.
- *
- * <p>To use this class, register a new {@link DataComponentType} which holds an {@link Integer} for your item.
- * Then reference that component from your {@link ICapabilityProvider} passed to {@link RegisterCapabilitiesEvent#registerItem} to create an instance of this class.
- */
+/// A simple implementation of an [EnergyHandler] backed by an [ItemAccess].
+/// It can store any level of energy up to a given capacity, and has per-operation insertion and extraction limits.
+/// The energy level is stored in an [Integer] data component.
+///
+/// To use this class, register a new [DataComponentType] which holds an [Integer] for your item.
+/// Then reference that component from your [ICapabilityProvider] passed to [RegisterCapabilitiesEvent#registerItem] to create an instance of this class.
 public class ItemAccessEnergyHandler implements EnergyHandler {
     protected final ItemAccess itemAccess;
     protected final Item validItem;
@@ -30,36 +28,30 @@ public class ItemAccessEnergyHandler implements EnergyHandler {
     protected final int maxInsert;
     protected final int maxExtract;
 
-    /**
-     * Creates a new {@link ItemAccessEnergyHandler} instance with {@code 0} stored energy,
-     * and no per-operation limit.
-     *
-     * @see ItemAccessEnergyHandler (ItemAccess, DataComponentType, int, int, int)
-     */
+    /// Creates a new [ItemAccessEnergyHandler] instance with `0` stored energy,
+    /// and no per-operation limit.
+    ///
+    /// @see ItemAccessEnergyHandler (ItemAccess, DataComponentType, int, int, int)
     public ItemAccessEnergyHandler(ItemAccess itemAccess, DataComponentType<Integer> energyComponent, int capacity) {
         this(itemAccess, energyComponent, capacity, capacity);
     }
 
-    /**
-     * Creates a new {@link ItemAccessEnergyHandler} instance with {@code 0} stored energy,
-     * and the same per-insert and per-extraction limit.
-     *
-     * @see ItemAccessEnergyHandler (ItemAccess, DataComponentType, int, int, int)
-     */
+    /// Creates a new [ItemAccessEnergyHandler] instance with `0` stored energy,
+    /// and the same per-insert and per-extraction limit.
+    ///
+    /// @see ItemAccessEnergyHandler (ItemAccess, DataComponentType, int, int, int)
     public ItemAccessEnergyHandler(ItemAccess itemAccess, DataComponentType<Integer> energyComponent, int capacity, int maxTransfer) {
         this(itemAccess, energyComponent, capacity, maxTransfer, maxTransfer);
     }
 
-    /**
-     * Creates a new {@link ItemAccessEnergyHandler} instance.
-     *
-     * @param itemAccess      item access backing this handler
-     * @param energyComponent type of the data component used to store the energy amount
-     * @param capacity        maximum capacity of the handler
-     * @param maxInsert       maximum amount that can be accepted in each call to {@link #insert}
-     * @param maxExtract      maximum amount that can be accepted in each call to {@link #extract}
-     * @throws IllegalArgumentException if any of the int arguments is negative
-     */
+    /// Creates a new [ItemAccessEnergyHandler] instance.
+    ///
+    /// @param itemAccess      item access backing this handler
+    /// @param energyComponent type of the data component used to store the energy amount
+    /// @param capacity        maximum capacity of the handler
+    /// @param maxInsert       maximum amount that can be accepted in each call to [#insert]
+    /// @param maxExtract      maximum amount that can be accepted in each call to [#extract]
+    /// @throws IllegalArgumentException if any of the int arguments is negative
     public ItemAccessEnergyHandler(ItemAccess itemAccess, DataComponentType<Integer> energyComponent, int capacity, int maxInsert, int maxExtract) {
         TransferPreconditions.checkNonNegative(capacity);
         TransferPreconditions.checkNonNegative(maxInsert);
@@ -74,9 +66,7 @@ public class ItemAccessEnergyHandler implements EnergyHandler {
         this.maxExtract = maxExtract;
     }
 
-    /**
-     * Retrieves the amount stored in the {@linkplain ItemAccess#getResource() current contents} of the item access.
-     */
+    /// Retrieves the amount stored in the [current contents][ItemAccess#getResource()] of the item access.
     protected int getAmountFrom(ItemResource accessResource) {
         if (!accessResource.is(validItem)) {
             return 0;
@@ -84,16 +74,14 @@ public class ItemAccessEnergyHandler implements EnergyHandler {
         return accessResource.getOrDefault(energyComponent, 0);
     }
 
-    /**
-     * Returns a resource with updated amount.
-     *
-     * @param accessResource current resource, before the update
-     * @param newAmount      the new amount
-     * @return {@code accessResource} updated with the new amount,
-     *         or {@link ItemResource#EMPTY} if the new amount cannot be stored
-     * @implNote This function <strong>should not</strong> mutate the {@linkplain #itemAccess item access},
-     *           that will be done by the calling code based on the results of this function.
-     */
+    /// Returns a resource with updated amount.
+    ///
+    /// @param accessResource current resource, before the update
+    /// @param newAmount      the new amount
+    /// @return `accessResource` updated with the new amount,
+    ///         or [ItemResource#EMPTY] if the new amount cannot be stored
+    /// @implNote This function **should not** mutate the [item access][#itemAccess],
+    ///           that will be done by the calling code based on the results of this function.
     protected ItemResource update(ItemResource accessResource, int newAmount) {
         return accessResource.with(energyComponent, newAmount);
     }

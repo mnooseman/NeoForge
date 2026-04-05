@@ -12,20 +12,18 @@ import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Fired when a sound is about to be played by the sound engine. This fires before the sound is played and before any
- * checks on the sound (such as a zeroed volume, an empty {@link net.minecraft.client.resources.sounds.Sound}, and
- * others). This can be used to change or prevent (by passing {@code null)} a sound from being played through
- * {@link #setSound(SoundInstance)}).
- *
- * <p>This event is not {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.</p>
- *
- * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
- * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- *
- * @see PlaySoundSourceEvent
- * @see PlayStreamingSourceEvent
- */
+/// Fired when a sound is about to be played by the sound engine. This fires before the sound is played and before any
+/// checks on the sound (such as a zeroed volume, an empty [net.minecraft.client.resources.sounds.Sound], and
+/// others). This can be used to change or prevent (by passing `null)` a sound from being played through
+/// [#setSound(SoundInstance)]).
+///
+/// This event is not [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+///
+/// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+/// only on the [logical client][LogicalSide#CLIENT].
+///
+/// @see PlaySoundSourceEvent
+/// @see PlayStreamingSourceEvent
 public class PlaySoundEvent extends SoundEvent {
     private final String name;
     private final SoundInstance originalSound;
@@ -40,33 +38,25 @@ public class PlaySoundEvent extends SoundEvent {
         this.setSound(sound);
     }
 
-    /**
-     * {@return the name of the original sound} This is equivalent to the path of the location of the original sound.
-     */
+    /// {@return the name of the original sound} This is equivalent to the path of the location of the original sound.
     public String getName() {
         return name;
     }
 
-    /**
-     * {@return the original sound that was to be played}
-     */
+    /// {@return the original sound that was to be played}
     public SoundInstance getOriginalSound() {
         return originalSound;
     }
 
-    /**
-     * {@return the sound to be played, or {@code null} if no sound will be played}
-     */
+    /// {@return the sound to be played, or {@code null} if no sound will be played}
     @Nullable
     public SoundInstance getSound() {
         return sound;
     }
 
-    /**
-     * Sets the sound to be played, which may be {@code null} to prevent any sound from being played.
-     *
-     * @param newSound the new sound to be played, or {@code null} for no sound
-     */
+    /// Sets the sound to be played, which may be `null` to prevent any sound from being played.
+    ///
+    /// @param newSound the new sound to be played, or `null` for no sound
     public void setSound(@Nullable SoundInstance newSound) {
         this.sound = newSound;
     }

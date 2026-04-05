@@ -81,9 +81,7 @@ import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.entity.player.Player;
 import org.jspecify.annotations.Nullable;
 
-/**
- * A basic fake server player implementation that can be used to simulate player actions.
- */
+/// A basic fake server player implementation that can be used to simulate player actions.
 public class FakePlayer extends ServerPlayer {
     public FakePlayer(ServerLevel level, GameProfile name) {
         super(level.getServer(), level, name, ClientInformation.createDefault());

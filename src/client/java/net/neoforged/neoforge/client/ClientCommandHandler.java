@@ -99,16 +99,12 @@ public class ClientCommandHandler {
         return newServerCommands;
     }
 
-    /**
-     * @return The command dispatcher for client side commands
-     */
+    /// @return The command dispatcher for client side commands
     public static CommandDispatcher<CommandSourceStack> getDispatcher() {
         return commands;
     }
 
-    /**
-     * @return A {@link ClientCommandSourceStack} for the player in the current client
-     */
+    /// @return A [ClientCommandSourceStack] for the player in the current client
     public static ClientCommandSourceStack getSource() {
         LocalPlayer player = Minecraft.getInstance().player;
         CommandSource commandSource = new CommandSource() {
@@ -136,15 +132,12 @@ public class ClientCommandHandler {
                 player.getName().getString(), player.getDisplayName(), player);
     }
 
-    /**
-     *
-     * Creates a deep copy of the sourceNode while keeping the redirects referring to the old command tree
-     *
-     * @param sourceNode
-     *                   the original
-     * @param resultNode
-     *                   the result
-     */
+    /// Creates a deep copy of the sourceNode while keeping the redirects referring to the old command tree
+    ///
+    /// @param sourceNode
+    ///                   the original
+    /// @param resultNode
+    ///                   the result
     private static <S> void copy(CommandNode<S> sourceNode, CommandNode<S> resultNode) {
         Map<CommandNode<S>, CommandNode<S>> newNodes = new IdentityHashMap<>();
         newNodes.put(sourceNode, resultNode);
@@ -159,15 +152,12 @@ public class ClientCommandHandler {
         }
     }
 
-    /**
-     * Always try to execute the cached parsing of a typed command as a clientside command. Requires that the execute field of the commands to be set to send to server so that they aren't
-     * treated as client command's that do nothing.
-     *
-     * {@link net.minecraft.commands.Commands#performCommand(ParseResults, String)} for reference
-     *
-     * @param command the full command to execute, no preceding slash
-     * @return {@code false} leaves the message to be sent to the server, while {@code true} means it should be caught before LocalPlayer#sendCommand
-     */
+    /// Always try to execute the cached parsing of a typed command as a clientside command. Requires that the execute field of the commands to be set to send to server so that they aren't
+    /// treated as client command's that do nothing.
+    /// [net.minecraft.commands.Commands#performCommand(ParseResults, String)] for reference
+    ///
+    /// @param command the full command to execute, no preceding slash
+    /// @return `false` leaves the message to be sent to the server, while `true` means it should be caught before LocalPlayer#sendCommand
     public static boolean runCommand(String command) {
         StringReader reader = new StringReader(command);
 

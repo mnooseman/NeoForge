@@ -16,11 +16,9 @@ import java.util.List;
 import joptsimple.internal.Strings;
 import org.jspecify.annotations.Nullable;
 
-/**
- * A tokenizer for OBJ and MTL files.
- * <p>
- * Joins split lines and ignores comments.
- */
+/// A tokenizer for OBJ and MTL files.
+///
+/// Joins split lines and ignores comments.
 public class ObjTokenizer implements AutoCloseable {
     private final BufferedReader lineReader;
 

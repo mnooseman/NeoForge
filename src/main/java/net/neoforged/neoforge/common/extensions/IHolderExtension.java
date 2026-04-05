@@ -12,32 +12,23 @@ import net.minecraft.resources.ResourceKey;
 import net.neoforged.neoforge.registries.datamaps.IWithData;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Extension for {@link Holder}
- */
+/// Extension for [Holder]
 public interface IHolderExtension<T> extends IWithData<T> {
-    /**
-     * {@return the holder that this holder wraps}
-     *
-     * Used by {@link Registry#safeCastToReference} to resolve the underlying {@link Holder.Reference} for delegating holders.
-     */
+    /// {@return the holder that this holder wraps}
+    /// Used by [Registry#safeCastToReference] to resolve the underlying [Holder.Reference] for delegating holders.
     default Holder<T> getDelegate() {
         return (Holder<T>) this;
     }
 
-    /**
-     * Attempts to resolve the underlying {@link HolderLookup.RegistryLookup} from a {@link Holder}.
-     * <p>
-     * This will only succeed if the underlying holder is a {@link Holder.Reference}.
-     */
+    /// Attempts to resolve the underlying [HolderLookup.RegistryLookup] from a [Holder].
+    ///
+    /// This will only succeed if the underlying holder is a [Holder.Reference].
     default HolderLookup.@Nullable RegistryLookup<T> unwrapLookup() {
         return null;
     }
 
-    /**
-     * Get the resource key held by this Holder, or null if none is present. This method will be overriden
-     * by Holder implementations to avoid allocation associated with {@link Holder#unwrapKey()}
-     */
+    /// Get the resource key held by this Holder, or null if none is present. This method will be overriden
+    /// by Holder implementations to avoid allocation associated with [Holder#unwrapKey()]
     @Nullable
     default ResourceKey<T> getKey() {
         return ((Holder<T>) this).unwrapKey().orElse(null);

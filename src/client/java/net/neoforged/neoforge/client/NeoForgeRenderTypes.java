@@ -52,95 +52,69 @@ public enum NeoForgeRenderTypes {
         return Internal.ITEM_TRANSLUCENT_UNLIT.apply(texture);
     }
 
-    /**
-     * @return A RenderType fit for multi-layer solid item rendering.
-     */
+    /// @return A RenderType fit for multi-layer solid item rendering.
     public static RenderType getItemLayeredSolid(Identifier textureLocation) {
         return Internal.LAYERED_ITEM_SOLID.apply(textureLocation);
     }
 
-    /**
-     * @return A RenderType fit for multi-layer cutout item item rendering.
-     */
+    /// @return A RenderType fit for multi-layer cutout item item rendering.
     public static RenderType getItemLayeredCutout(Identifier textureLocation) {
         return Internal.LAYERED_ITEM_CUTOUT.apply(textureLocation);
     }
 
-    /**
-     * @return A RenderType fit for multi-layer translucent item rendering.
-     */
+    /// @return A RenderType fit for multi-layer translucent item rendering.
     public static RenderType getItemLayeredTranslucent(Identifier textureLocation) {
         return Internal.LAYERED_ITEM_TRANSLUCENT.apply(textureLocation);
     }
 
-    /**
-     * @return A RenderType fit for translucent item/entity rendering, but with depth sorting disabled.
-     */
+    /// @return A RenderType fit for translucent item/entity rendering, but with depth sorting disabled.
     public static RenderType getUnsortedTranslucent(Identifier textureLocation) {
         return Internal.UNSORTED_TRANSLUCENT.apply(textureLocation);
     }
 
-    /**
-     * @return A RenderType fit for translucent item/entity rendering, but with diffuse lighting disabled
-     *         so that fullbright quads look correct.
-     */
+    /// @return A RenderType fit for translucent item/entity rendering, but with diffuse lighting disabled
+    ///         so that fullbright quads look correct.
     public static RenderType getUnlitTranslucent(Identifier textureLocation) {
         return Internal.UNLIT_TRANSLUCENT_SORTED.apply(textureLocation);
     }
 
-    /**
-     * @return A RenderType fit for translucent item/entity rendering, but with diffuse lighting disabled
-     *         so that fullbright quads look correct.
-     */
+    /// @return A RenderType fit for translucent item/entity rendering, but with diffuse lighting disabled
+    ///         so that fullbright quads look correct.
     public static RenderType getUnlitUnsortedTranslucent(Identifier textureLocation) {
         return Internal.UNLIT_TRANSLUCENT_UNSORTED.apply(textureLocation);
     }
 
-    /**
-     * @return Same as {@link RenderTypes#entityCutout(Identifier)}, but with mipmapping enabled.
-     */
+    /// @return Same as [RenderTypes#entityCutout(Identifier)], but with mipmapping enabled.
     public static RenderType getEntityCutoutMipped(Identifier textureLocation) {
         return Internal.LAYERED_ITEM_CUTOUT_MIPPED.apply(textureLocation);
     }
 
-    /**
-     * @return Replacement of {@link RenderTypes#text(Identifier)}, but with linear texture filtering.
-     */
+    /// @return Replacement of [RenderTypes#text(Identifier)], but with linear texture filtering.
     public static RenderType getTextFiltered(Identifier locationIn) {
         return Internal.TEXT_FILTERED.apply(locationIn);
     }
 
-    /**
-     * @return Replacement of {@link RenderTypes#textIntensity(Identifier)}, but with linear texture filtering.
-     */
+    /// @return Replacement of [RenderTypes#textIntensity(Identifier)], but with linear texture filtering.
     public static RenderType getTextIntensityFiltered(Identifier locationIn) {
         return Internal.TEXT_INTENSITY_FILTERED.apply(locationIn);
     }
 
-    /**
-     * @return Replacement of {@link RenderTypes#textPolygonOffset(Identifier)}, but with linear texture filtering.
-     */
+    /// @return Replacement of [RenderTypes#textPolygonOffset(Identifier)], but with linear texture filtering.
     public static RenderType getTextPolygonOffsetFiltered(Identifier locationIn) {
         return Internal.TEXT_POLYGON_OFFSET_FILTERED.apply(locationIn);
     }
 
-    /**
-     * @return Replacement of {@link RenderTypes#textIntensityPolygonOffset(Identifier)}, but with linear texture filtering.
-     */
+    /// @return Replacement of [RenderTypes#textIntensityPolygonOffset(Identifier)], but with linear texture filtering.
     public static RenderType getTextIntensityPolygonOffsetFiltered(Identifier locationIn) {
         return Internal.TEXT_INTENSITY_POLYGON_OFFSET_FILTERED.apply(locationIn);
     }
 
-    /**
-     * @return Replacement of {@link RenderTypes#textSeeThrough(Identifier)}, but with linear texture filtering.
-     */
+    /// @return Replacement of [RenderTypes#textSeeThrough(Identifier)], but with linear texture filtering.
     public static RenderType getTextSeeThroughFiltered(Identifier locationIn) {
         return Internal.TEXT_SEETHROUGH_FILTERED.apply(locationIn);
     }
 
-    /**
-     * @return Replacement of {@link RenderTypes#textIntensitySeeThrough(Identifier)}, but with linear texture filtering.
-     */
+    /// @return Replacement of [RenderTypes#textIntensitySeeThrough(Identifier)], but with linear texture filtering.
     public static RenderType getTextIntensitySeeThroughFiltered(Identifier locationIn) {
         return Internal.TEXT_INTENSITY_SEETHROUGH_FILTERED.apply(locationIn);
     }

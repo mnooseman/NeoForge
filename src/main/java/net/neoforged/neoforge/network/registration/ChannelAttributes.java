@@ -22,29 +22,19 @@ import net.neoforged.neoforge.network.payload.ModdedNetworkQueryPayload;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Utilities for manipulation of Netty {@link Channel} attributes
- */
+/// Utilities for manipulation of Netty [Channel] attributes
 @ApiStatus.Internal
 public class ChannelAttributes {
-    /**
-     * Negotiated modded payload setup from {@link ModdedNetworkQueryPayload} and/or {@link ModdedNetworkPayload}.
-     */
+    /// Negotiated modded payload setup from [ModdedNetworkQueryPayload] and/or [ModdedNetworkPayload].
     public static final AttributeKey<NetworkPayloadSetup> PAYLOAD_SETUP = AttributeKey.valueOf("neoforge:payload_setup");
 
-    /**
-     * Known ad-hoc channels from {@link MinecraftRegisterPayload}.
-     */
+    /// Known ad-hoc channels from [MinecraftRegisterPayload].
     public static final AttributeKey<Set<Identifier>> ADHOC_CHANNELS = AttributeKey.valueOf("neoforge:adhoc_channels");
 
-    /**
-     * Known common channels from {@link CommonRegisterPayload}.
-     */
+    /// Known common channels from [CommonRegisterPayload].
     public static final AttributeKey<Map<ConnectionProtocol, Set<Identifier>>> COMMON_CHANNELS = AttributeKey.valueOf("neoforge:common_channels");
 
-    /**
-     * The {@link ConnectionType} of the current connection
-     */
+    /// The [ConnectionType] of the current connection
     public static final AttributeKey<ConnectionType> CONNECTION_TYPE = AttributeKey.valueOf("neoforge:connection_type");
 
     @Nullable
@@ -65,9 +55,7 @@ public class ChannelAttributes {
         connection.channel().attr(CONNECTION_TYPE).set(type);
     }
 
-    /**
-     * Returns a mutable set of the currently known ad-hoc channels.
-     */
+    /// Returns a mutable set of the currently known ad-hoc channels.
     public static Set<Identifier> getOrCreateAdHocChannels(Connection connection) {
         Set<Identifier> channels = connection.channel().attr(ADHOC_CHANNELS).get();
 
@@ -79,9 +67,7 @@ public class ChannelAttributes {
         return channels;
     }
 
-    /**
-     * Returns a mutable set of the currently known common channels for the given protocol.
-     */
+    /// Returns a mutable set of the currently known common channels for the given protocol.
     public static Set<Identifier> getOrCreateCommonChannels(Connection connection, ConnectionProtocol protocol) {
         Map<ConnectionProtocol, Set<Identifier>> channels = connection.channel().attr(COMMON_CHANNELS).get();
 

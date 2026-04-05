@@ -15,12 +15,10 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.common.crafting.DifferenceIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-/**
- * Fluid ingredient that matches the difference of two provided fluid ingredients, i.e.
- * anything contained in {@code base} that is not in {@code subtracted}.
- *
- * @see DifferenceIngredient DifferenceIngredient, its item equivalent
- */
+/// Fluid ingredient that matches the difference of two provided fluid ingredients, i.e.
+/// anything contained in `base` that is not in `subtracted`.
+///
+/// @see DifferenceIngredient DifferenceIngredient, its item equivalent
 public final class DifferenceFluidIngredient extends FluidIngredient {
     public static final MapCodec<DifferenceFluidIngredient> CODEC = RecordCodecBuilder.mapCodec(
             builder -> builder
@@ -56,13 +54,11 @@ public final class DifferenceFluidIngredient extends FluidIngredient {
         return NeoForgeMod.DIFFERENCE_FLUID_INGREDIENT_TYPE.get();
     }
 
-    /**
-     * Gets the difference of the two fluid ingredients
-     *
-     * @param base       Fluid ingredient that must be matched
-     * @param subtracted Fluid ingredient that must not be matched
-     * @return A fluid ingredient that matches anything contained in {@code base} that is not in {@code subtracted}
-     */
+    /// Gets the difference of the two fluid ingredients
+    ///
+    /// @param base       Fluid ingredient that must be matched
+    /// @param subtracted Fluid ingredient that must not be matched
+    /// @return A fluid ingredient that matches anything contained in `base` that is not in `subtracted`
     public static FluidIngredient of(FluidIngredient base, FluidIngredient subtracted) {
         return new DifferenceFluidIngredient(base, subtracted);
     }

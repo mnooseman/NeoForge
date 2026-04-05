@@ -11,14 +11,12 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired when the {@link SoundEngine} is constructed or (re)loaded, such as during game initialization or when the sound
- * output device is changed.
- *
- * <p>This event is not {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.</p>
- *
- * <p>This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- */
+/// Fired when the [SoundEngine] is constructed or (re)loaded, such as during game initialization or when the sound
+/// output device is changed.
+///
+/// This event is not [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+///
+/// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
 public class SoundEngineLoadEvent extends SoundEvent implements IModBusEvent {
     @ApiStatus.Internal
     public SoundEngineLoadEvent(SoundEngine manager) {

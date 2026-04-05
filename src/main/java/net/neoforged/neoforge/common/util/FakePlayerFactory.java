@@ -23,12 +23,10 @@ public class FakePlayerFactory {
         return get(level, MINECRAFT);
     }
 
-    /**
-     * Get a fake player with a given username,
-     * Mods should either hold weak references to the return value, or listen for a
-     * WorldEvent.Unload and kill all references to prevent worlds staying in memory,
-     * or call this function every time and let Forge take care of the cleanup.
-     */
+    /// Get a fake player with a given username,
+    /// Mods should either hold weak references to the return value, or listen for a
+    /// WorldEvent.Unload and kill all references to prevent worlds staying in memory,
+    /// or call this function every time and let Forge take care of the cleanup.
     public static FakePlayer get(ServerLevel level, GameProfile username) {
         FakePlayerKey key = new FakePlayerKey(level, username);
         return fakePlayers.computeIfAbsent(key, k -> new FakePlayer(k.level(), k.username()));

@@ -19,26 +19,20 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
-/**
- * Extension interface for {@link VertexConsumer}.
- */
+/// Extension interface for [VertexConsumer].
 public interface IVertexConsumerExtension {
     private VertexConsumer self() {
         return (VertexConsumer) this;
     }
 
-    /**
-     * Consumes an unknown {@link VertexFormatElement} as a raw int data array.
-     * <p>
-     * If the consumer needs to store the data for later use, it must copy it. There are no guarantees on immutability.
-     */
+    /// Consumes an unknown [VertexFormatElement] as a raw int data array.
+    ///
+    /// If the consumer needs to store the data for later use, it must copy it. There are no guarantees on immutability.
     default VertexConsumer misc(VertexFormatElement element, int... rawData) {
         return self();
     }
 
-    /**
-     * Same as {@link VertexConsumer#putBakedQuad(PoseStack.Pose, BakedQuad, QuadInstance)}, but sources the data from a {@link MutableQuad}.
-     */
+    /// Same as [VertexConsumer#putBakedQuad(PoseStack.Pose, BakedQuad, QuadInstance)], but sources the data from a [MutableQuad].
     default void putMutableQuad(PoseStack.Pose pose, MutableQuad quad, QuadInstance instance) {
         Vector3fc normalVec = quad.direction().getUnitVec3f();
         Matrix4f matrix = pose.pose();

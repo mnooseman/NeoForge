@@ -16,18 +16,14 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.context.ContextMap;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Base unbaked model for custom models which support the standard top-level model parameters
- * added by vanilla and NeoForge except elements but create the quads from something other
- * than the vanilla elements spec.
- */
+/// Base unbaked model for custom models which support the standard top-level model parameters
+/// added by vanilla and NeoForge except elements but create the quads from something other
+/// than the vanilla elements spec.
 public abstract class AbstractUnbakedModel implements UnbakedModel {
-    /**
-     * Holds the standard top-level model parameters except elements.
-     * {@link UnbakedGeometry#bake(TextureSlots, ModelBaker, ModelState, ModelDebugName, ContextMap)}
-     * must always use the values given as parameters instead of accessing this parameter directly in order to
-     * take values collected along the model's parent chain into account.
-     */
+    /// Holds the standard top-level model parameters except elements.
+    /// [UnbakedGeometry#bake(TextureSlots, ModelBaker, ModelState, ModelDebugName, ContextMap)]
+    /// must always use the values given as parameters instead of accessing this parameter directly in order to
+    /// take values collected along the model's parent chain into account.
     protected final StandardModelParameters parameters;
 
     protected AbstractUnbakedModel(StandardModelParameters parameters) {

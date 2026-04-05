@@ -23,12 +23,10 @@ import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.crafting.FluidIngredientType;
 import net.neoforged.neoforge.registries.holdersets.HolderSetType;
 
-/**
- * A class that exposes static references to NeoForge registries.
- * It is still advised that you register things with {@link RegisterEvent} or {@link DeferredRegister}, but queries and iterations can use this.
- *
- * <p>Vanilla's registries can be found in {@link BuiltInRegistries}, and their keys in {@link Registries}.
- */
+/// A class that exposes static references to NeoForge registries.
+/// It is still advised that you register things with [RegisterEvent] or [DeferredRegister], but queries and iterations can use this.
+///
+/// Vanilla's registries can be found in [BuiltInRegistries], and their keys in [Registries].
 public class NeoForgeRegistries {
     // Custom NeoForge registries
     public static final Registry<EntityDataSerializer<?>> ENTITY_DATA_SERIALIZERS = new RegistryBuilder<>(Keys.ENTITY_DATA_SERIALIZERS).sync(true).create();

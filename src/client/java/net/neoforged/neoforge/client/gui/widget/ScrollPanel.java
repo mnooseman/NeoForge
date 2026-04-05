@@ -16,9 +16,7 @@ import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 
-/**
- * Abstract scroll panel class.
- */
+/// Abstract scroll panel class.
 public abstract class ScrollPanel extends AbstractContainerEventHandler implements Renderable, NarratableEntry {
     private final Minecraft client;
     protected final int width;
@@ -38,56 +36,48 @@ public abstract class ScrollPanel extends AbstractContainerEventHandler implemen
     private final int barColor;
     private final int barBorderColor;
 
-    /**
-     * @param client the minecraft instance this ScrollPanel should use
-     * @param width  the width
-     * @param height the height
-     * @param top    the offset from the top (y coord)
-     * @param left   the offset from the left (x coord)
-     */
+    /// @param client the minecraft instance this ScrollPanel should use
+    /// @param width  the width
+    /// @param height the height
+    /// @param top    the offset from the top (y coord)
+    /// @param left   the offset from the left (x coord)
     public ScrollPanel(Minecraft client, int width, int height, int top, int left) {
         this(client, width, height, top, left, 4);
     }
 
-    /**
-     * @param client the minecraft instance this ScrollPanel should use
-     * @param width  the width
-     * @param height the height
-     * @param top    the offset from the top (y coord)
-     * @param left   the offset from the left (x coord)
-     * @param border the size of the border
-     */
+    /// @param client the minecraft instance this ScrollPanel should use
+    /// @param width  the width
+    /// @param height the height
+    /// @param top    the offset from the top (y coord)
+    /// @param left   the offset from the left (x coord)
+    /// @param border the size of the border
     public ScrollPanel(Minecraft client, int width, int height, int top, int left, int border) {
         this(client, width, height, top, left, border, 6);
     }
 
-    /**
-     * @param client   the minecraft instance this ScrollPanel should use
-     * @param width    the width
-     * @param height   the height
-     * @param top      the offset from the top (y coord)
-     * @param left     the offset from the left (x coord)
-     * @param border   the size of the border
-     * @param barWidth the width of the scroll bar
-     */
+    /// @param client   the minecraft instance this ScrollPanel should use
+    /// @param width    the width
+    /// @param height   the height
+    /// @param top      the offset from the top (y coord)
+    /// @param left     the offset from the left (x coord)
+    /// @param border   the size of the border
+    /// @param barWidth the width of the scroll bar
     public ScrollPanel(Minecraft client, int width, int height, int top, int left, int border, int barWidth) {
         this(client, width, height, top, left, border, barWidth, 0xFF000000, 0xFF808080, 0xFFC0C0C0);
     }
 
-    /**
-     * Base constructor
-     *
-     * @param client         the minecraft instance this ScrollPanel should use
-     * @param width          the width
-     * @param height         the height
-     * @param top            the offset from the top (y coord)
-     * @param left           the offset from the left (x coord)
-     * @param border         the size of the border
-     * @param barWidth       the width of the scroll bar
-     * @param barBgColor     the color for the scroll bar background
-     * @param barColor       the color for the scroll bar handle
-     * @param barBorderColor the border color for the scroll bar handle
-     */
+    /// Base constructor
+    ///
+    /// @param client         the minecraft instance this ScrollPanel should use
+    /// @param width          the width
+    /// @param height         the height
+    /// @param top            the offset from the top (y coord)
+    /// @param left           the offset from the left (x coord)
+    /// @param border         the size of the border
+    /// @param barWidth       the width of the scroll bar
+    /// @param barBgColor     the color for the scroll bar background
+    /// @param barColor       the color for the scroll bar handle
+    /// @param barBorderColor the border color for the scroll bar handle
     public ScrollPanel(Minecraft client, int width, int height, int top, int left, int border, int barWidth, int barBgColor, int barColor, int barBorderColor) {
         this.client = client;
         this.width = width;
@@ -106,17 +96,13 @@ public abstract class ScrollPanel extends AbstractContainerEventHandler implemen
 
     protected abstract int getContentHeight();
 
-    /**
-     * Draws the background of the scroll panel. This runs AFTER Scissors are enabled.
-     */
+    /// Draws the background of the scroll panel. This runs AFTER Scissors are enabled.
     protected void drawBackground(GuiGraphicsExtractor guiGraphics, float partialTick) {
         Screen.extractMenuBackgroundTexture(guiGraphics, Screen.MENU_BACKGROUND, this.left, this.top, 0f, 0f, this.width, this.height);
     }
 
-    /**
-     * Draw anything special on the screen. Scissor (RenderSystem.enableScissor) is enabled
-     * for anything that is rendered outside the view box. Do not mess with Scissor unless you support this.
-     */
+    /// Draw anything special on the screen. Scissor (RenderSystem.enableScissor) is enabled
+    /// for anything that is rendered outside the view box. Do not mess with Scissor unless you support this.
     protected abstract void drawPanel(GuiGraphicsExtractor guiGraphics, int entryRight, int relativeY, int mouseX, int mouseY);
 
     protected boolean clickPanel(double mouseX, double mouseY, MouseButtonEvent event) {

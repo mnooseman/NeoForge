@@ -14,12 +14,10 @@ import java.util.Properties;
 import java.util.Set;
 import java.util.TreeSet;
 
-/**
- * An Implementation of Properties that is sorted when iterating.
- * Made because i got tired of seeing config files written in random orders.
- * This is implemented very basically, and thus is not a speedy system.
- * This is not recommended for used in high traffic areas, and is mainly intended for writing to disc.
- */
+/// An Implementation of Properties that is sorted when iterating.
+/// Made because i got tired of seeing config files written in random orders.
+/// This is implemented very basically, and thus is not a speedy system.
+/// This is not recommended for used in high traffic areas, and is mainly intended for writing to disc.
 public class SortedProperties extends Properties {
     private static final long serialVersionUID = -8913480931455982442L;
 

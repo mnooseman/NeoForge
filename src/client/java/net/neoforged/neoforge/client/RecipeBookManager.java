@@ -15,9 +15,7 @@ import net.neoforged.fml.ModLoader;
 import net.neoforged.neoforge.client.event.RegisterRecipeBookSearchCategoriesEvent;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Manager for mod-provided search {@link ExtendedRecipeBookCategory} implementations.
- */
+/// Manager for mod-provided search [ExtendedRecipeBookCategory] implementations.
 public final class RecipeBookManager {
     private static Map<ExtendedRecipeBookCategory, List<RecipeBookCategory>> searchCategories = Map.of();
 

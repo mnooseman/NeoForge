@@ -14,37 +14,35 @@ import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
 
-/**
- * LivingDamageEvent captures an entity's loss of health. At this stage in
- * the damage sequence, all reduction effects have been applied.
- * <br>
- * {@link Pre} allows for modification of the damage value before it is applied
- * to the entity's health.
- * <br>
- * {@link Post} contains an immutable representation of the entire damage sequence
- * and allows for reference to the values accrued at each step.
- * 
- * @see DamageContainer for more information on the damage sequence
- */
+/// LivingDamageEvent captures an entity's loss of health. At this stage in
+/// the damage sequence, all reduction effects have been applied.
+///
+/// [Pre] allows for modification of the damage value before it is applied
+/// to the entity's health.
+///
+/// [Post] contains an immutable representation of the entire damage sequence
+/// and allows for reference to the values accrued at each step.
+///
+/// @see DamageContainer for more information on the damage sequence
 public abstract class LivingDamageEvent extends LivingEvent {
     private LivingDamageEvent(LivingEntity entity) {
         super(entity);
     }
 
-    /**
-     * LivingDamageEvent.Pre is fired when an Entity is set to be hurt. <br>
-     * At this point armor, and potion modifiers have already been applied to the damage value
-     * and the entity. Absorption modifiers are handled after this event.<br>
-     * This event is fired in {@code LivingEntity#actuallyHurt(DamageSource, float}
-     * <br>
-     * For custom posting of this event, the event expects to be fired after
-     * damage reductions have been calculated but before any changes to the entity
-     * health has been applied. This event expects a mutable {@link DamageContainer}.
-     * <br>
-     * This event is fired via the {@link CommonHooks#onLivingDamagePre(LivingEntity, DamageContainer)}.
-     * 
-     * @see DamageContainer for more information on the damage sequence
-     **/
+    /// LivingDamageEvent.Pre is fired when an Entity is set to be hurt.
+    ///
+    /// At this point armor, and potion modifiers have already been applied to the damage value
+    /// and the entity. Absorption modifiers are handled after this event.
+    ///
+    /// This event is fired in `LivingEntity#actuallyHurt(DamageSource, float`
+    ///
+    /// For custom posting of this event, the event expects to be fired after
+    /// damage reductions have been calculated but before any changes to the entity
+    /// health has been applied. This event expects a mutable [DamageContainer].
+    ///
+    /// This event is fired via the [CommonHooks#onLivingDamagePre(LivingEntity, DamageContainer)].
+    ///
+    /// @see DamageContainer for more information on the damage sequence
     public static class Pre extends LivingDamageEvent {
         private final DamageContainer container;
 
@@ -53,47 +51,45 @@ public abstract class LivingDamageEvent extends LivingEvent {
             this.container = container;
         }
 
-        /** {@return the {@link DamageContainer} instance for this damage sequence} */
+        /// {@return the {@link DamageContainer} instance for this damage sequence}
         public DamageContainer getContainer() {
             return container;
         }
 
-        /** {@return the damage source for this damage sequence} */
+        /// {@return the damage source for this damage sequence}
         public DamageSource getSource() {
             return container.getSource();
         }
 
-        /** {@return the current value to be applied to the entity's health after this event} */
+        /// {@return the current value to be applied to the entity's health after this event}
         public float getNewDamage() {
             return container.getNewDamage();
         }
 
-        /** {@return the original damage amount from the damage source} */
+        /// {@return the original damage amount from the damage source}
         public float getOriginalDamage() {
             return container.getOriginalDamage();
         }
 
-        /**
-         * Sets the amount to reduce the entity health by
-         * 
-         * @param newDamage the new damage value
-         */
+        /// Sets the amount to reduce the entity health by
+        ///
+        /// @param newDamage the new damage value
         public void setNewDamage(float newDamage) {
             container.setNewDamage(newDamage);
         }
     }
 
-    /**
-     * LivingDamageEvent.Post is fired after health is modified on the entity.<br>
-     * The fields in this event represent the FINAL values of what was applied to the entity.
-     * <br>
-     * Also note that appropriate resources (like armor durability and absorption extra hearts) have already been consumed.<br>
-     * This event is fired whenever an Entity is damaged in {@code LivingEntity#actuallyHurt(DamageSource, float)}
-     * <br>
-     * This event is fired via {@link CommonHooks#onLivingDamagePost(LivingEntity, DamageContainer)}.
-     * 
-     * @see DamageContainer for more information on the damage sequence
-     **/
+    /// LivingDamageEvent.Post is fired after health is modified on the entity.
+    ///
+    /// The fields in this event represent the FINAL values of what was applied to the entity.
+    ///
+    /// Also note that appropriate resources (like armor durability and absorption extra hearts) have already been consumed.
+    ///
+    /// This event is fired whenever an Entity is damaged in `LivingEntity#actuallyHurt(DamageSource, float)`
+    ///
+    /// This event is fired via [CommonHooks#onLivingDamagePost(LivingEntity, DamageContainer)].
+    ///
+    /// @see DamageContainer for more information on the damage sequence
     public static class Post extends LivingDamageEvent {
         private final float originalDamage;
         private final DamageSource source;
@@ -116,40 +112,38 @@ public abstract class LivingDamageEvent extends LivingEvent {
                     .collect(Collectors.toMap(AbstractMap.SimpleEntry::getKey, AbstractMap.SimpleEntry::getValue)));
         }
 
-        /** {@return the original damage when {@link LivingEntity#hurt} was invoked} */
+        /// {@return the original damage when {@link LivingEntity#hurt} was invoked}
         public float getOriginalDamage() {
             return originalDamage;
         }
 
-        /** {@return the {@link DamageSource} for this damage sequence} */
+        /// {@return the {@link DamageSource} for this damage sequence}
         public DamageSource getSource() {
             return source;
         }
 
-        /** {@return the amount of health this entity lost during this sequence} */
+        /// {@return the amount of health this entity lost during this sequence}
         public float getNewDamage() {
             return newDamage;
         }
 
-        /** {@return the amount of damage reduced by a blocking action} */
+        /// {@return the amount of damage reduced by a blocking action}
         public float getBlockedDamage() {
             return blockedDamage;
         }
 
-        /** {@return the amount of shield durability this entity lost if a blocking action was captured and the entity was holding a shield} */
+        /// {@return the amount of shield durability this entity lost if a blocking action was captured and the entity was holding a shield}
         public float getShieldDamage() {
             return shieldDamage;
         }
 
-        /** {@return the number of ticks this entity will be invulnerable after this sequence} */
+        /// {@return the number of ticks this entity will be invulnerable after this sequence}
         public int getPostAttackInvulnerabilityTicks() {
             return postAttackInvulnerabilityTicks;
         }
 
-        /**
-         * @param reduction the type of reduction to obtain
-         * @return the amount of damage reduced by this reduction type.
-         */
+        /// @param reduction the type of reduction to obtain
+        /// @return the amount of damage reduced by this reduction type.
         public float getReduction(DamageContainer.Reduction reduction) {
             return reductions.getOrDefault(reduction, 0f);
         }

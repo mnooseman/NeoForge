@@ -10,9 +10,7 @@ import io.netty.util.AttributeKey;
 import net.minecraft.network.Connection;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Utility class for storing and retrieving {@link Connection} objects from {@link ChannelHandlerContext} objects.
- */
+/// Utility class for storing and retrieving [Connection] objects from [ChannelHandlerContext] objects.
 public class ConnectionUtils {
     private ConnectionUtils() {
         throw new IllegalStateException("Tried to create utility class!");
@@ -20,32 +18,26 @@ public class ConnectionUtils {
 
     private static AttributeKey<Connection> ATTRIBUTE_CONNECTION = AttributeKey.valueOf("neoforge:connection");
 
-    /**
-     * Gets the {@link Connection} object from the {@link ChannelHandlerContext} object.
-     *
-     * @param connection The {@link ChannelHandlerContext} object.
-     * @return The {@link Connection} object.
-     */
+    /// Gets the [Connection] object from the [ChannelHandlerContext] object.
+    ///
+    /// @param connection The [ChannelHandlerContext] object.
+    /// @return The [Connection] object.
     public static Connection getConnection(ChannelHandlerContext connection) {
         return connection.attr(ATTRIBUTE_CONNECTION).get();
     }
 
-    /**
-     * Sets the {@link Connection} object to the {@link ChannelHandlerContext} object.
-     *
-     * @param connection The {@link ChannelHandlerContext} object.
-     * @param value      The {@link Connection} object.
-     */
+    /// Sets the [Connection] object to the [ChannelHandlerContext] object.
+    ///
+    /// @param connection The [ChannelHandlerContext] object.
+    /// @param value      The [Connection] object.
     @ApiStatus.Internal
     public static void setConnection(ChannelHandlerContext connection, Connection value) {
         connection.attr(ATTRIBUTE_CONNECTION).set(value);
     }
 
-    /**
-     * Removes the {@link Connection} object from the {@link ChannelHandlerContext} object.
-     *
-     * @param connection The {@link ChannelHandlerContext} object.
-     */
+    /// Removes the [Connection] object from the [ChannelHandlerContext] object.
+    ///
+    /// @param connection The [ChannelHandlerContext] object.
     @ApiStatus.Internal
     public static void removeConnection(ChannelHandlerContext connection) {
         connection.attr(ATTRIBUTE_CONNECTION).remove();

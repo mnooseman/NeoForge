@@ -11,15 +11,13 @@ import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
-/**
- * An implementation of {@code ResourceHandler<ItemResource>} for vanilla's {@link WorldlyContainer} .
- *
- * <p><b>Important note:</b> This wrapper assumes that the container owns its slots.
- * If the container does not own its slots, for example because it delegates to another container, this wrapper should not be used!
- *
- * @see VanillaContainerWrapper
- * @see PlayerInventoryWrapper
- */
+/// An implementation of `ResourceHandler<ItemResource>` for vanilla's [WorldlyContainer] .
+///
+/// **Important note:** This wrapper assumes that the container owns its slots.
+/// If the container does not own its slots, for example because it delegates to another container, this wrapper should not be used!
+///
+/// @see VanillaContainerWrapper
+/// @see PlayerInventoryWrapper
 public class WorldlyContainerWrapper implements ResourceHandler<ItemResource> {
     private final WorldlyContainer container;
     private final VanillaContainerWrapper wrapper;

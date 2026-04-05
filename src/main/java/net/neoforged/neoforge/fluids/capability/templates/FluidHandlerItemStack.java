@@ -14,31 +14,27 @@ import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import net.neoforged.neoforge.transfer.fluid.ItemAccessFluidHandler;
 
-/**
- * FluidHandlerItemStack is a template capability provider for ItemStacks.
- * Data is stored in a {@link SimpleFluidContent} component.
- *
- * <p>This class allows an ItemStack to contain any partial level of fluid up to its capacity, unlike {@link FluidHandlerItemStackSimple}
- *
- * <p>Additional examples are provided to enable consumable fluid containers (see {@link Consumable}),
- * fluid containers with different empty and full items (see {@link SwapEmpty},
- *
- * @deprecated Use {@link ItemAccessFluidHandler} instead.
- *             Note that {@link FluidHandlerItemStack} would remove entirely the data component when emptied,
- *             whereas {@link ItemAccessFluidHandler} will set the data component to {@link SimpleFluidContent#EMPTY}.
- *             Make sure to add {@link SimpleFluidContent#EMPTY} to the prototype of your item with {@link Item.Properties#component}.
- */
+/// FluidHandlerItemStack is a template capability provider for ItemStacks.
+/// Data is stored in a [SimpleFluidContent] component.
+///
+/// This class allows an ItemStack to contain any partial level of fluid up to its capacity, unlike [FluidHandlerItemStackSimple]
+///
+/// Additional examples are provided to enable consumable fluid containers (see [Consumable]),
+/// fluid containers with different empty and full items (see [SwapEmpty],
+///
+/// @deprecated Use [ItemAccessFluidHandler] instead.
+///             Note that [FluidHandlerItemStack] would remove entirely the data component when emptied,
+///             whereas [ItemAccessFluidHandler] will set the data component to [SimpleFluidContent#EMPTY].
+///             Make sure to add [SimpleFluidContent#EMPTY] to the prototype of your item with [Item.Properties#component].
 @Deprecated(since = "1.21.9", forRemoval = true)
 public class FluidHandlerItemStack implements IFluidHandlerItem {
     protected final Supplier<DataComponentType<SimpleFluidContent>> componentType;
     protected ItemStack container;
     protected int capacity;
 
-    /**
-     * @param componentType The data component type to use for data storage.
-     * @param container     The container itemStack, data is stored on it directly under a component.
-     * @param capacity      The maximum capacity of this fluid tank.
-     */
+    /// @param componentType The data component type to use for data storage.
+    /// @param container     The container itemStack, data is stored on it directly under a component.
+    /// @param capacity      The maximum capacity of this fluid tank.
     public FluidHandlerItemStack(Supplier<DataComponentType<SimpleFluidContent>> componentType, ItemStack container, int capacity) {
         this.componentType = componentType;
         this.container = container;
@@ -152,20 +148,16 @@ public class FluidHandlerItemStack implements IFluidHandlerItem {
         return true;
     }
 
-    /**
-     * Override this method for special handling.
-     * Can be used to swap out or destroy the container.
-     */
+    /// Override this method for special handling.
+    /// Can be used to swap out or destroy the container.
     protected void setContainerToEmpty() {
         container.remove(componentType);
     }
 
-    /**
-     * Destroys the container item when it's emptied.
-     *
-     * @deprecated Deprecated with no direct equivalent, however {@link ItemAccessFluidHandler} can serve as inspiration.
-     *             Please open an issue on GitHub if you have a use for an equivalent of this class.
-     */
+    /// Destroys the container item when it's emptied.
+    ///
+    /// @deprecated Deprecated with no direct equivalent, however [ItemAccessFluidHandler] can serve as inspiration.
+    ///             Please open an issue on GitHub if you have a use for an equivalent of this class.
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static class Consumable extends FluidHandlerItemStack {
         public Consumable(Supplier<DataComponentType<SimpleFluidContent>> componentType, ItemStack container, int capacity) {
@@ -179,12 +171,10 @@ public class FluidHandlerItemStack implements IFluidHandlerItem {
         }
     }
 
-    /**
-     * Swaps the container item for a different one when it's emptied.
-     *
-     * @deprecated Use {@link ItemAccessFluidHandler} instead, with an override of {@link ItemAccessFluidHandler#update}
-     *             to return a different item resource if the fluid amount is 0.
-     */
+    /// Swaps the container item for a different one when it's emptied.
+    ///
+    /// @deprecated Use [ItemAccessFluidHandler] instead, with an override of [ItemAccessFluidHandler#update]
+    ///             to return a different item resource if the fluid amount is 0.
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static class SwapEmpty extends FluidHandlerItemStack {
         protected final ItemStack emptyContainer;

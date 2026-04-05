@@ -11,18 +11,18 @@ import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.EventHooks;
 
-/**
- * EntityStruckByLightningEvent is fired when an Entity is about to be struck by lightening.<br>
- * This event is fired whenever an EntityLightningBolt is updated to strike an Entity in
- * {@link LightningBolt#tick()} via {@link EventHooks#onEntityStruckByLightning(Entity, LightningBolt)}.<br>
- * <br>
- * {@link #lightning} contains the instance of EntityLightningBolt attempting to strike an entity.<br>
- * <br>
- * This event is {@link ICancellableEvent}.<br>
- * If this event is canceled, the Entity is not struck by the lightening.<br>
- * <br>
- * This event is fired on the {@link NeoForge#EVENT_BUS}.<br>
- **/
+/// EntityStruckByLightningEvent is fired when an Entity is about to be struck by lightening.
+///
+/// This event is fired whenever an EntityLightningBolt is updated to strike an Entity in
+/// [LightningBolt#tick()] via [EventHooks#onEntityStruckByLightning(Entity, LightningBolt)].
+///
+/// [#lightning] contains the instance of EntityLightningBolt attempting to strike an entity.
+///
+/// This event is [ICancellableEvent].
+///
+/// If this event is canceled, the Entity is not struck by the lightening.
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
 public class EntityStruckByLightningEvent extends EntityEvent implements ICancellableEvent {
     private final LightningBolt lightning;
 

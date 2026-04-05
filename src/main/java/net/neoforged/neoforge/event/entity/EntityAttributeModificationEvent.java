@@ -19,13 +19,12 @@ import net.minecraft.world.entity.ai.attributes.DefaultAttributes;
 import net.neoforged.bus.api.Event;
 import net.neoforged.fml.event.IModBusEvent;
 
-/**
- * EntityAttributeModificationEvent.<br>
- * Use this event to add attributes to existing entity types.
- * This event is fired after registration and before common setup, and after {@link EntityAttributeCreationEvent}
- * <br>
- * Fired on the Mod bus {@link IModBusEvent}.<br>
- **/
+/// EntityAttributeModificationEvent.
+///
+/// Use this event to add attributes to existing entity types.
+/// This event is fired after registration and before common setup, and after [EntityAttributeCreationEvent]
+///
+/// Fired on the Mod bus [IModBusEvent].
 public class EntityAttributeModificationEvent extends Event implements IModBusEvent {
     private final Map<EntityType<? extends LivingEntity>, AttributeSupplier.Builder> entityAttributes;
     private final List<EntityType<? extends LivingEntity>> entityTypes;

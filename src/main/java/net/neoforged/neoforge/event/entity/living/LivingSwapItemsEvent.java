@@ -17,12 +17,10 @@ public abstract class LivingSwapItemsEvent extends LivingEvent {
         super(entity);
     }
 
-    /**
-     * This event is fired when a living entity is about to swap the items in their main and offhand.
-     * This event is executed in {@link ServerGamePacketListenerImpl#handlePlayerAction}
-     *
-     * <p>This event is {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.
-     */
+    /// This event is fired when a living entity is about to swap the items in their main and offhand.
+    /// This event is executed in [ServerGamePacketListenerImpl#handlePlayerAction]
+    ///
+    /// This event is [cancellable][ICancellableEvent], and does not [have a result][HasResult].
     public static class Hands extends LivingSwapItemsEvent implements ICancellableEvent {
         private ItemStack toMainHand;
         private ItemStack toOffHand;
@@ -34,38 +32,30 @@ public abstract class LivingSwapItemsEvent extends LivingEvent {
             this.toOffHand = entity.getMainHandItem(); //the offhand will be swapped with the main hand
         }
 
-        /**
-         * Gets the item that will be swapped to the main hand of the entity.
-         * 
-         * @return The item that will be swapped to the main hand.
-         */
+        /// Gets the item that will be swapped to the main hand of the entity.
+        ///
+        /// @return The item that will be swapped to the main hand.
         public ItemStack getItemSwappedToMainHand() {
             return toMainHand;
         }
 
-        /**
-         * Gets the item that will be swapped to the offhand of the entity.
-         * 
-         * @return The item that will be swapped to the offhand.
-         */
+        /// Gets the item that will be swapped to the offhand of the entity.
+        ///
+        /// @return The item that will be swapped to the offhand.
         public ItemStack getItemSwappedToOffHand() {
             return toOffHand;
         }
 
-        /**
-         * Sets the item that will be swapped to the main hand of the entity.
-         * 
-         * @param item The item to swap to the main hand.
-         */
+        /// Sets the item that will be swapped to the main hand of the entity.
+        ///
+        /// @param item The item to swap to the main hand.
         public void setItemSwappedToMainHand(ItemStack item) {
             this.toMainHand = item;
         }
 
-        /**
-         * Sets the item that will be swapped to the offhand of the entity.
-         * 
-         * @param item The item to swap to the offhand.
-         */
+        /// Sets the item that will be swapped to the offhand of the entity.
+        ///
+        /// @param item The item to swap to the offhand.
         public void setItemSwappedToOffHand(ItemStack item) {
             this.toOffHand = item;
         }

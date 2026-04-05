@@ -19,13 +19,11 @@ import net.minecraft.client.resources.model.geometry.UnbakedGeometry;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.model.block.CompositeBlockModel;
 
-/**
- * A model composed of several named children.
- *
- * <p>All geometry always has one render type: the type specified in the composite model itself.
- * To combine multiple render types, use either a {@linkplain CompositeBlockModel composite block state model}
- * or a {@linkplain CompositeModel composite item model}, depending on the use case.
- */
+/// A model composed of several named children.
+///
+/// All geometry always has one render type: the type specified in the composite model itself.
+/// To combine multiple render types, use either a [composite block state model][CompositeBlockModel]
+/// or a [composite item model][CompositeModel], depending on the use case.
 public class CompositeUnbakedModel extends AbstractUnbakedModel {
     private final CompositeUnbakedGeometry geometry;
 

@@ -10,9 +10,7 @@ import java.util.function.Supplier;
 import net.neoforged.neoforge.transfer.TransferPreconditions;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
-/**
- * An energy handler that delegates all calls to another handler.
- */
+/// An energy handler that delegates all calls to another handler.
 public class DelegatingEnergyHandler implements EnergyHandler {
     protected final Supplier<EnergyHandler> delegate;
 

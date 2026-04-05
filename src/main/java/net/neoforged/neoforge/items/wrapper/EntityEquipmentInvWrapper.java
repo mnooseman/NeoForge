@@ -16,28 +16,20 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.transfer.item.LivingEntityEquipmentWrapper;
 
-/**
- * Exposes the armor or hands inventory of an {@link LivingEntity} as an {@link IItemHandler} using {@link LivingEntity#getItemBySlot(EquipmentSlot)} and
- * {@link LivingEntity#setItemSlot(EquipmentSlot, ItemStack)}.
- *
- * @deprecated Use {@link LivingEntityEquipmentWrapper} instead.
- */
+/// Exposes the armor or hands inventory of an [LivingEntity] as an [IItemHandler] using [LivingEntity#getItemBySlot(EquipmentSlot)] and
+/// [LivingEntity#setItemSlot(EquipmentSlot, ItemStack)].
+///
+/// @deprecated Use [LivingEntityEquipmentWrapper] instead.
 @Deprecated(since = "1.21.9", forRemoval = true)
 public abstract class EntityEquipmentInvWrapper implements IItemHandlerModifiable {
-    /**
-     * The entity.
-     */
+    /// The entity.
     protected final LivingEntity entity;
 
-    /**
-     * The slots exposed by this wrapper, with {@link EquipmentSlot#getIndex()} as the index.
-     */
+    /// The slots exposed by this wrapper, with [EquipmentSlot#getIndex()] as the index.
     protected final List<EquipmentSlot> slots;
 
-    /**
-     * @param entity   The entity.
-     * @param slotType The slot type to expose.
-     */
+    /// @param entity   The entity.
+    /// @param slotType The slot type to expose.
     public EntityEquipmentInvWrapper(final LivingEntity entity, final EquipmentSlot.Type slotType) {
         this.entity = entity;
 

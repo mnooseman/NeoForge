@@ -61,21 +61,17 @@ public class RegistrySnapshot {
     @Nullable
     private byte[] binary = null;
 
-    /**
-     * Creates a blank snapshot to populate.
-     */
+    /// Creates a blank snapshot to populate.
     private RegistrySnapshot() {
         this.fullBackup = null;
     }
 
-    /**
-     * Creates a registry snapshot based on the given registry.
-     *
-     * @param registry the registry to snapshot.
-     * @param full     if {@code true}, all entries will be stored in this snapshot.
-     *                 These entries are never saved to disk nor sent to the client.
-     * @param <T>      the registry type
-     */
+    /// Creates a registry snapshot based on the given registry.
+    ///
+    /// @param registry the registry to snapshot.
+    /// @param full     if `true`, all entries will be stored in this snapshot.
+    ///                 These entries are never saved to disk nor sent to the client.
+    /// @param <T>      the registry type
     public <T> RegistrySnapshot(Registry<T> registry, boolean full) {
         registry.keySet().forEach(key -> this.ids.put(registry.getId(key), key));
         this.aliases.putAll(((BaseMappedRegistry<T>) registry).aliases);

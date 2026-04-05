@@ -14,13 +14,11 @@ import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.network.registration.NetworkRegistry;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Common version payload. Negotiates that the other side supports the same underlying implementation of `c:register` as we do.
- * 
- * @param versions A list of all versions supported by the sender.
- * 
- * @see NetworkRegistry#SUPPORTED_COMMON_NETWORKING_VERSIONS
- */
+/// Common version payload. Negotiates that the other side supports the same underlying implementation of \`c:register\` as we do.
+///
+/// @param versions A list of all versions supported by the sender.
+///
+/// @see NetworkRegistry#SUPPORTED\_COMMON\_NETWORKING\_VERSIONS
 @ApiStatus.Internal
 public record CommonVersionPayload(List<Integer> versions) implements CustomPacketPayload {
     public static final Identifier ID = Identifier.fromNamespaceAndPath("c", "version");

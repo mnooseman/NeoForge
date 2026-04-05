@@ -10,34 +10,26 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.neoforged.neoforge.client.ClientHooks;
 
-/**
- * Extension interface for {@link Minecraft}.
- */
+/// Extension interface for [Minecraft].
 public interface IMinecraftExtension {
     private Minecraft self() {
         return (Minecraft) this;
     }
 
-    /**
-     * Pushes a screen as a new GUI layer.
-     *
-     * @param screen the new GUI layer
-     */
+    /// Pushes a screen as a new GUI layer.
+    ///
+    /// @param screen the new GUI layer
     default void pushGuiLayer(Screen screen) {
         ClientHooks.pushGuiLayer(self(), screen);
     }
 
-    /**
-     * Pops a GUI layer from the screen.
-     */
+    /// Pops a GUI layer from the screen.
     default void popGuiLayer() {
         ClientHooks.popGuiLayer(self());
     }
 
-    /**
-     * Retrieves the {@link Locale} set by the player.
-     * Useful for creating string and number formatters.
-     */
+    /// Retrieves the [Locale] set by the player.
+    /// Useful for creating string and number formatters.
     default Locale getLocale() {
         return self().getLanguageManager().getJavaLocale();
     }

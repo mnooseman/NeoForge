@@ -15,9 +15,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.neoforged.neoforge.common.NeoForgeMod;
 
-/**
- * Ingredient that wraps another ingredient to override its {@link SlotDisplay}.
- */
+/// Ingredient that wraps another ingredient to override its [SlotDisplay].
 public record CustomDisplayIngredient(Ingredient base, SlotDisplay display) implements ICustomIngredient {
     public static final MapCodec<CustomDisplayIngredient> CODEC = RecordCodecBuilder.mapCodec(
             instance -> instance

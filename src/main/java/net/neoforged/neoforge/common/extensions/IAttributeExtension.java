@@ -31,16 +31,14 @@ import org.jspecify.annotations.Nullable;
 public interface IAttributeExtension {
     public static final DecimalFormat FORMAT = Util.make(new DecimalFormat("#.##"), fmt -> fmt.setDecimalFormatSymbols(DecimalFormatSymbols.getInstance(Locale.ROOT)));;
 
-    /**
-     * Converts the value of an attribute modifier to the value that will be displayed.
-     * <p>
-     * For multiplicative modifiers, this method is responsible for converting the value to percentage form.
-     *
-     * @param op    The operation of the modifier. Null if we are just displaying the raw value and not a modifier.
-     * @param value The value to convert. Either the current attribute value (if null operation) or the attribute modifier's amount.
-     * @param flag  The tooltip flag.
-     * @return The component form of the formatted value.
-     */
+    /// Converts the value of an attribute modifier to the value that will be displayed.
+    ///
+    /// For multiplicative modifiers, this method is responsible for converting the value to percentage form.
+    ///
+    /// @param op    The operation of the modifier. Null if we are just displaying the raw value and not a modifier.
+    /// @param value The value to convert. Either the current attribute value (if null operation) or the attribute modifier's amount.
+    /// @param flag  The tooltip flag.
+    /// @return The component form of the formatted value.
     default MutableComponent toValueComponent(@Nullable Operation op, double value, TooltipFlag flag) {
         if (isNullOrAddition(op)) {
             return Component.translatable("neoforge.value.flat", FORMAT.format(value));
@@ -49,17 +47,15 @@ public interface IAttributeExtension {
         return Component.translatable("neoforge.value.percent", FORMAT.format(value * 100));
     }
 
-    /**
-     * Converts an attribute modifier into its tooltip representation.
-     * <p>
-     * This method does not handle formatting of "base" modifiers, such as Attack Damage or Attack Speed.
-     * <p>
-     * The returned component may append additional debug information based on the tooltip flag.
-     *
-     * @param modif The attribute modifier being converted to a component.
-     * @param flag  The tooltip flag.
-     * @return The component representation of the passed attribute modifier, with debug info appended if enabled.
-     */
+    /// Converts an attribute modifier into its tooltip representation.
+    ///
+    /// This method does not handle formatting of "base" modifiers, such as Attack Damage or Attack Speed.
+    ///
+    /// The returned component may append additional debug information based on the tooltip flag.
+    ///
+    /// @param modif The attribute modifier being converted to a component.
+    /// @param flag  The tooltip flag.
+    /// @return The component representation of the passed attribute modifier, with debug info appended if enabled.
     default MutableComponent toComponent(AttributeModifier modif, TooltipFlag flag) {
         Attribute attr = self();
         double value = modif.amount();
@@ -73,14 +69,12 @@ public interface IAttributeExtension {
         return comp.append(this.getDebugInfo(modif, flag));
     }
 
-    /**
-     * Computes the additional debug information for a given attribute modifier, if the flag {@linkplain TooltipFlag#isAdvanced() is advanced}.
-     * 
-     * @param modif The attribute modifier being converted to a component.
-     * @param flag  The tooltip flag.
-     * @return The debug component, or {@link CommonComponents#EMPTY} if disabled.
-     * @apiNote This information is automatically appended to {@link #toComponent(AttributeModifier, TooltipFlag)}.
-     */
+    /// Computes the additional debug information for a given attribute modifier, if the flag [is advanced][TooltipFlag#isAdvanced()].
+    ///
+    /// @param modif The attribute modifier being converted to a component.
+    /// @param flag  The tooltip flag.
+    /// @return The debug component, or [CommonComponents#EMPTY] if disabled.
+    /// @apiNote This information is automatically appended to [#toComponent(AttributeModifier, TooltipFlag)].
     default Component getDebugInfo(AttributeModifier modif, TooltipFlag flag) {
         Component debugInfo = CommonComponents.EMPTY;
 
@@ -98,13 +92,11 @@ public interface IAttributeExtension {
         return debugInfo;
     }
 
-    /**
-     * Gets the specific ID that represents a "base" (green) modifier for this attribute.
-     *
-     * @return The ID of the "base" modifier, or null, if no such modifier may exist.
-     *
-     * @apiNote Base modifiers always operate as if they were using {@link Operation#ADD_VALUE}.
-     */
+    /// Gets the specific ID that represents a "base" (green) modifier for this attribute.
+    ///
+    /// @return The ID of the "base" modifier, or null, if no such modifier may exist.
+    ///
+    /// @apiNote Base modifiers always operate as if they were using [Operation#ADD\_VALUE].
     @Nullable
     default Identifier getBaseId() {
         if (this == Attributes.ATTACK_DAMAGE.value()) return AttributeUtil.BASE_ATTACK_DAMAGE_ID;
@@ -113,19 +105,17 @@ public interface IAttributeExtension {
         return null;
     }
 
-    /**
-     * Converts a "base" attribute modifier (as dictated by {@link #getBaseId()}) into a text component.
-     * <p>
-     * Similar to {@link #toComponent}, this method is responsible for adding debug information when the tooltip flag {@linkplain TooltipFlag#isAdvanced() is advanced}.
-     *
-     * @param value      The value to be shown (after having been added to the entity's base value)
-     * @param entityBase The entity's base value for this attribute from {@link LivingEntity#getAttributeBaseValue(Holder)}.
-     * @param merged     If we are displaying a merged base component (which will have a non-merged base component as a child).
-     * @param flag       The tooltip flag.
-     * @return The component representation of the passed attribute modifier.
-     * 
-     * @apiNote Base modifiers always operate as if they were using {@link Operation#ADD_VALUE}.
-     */
+    /// Converts a "base" attribute modifier (as dictated by [#getBaseId()]) into a text component.
+    ///
+    /// Similar to [#toComponent], this method is responsible for adding debug information when the tooltip flag [is advanced][TooltipFlag#isAdvanced()].
+    ///
+    /// @param value      The value to be shown (after having been added to the entity's base value)
+    /// @param entityBase The entity's base value for this attribute from [LivingEntity#getAttributeBaseValue(Holder)].
+    /// @param merged     If we are displaying a merged base component (which will have a non-merged base component as a child).
+    /// @param flag       The tooltip flag.
+    /// @return The component representation of the passed attribute modifier.
+    ///
+    /// @apiNote Base modifiers always operate as if they were using [Operation#ADD\_VALUE].
     default MutableComponent toBaseComponent(double value, double entityBase, boolean merged, TooltipFlag flag) {
         Attribute attr = self();
         MutableComponent comp = Component.translatable("attribute.modifier.equals.0", FORMAT.format(value), Component.translatable(attr.getDescriptionId()));
@@ -142,14 +132,12 @@ public interface IAttributeExtension {
         return comp;
     }
 
-    /**
-     * Returns the color used by merged attribute modifiers. Only used when {@link NeoForgeMod#enableMergedAttributeTooltips()} is active.
-     * <p>
-     * Similarly to {@link Attribute#getStyle(boolean)}, this method should return a color based on the attribute's {@link Sentiment}.
-     * The returned color should be distinguishable from the color used by {@link Attribute#getStyle(boolean)}.
-     * 
-     * @param positive If the attribute modifier value is positive or not.
-     */
+    /// Returns the color used by merged attribute modifiers. Only used when [NeoForgeMod#enableMergedAttributeTooltips()] is active.
+    ///
+    /// Similarly to [Attribute#getStyle(boolean)], this method should return a color based on the attribute's [Sentiment].
+    /// The returned color should be distinguishable from the color used by [Attribute#getStyle(boolean)].
+    ///
+    /// @param positive If the attribute modifier value is positive or not.
     TextColor getMergedStyle(boolean isPositive);
 
     public static boolean isNullOrAddition(@Nullable Operation op) {

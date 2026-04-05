@@ -20,12 +20,10 @@ import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Manages individual components rendered as part of {@linkplain Gui the hud}, allowing
- * modders to intercept rendering of these components and add their own in-between.
- *
- * <p>Overlays can be registered using the {@link RegisterGuiLayersEvent} event.
- */
+/// Manages individual components rendered as part of [the hud][Gui], allowing
+/// modders to intercept rendering of these components and add their own in-between.
+///
+/// Overlays can be registered using the [RegisterGuiLayersEvent] event.
 @ApiStatus.Internal
 public class GuiLayerManager {
     private final List<NamedLayer> layers = new ArrayList<>();

@@ -13,14 +13,11 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * A payload that is used to split a packet into multiple payloads.
- * <p>
- * This single payload will contain a slice of the original packet.
- * </p>
- * 
- * @param payload The slice of the original packet.
- */
+/// A payload that is used to split a packet into multiple payloads.
+///
+/// This single payload will contain a slice of the original packet.
+///
+/// @param payload The slice of the original packet.
 @ApiStatus.Internal
 public record SplitPacketPayload(byte[] payload) implements CustomPacketPayload {
     public static final Type<SplitPacketPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(NeoForgeMod.MOD_ID, "split"));

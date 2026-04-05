@@ -10,18 +10,15 @@ import net.minecraft.core.NonNullList;
 import net.neoforged.neoforge.transfer.resource.Resource;
 import net.neoforged.neoforge.transfer.resource.ResourceStack;
 
-/**
- * Base implementation of a {@link ResourceHandler} backed by a list of {@link ResourceStack}s.
- *
- * <p>The following methods will typically be overridden:
- * <ul>
- * <li>(optional) {@link #isValid} to limit which resources are allowed in this handler; by default any resource is allowed.</li>
- * <li>(required) {@link #getCapacity} to specify the capacity of this handler.</li>
- * <li>(recommended) {@link #onContentsChanged} to react to changes in this handler, for example to trigger {@code setChanged()}.</li>
- * </ul>
- *
- * @see StacksResourceHandler
- */
+/// Base implementation of a [ResourceHandler] backed by a list of [ResourceStack]s.
+///
+/// The following methods will typically be overridden:
+///
+///   - (optional) [#isValid] to limit which resources are allowed in this handler; by default any resource is allowed.
+///   - (required) [#getCapacity] to specify the capacity of this handler.
+///   - (recommended) [#onContentsChanged] to react to changes in this handler, for example to trigger `setChanged()`.
+///
+/// @see StacksResourceHandler
 public abstract class ResourceStacksResourceHandler<R extends Resource> extends StacksResourceHandler<ResourceStack<R>, R> {
     // TODO: do we want to be passing a resource codec instead?
     public ResourceStacksResourceHandler(int size, R emptyResource, Codec<ResourceStack<R>> stackCodec) {

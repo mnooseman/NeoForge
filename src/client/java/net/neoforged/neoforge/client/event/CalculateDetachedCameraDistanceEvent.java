@@ -12,15 +12,13 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired for hooking the maximum distance from the player to the camera in third-person view.
- * The ray-cast that reduces this distance based on the blocks around the player is invoked after this event is fired.
- *
- * <p>This event is not {@linkplain ICancellableEvent cancellable}.</p>
- *
- * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
- * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- */
+/// Fired for hooking the maximum distance from the player to the camera in third-person view.
+/// The ray-cast that reduces this distance based on the blocks around the player is invoked after this event is fired.
+///
+/// This event is not [cancellable][ICancellableEvent].
+///
+/// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+/// only on the [logical client][LogicalSide#CLIENT].
 public class CalculateDetachedCameraDistanceEvent extends Event {
     private final Camera camera;
     private final boolean cameraFlipped;
@@ -42,62 +40,46 @@ public class CalculateDetachedCameraDistanceEvent extends Event {
         this.distance = Math.max(entityScale * entityDistance, vehicleEntityScale * vehicleDistance);
     }
 
-    /**
-     * Returns the {@linkplain Camera camera} instance.
-     */
+    /// Returns the [camera][Camera] instance.
     public Camera getCamera() {
         return camera;
     }
 
-    /**
-     * Returns `true` if the camera is flipped (ie facing backward instead of forward).
-     */
+    /// Returns \`true\` if the camera is flipped (ie facing backward instead of forward).
     public boolean isCameraFlipped() {
         return cameraFlipped;
     }
 
-    /**
-     * Returns the scaling factor that will be applied to the {@link #entityDistance} to compute the final distance,
-     * based on the size of the {@link Camera#getEntity() camera entity}.
-     */
+    /// Returns the scaling factor that will be applied to the [#entityDistance] to compute the final distance,
+    /// based on the size of the [`camera entity`][Camera#getEntity()].
     public float getEntityScalingFactor() {
         return entityScale;
     }
 
-    /**
-     * Returns the unscaled camera distance provided by the {@link Camera#getEntity() camera entity}.
-     */
+    /// Returns the unscaled camera distance provided by the [`camera entity`][Camera#getEntity()].
     public float getEntityDistance() {
         return entityDistance;
     }
 
-    /**
-     * Returns the scaling factor that will be applied to the {@link #vehicleEntityDistance} to compute the final distance,
-     * based on the size of the vehicle ridden by the {@link Camera#getEntity() camera entity}, if any.
-     */
+    /// Returns the scaling factor that will be applied to the [#vehicleEntityDistance] to compute the final distance,
+    /// based on the size of the vehicle ridden by the [`camera entity`][Camera#getEntity()], if any.
     public float getVehicleEntityScalingFactor() {
         return vehicleEntityScale;
     }
 
-    /**
-     * Returns the unscaled camera distance provided by the vehicle ridden by the {@link Camera#getEntity() camera entity}, if any.
-     */
+    /// Returns the unscaled camera distance provided by the vehicle ridden by the [`camera entity`][Camera#getEntity()], if any.
     public float getVehicleEntityDistance() {
         return vehicleEntityDistance;
     }
 
-    /**
-     * Returns the final distance from the camera to the {@linkplain Camera#getEntity() camera entity}.
-     */
+    /// Returns the final distance from the camera to the [camera entity][Camera#getEntity()].
     public float getDistance() {
         return distance;
     }
 
-    /**
-     * Sets final distance from the camera to the {@linkplain Camera#getEntity() camera entity}.
-     * 
-     * @param distance The new distance from the camera to the {@linkplain Camera#getEntity() camera entity}
-     */
+    /// Sets final distance from the camera to the [camera entity][Camera#getEntity()].
+    ///
+    /// @param distance The new distance from the camera to the [camera entity][Camera#getEntity()]
     public void setDistance(float distance) {
         this.distance = distance;
     }

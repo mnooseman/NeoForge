@@ -47,23 +47,17 @@ public interface ICondition {
         return getConditionally(codec, ops, element).isPresent();
     }
 
-    /**
-     * Writes an array of conditions to a JSON object.
-     */
+    /// Writes an array of conditions to a JSON object.
     static void writeConditions(HolderLookup.Provider registries, JsonObject jsonObject, ICondition... conditions) {
         writeConditions(registries, jsonObject, List.of(conditions));
     }
 
-    /**
-     * Writes a list of conditions to a JSON object.
-     */
+    /// Writes a list of conditions to a JSON object.
     static void writeConditions(HolderLookup.Provider registries, JsonObject jsonObject, List<ICondition> conditions) {
         writeConditions(RegistryOps.create(JsonOps.INSTANCE, registries), jsonObject, conditions);
     }
 
-    /**
-     * Writes a list of conditions to a JSON object.
-     */
+    /// Writes a list of conditions to a JSON object.
     static void writeConditions(DynamicOps<JsonElement> jsonOps, JsonObject jsonObject, List<ICondition> conditions) {
         if (!conditions.isEmpty()) {
             var result = LIST_CODEC.encodeStart(jsonOps, conditions);
@@ -91,9 +85,7 @@ public interface ICondition {
             }
         };
 
-        /**
-         * Returns {@code true} if the requested tag is available.
-         */
+        /// Returns `true` if the requested tag is available.
         <T> boolean isTagLoaded(TagKey<T> key);
 
         default RegistryAccess registryAccess() {

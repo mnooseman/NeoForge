@@ -81,34 +81,29 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
-/**
- * A generic configuration UI.<p>
- * 
- * This class is the entry point for NeoForge's generic configuration UI. You can use this in two different ways:<ul>
- * 
- * <li>As an entry point for your custom configuration screen that handles fetching your configs, matching {@link Type} to the current game, enforcing level and game restarts, etc.
- * <li>As a ready-made system but extensible that works out of the box with all configs that use the {@link ModConfigSpec} system and don't do anything overly weird with it.</ul>
- * 
- * For the former one, use the 3-argument constructor {@link #ConfigurationScreen(ModContainer, Screen, Function4)} and return your own screen from the Function4. For the latter,
- * use either the 2-argument constructor {@link #ConfigurationScreen(ModContainer, Screen)} if you don't need to extend the system, or the 3-argument one and return a subclass of
- * {@link ConfigurationSectionScreen} from the Function4.<p>
- * 
- * In any case, register your configuration screen in your client mod class like this:
- * 
- * {@snippet :
- * &#64;Mod(value = "examplemod", dist = Dist.CLIENT)
- * public class ExampleMod {
- *     public ExampleMod(ModContainer container) {
- *         container.registerExtensionPoint(IConfigScreenFactory.class, (mc, parent) -> new ConfigurationScreen(container, parent));
- *     }
- * }
- * }
- * 
- * For extending the system, see the documentation on {@link ConfigurationSectionScreen}.<p>
- * 
- * If you only want to suppress certain elements from being displayed, you can also supply a {@link Filter} as the third parameter instead of subclassing the whole {@link ConfigurationSectionScreen}.
- * 
- */
+/// A generic configuration UI.
+///
+/// This class is the entry point for NeoForge's generic configuration UI. You can use this in two different ways:
+///
+///   - As an entry point for your custom configuration screen that handles fetching your configs, matching [Type] to the current game, enforcing level and game restarts, etc.
+///   - As a ready-made system but extensible that works out of the box with all configs that use the [ModConfigSpec] system and don't do anything overly weird with it.
+///
+/// For the former one, use the 3-argument constructor [#ConfigurationScreen(ModContainer, Screen, Function4)] and return your own screen from the Function4. For the latter,
+/// use either the 2-argument constructor [#ConfigurationScreen(ModContainer, Screen)] if you don't need to extend the system, or the 3-argument one and return a subclass of
+/// [ConfigurationSectionScreen] from the Function4.
+///
+/// In any case, register your configuration screen in your client mod class like this:
+/// {@snippet :
+///  @Mod(value = "examplemod", dist = Dist.CLIENT)
+///  public class ExampleMod {
+///      public ExampleMod(ModContainer container) {
+///          container.registerExtensionPoint(IConfigScreenFactory.class, (mc, parent) -> new ConfigurationScreen(container, parent));
+///      }
+///  }
+///  }
+/// For extending the system, see the documentation on [ConfigurationSectionScreen].
+///
+/// If you only want to suppress certain elements from being displayed, you can also supply a [Filter] as the third parameter instead of subclassing the whole [ConfigurationSectionScreen].
 public final class ConfigurationScreen extends OptionsSubScreen {
     private static final class TooltipConfirmScreen extends ConfirmScreen {
         private TooltipConfirmScreen(BooleanConsumer callback, Component title, Component message, Component yesButton, Component noButton) {
@@ -150,10 +145,8 @@ public final class ConfigurationScreen extends OptionsSubScreen {
             return true;
         }
 
-        /**
-         * If the given translation key exists, returns it formatted with the given style(s) and as prefixed with the given component.
-         * Otherwise returns an empty Component.
-         */
+        /// If the given translation key exists, returns it formatted with the given style(s) and as prefixed with the given component.
+        /// Otherwise returns an empty Component.
         public Component optional(final Component prefix, final String translationKey, final ChatFormatting... style) {
             if (I18n.exists(translationKey)) {
                 return Component.empty().append(prefix).append(Component.translatable(translationKey).withStyle(style));
@@ -186,40 +179,24 @@ public final class ConfigurationScreen extends OptionsSubScreen {
         }
     }
 
-    /**
-     * Prefix for static keys the configuration screens use internally.
-     */
+    /// Prefix for static keys the configuration screens use internally.
     private static final String LANG_PREFIX = "neoforge.configuration.uitext.";
-    /**
-     * A wrapper for the labels of buttons that open a new screen. Default: "%s..."
-     */
+    /// A wrapper for the labels of buttons that open a new screen. Default: "%s..."
     private static final String SECTION = LANG_PREFIX + "section";
-    /**
-     * A default for the labels of buttons that open a new screen. Default: "Edit"
-     */
+    /// A default for the labels of buttons that open a new screen. Default: "Edit"
     private static final String SECTION_TEXT = LANG_PREFIX + "sectiontext";
-    /**
-     * The breadcrumb separator. Default: "%s > %s"
-     */
+    /// The breadcrumb separator. Default: "%s > %s"
     public static final Component CRUMB_SEPARATOR = Component.translatable(LANG_PREFIX + "breadcrumb.separator").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
     private static final String CRUMB = LANG_PREFIX + "breadcrumb.order";
-    /**
-     * The label of list elements. Will be supplied the index into the list. Default: "%s:"
-     */
+    /// The label of list elements. Will be supplied the index into the list. Default: "%s:"
     private static final String LIST_ELEMENT = LANG_PREFIX + "listelement";
-    /**
-     * How the range will be added to the tooltip when using translated tooltips. Mimics what the comment does in ModConfigSpec.
-     */
+    /// How the range will be added to the tooltip when using translated tooltips. Mimics what the comment does in ModConfigSpec.
     private static final String RANGE_TOOLTIP = LANG_PREFIX + "rangetooltip";
     private static final ChatFormatting RANGE_TOOLTIP_STYLE = ChatFormatting.GRAY;
-    /**
-     * How the filename will be added to the tooltip.
-     */
+    /// How the filename will be added to the tooltip.
     private static final String FILENAME_TOOLTIP = LANG_PREFIX + "filenametooltip";
     private static final ChatFormatting FILENAME_TOOLTIP_STYLE = ChatFormatting.GRAY;
-    /**
-     * A literal to create an empty line in a tooltip.
-     */
+    /// A literal to create an empty line in a tooltip.
     private static final MutableComponent EMPTY_LINE = Component.literal("\n\n");
 
     public static final Component TOOLTIP_CANNOT_EDIT_THIS_WHILE_ONLINE = Component.translatable(LANG_PREFIX + "notonline").withStyle(ChatFormatting.RED);
@@ -380,29 +357,27 @@ public final class ConfigurationScreen extends OptionsSubScreen {
         }
     }
 
-    /**
-     * A UI screen that presents a single section of configuration values and allows the user to edit them, including an unlimited undo system and reset to default.<p>
-     * 
-     * This class is automatically used if you use NeoForge's generic configuration UI, see {@link ConfigurationScreen}.<p>
-     * 
-     * If you have special needs, you can subclass this class to achieve the desired behaviour. For example:<ul>
-     * 
-     * <li>To filter out values that should not be displayed, override the matching <code>create*Value()</code> method and return null when the key matches.
-     * <li>To use another UI element, override the matching <code>create*Value()</code> method and return your new UI element wrapped in a {@link Element}.
-     * <li>To change the way lists work, override {@link #createList(String, ListValueSpec, ConfigValue)} and return a subclassed {@link ConfigurationListScreen}.
-     * <li>To add additional (synthetic) config values, override {@link #createSyntheticValues()}.
-     * <li>To be notified on each changed value instead of getting one {@link ModConfigEvent} at the end, override {@link #onChanged(String)}. Note that {@link #onChanged(String)}
-     * will be called on every change (e.g. each typed character for Strings) if the new value is valid and different.
-     * <li>To re-arrange your config values, declare them in the appropriate order.
-     * <li>To change which values a config value can accept, supply the {@link ModConfigSpec.Builder} with a validator and/or a range.
-     * <li>To have your config values display with readable names, add their translations to your language file. When running in a development environment, missing
-     * translations are printed out to the log by default. However, you need to visit every configuration screen manually for those to be collected.<br>
-     * Tooltips are also taken from the language file, but if there's no translation, the comment will be used instead.
-     * </ul>
-     * 
-     * Note: This class subclasses vanilla's {@link OptionsSubScreen} and inherits some behaviour that is not needed. For example, we need to pass the vanilla
-     * <code>options</code> to our superclass' constructor.
-     */
+    /// A UI screen that presents a single section of configuration values and allows the user to edit them, including an unlimited undo system and reset to default.
+    ///
+    /// This class is automatically used if you use NeoForge's generic configuration UI, see [ConfigurationScreen].
+    ///
+    /// If you have special needs, you can subclass this class to achieve the desired behaviour. For example:
+    ///
+    ///   - To filter out values that should not be displayed, override the matching `create\*Value()` method and return null when the key matches.
+    ///   - To use another UI element, override the matching `create\*Value()` method and return your new UI element wrapped in a [Element].
+    ///   - To change the way lists work, override [#createList(String, ListValueSpec, ConfigValue)] and return a subclassed [ConfigurationListScreen].
+    ///   - To add additional (synthetic) config values, override [#createSyntheticValues()].
+    ///   - To be notified on each changed value instead of getting one [ModConfigEvent] at the end, override [#onChanged(String)]. Note that [#onChanged(String)]
+    ///     will be called on every change (e.g. each typed character for Strings) if the new value is valid and different.
+    ///   - To re-arrange your config values, declare them in the appropriate order.
+    ///   - To change which values a config value can accept, supply the [ModConfigSpec.Builder] with a validator and/or a range.
+    ///   - To have your config values display with readable names, add their translations to your language file. When running in a development environment, missing
+    ///     translations are printed out to the log by default. However, you need to visit every configuration screen manually for those to be collected.
+    ///
+    ///     Tooltips are also taken from the language file, but if there's no translation, the comment will be used instead.
+    ///
+    /// Note: This class subclasses vanilla's [OptionsSubScreen] and inherits some behaviour that is not needed. For example, we need to pass the vanilla
+    /// `options` to our superclass' constructor.
     public static class ConfigurationSectionScreen extends OptionsSubScreen {
         protected static final long MAX_SLIDER_SIZE = 256L;
 
@@ -464,11 +439,9 @@ public final class ConfigurationScreen extends OptionsSubScreen {
             }
         }
 
-        /**
-         * A filter callback to suppress certain elements from being shown in the configuration UI.
-         * <p>
-         * Return null to suppress the element or return a modified Element.
-         */
+        /// A filter callback to suppress certain elements from being shown in the configuration UI.
+        ///
+        /// Return null to suppress the element or return a modified Element.
         public interface Filter {
             @Nullable
             Element filterEntry(Context context, String key, Element original);
@@ -483,42 +456,36 @@ public final class ConfigurationScreen extends OptionsSubScreen {
         protected final Button doneButton = Button.builder(CommonComponents.GUI_DONE, button -> onClose()).width(Button.SMALL_WIDTH).build();
         protected final UndoManager undoManager = new UndoManager();
 
-        /**
-         * Constructs a new section screen for the top-most section in a {@link ModConfig}.
-         * 
-         * @param parent    The screen to return to when the user presses escape or the "Done" button.
-         *                  If this is a {@link ConfigurationScreen}, additional information is passed before closing.
-         * @param type      The {@link Type} this configuration is for. Only used to generate the title of the screen.
-         * @param modConfig The actual config to show and edit.
-         */
+        /// Constructs a new section screen for the top-most section in a [ModConfig].
+        ///
+        /// @param parent    The screen to return to when the user presses escape or the "Done" button.
+        ///                  If this is a [ConfigurationScreen], additional information is passed before closing.
+        /// @param type      The [Type] this configuration is for. Only used to generate the title of the screen.
+        /// @param modConfig The actual config to show and edit.
         public ConfigurationSectionScreen(final Screen parent, final ModConfig.Type type, final ModConfig modConfig, Component title) {
             this(parent, type, modConfig, title, (c, k, e) -> e);
         }
 
-        /**
-         * Constructs a new section screen for the top-most section in a {@link ModConfig}.
-         * 
-         * @param parent    The screen to return to when the user presses escape or the "Done" button.
-         *                  If this is a {@link ConfigurationScreen}, additional information is passed before closing.
-         * @param type      The {@link Type} this configuration is for. Only used to generate the title of the screen.
-         * @param filter    The {@link Filter} to use.
-         * @param modConfig The actual config to show and edit.
-         */
+        /// Constructs a new section screen for the top-most section in a [ModConfig].
+        ///
+        /// @param parent    The screen to return to when the user presses escape or the "Done" button.
+        ///                  If this is a [ConfigurationScreen], additional information is passed before closing.
+        /// @param type      The [Type] this configuration is for. Only used to generate the title of the screen.
+        /// @param filter    The [Filter] to use.
+        /// @param modConfig The actual config to show and edit.
         public ConfigurationSectionScreen(final Screen parent, final ModConfig.Type type, final ModConfig modConfig, Component title, Filter filter) {
             this(Context.top(modConfig.getModId(), parent, modConfig, filter), title);
             needsRestart = type == Type.STARTUP ? RestartType.GAME : RestartType.NONE;
         }
 
-        /**
-         * Constructs a new section screen for a sub-section of a config.
-         * 
-         * @param parentContext The {@link Context} object of the parent.
-         * @param parent        The screen to return to when the user presses escape or the "Done" button.
-         *                      If this is a {@link ConfigurationSectionScreen}, additional information is passed before closing.
-         * @param valueSpecs    The source for the {@link ValueSpec} objects for this section.
-         * @param key           The key of the section.
-         * @param entrySet      The source for the {@link ConfigValue} objects for this section.
-         */
+        /// Constructs a new section screen for a sub-section of a config.
+        ///
+        /// @param parentContext The [Context] object of the parent.
+        /// @param parent        The screen to return to when the user presses escape or the "Done" button.
+        ///                      If this is a [ConfigurationSectionScreen], additional information is passed before closing.
+        /// @param valueSpecs    The source for the [ValueSpec] objects for this section.
+        /// @param key           The key of the section.
+        /// @param entrySet      The source for the [ConfigValue] objects for this section.
         public ConfigurationSectionScreen(final Context parentContext, final Screen parent, final Map<String, Object> valueSpecs, final String key,
                 final Set<? extends Entry> entrySet, Component title) {
             this(Context.section(parentContext, parent, entrySet, valueSpecs, key), Component.translatable(CRUMB, parent.getTitle(), CRUMB_SEPARATOR, title));
@@ -576,11 +543,9 @@ public final class ConfigurationScreen extends OptionsSubScreen {
             return component;
         }
 
-        /**
-         * This is called whenever a value is changed and the change is submitted to the appropriate {@link ConfigSpec}.
-         * 
-         * @param key The key of the changed configuration. To get an absolute key, use {@link Context#makeKeyList(String)}.
-         */
+        /// This is called whenever a value is changed and the change is submitted to the appropriate [ConfigSpec].
+        ///
+        /// @param key The key of the changed configuration. To get an absolute key, use [Context#makeKeyList(String)].
         protected void onChanged(final String key) {
             changed = true;
             final ValueSpec valueSpec = getValueSpec(key);
@@ -654,11 +619,9 @@ public final class ConfigurationScreen extends OptionsSubScreen {
             return this;
         }
 
-        /**
-         * Override this to add additional configuration elements to the list.
-         * 
-         * @return A collection of {@link Element}.
-         */
+        /// Override this to add additional configuration elements to the list.
+        ///
+        /// @return A collection of [Element].
         protected Collection<? extends Element> createSyntheticValues() {
             return Collections.emptyList();
         }
@@ -711,29 +674,25 @@ public final class ConfigurationScreen extends OptionsSubScreen {
             return new Element(getTranslationComponent(key), getTooltipComponent(key, null), box);
         }
 
-        /**
-         * Called when an entry is encountered that is neither a {@link ModConfigSpec.ConfigValue} nor a section.
-         * Override this to produce whatever UI elements are appropriate for this object.<p>
-         * 
-         * Note that this case is unusual and shouldn't happen unless someone injected something into the config system.
-         * 
-         * @param key   The key of the entry.
-         * @param value The entry itself.
-         * @return null if no UI element should be added or an {@link Element} to be added to the UI.
-         */
+        /// Called when an entry is encountered that is neither a [ModConfigSpec.ConfigValue] nor a section.
+        /// Override this to produce whatever UI elements are appropriate for this object.
+        ///
+        /// Note that this case is unusual and shouldn't happen unless someone injected something into the config system.
+        ///
+        /// @param key   The key of the entry.
+        /// @param value The entry itself.
+        /// @return null if no UI element should be added or an [Element] to be added to the UI.
         @Nullable
         protected Element createOtherSection(final String key, final Object value) {
             return null;
         }
 
-        /**
-         * Called when a {@link ModConfigSpec.ConfigValue} is found that has an unknown data type.
-         * Override this to produce whatever UI elements are appropriate for this object.<p>
-         * 
-         * @param key   The key of the entry.
-         * @param value The entry itself.
-         * @return null if no UI element should be added or an {@link Element} to be added to the UI.
-         */
+        /// Called when a [ModConfigSpec.ConfigValue] is found that has an unknown data type.
+        /// Override this to produce whatever UI elements are appropriate for this object.
+        ///
+        /// @param key   The key of the entry.
+        /// @param value The entry itself.
+        /// @return null if no UI element should be added or an [Element] to be added to the UI.
         @Nullable
         protected Element createOtherValue(final String key, final ConfigValue<?> value) {
             final StringWidget label = new StringWidget(Button.DEFAULT_WIDTH, Button.DEFAULT_HEIGHT, Component.literal(Objects.toString(value.getRaw())), font);
@@ -741,9 +700,7 @@ public final class ConfigurationScreen extends OptionsSubScreen {
             return new Element(getTranslationComponent(key), getTooltipComponent(key, null), label, false);
         }
 
-        /**
-         * A custom variant of OptionsInstance.Enum that doesn't show the key on the button, just the value
-         */
+        /// A custom variant of OptionsInstance.Enum that doesn't show the key on the button, just the value
         public record Custom<T>(List<T> values) implements OptionInstance.ValueSet<T> {
             @Override
             public Function<OptionInstance<T>, AbstractWidget> createButton(OptionInstance.TooltipSupplier<T> tooltip, Options options, int x, int y, int width, Consumer<T> target) {
@@ -1016,21 +973,19 @@ public final class ConfigurationScreen extends OptionsSubScreen {
         }
     }
 
-    /**
-     * A UI screen that presents a list-type configuration value and allows the user to edit it, including an unlimited undo system and reset to default.<p>
-     * 
-     * This class is automatically used if you use NeoForge's generic configuration UI, see {@link ConfigurationScreen}.<p>
-     * 
-     * If you have special needs, you can subclass this class to achieve the desired behaviour. For example:<ul>
-     * 
-     * <li>To change how the label and buttons for the individual elements look, override {@link #createListLabel(int)}.
-     * <li>To use another UI element, override the matching <code>create*Value()</code> method and return your new UI element wrapped in a {@link Element}.
-     * <li>To add additional (synthetic) config values, override {@link #rebuild()} and add them to <code>list</code>. ({@link #createSyntheticValues()} is not used for lists).
-     * <li>To be notified on each changed value instead of getting one {@link ModConfigEvent} at the end, override {@link #onChanged(String)} on the {@link ConfigurationScreen},
-     * not here. The list will only be updated in the {@link ModConfigSpec.ConfigValue} when this screen is closed.
-     * <li>To limit the number of elements in a list, pass a {@link ModConfigSpec.Range} to {@link ModConfigSpec.Builder#defineList(List, Supplier, Supplier, Predicate, Range)}.
-     * </ul>
-     */
+    /// A UI screen that presents a list-type configuration value and allows the user to edit it, including an unlimited undo system and reset to default.
+    ///
+    /// This class is automatically used if you use NeoForge's generic configuration UI, see [ConfigurationScreen].
+    ///
+    /// If you have special needs, you can subclass this class to achieve the desired behaviour. For example:
+    ///
+    ///   - To change how the label and buttons for the individual elements look, override [#createListLabel(int)].
+    ///   - To use another UI element, override the matching `create\*Value()` method and return your new UI element wrapped in a [Element].
+    ///   - To add additional (synthetic) config values, override [#rebuild()] and add them to `list`. ([#createSyntheticValues()] is not used for lists).
+    ///   - To be notified on each changed value instead of getting one [ModConfigEvent] at the end, override [#onChanged(String)] on the [ConfigurationScreen],
+    ///     not here. The list will only be updated in the [ModConfigSpec.ConfigValue] when this screen is closed.
+    ///   - To limit the number of elements in a list, pass a [ModConfigSpec.Range] to [ModConfigSpec.Builder#defineList(List, Supplier, Supplier, Predicate, Range)].
+    ///
     public static class ConfigurationListScreen<T> extends ConfigurationSectionScreen {
         protected final String key;
         protected final ListValueSpec spec;
@@ -1092,11 +1047,9 @@ public final class ConfigurationScreen extends OptionsSubScreen {
             return !cfgList.equals(valueList.getDefault());
         }
 
-        /**
-         * Creates a button to add a new element to the end of the list and adds it to the UI.<p>
-         * 
-         * Override this if you want a different button or want to add more elements.
-         */
+        /// Creates a button to add a new element to the end of the list and adds it to the UI.
+        ///
+        /// Override this if you want a different button or want to add more elements.
         @SuppressWarnings("unchecked")
         protected void createAddElementButton() {
             final Supplier<?> newElement = spec.getNewElementSupplier();
@@ -1118,36 +1071,32 @@ public final class ConfigurationScreen extends OptionsSubScreen {
             }
         }
 
-        /**
-         * Creates a new widget to label a list value and provide manipulation buttons for it.<p>
-         * 
-         * Override this if you want different labels/buttons.
-         * 
-         * @param idx The index into the list.
-         * @return An {@link AbstractWidget} to be rendered in the left column of the options screen
-         */
+        /// Creates a new widget to label a list value and provide manipulation buttons for it.
+        ///
+        /// Override this if you want different labels/buttons.
+        ///
+        /// @param idx The index into the list.
+        /// @return An [AbstractWidget] to be rendered in the left column of the options screen
         protected AbstractWidget createListLabel(int idx) {
             return new ListLabelWidget(0, 0, Button.DEFAULT_WIDTH, Button.DEFAULT_HEIGHT, Component.translatable(LIST_ELEMENT, idx), idx);
         }
 
-        /**
-         * Called when a list element is found that has an unknown or unsupported data type. Override this to produce whatever
-         * UI elements are appropriate for this object.<p>
-         * 
-         * Note that all types of elements that can be read from the config file as part of a list are already supported. You
-         * only need this if you manipulate the contents of the list after it has been loaded.<p>
-         * 
-         * If this returns null, no row will be shown on the screen, but the up/down buttons will still see your element.
-         * Which means that the user will see no change when moving another element over the hidden line. Consider returning
-         * a {@link StringWidget} as a placeholder instead.<p>
-         * 
-         * Do <em>not</em> capture {@link #cfgList} here or in another create*Value() method. The undo/reset system will
-         * replace the list, so you need to always access the field. You can (and should) capture the index.
-         * 
-         * @param idx   The index into the list.
-         * @param entry The entry itself.
-         * @return null if this element should be skipped or an {@link Element} to be added to the UI.
-         */
+        /// Called when a list element is found that has an unknown or unsupported data type. Override this to produce whatever
+        /// UI elements are appropriate for this object.
+        ///
+        /// Note that all types of elements that can be read from the config file as part of a list are already supported. You
+        /// only need this if you manipulate the contents of the list after it has been loaded.
+        ///
+        /// If this returns null, no row will be shown on the screen, but the up/down buttons will still see your element.
+        /// Which means that the user will see no change when moving another element over the hidden line. Consider returning
+        /// a [StringWidget] as a placeholder instead.
+        ///
+        /// Do _not_ capture [#cfgList] here or in another create\*Value() method. The undo/reset system will
+        /// replace the list, so you need to always access the field. You can (and should) capture the index.
+        ///
+        /// @param idx   The index into the list.
+        /// @param entry The entry itself.
+        /// @return null if this element should be skipped or an [Element] to be added to the UI.
         @Nullable
         protected Element createOtherValue(final int idx, final T entry) {
             final StringWidget label = new StringWidget(Button.DEFAULT_WIDTH, Button.DEFAULT_HEIGHT, Component.literal(Objects.toString(entry)), font);
@@ -1185,18 +1134,14 @@ public final class ConfigurationScreen extends OptionsSubScreen {
             return createBooleanValue(key, spec, () -> value, newValue -> cfgList.set(idx, (T) newValue));
         }
 
-        /**
-         * Swap the given element with the next one. Should be called by the list label widget to manipulate the list.
-         */
+        /// Swap the given element with the next one. Should be called by the list label widget to manipulate the list.
         protected boolean swap(final int idx, final boolean simulate) {
             final List<T> values = new ArrayList<>(cfgList);
             values.add(idx, values.remove(idx + 1));
             return addUndoListener(simulate, values);
         }
 
-        /**
-         * Remove the given element. Should be called by the list label widget to manipulate the list.
-         */
+        /// Remove the given element. Should be called by the list label widget to manipulate the list.
         protected boolean del(final int idx, final boolean simulate) {
             final List<T> values = new ArrayList<>(cfgList);
             values.remove(idx);
@@ -1257,12 +1202,9 @@ public final class ConfigurationScreen extends OptionsSubScreen {
             }).tooltip(Tooltip.create(RESET_TOOLTIP)).width(Button.SMALL_WIDTH).build();
         }
 
-        /**
-         * A widget to be used as a label in a list of configuration values.<p>
-         * 
-         * It includes buttons for "move element up", "move element down", and "delete element" as well as a label.
-         * 
-         */
+        /// A widget to be used as a label in a list of configuration values.
+        ///
+        /// It includes buttons for "move element up", "move element down", and "delete element" as well as a label.
         public class ListLabelWidget extends AbstractContainerWidget {
             protected final Button upButton = Button.builder(MOVE_LIST_ELEMENT_UP, this::up).build();
             protected final Button downButton = Button.builder(MOVE_LIST_ELEMENT_DOWN, this::down).build();
@@ -1390,13 +1332,11 @@ public final class ConfigurationScreen extends OptionsSubScreen {
         }
     }
 
-    /**
-     * A class representing an undo/redo buffer.<p>
-     * 
-     * Every undo step is represented as 2 actions, one to initially execute when the step is added and
-     * to redo after an undo, and one to execute to undo the step. Both get a captured parameter to make
-     * defining them inline or reusing the code portion easier.
-     */
+    /// A class representing an undo/redo buffer.
+    ///
+    /// Every undo step is represented as 2 actions, one to initially execute when the step is added and
+    /// to redo after an undo, and one to execute to undo the step. Both get a captured parameter to make
+    /// defining them inline or reusing the code portion easier.
     public static final class UndoManager {
         public record Step<T>(Consumer<T> run, T newValue, Consumer<T> undo, T oldValue) {
             private void runUndo() {

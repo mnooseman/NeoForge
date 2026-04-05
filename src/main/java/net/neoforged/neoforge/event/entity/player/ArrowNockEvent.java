@@ -14,16 +14,15 @@ import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
-/**
- * ArrowNockEvent is fired when a player begins using a bow.<br>
- * This event is fired whenever a player begins using a bow in
- * {@link BowItem#use(Level, Player, InteractionHand)}.<br>
- * <br>
- * This event is {@link ICancellableEvent}.
- * Cancelling the event causes the action to fail with {@link net.minecraft.world.InteractionResult#FAIL}.
- * <p>
- * This event is fired on the {@link NeoForge#EVENT_BUS}.
- **/
+/// ArrowNockEvent is fired when a player begins using a bow.
+///
+/// This event is fired whenever a player begins using a bow in
+/// [BowItem#use(Level, Player, InteractionHand)].
+///
+/// This event is [ICancellableEvent].
+/// Cancelling the event causes the action to fail with [net.minecraft.world.InteractionResult#FAIL].
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
 public class ArrowNockEvent extends PlayerEvent implements ICancellableEvent {
     private final ItemStack bow;
     private final InteractionHand hand;

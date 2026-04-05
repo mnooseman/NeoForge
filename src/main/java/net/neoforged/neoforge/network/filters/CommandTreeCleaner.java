@@ -25,15 +25,11 @@ import org.jspecify.annotations.Nullable;
 
 // TODO 1.21.6: Investigate whether the NodeBuilder/NodeInspector are actually correctly implemented and whether the filtering can be done directly in the NodeBuilder
 class CommandTreeCleaner {
-    /**
-     * We use this as a node requirement marker to restore the original bitmask entry for restricted commands.
-     */
+    /// We use this as a node requirement marker to restore the original bitmask entry for restricted commands.
     private static final Predicate<SharedSuggestionProvider> RESTRICTED = o -> true;
 
-    /**
-     * Reconstructs the command nodes from information contained in the {@link ClientboundCommandsPacket}.
-     * The Vanilla version of this lives in the client source set and uses the client-side suggestion provider.
-     */
+    /// Reconstructs the command nodes from information contained in the [ClientboundCommandsPacket].
+    /// The Vanilla version of this lives in the client source set and uses the client-side suggestion provider.
     public static final ClientboundCommandsPacket.NodeBuilder<SharedSuggestionProvider> COMMAND_NODE_BUILDER = new ClientboundCommandsPacket.NodeBuilder<>() {
         @Override
         public ArgumentBuilder<SharedSuggestionProvider, ?> createLiteral(String literal) {
@@ -83,12 +79,10 @@ class CommandTreeCleaner {
         }
     };
 
-    /**
-     * Cleans the command tree starting at the given root node from any argument types that do not match the given predicate.
-     * Any {@code ArgumentCommandNode}s that have an unmatched argument type will be stripped from the tree.
-     * 
-     * @return A new command tree, stripped of any unmatched argument types
-     */
+    /// Cleans the command tree starting at the given root node from any argument types that do not match the given predicate.
+    /// Any `ArgumentCommandNode`s that have an unmatched argument type will be stripped from the tree.
+    ///
+    /// @return A new command tree, stripped of any unmatched argument types
     public static <S> RootCommandNode<S> cleanArgumentTypes(RootCommandNode<S> root, Predicate<ArgumentType<?>> argumentTypeFilter) {
         Predicate<CommandNode<?>> nodeFilter = node -> !(node instanceof ArgumentCommandNode<?, ?>) || argumentTypeFilter.test(((ArgumentCommandNode<?, ?>) node).getType());
         return (RootCommandNode<S>) processCommandNode(root, nodeFilter, new HashMap<>());

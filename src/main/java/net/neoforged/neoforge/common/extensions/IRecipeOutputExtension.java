@@ -13,22 +13,16 @@ import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.crafting.ConditionalRecipeOutput;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Extra methods for {@link RecipeOutput}.
- */
+/// Extra methods for [RecipeOutput].
 public interface IRecipeOutputExtension {
     private RecipeOutput self() {
         return (RecipeOutput) this;
     }
 
-    /**
-     * Generates a recipe with the given conditions.
-     */
+    /// Generates a recipe with the given conditions.
     void accept(ResourceKey<Recipe<?>> key, Recipe<?> recipe, @Nullable AdvancementHolder advancement, ICondition... conditions);
 
-    /**
-     * Builds a wrapper around this recipe output that adds conditions to all received recipes.
-     */
+    /// Builds a wrapper around this recipe output that adds conditions to all received recipes.
     default RecipeOutput withConditions(ICondition... conditions) {
         return new ConditionalRecipeOutput(self(), conditions);
     }

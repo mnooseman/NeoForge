@@ -13,9 +13,7 @@ import java.lang.reflect.Type;
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.client.resources.model.geometry.UnbakedGeometry;
 
-/**
- * A completely empty model with no quads or texture dependencies.
- */
+/// A completely empty model with no quads or texture dependencies.
 public class EmptyModel implements UnbakedModel, JsonDeserializer<EmptyModel> {
     public static final EmptyModel INSTANCE = new EmptyModel();
     public static final UnbakedModelLoader<EmptyModel> LOADER = (object, context) -> INSTANCE;

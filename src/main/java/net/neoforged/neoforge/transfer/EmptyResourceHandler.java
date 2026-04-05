@@ -8,17 +8,15 @@ package net.neoforged.neoforge.transfer;
 import net.neoforged.neoforge.transfer.resource.Resource;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
-/**
- * An empty resource handler.
- * <p>It has zero indices and rejects all operations.
- * <p>Use {@link #instance()} to obtain an empty handler for any resource type.
- */
+/// An empty resource handler.
+///
+/// It has zero indices and rejects all operations.
+///
+/// Use [#instance()] to obtain an empty handler for any resource type.
 public final class EmptyResourceHandler<T extends Resource> implements ResourceHandler<T> {
     private static final EmptyResourceHandler<?> INSTANCE = new EmptyResourceHandler<>();
 
-    /**
-     * Returns an empty resource handler for the desired resource type.
-     */
+    /// Returns an empty resource handler for the desired resource type.
     @SuppressWarnings("unchecked")
     public static <T extends Resource> EmptyResourceHandler<T> instance() {
         return (EmptyResourceHandler<T>) INSTANCE;

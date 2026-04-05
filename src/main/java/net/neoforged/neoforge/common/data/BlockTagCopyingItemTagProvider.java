@@ -17,14 +17,12 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
-/**
- * This item tag provider waits for block tags to be available and allows to declaratively copy
- * block tags over to item tags using the {@link #copy(TagKey, TagKey)} method.
- * <p>
- * The alternative to this is extracting all block tags that are simultaneously used as item tags
- * into a separate class and reuse that from your block and item tag provider. See {@link net.minecraft.data.tags.BlockItemTagsProvider}
- * for vanillas implementation of this concept.
- */
+/// This item tag provider waits for block tags to be available and allows to declaratively copy
+/// block tags over to item tags using the [#copy(TagKey, TagKey)] method.
+///
+/// The alternative to this is extracting all block tags that are simultaneously used as item tags
+/// into a separate class and reuse that from your block and item tag provider. See [net.minecraft.data.tags.BlockItemTagsProvider]
+/// for vanillas implementation of this concept.
 public abstract class BlockTagCopyingItemTagProvider extends IntrinsicHolderTagsProvider<Item> {
     private final CompletableFuture<TagsProvider.TagLookup<Block>> blockTags;
     private final Map<TagKey<Block>, TagKey<Item>> tagsToCopy = new HashMap<>();

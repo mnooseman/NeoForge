@@ -24,11 +24,9 @@ public abstract class CustomLoaderBuilder {
     protected final boolean allowInlineElements;
     private boolean optional = false;
 
-    /**
-     * @param loaderId            The ID of the associated {@link UnbakedModelLoader}
-     * @param allowInlineElements Whether the loader supports inline vanilla elements and as such can fall back to vanilla loading
-     *                            with some degradation if the loader does not exist and is marked as optional in the model
-     */
+    /// @param loaderId            The ID of the associated [UnbakedModelLoader]
+    /// @param allowInlineElements Whether the loader supports inline vanilla elements and as such can fall back to vanilla loading
+    ///                            with some degradation if the loader does not exist and is marked as optional in the model
     protected CustomLoaderBuilder(Identifier loaderId, boolean allowInlineElements) {
         this.loaderId = loaderId;
         this.allowInlineElements = allowInlineElements;
@@ -40,10 +38,8 @@ public abstract class CustomLoaderBuilder {
         return this;
     }
 
-    /**
-     * Mark the custom loader as optional for this model to allow it to be loaded through vanilla paths
-     * if the loader is not present
-     */
+    /// Mark the custom loader as optional for this model to allow it to be loaded through vanilla paths
+    /// if the loader is not present
     public CustomLoaderBuilder optional() {
         Preconditions.checkState(allowInlineElements, "Only loaders with support for inline elements can be marked as optional");
         this.optional = true;
@@ -57,9 +53,7 @@ public abstract class CustomLoaderBuilder {
         return builder;
     }
 
-    /**
-     * Returns a deep-copy of this builder in order to maintain the immutability nature of {@link ModelTemplate}.
-     */
+    /// Returns a deep-copy of this builder in order to maintain the immutability nature of [ModelTemplate].
     protected abstract CustomLoaderBuilder copyInternal();
 
     public JsonObject toJson(JsonObject json) {
@@ -85,9 +79,7 @@ public abstract class CustomLoaderBuilder {
         return json;
     }
 
-    /**
-     * Serializes the given {@link ModelTemplate}/{@link TextureMapping} pair inline using the provided {@code consumer}
-     */
+    /// Serializes the given [ModelTemplate]/[TextureMapping] pair inline using the provided `consumer`
     protected static void serializeNestedTemplate(ModelTemplate template, TextureMapping textures, Consumer<JsonElement> consumer) {
         template.create(DUMMY, textures, (id, jsonSup) -> consumer.accept(jsonSup.get()));
     }

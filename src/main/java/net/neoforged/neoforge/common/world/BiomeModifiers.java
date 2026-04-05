@@ -26,24 +26,22 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 public final class BiomeModifiers {
     private BiomeModifiers() {} // Utility class.
 
-    /**
-     * <p>Stock biome modifier that adds features to biomes. Has the following json format:</p>
-     *
-     * <pre>
-     * {
-     *   "type": "neoforge:add_features", // required
-     *   "biomes": "#namespace:your_biome_tag" // accepts a biome id, [list of biome ids], or #namespace:biome_tag
-     *   "features": "namespace:your_feature", // accepts a placed feature id, [list of placed feature ids], or #namespace:feature_tag
-     *   "step": "underground_ores" // accepts a Decoration enum name
-     * }
-     * </pre>
-     *
-     * <p>Be wary of using this to add vanilla PlacedFeatures to biomes, as doing so may cause a feature cycle violation.</p>
-     *
-     * @param biomes   Biomes to add features to.
-     * @param features PlacedFeatures to add to biomes.
-     * @param step     Decoration step to run features in.
-     */
+    /// Stock biome modifier that adds features to biomes. Has the following json format:
+    ///
+    /// <pre>
+    /// {
+    ///   "type": "neoforge:add_features", // required
+    ///   "biomes": "#namespace:your_biome_tag" // accepts a biome id, [list of biome ids], or #namespace:biome_tag
+    ///   "features": "namespace:your_feature", // accepts a placed feature id, [list of placed feature ids], or #namespace:feature_tag
+    ///   "step": "underground_ores" // accepts a Decoration enum name
+    /// }
+    /// </pre>
+    ///
+    /// Be wary of using this to add vanilla PlacedFeatures to biomes, as doing so may cause a feature cycle violation.
+    ///
+    /// @param biomes   Biomes to add features to.
+    /// @param features PlacedFeatures to add to biomes.
+    /// @param step     Decoration step to run features in.
     public record AddFeaturesBiomeModifier(HolderSet<Biome> biomes, HolderSet<PlacedFeature> features,
             Decoration step) implements BiomeModifier {
         @Override
@@ -60,30 +58,26 @@ public final class BiomeModifiers {
         }
     }
 
-    /**
-     * <p>Stock biome modifier that removes features from biomes. Has the following json format:</p>
-     *
-     * <pre>
-     * {
-     *   "type": "neoforge:remove_features", // required
-     *   "biomes": "#namespace:your_biome_tag", // accepts a biome id, [list of biome ids], or #namespace:biome_tag
-     *   "features": "namespace:your_feature", // accepts a placed feature id, [list of placed feature ids], or #namespace:feature_tag
-     *   "steps": "underground_ores" OR ["underground_ores", "vegetal_decoration"] // one or more decoration steps; optional field, defaults to all steps if not specified
-     * }
-     * </pre>
-     *
-     * @param biomes   Biomes to remove features from.
-     * @param features PlacedFeatures to remove from biomes.
-     * @param steps    Decoration steps to remove features from.
-     */
+    /// Stock biome modifier that removes features from biomes. Has the following json format:
+    ///
+    /// <pre>
+    /// {
+    ///   "type": "neoforge:remove_features", // required
+    ///   "biomes": "#namespace:your_biome_tag", // accepts a biome id, [list of biome ids], or #namespace:biome_tag
+    ///   "features": "namespace:your_feature", // accepts a placed feature id, [list of placed feature ids], or #namespace:feature_tag
+    ///   "steps": "underground_ores" OR ["underground_ores", "vegetal_decoration"] // one or more decoration steps; optional field, defaults to all steps if not specified
+    /// }
+    /// </pre>
+    ///
+    /// @param biomes   Biomes to remove features from.
+    /// @param features PlacedFeatures to remove from biomes.
+    /// @param steps    Decoration steps to remove features from.
     public record RemoveFeaturesBiomeModifier(HolderSet<Biome> biomes, HolderSet<PlacedFeature> features,
             Set<Decoration> steps) implements BiomeModifier {
-        /**
-         * Creates a modifier that removes the given features from all decoration steps in the given biomes.
-         *
-         * @param biomes   Biomes to remove features from.
-         * @param features PlacedFeatures to remove from biomes.
-         */
+        /// Creates a modifier that removes the given features from all decoration steps in the given biomes.
+        ///
+        /// @param biomes   Biomes to remove features from.
+        /// @param features PlacedFeatures to remove from biomes.
         public static RemoveFeaturesBiomeModifier allSteps(HolderSet<Biome> biomes, HolderSet<PlacedFeature> features) {
             return new RemoveFeaturesBiomeModifier(biomes, features, EnumSet.allOf(Decoration.class));
         }
@@ -104,55 +98,51 @@ public final class BiomeModifiers {
         }
     }
 
-    /**
-     * <p>Stock biome modifier that adds a mob spawn to a biome. Has the following json format:</p>
-     *
-     * <pre>
-     * {
-     *   "type": "neoforge:add_spawns", // Required
-     *   "biomes": "#namespace:biome_tag", // Accepts a biome id, [list of biome ids], or #namespace:biome_tag
-     *   "spawners":
-     *   {
-     *     "type": "namespace:entity_type", // Type of mob to spawn
-     *     "weight": 100, // int, spawn weighting
-     *     "minCount": 1, // int, minimum pack size
-     *     "maxCount": 4, // int, maximum pack size
-     *   }
-     * }
-     * </pre>
-     *
-     * <p>Optionally accepts a list of spawner objects instead of a single spawner:</p>
-     *
-     * <pre>
-     * {
-     *   "type": "neoforge:add_spawns", // Required
-     *   "biomes": "#namespace:biome_tag", // Accepts a biome id, [list of biome ids], or #namespace:biome_tag
-     *   "spawners":
-     *   [
-     *     {
-     *       "type": "namespace:entity_type", // Type of mob to spawn
-     *       "weight": 100, // int, spawn weighting
-     *       "minCount": 1, // int, minimum pack size
-     *       "maxCount": 4, // int, maximum pack size
-     *     },
-     *     {
-     *       // additional spawner object
-     *     }
-     *   ]
-     * }
-     * </pre>
-     *
-     * @param biomes   Biomes to add mob spawns to.
-     * @param spawners List of Weighted SpawnerDatas specifying EntityType, weight, and pack size.
-     */
+    /// Stock biome modifier that adds a mob spawn to a biome. Has the following json format:
+    ///
+    /// <pre>
+    /// {
+    ///   "type": "neoforge:add_spawns", // Required
+    ///   "biomes": "#namespace:biome_tag", // Accepts a biome id, [list of biome ids], or #namespace:biome_tag
+    ///   "spawners":
+    ///   {
+    ///     "type": "namespace:entity_type", // Type of mob to spawn
+    ///     "weight": 100, // int, spawn weighting
+    ///     "minCount": 1, // int, minimum pack size
+    ///     "maxCount": 4, // int, maximum pack size
+    ///   }
+    /// }
+    /// </pre>
+    ///
+    /// Optionally accepts a list of spawner objects instead of a single spawner:
+    ///
+    /// <pre>
+    /// {
+    ///   "type": "neoforge:add_spawns", // Required
+    ///   "biomes": "#namespace:biome_tag", // Accepts a biome id, [list of biome ids], or #namespace:biome_tag
+    ///   "spawners":
+    ///   [
+    ///     {
+    ///       "type": "namespace:entity_type", // Type of mob to spawn
+    ///       "weight": 100, // int, spawn weighting
+    ///       "minCount": 1, // int, minimum pack size
+    ///       "maxCount": 4, // int, maximum pack size
+    ///     },
+    ///     {
+    ///       // additional spawner object
+    ///     }
+    ///   ]
+    /// }
+    /// </pre>
+    ///
+    /// @param biomes   Biomes to add mob spawns to.
+    /// @param spawners List of Weighted SpawnerDatas specifying EntityType, weight, and pack size.
     public record AddSpawnsBiomeModifier(HolderSet<Biome> biomes, WeightedList<SpawnerData> spawners) implements BiomeModifier {
-        /**
-         * Convenience method for using a single {@linkplain SpawnerData}s.
-         *
-         * @param biomes  Biomes to add mob spawns to.
-         * @param spawner Weighted SpawnerData specifying EntityTYpe, weight, and pack size.
-         * @return AddSpawnsBiomeModifier that adds a single spawn entry to the specified biomes.
-         */
+        /// Convenience method for using a single [SpawnerData][SpawnerData]s.
+        ///
+        /// @param biomes  Biomes to add mob spawns to.
+        /// @param spawner Weighted SpawnerData specifying EntityTYpe, weight, and pack size.
+        /// @return AddSpawnsBiomeModifier that adds a single spawn entry to the specified biomes.
         public static AddSpawnsBiomeModifier singleSpawn(HolderSet<Biome> biomes, Weighted<SpawnerData> spawner) {
             return new AddSpawnsBiomeModifier(biomes, WeightedList.<SpawnerData>of(spawner));
         }
@@ -174,20 +164,18 @@ public final class BiomeModifiers {
         }
     }
 
-    /**
-     * <p>Stock biome modifier that removes mob spawns from a biome. Has the following json format:</p>
-     *
-     * <pre>
-     * {
-     *   "type": "neoforge:remove_spawns", // Required
-     *   "biomes": "#namespace:biome_tag", // Accepts a biome id, [list of biome ids], or #namespace:biome_tag
-     *   "entity_types": #namespace:entitytype_tag // Accepts an entity type, [list of entity types], or #namespace:entitytype_tag
-     * }
-     * </pre>
-     *
-     * @param biomes      Biomes to remove mob spawns from.
-     * @param entityTypes EntityTypes to remove from spawn lists.
-     */
+    /// Stock biome modifier that removes mob spawns from a biome. Has the following json format:
+    ///
+    /// <pre>
+    /// {
+    ///   "type": "neoforge:remove_spawns", // Required
+    ///   "biomes": "#namespace:biome_tag", // Accepts a biome id, [list of biome ids], or #namespace:biome_tag
+    ///   "entity_types": #namespace:entitytype_tag // Accepts an entity type, [list of entity types], or #namespace:entitytype_tag
+    /// }
+    /// </pre>
+    ///
+    /// @param biomes      Biomes to remove mob spawns from.
+    /// @param entityTypes EntityTypes to remove from spawn lists.
     public record RemoveSpawnsBiomeModifier(HolderSet<Biome> biomes,
             HolderSet<EntityType<?>> entityTypes) implements BiomeModifier {
         @Override
@@ -207,21 +195,19 @@ public final class BiomeModifiers {
         }
     }
 
-    /**
-     * <p>Stock biome modifier that adds carvers to biomes (from the configured_carver json registry). Has the following json format:</p>
-     * 
-     * <pre>
-     * {
-     *   "type": "neoforge:add_carvers", // required
-     *   "biomes": "#namespace:your_biome_tag" // accepts a biome id, [list of biome ids], or #namespace:biome_tag
-     *   "carvers": "namespace:your_carver", // accepts a configured carver id, [list of configured carver ids], or #namespace:carver_tag
-     *   "step": "air" // Carving step, can be "air" or "liquid"
-     * }
-     * </pre>
-     *
-     * @param biomes  Biomes to add features to.
-     * @param carvers ConfiguredWorldCarvers to add to biomes.
-     */
+    /// Stock biome modifier that adds carvers to biomes (from the configured\_carver json registry). Has the following json format:
+    ///
+    /// <pre>
+    /// {
+    ///   "type": "neoforge:add_carvers", // required
+    ///   "biomes": "#namespace:your_biome_tag" // accepts a biome id, [list of biome ids], or #namespace:biome_tag
+    ///   "carvers": "namespace:your_carver", // accepts a configured carver id, [list of configured carver ids], or #namespace:carver_tag
+    ///   "step": "air" // Carving step, can be "air" or "liquid"
+    /// }
+    /// </pre>
+    ///
+    /// @param biomes  Biomes to add features to.
+    /// @param carvers ConfiguredWorldCarvers to add to biomes.
     public record AddCarversBiomeModifier(HolderSet<Biome> biomes, HolderSet<ConfiguredWorldCarver<?>> carvers) implements BiomeModifier {
         @Override
         public void modify(Holder<Biome> biome, Phase phase, ModifiableBiomeInfo.BiomeInfo.Builder builder) {
@@ -237,21 +223,19 @@ public final class BiomeModifiers {
         }
     }
 
-    /**
-     * <p>Stock biome modifier that removes carvers from biomes. Has the following json format:</p>
-     * 
-     * <pre>
-     * {
-     *   "type": "neoforge:remove_carvers", // required
-     *   "biomes": "#namespace:your_biome_tag", // accepts a biome id, [list of biome ids], or #namespace:biome_tag
-     *   "carvers": "namespace:your_carver", // accepts a configured carver id, [list of configured carver ids], or #namespace:carver_tag
-     *   "steps": "air" OR "liquid" OR ["air", "liquid"] // one or more carving steps; optional field, defaults to all steps if not specified
-     * }
-     * </pre>
-     *
-     * @param biomes  Biomes to remove carvers from.
-     * @param carvers ConfiguredWorldCarvers to remove from biomes.
-     */
+    /// Stock biome modifier that removes carvers from biomes. Has the following json format:
+    ///
+    /// <pre>
+    /// {
+    ///   "type": "neoforge:remove_carvers", // required
+    ///   "biomes": "#namespace:your_biome_tag", // accepts a biome id, [list of biome ids], or #namespace:biome_tag
+    ///   "carvers": "namespace:your_carver", // accepts a configured carver id, [list of configured carver ids], or #namespace:carver_tag
+    ///   "steps": "air" OR "liquid" OR ["air", "liquid"] // one or more carving steps; optional field, defaults to all steps if not specified
+    /// }
+    /// </pre>
+    ///
+    /// @param biomes  Biomes to remove carvers from.
+    /// @param carvers ConfiguredWorldCarvers to remove from biomes.
     public record RemoveCarversBiomeModifier(HolderSet<Biome> biomes, HolderSet<ConfiguredWorldCarver<?>> carvers) implements BiomeModifier {
         @Override
         public void modify(Holder<Biome> biome, Phase phase, ModifiableBiomeInfo.BiomeInfo.Builder builder) {
@@ -267,25 +251,23 @@ public final class BiomeModifiers {
         }
     }
 
-    /**
-     * <p>Stock biome modifier at adds spawn costs to a biome. Has the following json format:</p>
-     * 
-     * <pre>
-     * {
-     *   "type": "neoforge:add_spawn_costs", // Required
-     *   "biomes": "#namespace:biome_tag", // Accepts a biome id, [list of biome ids], or #namespace:biome_tag
-     *   "entity_types": #namespace:entitytype_tag, // Accepts an entity type, [list of entity types], or #namespace:entitytype_tag
-     *   "spawn_cost": {
-     *     "energy_budget": 1.0, // double
-     *     "charge": 1.0 // double
-     *   }
-     * }
-     * </pre>
-     *
-     * @param biomes      Biomes to add spawn costs to.
-     * @param entityTypes EntityTypes to add spawn costs for.
-     * @param spawnCost   MobSpawnCost to add for those entity types.
-     */
+    /// Stock biome modifier at adds spawn costs to a biome. Has the following json format:
+    ///
+    /// <pre>
+    /// {
+    ///   "type": "neoforge:add_spawn_costs", // Required
+    ///   "biomes": "#namespace:biome_tag", // Accepts a biome id, [list of biome ids], or #namespace:biome_tag
+    ///   "entity_types": #namespace:entitytype_tag, // Accepts an entity type, [list of entity types], or #namespace:entitytype_tag
+    ///   "spawn_cost": {
+    ///     "energy_budget": 1.0, // double
+    ///     "charge": 1.0 // double
+    ///   }
+    /// }
+    /// </pre>
+    ///
+    /// @param biomes      Biomes to add spawn costs to.
+    /// @param entityTypes EntityTypes to add spawn costs for.
+    /// @param spawnCost   MobSpawnCost to add for those entity types.
     public record AddSpawnCostsBiomeModifier(HolderSet<Biome> biomes, HolderSet<EntityType<?>> entityTypes,
             MobSpawnSettings.MobSpawnCost spawnCost) implements BiomeModifier {
         @Override
@@ -304,20 +286,18 @@ public final class BiomeModifiers {
         }
     }
 
-    /**
-     * <p>Stock biome modifier that removes mob spawn costs from a biome. Has the following json format:</p>
-     * 
-     * <pre>
-     * {
-     *   "type": "neoforge:remove_spawn_costs", // Required
-     *   "biomes": "#namespace:biome_tag", // Accepts a biome id, [list of biome ids], or #namespace:biome_tag
-     *   "entity_types": #namespace:entitytype_tag // Accepts an entity type, [list of entity types], or #namespace:entitytype_tag
-     * }
-     * </pre>
-     *
-     * @param biomes      Biomes to remove mob spawns from.
-     * @param entityTypes EntityTypes to remove from spawn lists.
-     */
+    /// Stock biome modifier that removes mob spawn costs from a biome. Has the following json format:
+    ///
+    /// <pre>
+    /// {
+    ///   "type": "neoforge:remove_spawn_costs", // Required
+    ///   "biomes": "#namespace:biome_tag", // Accepts a biome id, [list of biome ids], or #namespace:biome_tag
+    ///   "entity_types": #namespace:entitytype_tag // Accepts an entity type, [list of entity types], or #namespace:entitytype_tag
+    /// }
+    /// </pre>
+    ///
+    /// @param biomes      Biomes to remove mob spawns from.
+    /// @param entityTypes EntityTypes to remove from spawn lists.
     public record RemoveSpawnCostsBiomeModifier(HolderSet<Biome> biomes,
             HolderSet<EntityType<?>> entityTypes) implements BiomeModifier {
         @Override

@@ -27,42 +27,35 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-/**
- * This interfaces allows shears (modded & vanilla) and {@linkplain Entity entities} (modded & vanilla) to cooperate
- * without needing advance knowledge of each other.
- * <p>
- * In the future, this system may function for implementations on {@link Block}s as well.
- *
- * TODO: Implement support for {@link Block} or remove default implementations from vanilla block classes.
- */
+/// This interfaces allows shears (modded & vanilla) and [entities][Entity] (modded & vanilla) to cooperate
+/// without needing advance knowledge of each other.
+///
+/// In the future, this system may function for implementations on [Block]s as well.
+/// TODO: Implement support for [Block] or remove default implementations from vanilla block classes.
 public interface IShearable {
-    /**
-     * Checks if this object can be sheared.
-     * <p>
-     * For example, Sheep return false when they have no wool.
-     *
-     * @param item  The shear tool that is being used, may be empty.
-     * @param level The current level.
-     * @param pos   The block position of this object (if this is an entity, the value of {@link Entity#blockPosition()}.
-     * @return If this is shearable, and {@link #onSheared} may be called.
-     */
+    /// Checks if this object can be sheared.
+    ///
+    /// For example, Sheep return false when they have no wool.
+    ///
+    /// @param item  The shear tool that is being used, may be empty.
+    /// @param level The current level.
+    /// @param pos   The block position of this object (if this is an entity, the value of [Entity#blockPosition()].
+    /// @return If this is shearable, and [#onSheared] may be called.
     default boolean isShearable(@Nullable Player player, ItemStack item, Level level, BlockPos pos) {
         // Default to checking readyForShearing if we are the vanilla shearable interface, and if we aren't assume a default of true
         return !(this instanceof Shearable shearable) || shearable.readyForShearing();
     }
 
-    /**
-     * Shears this object. This function is called on both sides, and is responsible for performing any and all actions that happen when sheared, except spawning drops.
-     * <p>
-     * Drops that are spawned as a result of being sheared should be returned from this method, and will be spawned on the server using {@link #spawnShearedDrop}.
-     * <p>
-     * {@linkplain Entity Entities} may respect their internal position values instead of relying on the {@code pos} parameter.
-     *
-     * @param item  The shear tool that is being used, may be empty.
-     * @param level The current level.
-     * @param pos   The block position of this object (if this is an entity, the value of {@link Entity#blockPosition()}.
-     * @return A list holding all dropped items resulting from the shear operation, or an empty list if nothing dropped.
-     */
+    /// Shears this object. This function is called on both sides, and is responsible for performing any and all actions that happen when sheared, except spawning drops.
+    ///
+    /// Drops that are spawned as a result of being sheared should be returned from this method, and will be spawned on the server using [#spawnShearedDrop].
+    ///
+    /// [Entities][Entity] may respect their internal position values instead of relying on the `pos` parameter.
+    ///
+    /// @param item  The shear tool that is being used, may be empty.
+    /// @param level The current level.
+    /// @param pos   The block position of this object (if this is an entity, the value of [Entity#blockPosition()].
+    /// @return A list holding all dropped items resulting from the shear operation, or an empty list if nothing dropped.
     @SuppressWarnings("deprecation") // Expected call to deprecated vanilla Shearable#shear
     default List<ItemStack> onSheared(@Nullable Player player, ItemStack item, Level level, BlockPos pos) {
         if (this instanceof LivingEntity entity && this instanceof Shearable shearable) {
@@ -75,15 +68,13 @@ public interface IShearable {
         return Collections.emptyList();
     }
 
-    /**
-     * Performs the logic used to drop a shear result into the world at the correct position and with the proper movement.
-     * <br>
-     * {@linkplain Entity Entities} may respect their internal position values instead of relying on the {@code pos} parameter.
-     *
-     * @param level The current level.
-     * @param pos   The block position of this object (if this is an entity, the value of {@link Entity#blockPosition()}.
-     * @param drop  The stack to drop, from the list of drops returned by {@link #onSheared}.
-     */
+    /// Performs the logic used to drop a shear result into the world at the correct position and with the proper movement.
+    ///
+    /// [Entities][Entity] may respect their internal position values instead of relying on the `pos` parameter.
+    ///
+    /// @param level The current level.
+    /// @param pos   The block position of this object (if this is an entity, the value of [Entity#blockPosition()].
+    /// @param drop  The stack to drop, from the list of drops returned by [#onSheared].
     default void spawnShearedDrop(ServerLevel level, BlockPos pos, ItemStack drop) {
         if (this instanceof SnowGolem golem) {
             // SnowGolem#shear uses spawnAtLocation(..., this.getEyeHeight());

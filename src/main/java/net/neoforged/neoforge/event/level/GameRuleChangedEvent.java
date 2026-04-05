@@ -14,11 +14,9 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Event which is fired when ever a {@link GameRule} is updated.
- * <p>
- * This event is fired on the {@link NeoForge#EVENT_BUS main NeoForge event bus}, only on the {@linkplain LogicalSide#SERVER logical server}.
- */
+/// Event which is fired when ever a [GameRule] is updated.
+///
+/// This event is fired on the [`main NeoForge event bus`][NeoForge#EVENT\_BUS], only on the [logical server][LogicalSide#SERVER].
 public final class GameRuleChangedEvent extends Event {
     private final MinecraftServer server;
     private final GameRule<?> gameRule;
@@ -47,13 +45,11 @@ public final class GameRuleChangedEvent extends Event {
         return newValue;
     }
 
-    /**
-     * Executes the given {@code action} if the updated {@link GameRule} matches {@code gameRule}.
-     *
-     * @param gameRule {@link GameRule} to validate aganst.
-     * @param action   Action to be invoked if the updated game rule matches, passing in the updated value.
-     * @param <T>      Game rule data type.
-     */
+    /// Executes the given `action` if the updated [GameRule] matches `gameRule`.
+    ///
+    /// @param gameRule [GameRule] to validate aganst.
+    /// @param action   Action to be invoked if the updated game rule matches, passing in the updated value.
+    /// @param <T>      Game rule data type.
     @SuppressWarnings("unchecked")
     public <T> void runIfMatching(GameRule<T> gameRule, Consumer<T> action) {
         if (this.gameRule == gameRule) {

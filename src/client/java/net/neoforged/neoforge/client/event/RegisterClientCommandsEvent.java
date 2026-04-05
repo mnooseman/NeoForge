@@ -16,24 +16,21 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired to allow mods to register client commands.
- *
- * <p>Some command arguments behave differently for the client commands dispatcher:</p>
- * <ul>
- * <li>{@link IdentifierArgument#getAdvancement(com.mojang.brigadier.context.CommandContext, String)} only returns
- * advancements that are shown on the advancements screen.
- * <li>{@link ObjectiveArgument#getObjective(com.mojang.brigadier.context.CommandContext, String)} only returns
- * objectives that are displayed to the player.
- * </ul>
- *
- * <p>This event is not {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.</p>
- *
- * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
- * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- *
- * @see RegisterCommandsEvent
- */
+/// Fired to allow mods to register client commands.
+///
+/// Some command arguments behave differently for the client commands dispatcher:
+///
+///   - [IdentifierArgument#getAdvancement(com.mojang.brigadier.context.CommandContext, String)] only returns
+///     advancements that are shown on the advancements screen.
+///   - [ObjectiveArgument#getObjective(com.mojang.brigadier.context.CommandContext, String)] only returns
+///     objectives that are displayed to the player.
+///
+/// This event is not [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+///
+/// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+/// only on the [logical client][LogicalSide#CLIENT].
+///
+/// @see RegisterCommandsEvent
 public class RegisterClientCommandsEvent extends Event {
     private final CommandDispatcher<CommandSourceStack> dispatcher;
     private final CommandBuildContext context;
@@ -44,16 +41,12 @@ public class RegisterClientCommandsEvent extends Event {
         this.context = context;
     }
 
-    /**
-     * {@return the command dispatcher for registering commands to be executed on the client}
-     */
+    /// {@return the command dispatcher for registering commands to be executed on the client}
     public CommandDispatcher<CommandSourceStack> getDispatcher() {
         return dispatcher;
     }
 
-    /**
-     * {@return the context to build the commands for}
-     */
+    /// {@return the context to build the commands for}
     public CommandBuildContext getBuildContext() {
         return context;
     }

@@ -15,17 +15,15 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired to allow modders to register custom {@link AbstractGameRulesScreen.RuleEntry} factories.
- * <p>
- * This event is fired on the mod-specific event bus, only on the {@link LogicalSide#CLIENT logical client}.
- * <p>
- * While you are not required to register a custom factory for your {@link GameRuleType}, it is recommended to do so
- * if your game rule requires more than a simple {@link EditBox}. For example a togglable type similar to {@link GameRuleType#BOOL Boolean}
- * would register a new factory which makes use of a {@link CycleButton} insead of a {@link EditBox}.
- * <p>
- * When no factory exists for a given type the {@link GenericGameRuleEntry generic entry} will be used instead.
- */
+/// Fired to allow modders to register custom [AbstractGameRulesScreen.RuleEntry] factories.
+///
+/// This event is fired on the mod-specific event bus, only on the [`logical client`][LogicalSide#CLIENT].
+///
+/// While you are not required to register a custom factory for your [GameRuleType], it is recommended to do so
+/// if your game rule requires more than a simple [EditBox]. For example a togglable type similar to [`Boolean`][GameRuleType#BOOL]
+/// would register a new factory which makes use of a [CycleButton] insead of a [EditBox].
+///
+/// When no factory exists for a given type the [`generic entry`][GenericGameRuleEntry] will be used instead.
 public final class RegisterGameRuleEntryFactoryEvent extends Event implements IModBusEvent {
     private final Map<GameRuleType, GameRuleEntryFactory<?>> factories;
 

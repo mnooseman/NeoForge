@@ -23,82 +23,70 @@ import net.neoforged.fml.event.IModBusEvent;
 import net.neoforged.neoforge.client.extensions.IRenderStateExtension;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired for registering modifier functions for various render state objects. Useful for gathering context for
- * custom rendering with objects that are not your own.
- *
- * <p>This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- */
+/// Fired for registering modifier functions for various render state objects. Useful for gathering context for
+/// custom rendering with objects that are not your own.
+///
+/// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
 public class RegisterRenderStateModifiersEvent extends Event implements IModBusEvent {
     @ApiStatus.Internal
     public RegisterRenderStateModifiersEvent() {}
 
-    /**
-     * Registers a render state modifier for {@link EntityRenderState}s which are run after all vanilla data is
-     * extracted. Can add custom data to the map using {@link EntityRenderState#setRenderData(ContextKey, Object)}.
-     * Any subclasses of the passed renderer class will also have this modifier applied.
-     *
-     * <pre>
-     * <code>
-     *     event.registerEntityModifier(new TypeToken<LivingEntityRenderer<LivingEntity, LivingEntityRenderState, ?>>() {}, (entity, renderState) -> {
-     *         . . .
-     *     });
-     * </code>
-     * </pre>
-     * 
-     * @param baseRenderer Entity renderer class. Any subclasses will also apply this modifier.
-     * @param modifier     The function for modifying the {@link EntityRenderState} and adding custom render data.
-     * @param <E>          The type of the entity
-     * @param <S>          The specific render state type
-     */
+    /// Registers a render state modifier for [EntityRenderState]s which are run after all vanilla data is
+    /// extracted. Can add custom data to the map using [EntityRenderState#setRenderData(ContextKey, Object)].
+    /// Any subclasses of the passed renderer class will also have this modifier applied.
+    /// <pre>
+    /// <code>
+    ///     event.registerEntityModifier(new TypeToken<livingentityrenderer<livingentity, livingentityrenderstate, ?>&gt;() {}, (entity, renderState) -&gt; {
+    ///         . . .
+    ///     });
+    /// </livingentityrenderer<livingentity,></code>
+    /// </pre>
+    ///
+    /// @param baseRenderer Entity renderer class. Any subclasses will also apply this modifier.
+    /// @param modifier     The function for modifying the [EntityRenderState] and adding custom render data.
+    /// @param <E>          The type of the entity
+    /// @param <S>          The specific render state type
     public <E extends Entity, S extends EntityRenderState> void registerEntityModifier(TypeToken<? extends EntityRenderer<? extends E, ? extends S>> baseRenderer, BiConsumer<E, S> modifier) {
         ensureParametersMatchBounds(baseRenderer);
         RenderStateExtensions.registerEntity(baseRenderer.getRawType(), modifier);
     }
 
-    /**
-     * Convenience method for cases where generics are not present. Registers a render state modifier for
-     * {@link EntityRenderState}s which are run after all vanilla data is extracted. Can add custom data to the map
-     * using {@link EntityRenderState#setRenderData(ContextKey, Object)}. Any subclasses of the passed renderer class
-     * will also have this modifier applied.
-     *
-     * <pre>
-     * <code>
-     *     event.registerEntityModifier(PlayerRenderer.class, (entity, renderState) -> {
-     *         . . .
-     *     });
-     * </code>
-     * </pre>
-     *
-     * @param baseRenderer Entity renderer class. Any subclasses will also apply this modifier.
-     * @param modifier     The function for modifying the {@link EntityRenderState} and adding custom render data.
-     * @param <E>          The type of the entity
-     * @param <S>          The specific render state type
-     */
+    /// Convenience method for cases where generics are not present. Registers a render state modifier for
+    /// [EntityRenderState]s which are run after all vanilla data is extracted. Can add custom data to the map
+    /// using [EntityRenderState#setRenderData(ContextKey, Object)]. Any subclasses of the passed renderer class
+    /// will also have this modifier applied.
+    /// <pre>
+    /// <code>
+    ///     event.registerEntityModifier(PlayerRenderer.class, (entity, renderState) -&gt; {
+    ///         . . .
+    ///     });
+    /// </code>
+    /// </pre>
+    ///
+    /// @param baseRenderer Entity renderer class. Any subclasses will also apply this modifier.
+    /// @param modifier     The function for modifying the [EntityRenderState] and adding custom render data.
+    /// @param <E>          The type of the entity
+    /// @param <S>          The specific render state type
     public <E extends Entity, S extends EntityRenderState> void registerEntityModifier(Class<? extends EntityRenderer<? extends E, ? extends S>> baseRenderer, BiConsumer<E, S> modifier) {
         ensureParametersMatchBounds(TypeToken.of(baseRenderer));
         RenderStateExtensions.registerEntity(baseRenderer, modifier);
     }
 
-    /**
-     * Registers a render state modifier for {@link MapRenderState}s which are run after the texture has been set
-     * and before decorations have been added. Can add custom data to the map using
-     * {@link IRenderStateExtension#setRenderData(ContextKey, Object)}.
-     *
-     * @param modifier The function for modifying the {@link net.minecraft.client.renderer.state.MapRenderState} and adding custom render data.
-     */
+    /// Registers a render state modifier for [MapRenderState]s which are run after the texture has been set
+    /// and before decorations have been added. Can add custom data to the map using
+    /// [IRenderStateExtension#setRenderData(ContextKey, Object)].
+    ///
+    /// @param modifier The function for modifying the [net.minecraft.client.renderer.state.MapRenderState] and adding custom render data.
     public void registerMapModifier(BiConsumer<MapItemSavedData, MapRenderState> modifier) {
         RenderStateExtensions.registerMap(modifier);
     }
 
-    /**
-     * Registers a render state modifier for {@link MapRenderState.MapDecorationRenderState}s which are run after
-     * vanilla map decoration data has been set. Can add custom data to the map using
-     * {@link IRenderStateExtension#setRenderData(ContextKey, Object)}.
-     *
-     * @param mapDecorationTypeKey Key for the registered {@link MapDecorationType}
-     * @param modifier             The function for modifying the {@link MapRenderState.MapDecorationRenderState} and adding custom render data.
-     */
+    /// Registers a render state modifier for [MapRenderState.MapDecorationRenderState]s which are run after
+    /// vanilla map decoration data has been set. Can add custom data to the map using
+    /// [IRenderStateExtension#setRenderData(ContextKey, Object)].
+    ///
+    /// @param mapDecorationTypeKey Key for the registered [MapDecorationType]
+    /// @param modifier             The function for modifying the [MapRenderState.MapDecorationRenderState] and adding custom render data.
     public void registerMapDecorationModifier(ResourceKey<MapDecorationType> mapDecorationTypeKey, MapDecorationRenderStateModifier modifier) {
         RenderStateExtensions.registerMapDecoration(mapDecorationTypeKey, modifier);
     }

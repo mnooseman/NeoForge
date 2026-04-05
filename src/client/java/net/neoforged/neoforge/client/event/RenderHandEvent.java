@@ -15,17 +15,15 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired before a hand is rendered in the first person view.
- *
- * <p>This event is {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.
- * If this event is cancelled, then the hand will not be rendered.</p>
- *
- * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
- * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- *
- * @see RenderArmEvent
- */
+/// Fired before a hand is rendered in the first person view.
+///
+/// This event is [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+/// If this event is cancelled, then the hand will not be rendered.
+///
+/// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+/// only on the [logical client][LogicalSide#CLIENT].
+///
+/// @see RenderArmEvent
 public class RenderHandEvent extends Event implements ICancellableEvent {
     private final InteractionHand hand;
     private final PoseStack poseStack;
@@ -52,67 +50,49 @@ public class RenderHandEvent extends Event implements ICancellableEvent {
         this.stack = stack;
     }
 
-    /**
-     * {@return the hand being rendered}
-     */
+    /// {@return the hand being rendered}
     public InteractionHand getHand() {
         return hand;
     }
 
-    /**
-     * {@return the pose stack used for rendering}
-     */
+    /// {@return the pose stack used for rendering}
     public PoseStack getPoseStack() {
         return poseStack;
     }
 
-    /**
-     * {@return the submit node collector}
-     */
+    /// {@return the submit node collector}
     public SubmitNodeCollector getSubmitNodeCollector() {
         return submitNodeCollector;
     }
 
-    /**
-     * {@return the amount of packed (sky and block) light for rendering}
-     *
-     * @see net.minecraft.util.LightCoordsUtil
-     */
+    /// {@return the amount of packed (sky and block) light for rendering}
+    ///
+    /// @see net.minecraft.util.LightCoordsUtil
     public int getPackedLight() {
         return packedLight;
     }
 
-    /**
-     * {@return the partial tick}
-     */
+    /// {@return the partial tick}
     public float getPartialTick() {
         return partialTick;
     }
 
-    /**
-     * {@return the interpolated pitch of the player entity}
-     */
+    /// {@return the interpolated pitch of the player entity}
     public float getInterpolatedPitch() {
         return interpolatedPitch;
     }
 
-    /**
-     * {@return the swing progress of the hand being rendered}
-     */
+    /// {@return the swing progress of the hand being rendered}
     public float getSwingProgress() {
         return swingProgress;
     }
 
-    /**
-     * {@return the progress of the equip animation, from {@code 0.0} to {@code 1.0}}
-     */
+    /// {@return the progress of the equip animation, from {@code 0.0} to {@code 1.0}}
     public float getEquipProgress() {
         return equipProgress;
     }
 
-    /**
-     * {@return the item stack to be rendered}
-     */
+    /// {@return the item stack to be rendered}
     public ItemStack getItemStack() {
         return stack;
     }

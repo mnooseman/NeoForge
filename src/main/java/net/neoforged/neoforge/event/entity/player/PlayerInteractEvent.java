@@ -30,11 +30,9 @@ import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * PlayerInteractEvent is fired when a player interacts in some way.
- * All subclasses are fired on {@link NeoForge#EVENT_BUS}.
- * See the individual documentation on each subevent for more details.
- **/
+/// PlayerInteractEvent is fired when a player interacts in some way.
+/// All subclasses are fired on [NeoForge#EVENT\_BUS].
+/// See the individual documentation on each subevent for more details.
 public abstract class PlayerInteractEvent extends PlayerEvent {
     private final InteractionHand hand;
     private final BlockPos pos;
@@ -48,15 +46,11 @@ public abstract class PlayerInteractEvent extends PlayerEvent {
         this.face = face;
     }
 
-    /**
-     * This event is fired on both sides whenever a player right clicks an entity.
-     *
-     * "Interact at" is an interact where the local vector (which part of the entity you clicked) is known.
-     * The state of this event affects whether {@link Entity#interactAt(Player, Vec3, InteractionHand)} is called.
-     *
-     * Let result be the return value of {@link Entity#interactAt(Player, Vec3, InteractionHand)}, or {@link #cancellationResult} if the event is cancelled.
-     * If we are on the client and result is not {@link InteractionResult#SUCCESS}, the client will then try {@link EntityInteract}.
-     */
+    /// This event is fired on both sides whenever a player right clicks an entity.
+    /// "Interact at" is an interact where the local vector (which part of the entity you clicked) is known.
+    /// The state of this event affects whether [Entity#interactAt(Player, Vec3, InteractionHand)] is called.
+    /// Let result be the return value of [Entity#interactAt(Player, Vec3, InteractionHand)], or [#cancellationResult] if the event is cancelled.
+    /// If we are on the client and result is not [InteractionResult#SUCCESS], the client will then try [EntityInteract].
     public static class EntityInteractSpecific extends PlayerInteractEvent implements ICancellableEvent {
         private InteractionResult cancellationResult = InteractionResult.PASS;
 
@@ -69,13 +63,11 @@ public abstract class PlayerInteractEvent extends PlayerEvent {
             this.target = target;
         }
 
-        /**
-         * Returns the local interaction position. This is a 3D vector, where (0, 0, 0) is centered exactly at the
-         * center of the entity's bounding box at their feet. This means the X and Z values will be in the range
-         * [-width / 2, width / 2] while Y values will be in the range [0, height]
-         * 
-         * @return The local position
-         */
+        /// Returns the local interaction position. This is a 3D vector, where (0, 0, 0) is centered exactly at the
+        /// center of the entity's bounding box at their feet. This means the X and Z values will be in the range
+        /// [-width / 2, width / 2] while Y values will be in the range [0, height]
+        ///
+        /// @return The local position
         public Vec3 getLocalPos() {
             return localPos;
         }
@@ -84,37 +76,29 @@ public abstract class PlayerInteractEvent extends PlayerEvent {
             return target;
         }
 
-        /**
-         * @return The InteractionResult that will be returned to vanilla if the event is cancelled, instead of calling the relevant
-         *         method of the event. By default, this is {@link InteractionResult#PASS}, meaning cancelled events will cause
-         *         the client to keep trying more interactions until something works.
-         */
+        /// @return The InteractionResult that will be returned to vanilla if the event is cancelled, instead of calling the relevant
+        ///         method of the event. By default, this is [InteractionResult#PASS], meaning cancelled events will cause
+        ///         the client to keep trying more interactions until something works.
         public InteractionResult getCancellationResult() {
             return cancellationResult;
         }
 
-        /**
-         * Set the InteractionResult that will be returned to vanilla if the event is cancelled, instead of calling the relevant
-         * method of the event.
-         */
+        /// Set the InteractionResult that will be returned to vanilla if the event is cancelled, instead of calling the relevant
+        /// method of the event.
         public void setCancellationResult(InteractionResult result) {
             this.cancellationResult = result;
         }
     }
 
-    /**
-     * This event is fired on both sides when the player right clicks an entity.
-     * It is responsible for all general entity interactions.
-     *
-     * This event is fired only if the result of the above {@link EntityInteractSpecific} is not {@link InteractionResult#SUCCESS}.
-     * This event's state affects whether {@link Entity#interact(Player, InteractionHand)} and
-     * {@link Item#interactLivingEntity(ItemStack, Player, LivingEntity, InteractionHand)} are called.
-     *
-     * Let result be {@link InteractionResult#SUCCESS} if {@link Entity#interact(Player, InteractionHand)} or
-     * {@link Item#interactLivingEntity(ItemStack, Player, LivingEntity, InteractionHand)} return true,
-     * or {@link #cancellationResult} if the event is cancelled.
-     * If we are on the client and result is not {@link InteractionResult#SUCCESS}, the client will then try {@link RightClickItem}.
-     */
+    /// This event is fired on both sides when the player right clicks an entity.
+    /// It is responsible for all general entity interactions.
+    /// This event is fired only if the result of the above [EntityInteractSpecific] is not [InteractionResult#SUCCESS].
+    /// This event's state affects whether [Entity#interact(Player, InteractionHand)] and
+    /// [Item#interactLivingEntity(ItemStack, Player, LivingEntity, InteractionHand)] are called.
+    /// Let result be [InteractionResult#SUCCESS] if [Entity#interact(Player, InteractionHand)] or
+    /// [Item#interactLivingEntity(ItemStack, Player, LivingEntity, InteractionHand)] return true,
+    /// or [#cancellationResult] if the event is cancelled.
+    /// If we are on the client and result is not [InteractionResult#SUCCESS], the client will then try [RightClickItem].
     public static class EntityInteract extends PlayerInteractEvent implements ICancellableEvent {
         private InteractionResult cancellationResult = InteractionResult.PASS;
 
@@ -129,37 +113,36 @@ public abstract class PlayerInteractEvent extends PlayerEvent {
             return target;
         }
 
-        /**
-         * @return The InteractionResult that will be returned to vanilla if the event is cancelled, instead of calling the relevant
-         *         method of the event. By default, this is {@link InteractionResult#PASS}, meaning cancelled events will cause
-         *         the client to keep trying more interactions until something works.
-         */
+        /// @return The InteractionResult that will be returned to vanilla if the event is cancelled, instead of calling the relevant
+        ///         method of the event. By default, this is [InteractionResult#PASS], meaning cancelled events will cause
+        ///         the client to keep trying more interactions until something works.
         public InteractionResult getCancellationResult() {
             return cancellationResult;
         }
 
-        /**
-         * Set the InteractionResult that will be returned to vanilla if the event is cancelled, instead of calling the relevant
-         * method of the event.
-         */
+        /// Set the InteractionResult that will be returned to vanilla if the event is cancelled, instead of calling the relevant
+        /// method of the event.
         public void setCancellationResult(InteractionResult result) {
             this.cancellationResult = result;
         }
     }
 
-    /**
-     * This event is fired on both sides whenever the player right clicks while targeting a block. <br>
-     * This event controls which of {@link Item#onItemUseFirst}, {@link Block#use(BlockState, Level, BlockPos, Player, InteractionHand, BlockHitResult)},
-     * and {@link Item#useOn(UseOnContext)} will be called. <br>
-     * Canceling the event will cause none of the above three to be called. <br>
-     * <br>
-     * Let result be the first non-pass return value of the above three methods, or pass, if they all pass. <br>
-     * Or {@link #cancellationResult} if the event is cancelled. <br>
-     * If result equals {@link InteractionResult#PASS}, we proceed to {@link RightClickItem}. <br>
-     * <br>
-     * There are various results to this event, see the getters below. <br>
-     * Note that handling things differently on the client vs server may cause desynchronizations!
-     */
+    /// This event is fired on both sides whenever the player right clicks while targeting a block.
+    ///
+    /// This event controls which of [Item#onItemUseFirst], [Block#use(BlockState, Level, BlockPos, Player, InteractionHand, BlockHitResult)],
+    /// and [Item#useOn(UseOnContext)] will be called.
+    ///
+    /// Canceling the event will cause none of the above three to be called.
+    ///
+    /// Let result be the first non-pass return value of the above three methods, or pass, if they all pass.
+    ///
+    /// Or [#cancellationResult] if the event is cancelled.
+    ///
+    /// If result equals [InteractionResult#PASS], we proceed to [RightClickItem].
+    ///
+    /// There are various results to this event, see the getters below.
+    ///
+    /// Note that handling things differently on the client vs server may cause desynchronizations!
     public static class RightClickBlock extends PlayerInteractEvent implements ICancellableEvent {
         private InteractionResult cancellationResult = InteractionResult.PASS;
 
@@ -172,42 +155,37 @@ public abstract class PlayerInteractEvent extends PlayerEvent {
             this.hitVec = hitVec;
         }
 
-        /**
-         * @return If {@link Block#use(BlockState, Level, BlockPos, Player, InteractionHand, BlockHitResult)} should be called
-         */
+        /// @return If [Block#use(BlockState, Level, BlockPos, Player, InteractionHand, BlockHitResult)] should be called
         public TriState getUseBlock() {
             return useBlock;
         }
 
-        /**
-         * @return If {@link Item#onItemUseFirst} and {@link Item#useOn(UseOnContext)} should be called
-         */
+        /// @return If [Item#onItemUseFirst] and [Item#useOn(UseOnContext)] should be called
         public TriState getUseItem() {
             return useItem;
         }
 
-        /**
-         * @return The ray trace result targeting the block.
-         */
+        /// @return The ray trace result targeting the block.
         public BlockHitResult getHitVec() {
             return hitVec;
         }
 
-        /**
-         * FALSE: {@link Block#use(BlockState, Level, BlockPos, Player, InteractionHand, BlockHitResult)} will never be called. <br>
-         * DEFAULT: {@link Block#use(BlockState, Level, BlockPos, Player, InteractionHand, BlockHitResult)} will be called if {@link Item#onItemUseFirst} passes. <br>
-         * Note that default activation can be blocked if the user is sneaking and holding an item that does not return true to {@link Item#doesSneakBypassUse}. <br>
-         * TRUE: {@link Block#updateOrDestroy(BlockState, BlockState, LevelAccessor, BlockPos, int, int)} will always be called, unless {@link Item#onItemUseFirst} does not pass. <br>
-         */
+        /// FALSE: [Block#use(BlockState, Level, BlockPos, Player, InteractionHand, BlockHitResult)] will never be called.
+        ///
+        /// DEFAULT: [Block#use(BlockState, Level, BlockPos, Player, InteractionHand, BlockHitResult)] will be called if [Item#onItemUseFirst] passes.
+        ///
+        /// Note that default activation can be blocked if the user is sneaking and holding an item that does not return true to [Item#doesSneakBypassUse].
+        ///
+        /// TRUE: [Block#updateOrDestroy(BlockState, BlockState, LevelAccessor, BlockPos, int, int)] will always be called, unless [Item#onItemUseFirst] does not pass.
         public void setUseBlock(TriState triggerBlock) {
             this.useBlock = triggerBlock;
         }
 
-        /**
-         * FALSE: Neither {@link Item#useOn(UseOnContext)} or {@link Item#onItemUseFirst} will be called. <br>
-         * DEFAULT: {@link Item#onItemUseFirst} will always be called, and {@link Item#useOn(UseOnContext)} will be called if the block passes. <br>
-         * TRUE: {@link Item#onItemUseFirst} will always be called, and {@link Item#useOn(UseOnContext)} will be called if the block passes, regardless of cooldowns or emptiness. <br>
-         */
+        /// FALSE: Neither [Item#useOn(UseOnContext)] or [Item#onItemUseFirst] will be called.
+        ///
+        /// DEFAULT: [Item#onItemUseFirst] will always be called, and [Item#useOn(UseOnContext)] will be called if the block passes.
+        ///
+        /// TRUE: [Item#onItemUseFirst] will always be called, and [Item#useOn(UseOnContext)] will be called if the block passes, regardless of cooldowns or emptiness.
         public void setUseItem(TriState triggerItem) {
             this.useItem = triggerItem;
         }
@@ -221,31 +199,24 @@ public abstract class PlayerInteractEvent extends PlayerEvent {
             }
         }
 
-        /**
-         * @return The InteractionResult that will be returned to vanilla if the event is cancelled, instead of calling the relevant
-         *         method of the event. By default, this is {@link InteractionResult#PASS}, meaning cancelled events will cause
-         *         the client to keep trying more interactions until something works.
-         */
+        /// @return The InteractionResult that will be returned to vanilla if the event is cancelled, instead of calling the relevant
+        ///         method of the event. By default, this is [InteractionResult#PASS], meaning cancelled events will cause
+        ///         the client to keep trying more interactions until something works.
         public InteractionResult getCancellationResult() {
             return cancellationResult;
         }
 
-        /**
-         * Set the InteractionResult that will be returned to vanilla if the event is cancelled, instead of calling the relevant
-         * method of the event.
-         */
+        /// Set the InteractionResult that will be returned to vanilla if the event is cancelled, instead of calling the relevant
+        /// method of the event.
         public void setCancellationResult(InteractionResult result) {
             this.cancellationResult = result;
         }
     }
 
-    /**
-     * This event is fired on both sides before the player triggers {@link Item#use(Level, Player, InteractionHand)}.
-     * Note that this is NOT fired if the player is targeting a block {@link RightClickBlock} or entity {@link EntityInteract} {@link EntityInteractSpecific}.
-     *
-     * Let result be the return value of {@link Item#use(Level, Player, InteractionHand)}, or {@link #cancellationResult} if the event is cancelled.
-     * If we are on the client and result is not {@link InteractionResult#SUCCESS}, the client will then continue to other hands.
-     */
+    /// This event is fired on both sides before the player triggers [Item#use(Level, Player, InteractionHand)].
+    /// Note that this is NOT fired if the player is targeting a block [RightClickBlock] or entity [EntityInteract] [EntityInteractSpecific].
+    /// Let result be the return value of [Item#use(Level, Player, InteractionHand)], or [#cancellationResult] if the event is cancelled.
+    /// If we are on the client and result is not [InteractionResult#SUCCESS], the client will then continue to other hands.
     public static class RightClickItem extends PlayerInteractEvent implements ICancellableEvent {
         private InteractionResult cancellationResult = InteractionResult.PASS;
 
@@ -253,50 +224,39 @@ public abstract class PlayerInteractEvent extends PlayerEvent {
             super(player, hand, player.blockPosition(), null);
         }
 
-        /**
-         * @return The InteractionResult that will be returned to vanilla if the event is cancelled, instead of calling the relevant
-         *         method of the event. By default, this is {@link InteractionResult#PASS}, meaning cancelled events will cause
-         *         the client to keep trying more interactions until something works.
-         */
+        /// @return The InteractionResult that will be returned to vanilla if the event is cancelled, instead of calling the relevant
+        ///         method of the event. By default, this is [InteractionResult#PASS], meaning cancelled events will cause
+        ///         the client to keep trying more interactions until something works.
         public InteractionResult getCancellationResult() {
             return cancellationResult;
         }
 
-        /**
-         * Set the InteractionResult that will be returned to vanilla if the event is cancelled, instead of calling the relevant
-         * method of the event.
-         */
+        /// Set the InteractionResult that will be returned to vanilla if the event is cancelled, instead of calling the relevant
+        /// method of the event.
         public void setCancellationResult(InteractionResult result) {
             this.cancellationResult = result;
         }
     }
 
-    /**
-     * This event is fired on the client side when the player right clicks empty space with an empty hand.
-     * The server is not aware of when the client right clicks empty space with an empty hand, you will need to tell the server yourself.
-     * This event cannot be canceled.
-     */
+    /// This event is fired on the client side when the player right clicks empty space with an empty hand.
+    /// The server is not aware of when the client right clicks empty space with an empty hand, you will need to tell the server yourself.
+    /// This event cannot be canceled.
     public static class RightClickEmpty extends PlayerInteractEvent {
         public RightClickEmpty(Player player, InteractionHand hand) {
             super(player, hand, player.blockPosition(), null);
         }
     }
 
-    /**
-     * This event is fired when a player left clicks while targeting a block.
-     * This event controls which of {@link Block#attack(BlockState, Level, BlockPos, Player)} and/or the item harvesting methods will be called
-     * Canceling the event will cause none of the above noted methods to be called.
-     * There are various results to this event, see the getters below.
-     *
-     * This event is fired at various points during left clicking on blocks, at both the start and end on the server, and at the start and while held down on the client.
-     * Use {@link #getAction()} to check which type of action triggered this event.
-     *
-     * Note that if the event is canceled and the player holds down left mouse, the event will continue to fire.
-     * This is due to how vanilla calls the left click handler methods.
-     *
-     * Also note that creative mode directly breaks the block without running any other logic.
-     * Therefore, in creative mode, {@link #setUseBlock} and {@link #setUseItem} have no effect.
-     */
+    /// This event is fired when a player left clicks while targeting a block.
+    /// This event controls which of [Block#attack(BlockState, Level, BlockPos, Player)] and/or the item harvesting methods will be called
+    /// Canceling the event will cause none of the above noted methods to be called.
+    /// There are various results to this event, see the getters below.
+    /// This event is fired at various points during left clicking on blocks, at both the start and end on the server, and at the start and while held down on the client.
+    /// Use [#getAction()] to check which type of action triggered this event.
+    /// Note that if the event is canceled and the player holds down left mouse, the event will continue to fire.
+    /// This is due to how vanilla calls the left click handler methods.
+    /// Also note that creative mode directly breaks the block without running any other logic.
+    /// Therefore, in creative mode, [#setUseBlock] and [#setUseItem] have no effect.
     public static class LeftClickBlock extends PlayerInteractEvent implements ICancellableEvent {
         private TriState useBlock = TriState.DEFAULT;
         private TriState useItem = TriState.DEFAULT;
@@ -308,23 +268,17 @@ public abstract class PlayerInteractEvent extends PlayerEvent {
             this.action = action;
         }
 
-        /**
-         * @return If {@link Block#attack(BlockState, Level, BlockPos, Player)} should be called. Changing this has no effect in creative mode
-         */
+        /// @return If [Block#attack(BlockState, Level, BlockPos, Player)] should be called. Changing this has no effect in creative mode
         public TriState getUseBlock() {
             return useBlock;
         }
 
-        /**
-         * @return If the block should be attempted to be mined with the current item. Changing this has no effect in creative mode
-         */
+        /// @return If the block should be attempted to be mined with the current item. Changing this has no effect in creative mode
         public TriState getUseItem() {
             return useItem;
         }
 
-        /**
-         * @return The action type for this interaction. Will never be null.
-         */
+        /// @return The action type for this interaction. Will never be null.
         public Action getAction() {
             return this.action;
         }
@@ -347,22 +301,14 @@ public abstract class PlayerInteractEvent extends PlayerEvent {
         }
 
         public enum Action {
-            /**
-             * When the player first left clicks a block
-             */
+            /// When the player first left clicks a block
             START,
-            /**
-             * When the player stops left clicking a block by completely breaking it
-             */
+            /// When the player stops left clicking a block by completely breaking it
             STOP,
-            /**
-             * When the player stops left clicking a block by releasing the button, or no longer targeting the same block before it breaks.
-             */
+            /// When the player stops left clicking a block by releasing the button, or no longer targeting the same block before it breaks.
             ABORT,
-            /**
-             * When the player is actively mining a block on the client side
-             * Warning: The event is fired every tick on the client
-             */
+            /// When the player is actively mining a block on the client side
+            /// Warning: The event is fired every tick on the client
             CLIENT_HOLD;
 
             public static Action convert(ServerboundPlayerActionPacket.Action action) {
@@ -376,61 +322,47 @@ public abstract class PlayerInteractEvent extends PlayerEvent {
         }
     }
 
-    /**
-     * This event is fired on the client side when the player left clicks empty space with any ItemStack.
-     * The server is not aware of when the client left clicks empty space, you will need to tell the server yourself.
-     * This event cannot be canceled.
-     */
+    /// This event is fired on the client side when the player left clicks empty space with any ItemStack.
+    /// The server is not aware of when the client left clicks empty space, you will need to tell the server yourself.
+    /// This event cannot be canceled.
     public static class LeftClickEmpty extends PlayerInteractEvent {
         public LeftClickEmpty(Player player) {
             super(player, InteractionHand.MAIN_HAND, player.blockPosition(), null);
         }
     }
 
-    /**
-     * @return The hand involved in this interaction. Will never be null.
-     */
+    /// @return The hand involved in this interaction. Will never be null.
     public InteractionHand getHand() {
         return hand;
     }
 
-    /**
-     * @return The itemstack involved in this interaction, {@code ItemStack.EMPTY} if the hand was empty.
-     */
+    /// @return The itemstack involved in this interaction, `ItemStack.EMPTY` if the hand was empty.
     public ItemStack getItemStack() {
         return getEntity().getItemInHand(hand);
     }
 
-    /**
-     * If the interaction was on an entity, will be a BlockPos centered on the entity.
-     * If the interaction was on a block, will be the position of that block.
-     * Otherwise, will be a BlockPos centered on the player.
-     * Will never be null.
-     * 
-     * @return The position involved in this interaction.
-     */
+    /// If the interaction was on an entity, will be a BlockPos centered on the entity.
+    /// If the interaction was on a block, will be the position of that block.
+    /// Otherwise, will be a BlockPos centered on the player.
+    /// Will never be null.
+    ///
+    /// @return The position involved in this interaction.
     public BlockPos getPos() {
         return pos;
     }
 
-    /**
-     * @return The face involved in this interaction. For all non-block interactions, this will return null.
-     */
+    /// @return The face involved in this interaction. For all non-block interactions, this will return null.
     @Nullable
     public Direction getFace() {
         return face;
     }
 
-    /**
-     * @return Convenience method to get the level of this interaction.
-     */
+    /// @return Convenience method to get the level of this interaction.
     public Level getLevel() {
         return getEntity().level();
     }
 
-    /**
-     * @return The effective, i.e. logical, side of this interaction. This will be {@link LogicalSide#CLIENT} on the client thread, and {@link LogicalSide#SERVER} on the server thread.
-     */
+    /// @return The effective, i.e. logical, side of this interaction. This will be [LogicalSide#CLIENT] on the client thread, and [LogicalSide#SERVER] on the server thread.
     public LogicalSide getSide() {
         return getLevel().isClientSide() ? LogicalSide.CLIENT : LogicalSide.SERVER;
     }

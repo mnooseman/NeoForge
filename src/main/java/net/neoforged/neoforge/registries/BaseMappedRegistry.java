@@ -112,10 +112,8 @@ public abstract class BaseMappedRegistry<T> implements Registry<T> {
         }
     }
 
-    /**
-     * Register a key <-> ID mapping.
-     * <b>The IDs must be registered in increasing order.</b>
-     */
+    /// Register a key <-> ID mapping.
+    /// **The IDs must be registered in increasing order.**
     protected abstract void registerIdMapping(ResourceKey<T> key, int id);
 
     protected abstract void unfreeze(boolean clearTags);

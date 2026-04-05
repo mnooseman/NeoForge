@@ -17,13 +17,11 @@ import net.neoforged.neoforge.transfer.ItemAccessResourceHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 
-/**
- * Base implementation of an item {@link ResourceHandler} backed by an {@link ItemAccess}.
- * The stacks are stored in a {@link ItemContainerContents} data component.
- * <p>
- * To use this class, register a new {@link DataComponentType} which holds an {@link ItemContainerContents} for your item.
- * Then reference that component from your {@link ICapabilityProvider} passed to {@link RegisterCapabilitiesEvent#registerItem} to create an instance of this class.
- */
+/// Base implementation of an item [ResourceHandler] backed by an [ItemAccess].
+/// The stacks are stored in a [ItemContainerContents] data component.
+///
+/// To use this class, register a new [DataComponentType] which holds an [ItemContainerContents] for your item.
+/// Then reference that component from your [ICapabilityProvider] passed to [RegisterCapabilitiesEvent#registerItem] to create an instance of this class.
 public class ItemAccessItemHandler extends ItemAccessResourceHandler<ItemResource> {
     protected final Item validItem;
     protected final DataComponentType<ItemContainerContents> component;
@@ -37,21 +35,17 @@ public class ItemAccessItemHandler extends ItemAccessResourceHandler<ItemResourc
                 "The max size of ItemContainerContents is 256 slots.");
     }
 
-    /**
-     * Retrieves the {@link ItemContainerContents} from the current resource of the item access.
-     */
+    /// Retrieves the [ItemContainerContents] from the current resource of the item access.
     protected ItemContainerContents getContents(ItemResource accessResource) {
         return accessResource.getOrDefault(component, ItemContainerContents.EMPTY);
     }
 
-    /**
-     * Retrieves a copy of a single stack from the underlying data component,
-     * returning {@link ItemStack#EMPTY} if the component does not have a slot present.
-     *
-     * @param contents the existing contents
-     * @param slot     the target slot
-     * @return a copy of the stack in the target slot
-     */
+    /// Retrieves a copy of a single stack from the underlying data component,
+    /// returning [ItemStack#EMPTY] if the component does not have a slot present.
+    ///
+    /// @param contents the existing contents
+    /// @param slot     the target slot
+    /// @return a copy of the stack in the target slot
     protected ItemStack getStackFromContents(ItemContainerContents contents, int slot) {
         return slot < contents.getSlots() ? contents.getStackInSlot(slot) : ItemStack.EMPTY;
     }

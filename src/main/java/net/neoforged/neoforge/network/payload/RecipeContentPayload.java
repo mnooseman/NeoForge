@@ -21,9 +21,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * We use this to transfer the actual recipe content from server to client.
- */
+/// We use this to transfer the actual recipe content from server to client.
 @ApiStatus.Internal
 public record RecipeContentPayload(
         Set<RecipeType<?>> recipeTypes,

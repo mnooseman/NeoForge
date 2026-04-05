@@ -67,9 +67,7 @@ public class RecipePriorityManager extends SimplePreparableReloadListener<Object
         LOGGER.info("Loaded {} recipe priority overrides", this.recipePriorities.size());
     }
 
-    /**
-     * An immutable map of the registered recipe priorities in layered order.
-     */
+    /// An immutable map of the registered recipe priorities in layered order.
     public Object2IntMap<ResourceKey<Recipe<?>>> getRecipePriorities() {
         return this.recipePriorities;
     }

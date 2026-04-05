@@ -19,10 +19,8 @@ public class ItemTooltipEvent extends PlayerEvent {
     private final List<Component> toolTip;
     private final TooltipContext context;
 
-    /**
-     * This event is fired in {@link ItemStack#getTooltipLines(TooltipContext, Player, TooltipFlag)}, which in turn is called from its respective GUIContainer.
-     * Tooltips are also gathered with a null player during startup by {@link Minecraft#createSearchTrees()}.
-     */
+    /// This event is fired in [ItemStack#getTooltipLines(TooltipContext, Player, TooltipFlag)], which in turn is called from its respective GUIContainer.
+    /// Tooltips are also gathered with a null player during startup by [Minecraft#createSearchTrees()].
     public ItemTooltipEvent(ItemStack itemStack, @Nullable Player player, List<Component> list, TooltipFlag flags, TooltipContext context) {
         super(player);
         this.itemStack = itemStack;
@@ -31,39 +29,29 @@ public class ItemTooltipEvent extends PlayerEvent {
         this.context = context;
     }
 
-    /**
-     * Use to determine if the advanced information on item tooltips is being shown, toggled by F3+H.
-     */
+    /// Use to determine if the advanced information on item tooltips is being shown, toggled by F3+H.
     public TooltipFlag getFlags() {
         return flags;
     }
 
-    /**
-     * The {@link ItemStack} with the tooltip.
-     */
+    /// The [ItemStack] with the tooltip.
     public ItemStack getItemStack() {
         return itemStack;
     }
 
-    /**
-     * The {@link ItemStack} tooltip.
-     */
+    /// The [ItemStack] tooltip.
     public List<Component> getToolTip() {
         return toolTip;
     }
 
-    /**
-     * This event is fired with a null player during startup when populating search trees for tooltips.
-     */
+    /// This event is fired with a null player during startup when populating search trees for tooltips.
     @Override
     @Nullable
     public Player getEntity() {
         return super.getEntity();
     }
 
-    /**
-     * The {@link TooltipContext tooltip context}.
-     */
+    /// The [`tooltip context`][TooltipContext].
     public TooltipContext getContext() {
         return context;
     }

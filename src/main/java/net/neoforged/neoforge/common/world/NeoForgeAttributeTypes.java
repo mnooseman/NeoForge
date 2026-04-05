@@ -10,9 +10,7 @@ import net.minecraft.world.attribute.AttributeType;
 import net.minecraft.world.attribute.EnvironmentAttribute;
 
 public final class NeoForgeAttributeTypes {
-    /**
-     * Allows {@link Identifier} to be used as the type of {@link EnvironmentAttribute}.
-     */
+    /// Allows [Identifier] to be used as the type of [EnvironmentAttribute].
     public static final AttributeType<Identifier> IDENTIFIER = AttributeType.ofNotInterpolated(Identifier.CODEC);
 
     private NeoForgeAttributeTypes() {}

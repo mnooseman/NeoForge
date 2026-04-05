@@ -14,19 +14,17 @@ import net.minecraft.client.resources.model.UnbakedModel;
 import org.jspecify.annotations.Nullable;
 
 public interface ModelBakerExtension {
-    /**
-     * Create a {@link ResolvedModel} from an inline {@link UnbakedModel} wrapped by another {@link UnbakedModel}.
-     * <p>
-     * If the outer model wraps multiple inline models or does not forward the inline model's
-     * {@linkplain UnbakedModel#parent() parent} for other reasons, then the inline model's parent
-     * must be marked as a dependency in {@link ResolvableModel#resolveDependencies(ResolvableModel.Resolver)}.
-     * Additionally, if the inline model may itself be a custom model with non-standard dependencies, then
-     * {@link ResolvableModel#resolveDependencies(ResolvableModel.Resolver)} must be called on it as well.
-     *
-     * @param inlineModel The inline model to be resolved
-     * @param debugName   The {@link ModelDebugName} to use for identifying the model in error logging
-     * @return a {@link ResolvedModel} to use for baking the inline model
-     */
+    /// Create a [ResolvedModel] from an inline [UnbakedModel] wrapped by another [UnbakedModel].
+    ///
+    /// If the outer model wraps multiple inline models or does not forward the inline model's
+    /// [parent][UnbakedModel#parent()] for other reasons, then the inline model's parent
+    /// must be marked as a dependency in [ResolvableModel#resolveDependencies(ResolvableModel.Resolver)].
+    /// Additionally, if the inline model may itself be a custom model with non-standard dependencies, then
+    /// [ResolvableModel#resolveDependencies(ResolvableModel.Resolver)] must be called on it as well.
+    ///
+    /// @param inlineModel The inline model to be resolved
+    /// @param debugName   The [ModelDebugName] to use for identifying the model in error logging
+    /// @return a [ResolvedModel] to use for baking the inline model
     default ResolvedModel resolveInlineModel(UnbakedModel inlineModel, ModelDebugName debugName) {
         ResolvedModel resolvedParent = Optionull.map(inlineModel.parent(), self()::getModel);
         return new ResolvedModel() {

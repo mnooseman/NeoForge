@@ -27,27 +27,21 @@ import org.joml.Vector3f;
 public final class UnbakedElementsHelper {
     private UnbakedElementsHelper() {}
 
-    /**
-     * @see #bakeItemMaskQuads(ModelBaker, int, Material.Baked, Material.Baked, ModelState, ExtraFaceData)
-     */
+    /// @see #bakeItemMaskQuads(ModelBaker, int, Material.Baked, Material.Baked, ModelState, ExtraFaceData)
     public static QuadCollection bakeItemMaskQuads(ModelBaker baker, int layerIndex, Material.Baked maskMaterial, Material.Baked outputMaterial, ModelState modelState) {
         return bakeItemMaskQuads(baker, layerIndex, maskMaterial, outputMaterial, modelState, ExtraFaceData.DEFAULT);
     }
 
-    /**
-     * Bakes quads in the shape of the specified mask texture with the specified output texture applied to them.
-     * <p>
-     * The {@link Direction#NORTH} and {@link Direction#SOUTH} faces take up only the pixels the mask texture uses.
-     */
+    /// Bakes quads in the shape of the specified mask texture with the specified output texture applied to them.
+    ///
+    /// The [Direction#NORTH] and [Direction#SOUTH] faces take up only the pixels the mask texture uses.
     public static QuadCollection bakeItemMaskQuads(ModelBaker baker, int layerIndex, Material.Baked maskMaterial, Material.Baked outputMaterial, ModelState modelState, ExtraFaceData faceData) {
         return bakeItemMaskQuads(baker, layerIndex, maskMaterial, outputMaterial, modelState, faceData, UnaryOperator.identity());
     }
 
-    /**
-     * Bakes quads in the shape of the specified mask texture with the specified output texture applied to them.
-     * <p>
-     * The {@link Direction#NORTH} and {@link Direction#SOUTH} faces take up only the pixels the mask texture uses.
-     */
+    /// Bakes quads in the shape of the specified mask texture with the specified output texture applied to them.
+    ///
+    /// The [Direction#NORTH] and [Direction#SOUTH] faces take up only the pixels the mask texture uses.
     public static QuadCollection bakeItemMaskQuads(ModelBaker baker, int layerIndex, Material.Baked maskMaterial, Material.Baked outputMaterial, ModelState modelState, ExtraFaceData faceData, UnaryOperator<BakedQuad.MaterialInfo> materialModifier) {
         QuadCollection.Builder builder = new QuadCollection.Builder();
         ModelBaker.Interner interner = baker.interner();
@@ -112,9 +106,7 @@ public final class UnbakedElementsHelper {
         return builder.build();
     }
 
-    /**
-     * Bakes a list of {@linkplain CuboidModelElement block elements} and feeds the baked quads to a {@linkplain QuadCollection.Builder quad collection builder}.
-     */
+    /// Bakes a list of [block elements][CuboidModelElement] and feeds the baked quads to a [quad collection builder][QuadCollection.Builder].
     public static void bakeElements(ModelBaker baker, QuadCollection.Builder builder, List<CuboidModelElement> elements, Function<String, Material.Baked> materialGetter, ModelState modelState) {
         for (CuboidModelElement element : elements) {
             element.faces().forEach((side, face) -> {
@@ -138,9 +130,7 @@ public final class UnbakedElementsHelper {
         }
     }
 
-    /**
-     * Bakes a list of {@linkplain CuboidModelElement block elements} and returns the list of baked quads.
-     */
+    /// Bakes a list of [block elements][CuboidModelElement] and returns the list of baked quads.
     public static List<BakedQuad> bakeElements(ModelBaker baker, List<CuboidModelElement> elements, Function<String, Material.Baked> materialGetter, ModelState modelState) {
         if (elements.isEmpty())
             return List.of();
@@ -149,9 +139,7 @@ public final class UnbakedElementsHelper {
         return builder.build().getAll();
     }
 
-    /**
-     * {@return a {@link ModelState} that combines the existing model state and the {@linkplain Transformation root transform}}
-     */
+    /// {@return a {@link ModelState} that combines the existing model state and the {@linkplain Transformation root transform}}
     public static ModelState composeRootTransformIntoModelState(ModelState modelState, Transformation rootTransform) {
         if (rootTransform.isIdentity()) {
             return modelState;

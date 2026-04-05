@@ -10,9 +10,7 @@ import com.mojang.math.Transformation;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
 
-/**
- * Vertex pipeline element that applies a transformation to incoming geometry.
- */
+/// Vertex pipeline element that applies a transformation to incoming geometry.
 public class TransformingVertexPipeline extends VertexConsumerWrapper {
     private final Transformation transformation;
 

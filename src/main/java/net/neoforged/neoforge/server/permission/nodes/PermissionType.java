@@ -7,11 +7,9 @@ package net.neoforged.neoforge.server.permission.nodes;
 
 import java.util.Objects;
 
-/**
- * <p>Type of a Permission, use the existing Types in {@link PermissionTypes}</p>
- *
- * @implNote this class could be a record but is not in favor of a package private constructor
- */
+/// Type of a Permission, use the existing Types in [PermissionTypes]
+///
+/// @implNote this class could be a record but is not in favor of a package private constructor
 public final class PermissionType<T> {
     private final Class<T> typeToken;
     private final String typeName;

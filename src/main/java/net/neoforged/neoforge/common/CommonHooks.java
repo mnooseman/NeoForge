@@ -229,9 +229,7 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.transformer.meta.MixinMerged;
 
-/**
- * Class for various common (i.e. client and server-side) hooks.
- */
+/// Class for various common (i.e. client and server-side) hooks.
 public class CommonHooks {
     public static final Comparator<Identifier> CMP_BY_NAMESPACE_VANILLA_FIRST = Comparator
             .<Identifier, Boolean>comparing(location -> !location.getNamespace().equals(Identifier.DEFAULT_NAMESPACE))
@@ -247,20 +245,18 @@ public class CommonHooks {
         return false;
     }
 
-    /**
-     * Fires the {@link ItemStackedOnOtherEvent}, allowing items to handle custom behavior relating to being stacked together (i.e. how the bundle operates).
-     * <p>
-     * Called from {@link AbstractContainerMenu#doClick} in the utility method {@link AbstractContainerMenu#tryItemClickBehaviourOverride} before either
-     * {@link ItemStack#overrideStackedOnOther} or {@link ItemStack#overrideOtherStackedOnMe} is called.
-     *
-     * @param carriedItem       The item currently held by the player, being clicked <i>into</i> the slot
-     * @param stackedOnItem     The item currently present in the clicked slot
-     * @param slot              The {@link Slot} being clicked
-     * @param action            The click action being performed
-     * @param player            The player who clicked the slot
-     * @param carriedSlotAccess A slot access permitting changing the carried item.
-     * @return True if the event was cancelled, indicating that a mod has handled the click; false otherwise
-     */
+    /// Fires the [ItemStackedOnOtherEvent], allowing items to handle custom behavior relating to being stacked together (i.e. how the bundle operates).
+    ///
+    /// Called from [AbstractContainerMenu#doClick] in the utility method [AbstractContainerMenu#tryItemClickBehaviourOverride] before either
+    /// [ItemStack#overrideStackedOnOther] or [ItemStack#overrideOtherStackedOnMe] is called.
+    ///
+    /// @param carriedItem       The item currently held by the player, being clicked _into_ the slot
+    /// @param stackedOnItem     The item currently present in the clicked slot
+    /// @param slot              The [Slot] being clicked
+    /// @param action            The click action being performed
+    /// @param player            The player who clicked the slot
+    /// @param carriedSlotAccess A slot access permitting changing the carried item.
+    /// @return True if the event was cancelled, indicating that a mod has handled the click; false otherwise
     public static boolean onItemStackedOn(ItemStack carriedItem, ItemStack stackedOnItem, Slot slot, ClickAction action, Player player, SlotAccess carriedSlotAccess) {
         return NeoForge.EVENT_BUS.post(new ItemStackedOnOtherEvent(carriedItem, stackedOnItem, slot, action, player, carriedSlotAccess)).isCanceled();
     }
@@ -276,30 +272,26 @@ public class CommonHooks {
         return event;
     }
 
-    /**
-     * Creates and posts an {@link EntityInvulnerabilityCheckEvent}. This is invoked in
-     * {@link Entity#isInvulnerableToBase(DamageSource)} and returns a post-listener result
-     * to the invulnerability status of the entity to the damage source.
-     *
-     * @param entity  the entity being checked for invulnerability
-     * @param source  the damage source being applied for this check
-     * @param isInvul whether this entity is invulnerable according to preceding/vanilla logic
-     * @return if this entity is invulnerable
-     */
+    /// Creates and posts an [EntityInvulnerabilityCheckEvent]. This is invoked in
+    /// [Entity#isInvulnerableToBase(DamageSource)] and returns a post-listener result
+    /// to the invulnerability status of the entity to the damage source.
+    ///
+    /// @param entity  the entity being checked for invulnerability
+    /// @param source  the damage source being applied for this check
+    /// @param isInvul whether this entity is invulnerable according to preceding/vanilla logic
+    /// @return if this entity is invulnerable
     public static boolean isEntityInvulnerableTo(Entity entity, DamageSource source, boolean isInvul) {
         return NeoForge.EVENT_BUS.post(new EntityInvulnerabilityCheckEvent(entity, source, isInvul)).isInvulnerable();
     }
 
-    /**
-     * Called after invulnerability checks in {@link LivingEntity#hurt(DamageSource, float)},
-     * this method creates and posts the first event in the LivingEntity damage sequence,
-     * {@link LivingIncomingDamageEvent}.
-     *
-     * @param entity    the entity to receive damage
-     * @param container the newly instantiated container for damage to be dealt. Most properties of
-     *                  the container will be empty at this stage.
-     * @return if the event is cancelled and no damage will be applied to the entity
-     */
+    /// Called after invulnerability checks in [LivingEntity#hurt(DamageSource, float)],
+    /// this method creates and posts the first event in the LivingEntity damage sequence,
+    /// [LivingIncomingDamageEvent].
+    ///
+    /// @param entity    the entity to receive damage
+    /// @param container the newly instantiated container for damage to be dealt. Most properties of
+    ///                  the container will be empty at this stage.
+    /// @return if the event is cancelled and no damage will be applied to the entity
     public static boolean onEntityIncomingDamage(LivingEntity entity, DamageContainer container) {
         return NeoForge.EVENT_BUS.post(new LivingIncomingDamageEvent(entity, container)).isCanceled();
     }
@@ -314,45 +306,38 @@ public class CommonHooks {
         return !NeoForge.EVENT_BUS.post(new LivingUseTotemEvent(entity, damageSource, totem, hand)).isCanceled();
     }
 
-    /**
-     * Creates and posts an {@link LivingDamageEvent.Pre}. This is invoked in
-     * {@link LivingEntity#actuallyHurt(DamageSource, float)} and {@link Player#actuallyHurt(DamageSource, float)}
-     * and requires access to the internal field {@link LivingEntity#damageContainers} as a parameter.
-     *
-     * @param entity    the entity to receive damage
-     * @param container the container object holding the final values of the damage pipeline while they are still mutable
-     * @return the current damage value to be applied to the entity's health
-     *
-     */
+    /// Creates and posts an [LivingDamageEvent.Pre]. This is invoked in
+    /// [LivingEntity#actuallyHurt(DamageSource, float)] and [Player#actuallyHurt(DamageSource, float)]
+    /// and requires access to the internal field [LivingEntity#damageContainers] as a parameter.
+    ///
+    /// @param entity    the entity to receive damage
+    /// @param container the container object holding the final values of the damage pipeline while they are still mutable
+    /// @return the current damage value to be applied to the entity's health
     public static float onLivingDamagePre(LivingEntity entity, DamageContainer container) {
         return NeoForge.EVENT_BUS.post(new LivingDamageEvent.Pre(entity, container)).getNewDamage();
     }
 
-    /**
-     * Creates and posts a {@link LivingDamageEvent.Post}. This is invoked in
-     * {@link LivingEntity#actuallyHurt(DamageSource, float)} and {@link Player#actuallyHurt(DamageSource, float)}
-     * and requires access to the internal field {@link LivingEntity#damageContainers} as a parameter.
-     *
-     * @param entity    the entity to receive damage
-     * @param container the container object holding the truly final values of the damage pipeline. The values
-     *                  of this container and used to instantiate final fields in the event.
-     */
+    /// Creates and posts a [LivingDamageEvent.Post]. This is invoked in
+    /// [LivingEntity#actuallyHurt(DamageSource, float)] and [Player#actuallyHurt(DamageSource, float)]
+    /// and requires access to the internal field [LivingEntity#damageContainers] as a parameter.
+    ///
+    /// @param entity    the entity to receive damage
+    /// @param container the container object holding the truly final values of the damage pipeline. The values
+    ///                  of this container and used to instantiate final fields in the event.
     public static void onLivingDamagePost(LivingEntity entity, DamageContainer container) {
         NeoForge.EVENT_BUS.post(new LivingDamageEvent.Post(entity, container));
     }
 
-    /**
-     * This is invoked in {@link LivingEntity#doHurtEquipment(DamageSource, float, EquipmentSlot...)}
-     * and replaces the existing item hurt and break logic with an event-sensitive version.
-     * <br>
-     * Each armor slot is collected and passed into a {@link ArmorHurtEvent} and posted. If not cancelled,
-     * the final durability loss values for each equipment item from the event will be applied.
-     *
-     * @param source        the damage source applied to the entity and armor
-     * @param slots         an array of applicable slots for damage
-     * @param damage        the durability damage individual items will receive
-     * @param armoredEntity the entity wearing the armor
-     */
+    /// This is invoked in [LivingEntity#doHurtEquipment(DamageSource, float, EquipmentSlot...)]
+    /// and replaces the existing item hurt and break logic with an event-sensitive version.
+    ///
+    /// Each armor slot is collected and passed into a [ArmorHurtEvent] and posted. If not cancelled,
+    /// the final durability loss values for each equipment item from the event will be applied.
+    ///
+    /// @param source        the damage source applied to the entity and armor
+    /// @param slots         an array of applicable slots for damage
+    /// @param damage        the durability damage individual items will receive
+    /// @param armoredEntity the entity wearing the armor
     public static void onArmorHurt(DamageSource source, EquipmentSlot[] slots, float damage, LivingEntity armoredEntity) {
         EnumMap<EquipmentSlot, ArmorHurtEvent.ArmorEntry> armorMap = new EnumMap<>(EquipmentSlot.class);
         for (EquipmentSlot slot : slots) {
@@ -533,18 +518,16 @@ public class CommonHooks {
         return ichat;
     }
 
-    /**
-     * Fires the {@link BlockDropsEvent} when block drops (items and experience) are determined.
-     * If the event is not cancelled, all drops will be added to the world, and then {@link BlockBehaviour#spawnAfterBreak} will be called.
-     *
-     * @param level       The level
-     * @param pos         The broken block's position
-     * @param state       The broken block's state
-     * @param blockEntity The block entity from the given position
-     * @param drops       The list of all items dropped by the block, captured from {@link Block#getDrops}
-     * @param breaker     The entity who broke the block, or null if unknown
-     * @param tool        The tool used when breaking the block; may be empty
-     */
+    /// Fires the [BlockDropsEvent] when block drops (items and experience) are determined.
+    /// If the event is not cancelled, all drops will be added to the world, and then [BlockBehaviour#spawnAfterBreak] will be called.
+    ///
+    /// @param level       The level
+    /// @param pos         The broken block's position
+    /// @param state       The broken block's state
+    /// @param blockEntity The block entity from the given position
+    /// @param drops       The list of all items dropped by the block, captured from [Block#getDrops]
+    /// @param breaker     The entity who broke the block, or null if unknown
+    /// @param tool        The tool used when breaking the block; may be empty
     public static void handleBlockDrops(ServerLevel level, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, List<ItemEntity> drops, @Nullable Entity breaker, ItemStack tool) {
         BlockDropsEvent event = new BlockDropsEvent(level, pos, state, blockEntity, drops, breaker, tool);
         NeoForge.EVENT_BUS.post(event);
@@ -560,18 +543,16 @@ public class CommonHooks {
         }
     }
 
-    /**
-     * Fires {@link BlockEvent.BreakEvent}, pre-emptively canceling the event based on the conditions that will cause the block to not be broken anyway.
-     * <p>
-     * Note that undoing the pre-cancel will not permit breaking the block, since the vanilla conditions will always be checked.
-     *
-     * @param level    The level
-     * @param gameType The game type of the breaking player
-     * @param player   The breaking player
-     * @param pos      The position of the block being broken
-     * @param state    The state of the block being broken
-     * @return The event
-     */
+    /// Fires [BlockEvent.BreakEvent], pre-emptively canceling the event based on the conditions that will cause the block to not be broken anyway.
+    ///
+    /// Note that undoing the pre-cancel will not permit breaking the block, since the vanilla conditions will always be checked.
+    ///
+    /// @param level    The level
+    /// @param gameType The game type of the breaking player
+    /// @param player   The breaking player
+    /// @param pos      The position of the block being broken
+    /// @param state    The state of the block being broken
+    /// @return The event
     public static BlockEvent.BreakEvent fireBlockBreak(Level level, GameType gameType, ServerPlayer player, BlockPos pos, BlockState state) {
         boolean preCancelEvent = false;
 
@@ -685,30 +666,26 @@ public class CommonHooks {
         return ret;
     }
 
-    /**
-     * Fires {@link PlayerEnchantItemEvent} in {@link EnchantmentMenu#clickMenuButton(Player, int)} after the enchants are
-     * applied to the item.
-     *
-     * @param player    the player who clicked the menu button
-     * @param stack     the item enchanted
-     * @param instances the specific enchantments that were applied to the item.
-     */
+    /// Fires [PlayerEnchantItemEvent] in [EnchantmentMenu#clickMenuButton(Player, int)] after the enchants are
+    /// applied to the item.
+    ///
+    /// @param player    the player who clicked the menu button
+    /// @param stack     the item enchanted
+    /// @param instances the specific enchantments that were applied to the item.
     public static void onPlayerEnchantItem(Player player, ItemStack stack, List<EnchantmentInstance> instances) {
         NeoForge.EVENT_BUS.post(new PlayerEnchantItemEvent(player, stack, instances));
     }
 
-    /**
-     * Called from {@link AnvilMenu#createResult()} after the vanilla result has been computed.
-     * <p>
-     * If the left input to the anvil is not empty, this method fires the {@link AnvilUpdateEvent} to allow mods to manipulate the result.
-     *
-     * @param menu       The anvil menu
-     * @param leftInput  The left input item
-     * @param rightInput The right input item
-     * @param resultSlot A reference to the output slot
-     * @param name       The item name in the text input field.
-     * @param player     The player who is using the anvil
-     */
+    /// Called from [AnvilMenu#createResult()] after the vanilla result has been computed.
+    ///
+    /// If the left input to the anvil is not empty, this method fires the [AnvilUpdateEvent] to allow mods to manipulate the result.
+    ///
+    /// @param menu       The anvil menu
+    /// @param leftInput  The left input item
+    /// @param rightInput The right input item
+    /// @param resultSlot A reference to the output slot
+    /// @param name       The item name in the text input field.
+    /// @param player     The player who is using the anvil
     public static void onAnvilUpdate(AnvilMenu menu, ItemStack leftInput, ItemStack rightInput, Container resultSlot, @Nullable String name, Player player) {
         if (!leftInput.isEmpty()) {
             var event = new AnvilUpdateEvent(leftInput, rightInput, name, resultSlot.getItem(0), menu.getCost(), menu.repairItemCountCost, player);
@@ -727,36 +704,32 @@ public class CommonHooks {
         }
     }
 
-    /**
-     * Fires the {@link AnvilCraftEvent.Pre} when the anvil is used to craft an item.
-     * <p>
-     * This is fired from the head of {@link AnvilMenu#onTake}, before any other logic is run.
-     * <p>
-     * If this event is cancelled, {@link AnvilMenu#onTake} should return immediately.
-     *
-     * @param menu   The anvil menu
-     * @param player The player who is using the anvil
-     * @param output The output item
-     * @param left   The left input item
-     * @param right  The right input item
-     * @return The fired event
-     */
+    /// Fires the [AnvilCraftEvent.Pre] when the anvil is used to craft an item.
+    ///
+    /// This is fired from the head of [AnvilMenu#onTake], before any other logic is run.
+    ///
+    /// If this event is cancelled, [AnvilMenu#onTake] should return immediately.
+    ///
+    /// @param menu   The anvil menu
+    /// @param player The player who is using the anvil
+    /// @param output The output item
+    /// @param left   The left input item
+    /// @param right  The right input item
+    /// @return The fired event
     public static AnvilCraftEvent.Pre fireAnvilCraftPre(AnvilMenu menu, Player player, ItemStack output, ItemStack left, ItemStack right) {
         var e = new AnvilCraftEvent.Pre(menu, player, left, right, output);
         return NeoForge.EVENT_BUS.post(e);
     }
 
-    /**
-     * Fires the {@link AnvilCraftEvent.Post} when the anvil is used to craft an item.
-     * <p>
-     * This is fired from the tail of {@link AnvilMenu#onTake}, after all other logic is run.
-     *
-     * @param menu   The anvil menu
-     * @param player The player who is using the anvil
-     * @param output The output item
-     * @param left   A copy of the original left input item, before post-processing
-     * @param right  A copy of the original right input item, before post-processing
-     */
+    /// Fires the [AnvilCraftEvent.Post] when the anvil is used to craft an item.
+    ///
+    /// This is fired from the tail of [AnvilMenu#onTake], after all other logic is run.
+    ///
+    /// @param menu   The anvil menu
+    /// @param player The player who is using the anvil
+    /// @param output The output item
+    /// @param left   A copy of the original left input item, before post-processing
+    /// @param right  A copy of the original right input item, before post-processing
     public static void fireAnvilCraftPost(AnvilMenu menu, Player player, ItemStack output, ItemStack left, ItemStack right) {
         var e = new AnvilCraftEvent.Post(menu, player, left, right, output);
         NeoForge.EVENT_BUS.post(e);
@@ -869,9 +842,7 @@ public class CommonHooks {
         NeoForge.EVENT_BUS.post(new PlayerInteractEvent.LeftClickEmpty(player));
     }
 
-    /**
-     * @return null if game type should not be changed, desired new GameType otherwise
-     */
+    /// @return null if game type should not be changed, desired new GameType otherwise
     @Nullable
     public static GameType onChangeGameType(Player player, GameType currentGameType, GameType newGameType) {
         if (currentGameType != newGameType) {
@@ -903,13 +874,11 @@ public class CommonHooks {
         return Codec.of(LootPool.CODEC.listOf(), decoder);
     }
 
-    /**
-     * Returns a vanilla fluid type for the given fluid.
-     *
-     * @param fluid the fluid looking for its type
-     * @return the type of the fluid if vanilla
-     * @throws RuntimeException if the fluid is not a vanilla one
-     */
+    /// Returns a vanilla fluid type for the given fluid.
+    ///
+    /// @param fluid the fluid looking for its type
+    /// @return the type of the fluid if vanilla
+    /// @throws RuntimeException if the fluid is not a vanilla one
     public static FluidType getVanillaFluidType(Fluid fluid) {
         if (fluid == Fluids.EMPTY)
             return NeoForgeMod.EMPTY_TYPE.value();
@@ -944,15 +913,13 @@ public class CommonHooks {
         Biome apply(final Biome.ClimateSettings climate, final BiomeSpecialEffects effects, final BiomeGenerationSettings gen, final MobSpawnSettings spawns);
     }
 
-    /**
-     * Checks if a crop can grow by firing {@link CropGrowEvent.Pre}.
-     *
-     * @param level The level the crop is in
-     * @param pos   The position of the crop
-     * @param state The state of the crop
-     * @param def   The result of the default checks performed by the crop.
-     * @return true if the crop can grow
-     */
+    /// Checks if a crop can grow by firing [CropGrowEvent.Pre].
+    ///
+    /// @param level The level the crop is in
+    /// @param pos   The position of the crop
+    /// @param state The state of the crop
+    /// @param def   The result of the default checks performed by the crop.
+    /// @return true if the crop can grow
     public static boolean canCropGrow(Level level, BlockPos pos, BlockState state, boolean def) {
         var ev = new CropGrowEvent.Pre(level, pos, state);
         NeoForge.EVENT_BUS.post(ev);
@@ -963,50 +930,40 @@ public class CommonHooks {
         NeoForge.EVENT_BUS.post(new CropGrowEvent.Post(level, pos, state, level.getBlockState(pos)));
     }
 
-    /**
-     * Fires the {@link CriticalHitEvent} and returns the resulting event.
-     *
-     * @param player          The attacking player
-     * @param target          The attack target
-     * @param vanillaCritical If the attack would have been a critical hit by vanilla's rules in {@link Player#attack(Entity)}.
-     * @param damageModifier  The base damage modifier. Vanilla critical hits have a damage modifier of 1.5.
-     */
+    /// Fires the [CriticalHitEvent] and returns the resulting event.
+    ///
+    /// @param player          The attacking player
+    /// @param target          The attack target
+    /// @param vanillaCritical If the attack would have been a critical hit by vanilla's rules in [Player#attack(Entity)].
+    /// @param damageModifier  The base damage modifier. Vanilla critical hits have a damage modifier of 1.5.
     public static CriticalHitEvent fireCriticalHit(Player player, Entity target, boolean vanillaCritical, float damageModifier) {
         return NeoForge.EVENT_BUS.post(new CriticalHitEvent(player, target, damageModifier, vanillaCritical));
     }
 
-    /**
-     * Fires the {@link SweepAttackEvent} and returns the resulting event.
-     *
-     * @param player         The attacking player.
-     * @param target         The attack target.
-     * @param isVanillaSweep If the attack would have been a sweep attack by vanilla's rules in {@link Player#attack(Entity)}.
-     */
+    /// Fires the [SweepAttackEvent] and returns the resulting event.
+    ///
+    /// @param player         The attacking player.
+    /// @param target         The attack target.
+    /// @param isVanillaSweep If the attack would have been a sweep attack by vanilla's rules in [Player#attack(Entity)].
     public static SweepAttackEvent fireSweepAttack(Player player, Entity target, boolean isVanillaSweep) {
         return NeoForge.EVENT_BUS.post(new SweepAttackEvent(player, target, isVanillaSweep));
     }
 
-    /**
-     * Hook to fire {@link ItemAttributeModifierEvent}. Modders should use {@link ItemStack#forEachModifier(EquipmentSlot, BiConsumer)} instead.
-     */
+    /// Hook to fire [ItemAttributeModifierEvent]. Modders should use [ItemStack#forEachModifier(EquipmentSlot, BiConsumer)] instead.
     public static ItemAttributeModifiers computeModifiedAttributes(ItemStack stack, ItemAttributeModifiers defaultModifiers) {
         ItemAttributeModifierEvent event = new ItemAttributeModifierEvent(stack, defaultModifiers);
         NeoForge.EVENT_BUS.post(event);
         return event.build();
     }
 
-    /**
-     * Hook to fire {@link LivingGetProjectileEvent}. Returns the ammo to be used.
-     */
+    /// Hook to fire [LivingGetProjectileEvent]. Returns the ammo to be used.
     public static ItemStack getProjectile(LivingEntity entity, ItemStack projectileWeaponItem, ItemStack projectile) {
         LivingGetProjectileEvent event = new LivingGetProjectileEvent(entity, projectileWeaponItem, projectile);
         NeoForge.EVENT_BUS.post(event);
         return event.getProjectileItemStack();
     }
 
-    /**
-     * Used as the default implementation of {@link Item#getCreatorModId}. Call that method instead.
-     */
+    /// Used as the default implementation of [Item#getCreatorModId]. Call that method instead.
     @Nullable
     public static String getDefaultCreatorModId(HolderLookup.Provider registries, ItemStack itemStack) {
         Item item = itemStack.getItem();
@@ -1084,36 +1041,30 @@ public class CommonHooks {
         return EventHooks.canEntityGrief(level, entity) && state.canEntityDestroy(level, pos, entity) && EventHooks.onEntityDestroyBlock(entity, pos, state);
     }
 
-    /**
-     * All loot table drops should be passed to this function so that mod added effects (e.g. smelting enchantments) can be processed.
-     *
-     * @param list    The loot generated
-     * @param context The loot context that generated that loot
-     * @return The modified list
-     *
-     * @deprecated Use {@link #modifyLoot(Identifier, ObjectArrayList, LootContext)} instead.
-     *
-     * @implNote This method will use the {@linkplain LootTableIdCondition#UNKNOWN_LOOT_TABLE unknown loot table marker} when redirecting.
-     */
+    /// All loot table drops should be passed to this function so that mod added effects (e.g. smelting enchantments) can be processed.
+    ///
+    /// @param list    The loot generated
+    /// @param context The loot context that generated that loot
+    /// @return The modified list
+    ///
+    /// @deprecated Use [#modifyLoot(Identifier, ObjectArrayList, LootContext)] instead.
+    ///
+    /// @implNote This method will use the [unknown loot table marker][LootTableIdCondition#UNKNOWN\_LOOT\_TABLE] when redirecting.
     @Deprecated
     public static List<ItemStack> modifyLoot(List<ItemStack> list, LootContext context) {
         return modifyLoot(LootTableIdCondition.UNKNOWN_LOOT_TABLE, ObjectArrayList.wrap((ItemStack[]) list.toArray()), context);
     }
 
-    /**
-     * Handles the modification of loot table drops via the registered Global Loot Modifiers, so that custom effects can be processed.
-     *
-     * <p>
-     * All loot-table generated loot should be passed to this function.
-     * </p>
-     *
-     * @param lootTableId   The ID of the loot table currently being queried
-     * @param generatedLoot The loot generated by the loot table
-     * @param context       The loot context that generated the loot, unmodified
-     * @return The modified list of drops
-     *
-     * @apiNote The given context will be modified by this method to also store the ID of the loot table being queried.
-     */
+    /// Handles the modification of loot table drops via the registered Global Loot Modifiers, so that custom effects can be processed.
+    ///
+    /// All loot-table generated loot should be passed to this function.
+    ///
+    /// @param lootTableId   The ID of the loot table currently being queried
+    /// @param generatedLoot The loot generated by the loot table
+    /// @param context       The loot context that generated the loot, unmodified
+    /// @return The modified list of drops
+    ///
+    /// @apiNote The given context will be modified by this method to also store the ID of the loot table being queried.
     public static ObjectArrayList<ItemStack> modifyLoot(Identifier lootTableId, ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
         context.setQueriedLootTableId(lootTableId); // In case the ID was set via copy constructor, this will be ignored: intended
         LootModifierManager man = NeoForgeEventHandler.getLootModifierManager();
@@ -1142,13 +1093,13 @@ public class CommonHooks {
 
     private static final Map<EntityType<? extends LivingEntity>, AttributeSupplier> FORGE_ATTRIBUTES = new HashMap<>();
 
-    /** FOR INTERNAL USE ONLY, DO NOT CALL DIRECTLY */
+    /// FOR INTERNAL USE ONLY, DO NOT CALL DIRECTLY
     @Deprecated
     public static Map<EntityType<? extends LivingEntity>, AttributeSupplier> getAttributesView() {
         return Collections.unmodifiableMap(FORGE_ATTRIBUTES);
     }
 
-    /** FOR INTERNAL USE ONLY, DO NOT CALL DIRECTLY */
+    /// FOR INTERNAL USE ONLY, DO NOT CALL DIRECTLY
     @Deprecated
     public static void modifyAttributes() {
         ModLoader.postEvent(new EntityAttributeCreationEvent(FORGE_ATTRIBUTES));
@@ -1167,18 +1118,16 @@ public class CommonHooks {
         NeoForge.EVENT_BUS.post(new EntityEvent.EnteringSection(entity, packedOldPos, packedNewPos));
     }
 
-    /**
-     * Creates, posts, and returns a {@link LivingShieldBlockEvent}. This method is invoked in
-     * {@link LivingEntity#hurt(DamageSource, float)} and requires internal access to the top entry
-     * in the protected field {@link LivingEntity#damageContainers} as a parameter.
-     *
-     * @param blocker         the entity performing the block
-     * @param container       the entity's internal damage container for accessing current values
-     *                        in the damage pipeline at the time of this invocation.
-     * @param blockedDamage   the amount of damage that would be blocked
-     * @param originalBlocked whether this entity is blocking according to preceding/vanilla logic
-     * @return the event object after event listeners have been invoked.
-     */
+    /// Creates, posts, and returns a [LivingShieldBlockEvent]. This method is invoked in
+    /// [LivingEntity#hurt(DamageSource, float)] and requires internal access to the top entry
+    /// in the protected field [LivingEntity#damageContainers] as a parameter.
+    ///
+    /// @param blocker         the entity performing the block
+    /// @param container       the entity's internal damage container for accessing current values
+    ///                        in the damage pipeline at the time of this invocation.
+    /// @param blockedDamage   the amount of damage that would be blocked
+    /// @param originalBlocked whether this entity is blocking according to preceding/vanilla logic
+    /// @return the event object after event listeners have been invoked.
     public static LivingShieldBlockEvent onDamageBlock(LivingEntity blocker, DamageContainer container, float blockedDamage, boolean originalBlocked) {
         LivingShieldBlockEvent e = new LivingShieldBlockEvent(blocker, container, blockedDamage, originalBlocked);
         NeoForge.EVENT_BUS.post(e);
@@ -1215,10 +1164,8 @@ public class CommonHooks {
         levelTag.put("fml", fmlData);
     }
 
-    /**
-     * @param rootTag        Level data file contents.
-     * @param levelDirectory Level currently being loaded.
-     */
+    /// @param rootTag        Level data file contents.
+    /// @param levelDirectory Level currently being loaded.
     @ApiStatus.Internal
     public static void readAdditionalLevelSaveData(CompoundTag rootTag, LevelStorageSource.LevelDirectory levelDirectory) {
         CompoundTag tag = rootTag.getCompoundOrEmpty("fml");
@@ -1341,39 +1288,29 @@ public class CommonHooks {
     });
 
     // DO NOT CALL from within RegisterStructureConversionsEvent, otherwise you'll get a deadlock
-    /**
-     * @hidden For internal use only.
-     */
+    /// @hidden For internal use only.
     public static StructuresBecomeConfiguredFix.@Nullable Conversion getStructureConversion(String originalBiome) {
         return FORGE_CONVERSION_MAP.get().get(originalBiome);
     }
 
-    /**
-     * @hidden For internal use only.
-     */
+    /// @hidden For internal use only.
     public static boolean checkStructureNamespace(String biome) {
         @Nullable
         Identifier biomeLocation = Identifier.tryParse(biome);
         return biomeLocation != null && !biomeLocation.getNamespace().equals(Identifier.DEFAULT_NAMESPACE);
     }
 
-    /**
-     * <p>
-     * This method is used to prefix the path, where elements of the associated registry are stored, with their namespace, if it is not minecraft
-     * </p>
-     * <p>
-     * This rules conflicts with equal paths out. If for example the mod {@code fancy_cheese} adds a registry named {@code cheeses}, but the mod {@code awesome_cheese} also adds a registry called {@code cheeses}, they are going to have the
-     * same path {@code cheeses}, just with different namespaces. If {@code additional_cheese} wants to add additional cheese to {@code awesome_cheese}, but not {@code fancy_cheese}, it can not differentiate both. Both paths will look like
-     * {@code data/additional_cheese/cheeses}.
-     * </p>
-     * <p>
-     * The fix, which is applied here prefixes the path of the registry with the namespace, so {@code fancy_cheese}'s registry stores its elements in {@code data/<namespace>/fancy_cheese/cheeses} and {@code awesome_cheese}'s registry stores
-     * its elements in {@code data/namespace/awesome_cheese/cheeses}
-     * </p>
-     *
-     * @param registryKey key of the registry
-     * @return path of the registry key. Prefixed with the namespace if it is not "minecraft"
-     */
+    /// This method is used to prefix the path, where elements of the associated registry are stored, with their namespace, if it is not minecraft
+    ///
+    /// This rules conflicts with equal paths out. If for example the mod `fancy_cheese` adds a registry named `cheeses`, but the mod `awesome_cheese` also adds a registry called `cheeses`, they are going to have the
+    /// same path `cheeses`, just with different namespaces. If `additional_cheese` wants to add additional cheese to `awesome_cheese`, but not `fancy_cheese`, it can not differentiate both. Both paths will look like
+    /// `data/additional_cheese/cheeses`.
+    ///
+    /// The fix, which is applied here prefixes the path of the registry with the namespace, so `fancy_cheese`'s registry stores its elements in `data/<namespace>/fancy_cheese/cheeses` and `awesome_cheese`'s registry stores
+    /// its elements in `data/namespace/awesome_cheese/cheeses`
+    ///
+    /// @param registryKey key of the registry
+    /// @return path of the registry key. Prefixed with the namespace if it is not "minecraft"
     public static String prefixNamespace(Identifier registryKey) {
         return registryKey.getNamespace().equals("minecraft") ? registryKey.getPath() : registryKey.getNamespace() + "/" + registryKey.getPath();
     }
@@ -1460,17 +1397,15 @@ public class CommonHooks {
 
     private static final Set<Class<?>> checkedComponentClasses = ConcurrentHashMap.newKeySet();
 
-    /**
-     * Marks a class as being safe to use as a {@link DataComponents data component}.
-     * Keep in mind that data components are compared with {@link Object#equals(Object)}
-     * and hashed with {@link Object#hashCode()}.
-     * <b>They must also be immutable.</b>
-     *
-     * <p>Only call this method if the default implementations of {@link Object#equals(Object)}
-     * and {@link Object#hashCode()} are suitable for this class,
-     * and if instances of this class are immutable.
-     * Typically, this is only the case for singletons such as {@link Block} instances.
-     */
+    /// Marks a class as being safe to use as a [`data component`][DataComponents].
+    /// Keep in mind that data components are compared with [Object#equals(Object)]
+    /// and hashed with [Object#hashCode()].
+    /// **They must also be immutable.**
+    ///
+    /// Only call this method if the default implementations of [Object#equals(Object)]
+    /// and [Object#hashCode()] are suitable for this class,
+    /// and if instances of this class are immutable.
+    /// Typically, this is only the case for singletons such as [Block] instances.
     public static void markComponentClassAsValid(Class<?> clazz) {
         if (clazz.isRecord() || clazz.isEnum()) {
             throw new IllegalArgumentException("Records and enums are always valid components");
@@ -1491,9 +1426,7 @@ public class CommonHooks {
         markComponentClassAsValid(HolderSet.Named.class);
     }
 
-    /**
-     * Checks that all data components override equals and hashCode.
-     */
+    /// Checks that all data components override equals and hashCode.
     @ApiStatus.Internal
     public static void validateComponent(@Nullable Object dataComponent) {
         if (!SharedConstants.IS_RUNNING_IN_IDE || dataComponent == null) {
@@ -1543,12 +1476,10 @@ public class CommonHooks {
         }
     }
 
-    /**
-     * The goal here is to fix the POI memory leak that happens due to
-     * {@link net.minecraft.world.level.chunk.storage.SectionStorage#storage} field never
-     * actually removing POIs long after they become irrelevant. We do it here in chunk unload event
-     * so that chunk that are fully unloaded now gets the POI removed from the POI cached storage map.
-     */
+    /// The goal here is to fix the POI memory leak that happens due to
+    /// [net.minecraft.world.level.chunk.storage.SectionStorage#storage] field never
+    /// actually removing POIs long after they become irrelevant. We do it here in chunk unload event
+    /// so that chunk that are fully unloaded now gets the POI removed from the POI cached storage map.
     public static void onChunkUnload(PoiManager poiManager, ChunkAccess chunkAccess) {
         ChunkPos chunkPos = chunkAccess.getPos();
         poiManager.flush(chunkPos); // Make sure all POI in chunk are saved to disk first.
@@ -1557,38 +1488,32 @@ public class CommonHooks {
         poiManager.remove(chunkPos);
     }
 
-    /**
-     * Checks if a mob effect can be applied to an entity by firing {@link MobEffectEvent.Applicable}.
-     *
-     * @param entity The target entity the mob effect is being applied to.
-     * @param effect The mob effect being applied.
-     * @param source The source entity who is applying the mob effect, or {@code null} if none exists.
-     * @return True if the mob effect can be applied, otherwise false.
-     */
+    /// Checks if a mob effect can be applied to an entity by firing [MobEffectEvent.Applicable].
+    ///
+    /// @param entity The target entity the mob effect is being applied to.
+    /// @param effect The mob effect being applied.
+    /// @param source The source entity who is applying the mob effect, or `null` if none exists.
+    /// @return True if the mob effect can be applied, otherwise false.
     public static boolean canMobEffectBeApplied(LivingEntity entity, MobEffectInstance effect, @Nullable Entity source) {
         var event = new MobEffectEvent.Applicable(entity, effect, source);
         return NeoForge.EVENT_BUS.post(event).getApplicationResult();
     }
 
-    /**
-     * Attempts to resolve a {@link RegistryLookup} using the current global state.
-     * <p>
-     * Prioritizes the server's lookup, only attempting to retrieve it from the client if the server is unavailable.
-     *
-     * @param <T> The type of registry being looked up
-     * @param key The resource key for the target registry
-     * @return A registry access, if one was available.
-     */
+    /// Attempts to resolve a [RegistryLookup] using the current global state.
+    ///
+    /// Prioritizes the server's lookup, only attempting to retrieve it from the client if the server is unavailable.
+    ///
+    /// @param <T> The type of registry being looked up
+    /// @param key The resource key for the target registry
+    /// @return A registry access, if one was available.
     @Nullable
     public static <T> RegistryLookup<T> resolveLookup(ResourceKey<? extends Registry<T>> key) {
         return NeoForgeProxy.INSTANCE.resolveLookup(key);
     }
 
-    /**
-     * Extracts a {@link HolderLookup.Provider} from the given {@code ops}, if possible.
-     *
-     * @throws IllegalArgumentException if the ops were not created using a {@linkplain HolderLookup.Provider}
-     */
+    /// Extracts a [HolderLookup.Provider] from the given `ops`, if possible.
+    ///
+    /// @throws IllegalArgumentException if the ops were not created using a [HolderLookup.Provider][HolderLookup.Provider]
     public static HolderLookup.Provider extractLookupProvider(RegistryOps<?> ops) {
         if (ops.lookupProvider instanceof RegistryOps.HolderLookupAdapter hla) {
             return hla.lookupProvider;
@@ -1596,13 +1521,11 @@ public class CommonHooks {
         throw new IllegalArgumentException("Registry ops has lookup provider " + ops.lookupProvider + " which is not a HolderLookupAdapter");
     }
 
-    /**
-     * Creates a {@link UseOnContext} for {@link net.minecraft.core.dispenser.DispenseItemBehavior dispense behavior}.
-     *
-     * @param source the {@link BlockSource block source} context of the dispense behavior
-     * @param stack  the dispensed item stack
-     * @return a {@link UseOnContext} representing the dispense behavior
-     */
+    /// Creates a [UseOnContext] for [`dispense behavior`][net.minecraft.core.dispenser.DispenseItemBehavior].
+    ///
+    /// @param source the [`block source`][BlockSource] context of the dispense behavior
+    /// @param stack  the dispensed item stack
+    /// @return a [UseOnContext] representing the dispense behavior
     public static UseOnContext dispenseUseOnContext(BlockSource source, ItemStack stack) {
         Direction facing = source.state().getValue(DispenserBlock.FACING);
         BlockPos pos = source.pos().relative(facing);
@@ -1614,16 +1537,14 @@ public class CommonHooks {
         return new UseOnContext(source.level(), null, InteractionHand.MAIN_HAND, stack, hitResult);
     }
 
-    /**
-     * Attempts to modify target block using {@link ItemAbilities#SHEARS_HARVEST} in {@link ShearsDispenseItemBehavior},
-     * consistent with vanilla beehive harvest behavior (also controlled by {@link ItemAbilities#SHEARS_HARVEST}).
-     * <p>
-     * The beehive harvest behavior is not implemented by {@link IBlockExtension#getToolModifiedState(BlockState, UseOnContext, ItemAbility, boolean)}
-     * and thus will still be controlled by {@link ShearsDispenseItemBehavior#tryShearBeehive(ServerLevel, BlockPos)} by default.
-     * <p>
-     * Mods may subscribe to {@link BlockEvent.BlockToolModificationEvent}
-     * to override vanilla beehive harvest behavior by setting a non-null {@link BlockState} result.
-     */
+    /// Attempts to modify target block using [ItemAbilities#SHEARS\_HARVEST] in [ShearsDispenseItemBehavior],
+    /// consistent with vanilla beehive harvest behavior (also controlled by [ItemAbilities#SHEARS\_HARVEST]).
+    ///
+    /// The beehive harvest behavior is not implemented by [IBlockExtension#getToolModifiedState(BlockState, UseOnContext, ItemAbility, boolean)]
+    /// and thus will still be controlled by [ShearsDispenseItemBehavior#tryShearBeehive(ServerLevel, BlockPos)] by default.
+    ///
+    /// Mods may subscribe to [BlockEvent.BlockToolModificationEvent]
+    /// to override vanilla beehive harvest behavior by setting a non-null [BlockState] result.
     public static boolean tryDispenseShearsHarvestBlock(BlockSource source, ItemStack stack, ServerLevel level, BlockPos pos) {
         BlockState blockstate = source.state().getToolModifiedState(dispenseUseOnContext(source, stack), ItemAbilities.SHEARS_HARVEST, false);
         if (blockstate == null)
@@ -1633,9 +1554,7 @@ public class CommonHooks {
         return true;
     }
 
-    /**
-     * A list of recipe book types that were added via the enum extension method.
-     */
+    /// A list of recipe book types that were added via the enum extension method.
     @ApiStatus.Internal
     public static final List<RecipeBookType> MODDED_RECIPE_BOOK_TYPES = Util.make(() -> {
         var extensionInfo = RecipeBookType.getExtensionInfo();
@@ -1714,9 +1633,7 @@ public class CommonHooks {
         };
     }
 
-    /**
-     * Determines whether the given players should be sent full recipe content or not and handles the sending.
-     */
+    /// Determines whether the given players should be sent full recipe content or not and handles the sending.
     public static void sendRecipes(ServerPlayer player, Set<RecipeType<?>> recipeTypesToSend, RecipeMap recipeMap) {
         if (player.connection.getConnectionType().isNeoForge()) {
             var payload = RecipeContentPayload.create(recipeTypesToSend, recipeMap);

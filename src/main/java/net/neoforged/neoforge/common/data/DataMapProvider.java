@@ -38,20 +38,16 @@ import net.neoforged.neoforge.registries.datamaps.DataMapFile;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
 import net.neoforged.neoforge.registries.datamaps.DataMapValueRemover;
 
-/**
- * A provider for {@link DataMapType data map} generation.
- */
+/// A provider for [`data map`][DataMapType] generation.
 public abstract class DataMapProvider implements DataProvider {
     protected final CompletableFuture<HolderLookup.Provider> lookupProvider;
     protected final PackOutput.PathProvider pathProvider;
     private final Map<DataMapType<?, ?>, Builder<?, ?>> builders = new HashMap<>();
 
-    /**
-     * Create a new provider.
-     *
-     * @param packOutput     the output location
-     * @param lookupProvider a {@linkplain CompletableFuture} supplying the registries
-     */
+    /// Create a new provider.
+    ///
+    /// @param packOutput     the output location
+    /// @param lookupProvider a [CompletableFuture][CompletableFuture] supplying the registries
     protected DataMapProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
         this.lookupProvider = lookupProvider;
         this.pathProvider = packOutput.createPathProvider(PackOutput.Target.DATA_PACK, DataMapLoader.PATH);
@@ -79,9 +75,7 @@ public abstract class DataMapProvider implements DataProvider {
         }).thenComposeAsync(encoded -> DataProvider.saveStable(cache, encoded, out));
     }
 
-    /**
-     * Generate data map entries.
-     */
+    /// Generate data map entries.
     protected abstract void gather(HolderLookup.Provider provider);
 
     @SuppressWarnings("unchecked")

@@ -30,16 +30,14 @@ import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.conditions.WithConditions;
 import org.slf4j.Logger;
 
-/**
- * <p>Dataprovider for using a Codec to generate jsons.
- * Path names for jsons are derived from the given registry folder and each entry's namespaced id, in the format:</p>
- *
- * <pre>
- * {@code <assets/data>/entryid/registryfolder/entrypath.json }
- * </pre>
- *
- * @param <T> the type of thing being generated.
- */
+/// Dataprovider for using a Codec to generate jsons.
+/// Path names for jsons are derived from the given registry folder and each entry's namespaced id, in the format:
+///
+/// <pre>
+/// <code><jbr-internal-inline>&lt;assets/data&gt;/entryid/registryfolder/entrypath.json</jbr-internal-inline></code>
+/// </pre>
+///
+/// @param <T> the type of thing being generated.
 public abstract class JsonCodecProvider<T> implements DataProvider {
     private static final Logger LOGGER = LogUtils.getLogger();
     protected final PackOutput.PathProvider pathProvider;
@@ -49,11 +47,9 @@ public abstract class JsonCodecProvider<T> implements DataProvider {
     protected final Codec<T> codec;
     protected final Map<Identifier, WithConditions<T>> conditions = Maps.newHashMap();
 
-    /**
-     * @param output    {@linkplain PackOutput} provided by the {@link DataGenerator}.
-     * @param directory String representing the directory to generate jsons in, e.g. "dimension" or "cheesemod/cheese".
-     * @param codec     Codec to encode values to jsons with using the provided DynamicOps.
-     */
+    /// @param output    [PackOutput][PackOutput] provided by the [DataGenerator].
+    /// @param directory String representing the directory to generate jsons in, e.g. "dimension" or "cheesemod/cheese".
+    /// @param codec     Codec to encode values to jsons with using the provided DynamicOps.
     public JsonCodecProvider(PackOutput output, PackOutput.Target target, String directory, Codec<T> codec, CompletableFuture<HolderLookup.Provider> lookupProvider, String modId) {
         // Track generated data so other dataproviders can validate if needed.
         this.pathProvider = output.createPathProvider(target, directory);

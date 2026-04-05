@@ -17,9 +17,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-/**
- * FluidIngredient that wraps another fluid ingredient to override its {@link SlotDisplay}.
- */
+/// FluidIngredient that wraps another fluid ingredient to override its [SlotDisplay].
 public final class CustomDisplayFluidIngredient extends FluidIngredient {
     public static final MapCodec<CustomDisplayFluidIngredient> CODEC = RecordCodecBuilder.mapCodec(
             instance -> instance

@@ -33,23 +33,20 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 
-/**
- * The {@code /neoforge tags} command for listing a registry's tags, getting the elements of tags, and querying the tags of a
- * registry object.
- *
- * <p>Each command is paginated, showing {@value PAGE_SIZE} entries at a time. When there are more than 0 entries,
- * the text indicating the amount of entries is highlighted and can be clicked to copy the list of all entries (across
- * all pages) to the clipboard. (This is reflected by the use of green text in brackets, mimicking the clickable
- * coordinates in the {@code /locate} command's message)</p>
- *
- * <p>The command has three subcommands:</p>
- * <ul>
- * <li>{@code /neoforge tags &lt;registry> list [page]} - Lists all available tags in the given registry.</li>
- * <li>{@code /neoforge tags &lt;registry> get &lt;tag> [page]} - Gets all elements of the given tag in the given registry.</li>
- * <li>{@code /neoforge tags &lt;registry> query &lt;element> [page]} - Queries for all tags in the given registry which
- * contain the given registry object.</li>
- * </ul>
- */
+/// The `/neoforge tags` command for listing a registry's tags, getting the elements of tags, and querying the tags of a
+/// registry object.
+///
+/// Each command is paginated, showing {@value PAGE\_SIZE} entries at a time. When there are more than 0 entries,
+/// the text indicating the amount of entries is highlighted and can be clicked to copy the list of all entries (across
+/// all pages) to the clipboard. (This is reflected by the use of green text in brackets, mimicking the clickable
+/// coordinates in the `/locate` command's message)
+///
+/// The command has three subcommands:
+///
+///   - `/neoforge tags &lt;registry> list [page]` - Lists all available tags in the given registry.
+///   - `/neoforge tags &lt;registry> get &lt;tag> [page]` - Gets all elements of the given tag in the given registry.
+///   - `/neoforge tags &lt;registry> query &lt;element> [page]` - Queries for all tags in the given registry which
+///     contain the given registry object.
 class TagsCommand {
     // The limit of how long the clipboard text can be; no more elements are added to the text if they would push it over this limit
     // This is roughly below 32767, the default limit for UTF-8 strings in FriendlyByteBuf. When adjusting this, make sure to leave

@@ -11,20 +11,20 @@ import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.NeoForge;
 
-/**
- * LivingFallEvent is fired when an Entity is set to be falling.<br>
- * This event is fired whenever an Entity is set to fall in
- * {@link LivingEntity#causeFallDamage(double, float, DamageSource)}.<br>
- * <br>
- * This event is fired via the {@link CommonHooks#onLivingFall(LivingEntity, double, float)}.<br>
- * <br>
- * {@link #distance} contains the distance the Entity is to fall. If this event is canceled, this value is set to 0.0F.
- * <br>
- * This event is {@link net.neoforged.bus.api.ICancellableEvent}.<br>
- * If this event is canceled, the Entity does not fall.<br>
- * <br>
- * This event is fired on the {@link NeoForge#EVENT_BUS}.
- **/
+/// LivingFallEvent is fired when an Entity is set to be falling.
+///
+/// This event is fired whenever an Entity is set to fall in
+/// [LivingEntity#causeFallDamage(double, float, DamageSource)].
+///
+/// This event is fired via the [CommonHooks#onLivingFall(LivingEntity, double, float)].
+///
+/// [#distance] contains the distance the Entity is to fall. If this event is canceled, this value is set to 0.0F.
+///
+/// This event is [net.neoforged.bus.api.ICancellableEvent].
+///
+/// If this event is canceled, the Entity does not fall.
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
 public class LivingFallEvent extends LivingEvent implements ICancellableEvent {
     private double distance;
     private float damageMultiplier;

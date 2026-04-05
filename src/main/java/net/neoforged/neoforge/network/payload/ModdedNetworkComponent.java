@@ -12,13 +12,11 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Represents a modded network component, indicates what channel and version the client and server
- * agreed upon.
- *
- * @param id      The mod id
- * @param version The mod version, if present
- */
+/// Represents a modded network component, indicates what channel and version the client and server
+/// agreed upon.
+///
+/// @param id      The mod id
+/// @param version The mod version, if present
 @ApiStatus.Internal
 public record ModdedNetworkComponent(Identifier id, Optional<String> version) {
     public static final StreamCodec<FriendlyByteBuf, ModdedNetworkComponent> STREAM_CODEC = StreamCodec.composite(

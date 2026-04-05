@@ -8,19 +8,15 @@ package net.neoforged.neoforge.common;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Defines an action which produces a sound.
- */
+/// Defines an action which produces a sound.
 @SuppressWarnings("ClassCanBeRecord")
 public final class SoundAction {
     private static final Map<String, SoundAction> ACTIONS = new ConcurrentHashMap<>();
 
-    /**
-     * Gets or creates a new {@code SoundAction} for the given name.
-     *
-     * @param name the name of the action
-     * @return the existing {@code SoundAction}, or a new one if not present
-     */
+    /// Gets or creates a new `SoundAction` for the given name.
+    ///
+    /// @param name the name of the action
+    /// @return the existing `SoundAction`, or a new one if not present
     public static SoundAction get(String name) {
         return ACTIONS.computeIfAbsent(name, SoundAction::new);
     }
@@ -31,11 +27,9 @@ public final class SoundAction {
         this.name = name;
     }
 
-    /**
-     * Returns the name of the action.
-     *
-     * @return the name of the action
-     */
+    /// Returns the name of the action.
+    ///
+    /// @return the name of the action
     public String name() {
         return this.name;
     }

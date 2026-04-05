@@ -14,9 +14,7 @@ import net.neoforged.neoforge.client.model.block.CustomBlockModelDefinition;
 import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fire to register new types of {@link CustomUnbakedBlockStateModel} and {@link CustomBlockModelDefinition}.
- */
+/// Fire to register new types of [CustomUnbakedBlockStateModel] and [CustomBlockModelDefinition].
 public class RegisterBlockStateModels extends Event implements IModBusEvent {
     private final ExtraCodecs.LateBoundIdMapper<Identifier, MapCodec<? extends CustomUnbakedBlockStateModel>> modelIdMapper;
     private final ExtraCodecs.LateBoundIdMapper<Identifier, MapCodec<? extends CustomBlockModelDefinition>> defintionIdMapper;

@@ -14,12 +14,9 @@ import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.resource.VanillaServerListeners;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * The main ResourceManager is recreated on each reload, just after {@link ReloadableServerResources}'s creation.
- *
- * The event is fired on each reload and lets modders add their own ReloadListeners, for server-side resources.
- * The event is fired on the {@link NeoForge#EVENT_BUS}
- */
+/// The main ResourceManager is recreated on each reload, just after [ReloadableServerResources]'s creation.
+/// The event is fired on each reload and lets modders add their own ReloadListeners, for server-side resources.
+/// The event is fired on the [NeoForge#EVENT\_BUS]
 public class AddServerReloadListenersEvent extends SortedReloadListenerEvent {
     private final ReloadableServerResources serverResources;
     private final RegistryAccess registryAccess;
@@ -31,28 +28,22 @@ public class AddServerReloadListenersEvent extends SortedReloadListenerEvent {
         this.registryAccess = registryAccess;
     }
 
-    /**
-     * @return The {@link ReloadableServerResources} being reloaded.
-     */
+    /// @return The [ReloadableServerResources] being reloaded.
     public ReloadableServerResources getServerResources() {
         return serverResources;
     }
 
-    /**
-     * This context object holds data relevant to the current reload, such as staged tags.
-     * 
-     * @return The condition context for the currently active reload.
-     */
+    /// This context object holds data relevant to the current reload, such as staged tags.
+    ///
+    /// @return The condition context for the currently active reload.
     public ICondition.IContext getConditionContext() {
         return serverResources.getConditionContext();
     }
 
-    /**
-     * Provides access to the loaded registries associated with these server resources.
-     * All built-in and dynamic registries are loaded and frozen by this point.
-     * 
-     * @return The RegistryAccess context for the currently active reload.
-     */
+    /// Provides access to the loaded registries associated with these server resources.
+    /// All built-in and dynamic registries are loaded and frozen by this point.
+    ///
+    /// @return The RegistryAccess context for the currently active reload.
     public RegistryAccess getRegistryAccess() {
         return registryAccess;
     }

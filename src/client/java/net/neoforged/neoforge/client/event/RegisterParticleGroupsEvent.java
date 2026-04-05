@@ -17,13 +17,12 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired for registering additional {@linkplain ParticleGroup particle group factories}.
- * <p>This is used when creating particle groups for particles in {@link ParticleEngine}.
- *
- * <p>This event is fired on the mod-specific event bus,
- * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- */
+/// Fired for registering additional [particle group factories][ParticleGroup].
+///
+/// This is used when creating particle groups for particles in [ParticleEngine].
+///
+/// This event is fired on the mod-specific event bus,
+/// only on the [logical client][LogicalSide#CLIENT].
 public class RegisterParticleGroupsEvent extends Event implements IModBusEvent {
     private final Map<ParticleRenderType, Function<ParticleEngine, ParticleGroup<?>>> particleGroupFactories;
     private final List<ParticleRenderType> particleRenderOrder;
@@ -36,13 +35,11 @@ public class RegisterParticleGroupsEvent extends Event implements IModBusEvent {
         this.particleRenderOrder = particleRenderOrder;
     }
 
-    /**
-     * Registers a factory function for the given {@linkplain Particle#getGroup() particle group}.
-     *
-     * @param group   The {@linkplain Particle#getGroup() particle group} to register for.
-     * @param factory A factory function used to create the {@link ParticleGroup}.
-     * @throws IllegalArgumentException when a factory has already been registered for {@code group}.
-     */
+    /// Registers a factory function for the given [particle group][Particle#getGroup()].
+    ///
+    /// @param group   The [particle group][Particle#getGroup()] to register for.
+    /// @param factory A factory function used to create the [ParticleGroup].
+    /// @throws IllegalArgumentException when a factory has already been registered for `group`.
     public void register(ParticleRenderType group, Function<ParticleEngine, ParticleGroup<?>> factory) {
         if (particleGroupFactories.putIfAbsent(group, factory) != null) {
             throw new IllegalArgumentException("Factory already registered for provided particle render type: " + group.name());

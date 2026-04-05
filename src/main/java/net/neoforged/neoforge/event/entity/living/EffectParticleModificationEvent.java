@@ -13,13 +13,11 @@ import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Fires for each effect to allow modification or replacement of the particle options (you can set it to null to reset it to default).
- * <br>
- * This event is not {@link ICancellableEvent}.
- * <br>
- * This event is fired on the {@link NeoForge#EVENT_BUS}.
- */
+/// Fires for each effect to allow modification or replacement of the particle options (you can set it to null to reset it to default).
+///
+/// This event is not [ICancellableEvent].
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
 public class EffectParticleModificationEvent extends LivingEvent {
     private final MobEffectInstance effect;
     private final ParticleOptions originalOptions;

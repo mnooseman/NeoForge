@@ -7,9 +7,7 @@ package net.neoforged.neoforge.common.util.strategy;
 
 import it.unimi.dsi.fastutil.Hash;
 
-/**
- * A strategy that uses {@link System#identityHashCode(Object)} and {@code a == b} comparisons.
- */
+/// A strategy that uses [System#identityHashCode(Object)] and `a == b` comparisons.
 public class IdentityStrategy implements Hash.Strategy<Object> {
     public static final Hash.Strategy<? super Object> IDENTITY = new IdentityStrategy();
 

@@ -18,10 +18,8 @@ import net.minecraft.resources.RegistryOps;
 import net.minecraft.util.ExtraCodecs;
 import net.neoforged.neoforge.common.util.NeoForgeExtraCodecs;
 
-/**
- * Extension of {@link RegistryOps} that also encapsulates a {@link ICondition.IContext}.
- * This allows getting the {@link ICondition.IContext} while decoding an entry from within a codec.
- */
+/// Extension of [RegistryOps] that also encapsulates a [ICondition.IContext].
+/// This allows getting the [ICondition.IContext] while decoding an entry from within a codec.
 public class ConditionalOps<T> extends RegistryOps<T> {
     private final ICondition.IContext context;
 
@@ -30,10 +28,8 @@ public class ConditionalOps<T> extends RegistryOps<T> {
         this.context = context;
     }
 
-    /**
-     * Returns a codec that can retrieve a {@link ICondition.IContext} from a registry ops,
-     * for example with {@code retrieveContext().decode(ops, ops.emptyMap())}.
-     */
+    /// Returns a codec that can retrieve a [ICondition.IContext] from a registry ops,
+    /// for example with `retrieveContext().decode(ops, ops.emptyMap())`.
     public static MapCodec<ICondition.IContext> retrieveContext() {
         return ExtraCodecs.retrieveContext(ops -> {
             if (!(ops instanceof ConditionalOps<?> conditionalOps))
@@ -43,61 +39,46 @@ public class ConditionalOps<T> extends RegistryOps<T> {
         });
     }
 
-    /**
-     * Key used for the conditions inside an object.
-     */
+    /// Key used for the conditions inside an object.
     public static final String DEFAULT_CONDITIONS_KEY = "neoforge:conditions";
-    /**
-     * Key used to store the value associated with conditions,
-     * when the value is not represented as a map.
-     * For example, if we wanted to store the value 2 with some conditions, we could do:
-     * 
-     * <pre>
-     * {
-     *     "neoforge:conditions": [ ... ],
-     *     "neoforge:value": 2
-     * }
-     * </pre>
-     */
+    /// Key used to store the value associated with conditions,
+    /// when the value is not represented as a map.
+    /// For example, if we wanted to store the value 2 with some conditions, we could do:
+    /// <pre>
+    /// {
+    ///     "neoforge:conditions": [ ... ],
+    ///     "neoforge:value": 2
+    /// }
+    /// </pre>
     public static final String CONDITIONAL_VALUE_KEY = "neoforge:value";
 
-    /**
-     * @see #createConditionalCodec(Codec, String)
-     */
+    /// @see #createConditionalCodec(Codec, String)
     public static <T> Codec<Optional<T>> createConditionalCodec(final Codec<T> ownerCodec) {
         return createConditionalCodec(ownerCodec, DEFAULT_CONDITIONS_KEY);
     }
 
-    /**
-     * Creates a conditional codec.
-     *
-     * <p>The conditional codec is generally not suitable for use as a dispatch target because it is never a {@link MapCodec.MapCodecCodec}.
-     */
+    /// Creates a conditional codec.
+    ///
+    /// The conditional codec is generally not suitable for use as a dispatch target because it is never a [MapCodec.MapCodecCodec].
     public static <T> Codec<Optional<T>> createConditionalCodec(final Codec<T> ownerCodec, String conditionalsKey) {
         return createConditionalCodecWithConditions(ownerCodec, conditionalsKey).xmap(r -> r.map(WithConditions::carrier), r -> r.map(i -> new WithConditions<>(List.of(), i)));
     }
 
-    /**
-     * Creates a codec that can decode a list of elements, and will check for conditions on each element.
-     */
+    /// Creates a codec that can decode a list of elements, and will check for conditions on each element.
     public static <T> Codec<List<T>> decodeListWithElementConditions(final Codec<T> ownerCodec) {
         return Codec.of(
                 ownerCodec.listOf(),
                 NeoForgeExtraCodecs.listWithOptionalElements(createConditionalCodec(ownerCodec)));
     }
 
-    /**
-     * @see #createConditionalCodecWithConditions(Codec, String)
-     */
+    /// @see #createConditionalCodecWithConditions(Codec, String)
     public static <T> Codec<Optional<WithConditions<T>>> createConditionalCodecWithConditions(final Codec<T> ownerCodec) {
         return createConditionalCodecWithConditions(ownerCodec, DEFAULT_CONDITIONS_KEY);
     }
 
-    /**
-     * Creates a conditional codec.
-     *
-     * <p>The conditional codec is generally not suitable for use as a dispatch target because it is never a {@link MapCodec.MapCodecCodec}.
-     */
+    /// Creates a conditional codec.
+    ///
+    /// The conditional codec is generally not suitable for use as a dispatch target because it is never a [MapCodec.MapCodecCodec].
     public static <T> Codec<Optional<WithConditions<T>>> createConditionalCodecWithConditions(final Codec<T> ownerCodec, String conditionalsKey) {
         return Codec.of(
                 new ConditionalEncoder<>(conditionalsKey, ICondition.LIST_CODEC, ownerCodec),

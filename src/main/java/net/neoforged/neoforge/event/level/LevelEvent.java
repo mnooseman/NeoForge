@@ -22,11 +22,9 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jspecify.annotations.Nullable;
 
-/**
- * This event is fired whenever an event involving a {@link LevelAccessor} occurs.
- * <p>
- * All children of this event are fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus}.
- */
+/// This event is fired whenever an event involving a [LevelAccessor] occurs.
+///
+/// All children of this event are fired on the [main Forge event bus][NeoForge#EVENT\_BUS].
 public abstract class LevelEvent extends Event {
     private final LevelAccessor level;
 
@@ -34,75 +32,65 @@ public abstract class LevelEvent extends Event {
         this.level = level;
     }
 
-    /**
-     * {@return the level this event is affecting}
-     */
+    /// {@return the level this event is affecting}
     public LevelAccessor getLevel() {
         return level;
     }
 
-    /**
-     * This event is fired whenever a level loads.
-     * This event is fired whenever a level loads in ClientLevel's constructor and
-     * {@literal MinecraftServer#createLevels(ChunkProgressListener)}.
-     * <p>
-     * This event is not {@linkplain ICancellableEvent cancellable} and does not {@linkplain HasResult have a result}.
-     * <p>
-     * This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus}
-     * on both logical sides.
-     **/
+    /// This event is fired whenever a level loads.
+    /// This event is fired whenever a level loads in ClientLevel's constructor and
+    /// {@literal MinecraftServer#createLevels(ChunkProgressListener)}.
+    ///
+    /// This event is not [cancellable][ICancellableEvent] and does not [have a result][HasResult].
+    ///
+    /// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS]
+    /// on both logical sides.
     public static class Load extends LevelEvent {
         public Load(LevelAccessor level) {
             super(level);
         }
     }
 
-    /**
-     * This event is fired whenever a level unloads.
-     * This event is fired whenever a level unloads in
-     * {@link Minecraft#setLevel(ClientLevel)},
-     * {@link MinecraftServer#stopServer()},
-     * {@link Minecraft#clearLevel(Screen)}.
-     * <p>
-     * This event is not {@linkplain ICancellableEvent cancellable} and does not {@linkplain HasResult have a result}.
-     * <p>
-     * This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus}
-     * on both logical sides.
-     **/
+    /// This event is fired whenever a level unloads.
+    /// This event is fired whenever a level unloads in
+    /// [Minecraft#setLevel(ClientLevel)],
+    /// [MinecraftServer#stopServer()],
+    /// [Minecraft#clearLevel(Screen)].
+    ///
+    /// This event is not [cancellable][ICancellableEvent] and does not [have a result][HasResult].
+    ///
+    /// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS]
+    /// on both logical sides.
     public static class Unload extends LevelEvent {
         public Unload(LevelAccessor level) {
             super(level);
         }
     }
 
-    /**
-     * This event fires whenever a level is saved.
-     * This event is fired when a level is saved in
-     * {@link ServerLevel#save(ProgressListener, boolean, boolean)}.
-     * <p>
-     * This event is not {@linkplain ICancellableEvent cancellable} and does not {@linkplain HasResult have a result}.
-     * <p>
-     * This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus}
-     * only on the {@linkplain LogicalSide#SERVER logical server}.
-     **/
+    /// This event fires whenever a level is saved.
+    /// This event is fired when a level is saved in
+    /// [ServerLevel#save(ProgressListener, boolean, boolean)].
+    ///
+    /// This event is not [cancellable][ICancellableEvent] and does not [have a result][HasResult].
+    ///
+    /// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS]
+    /// only on the [logical server][LogicalSide#SERVER].
     public static class Save extends LevelEvent {
         public Save(LevelAccessor level) {
             super(level);
         }
     }
 
-    /**
-     * This event fires whenever a {@link ServerLevel} is initialized for the first time
-     * and a spawn position needs to be chosen.
-     * <p>
-     * This event is {@linkplain ICancellableEvent cancellable} and does not {@linkplain HasResult have a result}.
-     * If the event is canceled, the vanilla logic to choose a spawn position will be skipped.
-     * <p>
-     * This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus}
-     * only on the {@linkplain LogicalSide#SERVER logical server}.
-     *
-     * @see ServerLevelData#isInitialized()
-     */
+    /// This event fires whenever a [ServerLevel] is initialized for the first time
+    /// and a spawn position needs to be chosen.
+    ///
+    /// This event is [cancellable][ICancellableEvent] and does not [have a result][HasResult].
+    /// If the event is canceled, the vanilla logic to choose a spawn position will be skipped.
+    ///
+    /// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS]
+    /// only on the [logical server][LogicalSide#SERVER].
+    ///
+    /// @see ServerLevelData#isInitialized()
     public static class CreateSpawnPosition extends LevelEvent implements ICancellableEvent {
         private final ServerLevelData settings;
 
@@ -116,17 +104,15 @@ public abstract class LevelEvent extends Event {
         }
     }
 
-    /**
-     * Fired when building a list of all possible entities that can spawn at the specified location.
-     *
-     * <p>If an entry is added to the list, it needs to be a globally unique instance.</p>
-     *
-     * The event is called in {@link net.minecraft.world.level.NaturalSpawner#mobsAt(ServerLevel,
-     * StructureManager, ChunkGenerator, MobCategory, RandomSource, BlockPos)}.</p>
-     * 
-     * <p>This event is {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.
-     * Canceling the event will result in an empty list, meaning no entity will be spawned.</p>
-     */
+    /// Fired when building a list of all possible entities that can spawn at the specified location.
+    ///
+    /// If an entry is added to the list, it needs to be a globally unique instance.
+    ///
+    /// The event is called in [net.minecraft.world.level.NaturalSpawner#mobsAt(ServerLevel,
+    /// StructureManager, ChunkGenerator, MobCategory, RandomSource, BlockPos)].
+    ///
+    /// This event is [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+    /// Canceling the event will result in an empty list, meaning no entity will be spawned.
     public static class PotentialSpawns extends LevelEvent implements ICancellableEvent {
         private final MobCategory mobcategory;
         private final BlockPos pos;
@@ -141,23 +127,17 @@ public abstract class LevelEvent extends Event {
             this.view = oldList.unwrap();
         }
 
-        /**
-         * {@return the category of the mobs in the spawn list.}
-         */
+        /// {@return the category of the mobs in the spawn list.}
         public MobCategory getMobCategory() {
             return mobcategory;
         }
 
-        /**
-         * {@return the block position where the chosen mob will be spawned.}
-         */
+        /// {@return the block position where the chosen mob will be spawned.}
         public BlockPos getPos() {
             return pos;
         }
 
-        /**
-         * {@return the list of mobs that can potentially be spawned.}
-         */
+        /// {@return the list of mobs that can potentially be spawned.}
         public List<Weighted<MobSpawnSettings.SpawnerData>> getSpawnerDataList() {
             return view;
         }
@@ -170,21 +150,17 @@ public abstract class LevelEvent extends Event {
             }
         }
 
-        /**
-         * Appends a SpawnerData entry to the spawn list.
-         *
-         * @param data SpawnerData entry to be appended to the spawn list.
-         */
+        /// Appends a SpawnerData entry to the spawn list.
+        ///
+        /// @param data SpawnerData entry to be appended to the spawn list.
         public void addSpawnerData(Weighted<MobSpawnSettings.SpawnerData> data) {
             makeList();
             list.add(data);
         }
 
-        /**
-         * Removes a SpawnerData entry from the spawn list.
-         *
-         * @param data SpawnerData entry to be removed from the spawn list.
-         */
+        /// Removes a SpawnerData entry from the spawn list.
+        ///
+        /// @param data SpawnerData entry to be removed from the spawn list.
         public void removeSpawnerData(Weighted<MobSpawnSettings.SpawnerData> data) {
             makeList();
             list.remove(data);

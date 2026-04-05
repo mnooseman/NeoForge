@@ -19,17 +19,15 @@ import net.neoforged.neoforge.client.CustomEnvironmentEffectsRendererManager;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired when the {@link LevelRenderer} extracts level render state, after all vanilla states have been extracted.
- * Use this event to extract custom render state for use in {@link RenderLevelStageEvent} or {@linkplain CustomEnvironmentEffectsRendererManager custom environmental effects}.
- * Custom data can be stored on and retrieved from the provided {@link LevelRenderState} via {@link LevelRenderState#setRenderData(ContextKey, Object)}
- * and {@link LevelRenderState#getRenderData(ContextKey)} respectively.
- * <p>
- * This event is not {@linkplain ICancellableEvent cancellable}.
- * <p>
- * This event is fired on the {@linkplain NeoForge#EVENT_BUS main game event bus},
- * only on the {@linkplain LogicalSide#CLIENT logical client}.
- */
+/// Fired when the [LevelRenderer] extracts level render state, after all vanilla states have been extracted.
+/// Use this event to extract custom render state for use in [RenderLevelStageEvent] or [custom environmental effects][CustomEnvironmentEffectsRendererManager].
+/// Custom data can be stored on and retrieved from the provided [LevelRenderState] via [LevelRenderState#setRenderData(ContextKey, Object)]
+/// and [LevelRenderState#getRenderData(ContextKey)] respectively.
+///
+/// This event is not [cancellable][ICancellableEvent].
+///
+/// This event is fired on the [main game event bus][NeoForge#EVENT\_BUS],
+/// only on the [logical client][LogicalSide#CLIENT].
 public final class ExtractLevelRenderStateEvent extends Event {
     private final LevelRenderer levelRenderer;
     private final LevelRenderState renderState;
@@ -57,51 +55,37 @@ public final class ExtractLevelRenderStateEvent extends Event {
         this.renderTick = renderTick;
     }
 
-    /**
-     * {@return the {@link LevelRenderer} performing the extraction}
-     */
+    /// {@return the {@link LevelRenderer} performing the extraction}
     public LevelRenderer getLevelRenderer() {
         return levelRenderer;
     }
 
-    /**
-     * {@return the {@link LevelRenderState} being extracted to}
-     */
+    /// {@return the {@link LevelRenderState} being extracted to}
     public LevelRenderState getRenderState() {
         return renderState;
     }
 
-    /**
-     * {@return the {@link ClientLevel} whose state is being extracted}
-     */
+    /// {@return the {@link ClientLevel} whose state is being extracted}
     public ClientLevel getLevel() {
         return level;
     }
 
-    /**
-     * {@return the {@link Camera} from which the world is being observed}
-     */
+    /// {@return the {@link Camera} from which the world is being observed}
     public Camera getCamera() {
         return camera;
     }
 
-    /**
-     * {@return the active {@link Frustum} used for culling}
-     */
+    /// {@return the active {@link Frustum} used for culling}
     public Frustum getFrustum() {
         return frustum;
     }
 
-    /**
-     * {@return the {@link DeltaTracker} providing partial tick and delta ticks}
-     */
+    /// {@return the {@link DeltaTracker} providing partial tick and delta ticks}
     public DeltaTracker getDeltaTracker() {
         return deltaTracker;
     }
 
-    /**
-     * {@return the current "ticks" value in the {@link LevelRenderer}}
-     */
+    /// {@return the current "ticks" value in the {@link LevelRenderer}}
     public int getRenderTick() {
         return this.renderTick;
     }

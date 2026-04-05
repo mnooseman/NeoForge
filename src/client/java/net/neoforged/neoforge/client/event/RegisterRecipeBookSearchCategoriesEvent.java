@@ -15,12 +15,10 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Event to register {@link ExtendedRecipeBookCategory} instances for search.
- * Modded equivalent of vanilla's {@link SearchRecipeBookCategory}.
- *
- * <p>This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.
- */
+/// Event to register [ExtendedRecipeBookCategory] instances for search.
+/// Modded equivalent of vanilla's [SearchRecipeBookCategory].
+///
+/// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
 public class RegisterRecipeBookSearchCategoriesEvent extends Event implements IModBusEvent {
     private final Map<ExtendedRecipeBookCategory, List<RecipeBookCategory>> categories;
 

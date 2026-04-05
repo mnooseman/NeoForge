@@ -23,13 +23,11 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import org.jspecify.annotations.Nullable;
 
-/**
- * {@link Ingredient} that matches {@link ItemStack}s of {@link Block}s from a {@link TagKey<Block>}, useful in cases
- * like {@code "minecraft:convertable_to_mud"} where there isn't an accompanying item tag
- * <p>
- * Notice: This should not be used as a replacement for the normal item tag ingredient.
- * This should only be used when there is no way an item tag can be used in your use case
- */
+/// [Ingredient] that matches [ItemStack]s of [Block]s from a [TagKey<block>], useful in cases
+/// like <code><jbr-internal-inline>"minecraft:convertable_to_mud"</jbr-internal-inline></code> where there isn't an accompanying item tag
+/// <p>
+/// Notice: This should not be used as a replacement for the normal item tag ingredient.
+/// This should only be used when there is no way an item tag can be used in your use case</p></block>
 public class BlockTagIngredient implements ICustomIngredient {
     public static final MapCodec<BlockTagIngredient> CODEC = TagKey.codec(Registries.BLOCK)
             .xmap(BlockTagIngredient::new, BlockTagIngredient::getTag).fieldOf("tag");

@@ -14,17 +14,15 @@ import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Fired for different client connectivity events.
- * See the various subclasses to listen for specific events.
- *
- * <p>These events are fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
- * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- *
- * @see LoggingIn
- * @see LoggingOut
- * @see Clone
- **/
+/// Fired for different client connectivity events.
+/// See the various subclasses to listen for specific events.
+///
+/// These events are fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+/// only on the [logical client][LogicalSide#CLIENT].
+///
+/// @see LoggingIn
+/// @see LoggingOut
+/// @see Clone
 public abstract class ClientPlayerNetworkEvent extends Event {
     private final MultiPlayerGameMode multiPlayerGameMode;
     private final LocalPlayer player;
@@ -37,35 +35,27 @@ public abstract class ClientPlayerNetworkEvent extends Event {
         this.connection = connection;
     }
 
-    /**
-     * {@return the multiplayer game mode controller for the player}
-     */
+    /// {@return the multiplayer game mode controller for the player}
     public MultiPlayerGameMode getMultiPlayerGameMode() {
         return multiPlayerGameMode;
     }
 
-    /**
-     * {@return the player instance}
-     */
+    /// {@return the player instance}
     public LocalPlayer getPlayer() {
         return player;
     }
 
-    /**
-     * {@return the network connection for the player}
-     */
+    /// {@return the network connection for the player}
     public Connection getConnection() {
         return connection;
     }
 
-    /**
-     * Fired when the client player logs in to the server. The player should be initialized.
-     *
-     * <p>This event is not {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.</p>
-     *
-     * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
-     * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
-     */
+    /// Fired when the client player logs in to the server. The player should be initialized.
+    ///
+    /// This event is not [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+    ///
+    /// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+    /// only on the [logical client][LogicalSide#CLIENT].
     public static class LoggingIn extends ClientPlayerNetworkEvent {
         @ApiStatus.Internal
         public LoggingIn(final MultiPlayerGameMode controller, final LocalPlayer player, final Connection networkManager) {
@@ -73,14 +63,12 @@ public abstract class ClientPlayerNetworkEvent extends Event {
         }
     }
 
-    /**
-     * Fired when the client player logs out. This event may also fire when a new integrated server is being created.
-     *
-     * <p>This event is not {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.</p>
-     *
-     * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
-     * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
-     */
+    /// Fired when the client player logs out. This event may also fire when a new integrated server is being created.
+    ///
+    /// This event is not [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+    ///
+    /// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+    /// only on the [logical client][LogicalSide#CLIENT].
     @SuppressWarnings("NullableProblems")
     // Shush IntelliJ, we override non-nullables as nullables in this specific event; see later comment
     public static class LoggingOut extends ClientPlayerNetworkEvent {
@@ -90,33 +78,27 @@ public abstract class ClientPlayerNetworkEvent extends Event {
             super(controller, player, networkManager);
         }
 
-        /**
-         * {@return the multiplayer game mode controller for the player, may be {@code null}}. This may be {@code null}
-         * in certain situations such as the creating a new integrated server (singleplayer world) or connecting to
-         * a multiplayer server.
-         */
+        /// {@return the multiplayer game mode controller for the player, may be {@code null}}. This may be `null`
+        /// in certain situations such as the creating a new integrated server (singleplayer world) or connecting to
+        /// a multiplayer server.
         @Nullable
         @Override
         public MultiPlayerGameMode getMultiPlayerGameMode() {
             return super.getMultiPlayerGameMode();
         }
 
-        /**
-         * {@return the player instance, may be {@code null}}. This may be {@code null}
-         * in certain situations such as the creating a new integrated server (singleplayer world) or connecting to
-         * a multiplayer server.
-         */
+        /// {@return the player instance, may be {@code null}}. This may be `null`
+        /// in certain situations such as the creating a new integrated server (singleplayer world) or connecting to
+        /// a multiplayer server.
         @Nullable
         @Override
         public LocalPlayer getPlayer() {
             return super.getPlayer();
         }
 
-        /**
-         * {@return the network connection for the player, may be {@code null}}. This may be {@code null}
-         * in certain situations such as the creating a new integrated server (singleplayer world) or connecting to
-         * a multiplayer server.
-         */
+        /// {@return the network connection for the player, may be {@code null}}. This may be `null`
+        /// in certain situations such as the creating a new integrated server (singleplayer world) or connecting to
+        /// a multiplayer server.
         @Nullable
         @Override
         public Connection getConnection() {
@@ -124,14 +106,12 @@ public abstract class ClientPlayerNetworkEvent extends Event {
         }
     }
 
-    /**
-     * Fired when the client player respawns, creating a new player instance to replace the old player instance.
-     *
-     * <p>This event is not {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.</p>
-     *
-     * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
-     * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
-     */
+    /// Fired when the client player respawns, creating a new player instance to replace the old player instance.
+    ///
+    /// This event is not [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+    ///
+    /// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+    /// only on the [logical client][LogicalSide#CLIENT].
     public static class Clone extends ClientPlayerNetworkEvent {
         private final LocalPlayer oldPlayer;
 
@@ -141,25 +121,19 @@ public abstract class ClientPlayerNetworkEvent extends Event {
             this.oldPlayer = oldPlayer;
         }
 
-        /**
-         * {@return the previous player instance}
-         */
+        /// {@return the previous player instance}
         public LocalPlayer getOldPlayer() {
             return oldPlayer;
         }
 
-        /**
-         * {@return the newly created player instance}
-         */
+        /// {@return the newly created player instance}
         public LocalPlayer getNewPlayer() {
             return super.getPlayer();
         }
 
-        /**
-         * {@return the newly created player instance}
-         *
-         * @see #getNewPlayer()
-         */
+        /// {@return the newly created player instance}
+        ///
+        /// @see #getNewPlayer()
         @Override
         public LocalPlayer getPlayer() {
             return super.getPlayer();

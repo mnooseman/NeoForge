@@ -17,78 +17,55 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.neoforged.neoforge.common.world.ModifiableStructureInfo.StructureInfo;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
-/**
- * JSON-serializable structure modifier.
- * Requires a {@link Codec} to deserialize structure modifiers from structure modifier jsons.
- * <p>
- * Structure modifier jsons have the following json format:
- * 
- * <pre>
- * {
- *   "type": "yourmod:yourserializer", // Indicates a registered structure modifier serializer
- *   // Additional fields can be specified here according to the codec
- * }
- * </pre>
- * 
- * <p>
- * Datapacks can also disable a structure modifier by overriding the json and using {@code "type": "neoforge:none"}.</p>
- */
+/// JSON-serializable structure modifier.
+/// Requires a [Codec] to deserialize structure modifiers from structure modifier jsons.
+///
+/// Structure modifier jsons have the following json format:
+///
+/// <pre>
+/// {
+///   "type": "yourmod:yourserializer", // Indicates a registered structure modifier serializer
+///   // Additional fields can be specified here according to the codec
+/// }
+/// </pre>
+///
+/// Datapacks can also disable a structure modifier by overriding the json and using `"type": "neoforge:none"`.
 public interface StructureModifier {
-    /**
-     * Codec for (de)serializing structure modifiers inline.
-     * Mods can use this for data generation.
-     */
+    /// Codec for (de)serializing structure modifiers inline.
+    /// Mods can use this for data generation.
     Codec<StructureModifier> DIRECT_CODEC = NeoForgeRegistries.STRUCTURE_MODIFIER_SERIALIZERS.byNameCodec()
             .dispatch(StructureModifier::codec, Function.identity());
 
-    /**
-     * Codec for referring to structure modifiers by id in other datapack registry files.
-     * Can only be used with {@link RegistryOps}.
-     */
+    /// Codec for referring to structure modifiers by id in other datapack registry files.
+    /// Can only be used with [RegistryOps].
     Codec<Holder<StructureModifier>> REFERENCE_CODEC = RegistryFileCodec.create(NeoForgeRegistries.Keys.STRUCTURE_MODIFIERS, DIRECT_CODEC);
 
-    /**
-     * Codec for referring to structure modifiers by id, list of id, or tags.
-     * Can only be used with {@link RegistryOps}.
-     */
+    /// Codec for referring to structure modifiers by id, list of id, or tags.
+    /// Can only be used with [RegistryOps].
     Codec<HolderSet<StructureModifier>> LIST_CODEC = RegistryCodecs.homogeneousList(NeoForgeRegistries.Keys.STRUCTURE_MODIFIERS, DIRECT_CODEC);
 
-    /**
-     * Modifies the information via the provided structure builder.
-     * Allows mob spawns and world-gen features to be added or removed,
-     * and climate and client effects to be modified.
-     *
-     * @param structure the named structure being modified (with original data readable).
-     * @param phase     structure modification phase. Structure modifiers apply in each phase in order of the enum constants.
-     * @param builder   mutable structure info builder. Apply changes to this.
-     */
+    /// Modifies the information via the provided structure builder.
+    /// Allows mob spawns and world-gen features to be added or removed,
+    /// and climate and client effects to be modified.
+    ///
+    /// @param structure the named structure being modified (with original data readable).
+    /// @param phase     structure modification phase. Structure modifiers apply in each phase in order of the enum constants.
+    /// @param builder   mutable structure info builder. Apply changes to this.
     void modify(Holder<Structure> structure, Phase phase, StructureInfo.Builder builder);
 
-    /**
-     * @return the codec which serializes and deserializes this structure modifier
-     */
+    /// @return the codec which serializes and deserializes this structure modifier
     MapCodec<? extends StructureModifier> codec();
 
     enum Phase {
-        /**
-         * Catch-all for anything that needs to run before standard phases.
-         */
+        /// Catch-all for anything that needs to run before standard phases.
         BEFORE_EVERYTHING,
-        /**
-         * Additional mob spawns, etc.
-         */
+        /// Additional mob spawns, etc.
         ADD,
-        /**
-         * Removal of mob spawns, etc.
-         */
+        /// Removal of mob spawns, etc.
         REMOVE,
-        /**
-         * Alteration of values.
-         */
+        /// Alteration of values.
         MODIFY,
-        /**
-         * Catch-all for anything that needs to run after standard phases.
-         */
+        /// Catch-all for anything that needs to run after standard phases.
         AFTER_EVERYTHING
     }
 }

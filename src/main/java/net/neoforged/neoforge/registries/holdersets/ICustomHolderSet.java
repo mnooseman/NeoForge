@@ -7,13 +7,9 @@ package net.neoforged.neoforge.registries.holdersets;
 
 import net.minecraft.core.HolderSet;
 
-/**
- * Interface for mods' custom holderset types
- */
+/// Interface for mods' custom holderset types
 public interface ICustomHolderSet<T> extends HolderSet<T> {
-    /**
-     * {@return HolderSetType registered to {@link ForgeRegistries.HOLDER_SET_TYPES}}
-     */
+    /// {@return HolderSetType registered to {@link ForgeRegistries.HOLDER\_SET\_TYPES}}
     HolderSetType type();
 
     @Override

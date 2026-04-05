@@ -14,23 +14,19 @@ import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 
-/**
- * A loader for custom {@linkplain UnbakedModel unbaked models}.
- * <p>
- * If you do any caching, you should implement {@link ResourceManagerReloadListener} and register it with
- * {@link AddClientReloadListenersEvent}.
- *
- * @see ModelEvent.RegisterLoaders
- * @see AddClientReloadListenersEvent
- */
+/// A loader for custom [unbaked models][UnbakedModel].
+///
+/// If you do any caching, you should implement [ResourceManagerReloadListener] and register it with
+/// [AddClientReloadListenersEvent].
+///
+/// @see ModelEvent.RegisterLoaders
+/// @see AddClientReloadListenersEvent
 public interface UnbakedModelLoader<T extends UnbakedModel> {
-    /**
-     * Reads an unbaked model from the passed JSON object.
-     *
-     * <p>The {@link JsonDeserializationContext} argument can be used to deserialize types that the system already understands.
-     * For example, {@code deserializationContext.deserialize(<sub object>, Transformation.class)} to parse a transformation,
-     * or {@code deserializationContext.deserialize(<sub object>, UnbakedModel.class)} to parse a nested model.
-     * The set of supported types can be found in the declaration of {@link CuboidModel#GSON}.
-     */
+    /// Reads an unbaked model from the passed JSON object.
+    ///
+    /// The [JsonDeserializationContext] argument can be used to deserialize types that the system already understands.
+    /// For example, `deserializationContext.deserialize(<sub object>, Transformation.class)` to parse a transformation,
+    /// or `deserializationContext.deserialize(<sub object>, UnbakedModel.class)` to parse a nested model.
+    /// The set of supported types can be found in the declaration of [CuboidModel#GSON].
     T read(JsonObject jsonObject, JsonDeserializationContext deserializationContext) throws JsonParseException;
 }

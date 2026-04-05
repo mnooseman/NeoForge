@@ -16,13 +16,11 @@ import net.neoforged.neoforge.common.crafting.CompoundIngredient;
 import net.neoforged.neoforge.common.util.NeoForgeExtraCodecs;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-/**
- * Fluid ingredient that matches if any of the child ingredients match.
- * This type additionally represents the array notation used in
- * {@linkplain FluidIngredient#CODEC} internally.
- *
- * @see CompoundIngredient CompoundIngredient, its item equivalent
- */
+/// Fluid ingredient that matches if any of the child ingredients match.
+/// This type additionally represents the array notation used in
+/// [FluidIngredient#CODEC][FluidIngredient#CODEC] internally.
+///
+/// @see CompoundIngredient CompoundIngredient, its item equivalent
 public final class CompoundFluidIngredient extends FluidIngredient {
     public static final MapCodec<CompoundFluidIngredient> CODEC = NeoForgeExtraCodecs.aliasedFieldOf(FluidIngredient.CODEC.listOf(1, Integer.MAX_VALUE), "children", "ingredients").xmap(CompoundFluidIngredient::new, CompoundFluidIngredient::children);
 
@@ -35,9 +33,7 @@ public final class CompoundFluidIngredient extends FluidIngredient {
         this.children = List.copyOf(children);
     }
 
-    /**
-     * Creates a compound ingredient from the given list of ingredients.
-     */
+    /// Creates a compound ingredient from the given list of ingredients.
     public static FluidIngredient of(FluidIngredient... children) {
         if (children.length == 1)
             return children[0];
@@ -45,9 +41,7 @@ public final class CompoundFluidIngredient extends FluidIngredient {
         return new CompoundFluidIngredient(List.of(children));
     }
 
-    /**
-     * Creates a compound ingredient from the given list of ingredients.
-     */
+    /// Creates a compound ingredient from the given list of ingredients.
     public static FluidIngredient of(List<FluidIngredient> children) {
         if (children.size() == 1)
             return children.getFirst();

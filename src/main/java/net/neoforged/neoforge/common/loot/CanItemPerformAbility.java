@@ -16,9 +16,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.neoforge.common.ItemAbility;
 
-/**
- * This LootItemCondition "neoforge:can_item_perform_ability" can be used to check if an item can perform a given ItemAbility.
- */
+/// This LootItemCondition "neoforge:can\_item\_perform\_ability" can be used to check if an item can perform a given ItemAbility.
 public class CanItemPerformAbility implements LootItemCondition {
     public static MapCodec<CanItemPerformAbility> CODEC = RecordCodecBuilder.mapCodec(
             builder -> builder

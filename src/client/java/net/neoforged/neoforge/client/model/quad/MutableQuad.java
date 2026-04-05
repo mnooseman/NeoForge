@@ -27,19 +27,17 @@ import org.joml.Vector3f;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
-/**
- * A mutable representation of a {@link BakedQuad}.
- *
- * <p>This class can be used for constructing quads from scratch, or for loading and modifying existing quads.
- * <p>It provides several utility methods that go beyond simply manipulating the attributes of the quad:
- * <ul>
- * <li>{@link #setCubeFaceFromSpriteCoords(Direction, float, float, float, float, float)} generates the positions of a face by using a 2D coordinate system as if you were looking at the sprite textured on that face.</li>
- * <li>{@link #setCubeFace(Direction, Vector3fc, Vector3fc)} generates the positions of a 3D cube face by giving the cubes extent.</li>
- * <li>{@link #bakeUvsFromPosition(UVTransform)} generates the texture coordinates of the quad similar to how Vanilla block models do, with optional transformations.</li>
- * <li>{@link #recalculateWinding()} can reorder the vertices of the quad to match the vertex order expected by Vanilla ambient occlusion for axis-aligned quads.</li>
- * <li>{@link #setSpriteAndMoveUv(Material.Baked, Transparency)} and {@link #setSpriteAndMoveUv(TextureAtlasSprite, ChunkSectionLayer, RenderType)} can change the sprite used by a quad while remapping the atlas uv automatically.</li>
- * </ul>
- */
+/// A mutable representation of a [BakedQuad].
+///
+/// This class can be used for constructing quads from scratch, or for loading and modifying existing quads.
+///
+/// It provides several utility methods that go beyond simply manipulating the attributes of the quad:
+///
+///   - [#setCubeFaceFromSpriteCoords(Direction, float, float, float, float, float)] generates the positions of a face by using a 2D coordinate system as if you were looking at the sprite textured on that face.
+///   - [#setCubeFace(Direction, Vector3fc, Vector3fc)] generates the positions of a 3D cube face by giving the cubes extent.
+///   - [#bakeUvsFromPosition(UVTransform)] generates the texture coordinates of the quad similar to how Vanilla block models do, with optional transformations.
+///   - [#recalculateWinding()] can reorder the vertices of the quad to match the vertex order expected by Vanilla ambient occlusion for axis-aligned quads.
+///   - [#setSpriteAndMoveUv(Material.Baked, Transparency)] and [#setSpriteAndMoveUv(TextureAtlasSprite, ChunkSectionLayer, RenderType)] can change the sprite used by a quad while remapping the atlas uv automatically.
 public class MutableQuad {
     private final Vector3f[] positions = new Vector3f[] {
             new Vector3f(),
@@ -62,9 +60,7 @@ public class MutableQuad {
     private boolean shade = true;
     private int lightEmission;
     private boolean ambientOcclusion;
-    /**
-     * This is only used to reuse position vectors when possible.
-     */
+    /// This is only used to reuse position vectors when possible.
     @Nullable
     private BakedQuad lastSourceQuad;
 
@@ -72,119 +68,95 @@ public class MutableQuad {
         reset();
     }
 
-    /**
-     * {@return the x-component of a vertex's position}
-     */
+    /// {@return the x-component of a vertex's position}
     @Contract(pure = true)
     public float x(int vertexIndex) {
         return positions[vertexIndex].x;
     }
 
-    /**
-     * {@return the y-component of a vertex's position}
-     */
+    /// {@return the y-component of a vertex's position}
     @Contract(pure = true)
     public float y(int vertexIndex) {
         return positions[vertexIndex].y;
     }
 
-    /**
-     * {@return the z-component of a vertex's position}
-     */
+    /// {@return the z-component of a vertex's position}
     @Contract(pure = true)
     public float z(int vertexIndex) {
         return positions[vertexIndex].z;
     }
 
-    /**
-     * {@return a component of a vertex's position}
-     *
-     * @see Vector3f#get(int)
-     */
+    /// {@return a component of a vertex's position}
+    ///
+    /// @see Vector3f#get(int)
     @Contract(pure = true)
     public float positionComponent(int vertexIndex, int componentIndex) {
         return positions[vertexIndex].get(componentIndex);
     }
 
-    /**
-     * Copies a vertex's position into a new vector and returns it.
-     */
+    /// Copies a vertex's position into a new vector and returns it.
     @Contract(pure = true)
     public Vector3f copyPosition(int vertexIndex) {
         return new Vector3f(positions[vertexIndex]);
     }
 
-    /**
-     * Copies a vertex's position into the given vector and returns it.
-     */
+    /// Copies a vertex's position into the given vector and returns it.
     public Vector3f copyPosition(int vertexIndex, Vector3f dest) {
         var pos = positions[vertexIndex];
         dest.set(pos);
         return dest;
     }
 
-    /**
-     * Sets the x-component of a vertex's position.
-     */
+    /// Sets the x-component of a vertex's position.
     public MutableQuad setX(int vertexIndex, float x) {
         positions[vertexIndex].x = x;
         return this;
     }
 
-    /**
-     * Sets the y-component of a vertex's position.
-     */
+    /// Sets the y-component of a vertex's position.
     public MutableQuad setY(int vertexIndex, float y) {
         positions[vertexIndex].y = y;
         return this;
     }
 
-    /**
-     * Sets the x-component of a vertex's position.
-     */
+    /// Sets the x-component of a vertex's position.
     public MutableQuad setZ(int vertexIndex, float z) {
         positions[vertexIndex].z = z;
         return this;
     }
 
-    /**
-     * Sets a component of a vertex's position.
-     *
-     * @see Vector3f#setComponent(int, float)
-     */
+    /// Sets a component of a vertex's position.
+    ///
+    /// @see Vector3f#setComponent(int, float)
     public MutableQuad setPositionComponent(int vertexIndex, int componentIndex, float value) {
         positions[vertexIndex].setComponent(componentIndex, value);
         return this;
     }
 
-    /**
-     * Sets a vertex's position.
-     */
+    /// Sets a vertex's position.
     public MutableQuad setPosition(int vertexIndex, float x, float y, float z) {
         positions[vertexIndex].set(x, y, z);
         return this;
     }
 
-    /**
-     * Sets a vertex's position.
-     */
+    /// Sets a vertex's position.
     public MutableQuad setPosition(int vertexIndex, Vector3fc position) {
         positions[vertexIndex].set(position);
         return this;
     }
 
-    /**
-     * Sets the positions of this quad to form a rectangle on the given block side using a coordinate-system matching
-     * the default orientation of sprites in Vanilla block-models.
-     * <p>
-     * Inspired by the Fabric Renderer API method {@code square}.
-     * <p>
-     * The left, bottom, right and top parameters correspond to the default sprite orientation in Vanilla block models.
-     * For {@link Direction#UP} the "up" direction is facing {@link Direction#NORTH}, while for {@link Direction#DOWN},
-     * it faces {@link Direction#SOUTH}.
-     * <p>All coordinates use a normalized [0,1] range.
-     * <p>Passing left=0, bottom=0, right=1, top=1, depth=0 will produce a face on the blocks {@code side}.
-     */
+    /// Sets the positions of this quad to form a rectangle on the given block side using a coordinate-system matching
+    /// the default orientation of sprites in Vanilla block-models.
+    ///
+    /// Inspired by the Fabric Renderer API method `square`.
+    ///
+    /// The left, bottom, right and top parameters correspond to the default sprite orientation in Vanilla block models.
+    /// For [Direction#UP] the "up" direction is facing [Direction#NORTH], while for [Direction#DOWN],
+    /// it faces [Direction#SOUTH].
+    ///
+    /// All coordinates use a normalized [0,1] range.
+    ///
+    /// Passing left=0, bottom=0, right=1, top=1, depth=0 will produce a face on the blocks `side`.
     public MutableQuad setCubeFaceFromSpriteCoords(Direction side,
             float left,
             float bottom,
@@ -246,25 +218,20 @@ public class MutableQuad {
         return this;
     }
 
-    /**
-     * Same as {@link #setCubeFace(Direction, float, float, float, float, float, float)}, but uses the full cube.
-     */
+    /// Same as [#setCubeFace(Direction, float, float, float, float, float, float)], but uses the full cube.
     public MutableQuad setFullCubeFace(Direction side) {
         return setCubeFace(side, 0, 0, 0, 1, 1, 1);
     }
 
-    /**
-     * Same as {@link #setCubeFace(Direction, float, float, float, float, float, float)}, but takes the from and to
-     * positions from vectors.
-     */
+    /// Same as [#setCubeFace(Direction, float, float, float, float, float, float)], but takes the from and to
+    /// positions from vectors.
     public MutableQuad setCubeFace(Direction side, Vector3fc from, Vector3fc to) {
         return setCubeFace(side, from.x(), from.y(), from.z(), to.x(), to.y(), to.z());
     }
 
-    /**
-     * Sets the positions of this quad to the face of a cube as it would be defined in a Vanilla block model.
-     * <p>All coordinates use a normalized [0,1] range.
-     */
+    /// Sets the positions of this quad to the face of a cube as it would be defined in a Vanilla block model.
+    ///
+    /// All coordinates use a normalized [0,1] range.
     public MutableQuad setCubeFace(Direction side,
             float fromX,
             float fromY,
@@ -284,25 +251,19 @@ public class MutableQuad {
         return this;
     }
 
-    /**
-     * {@return the horizontal texture coordinate in atlas-space for a vertex}
-     */
+    /// {@return the horizontal texture coordinate in atlas-space for a vertex}
     @Contract(pure = true)
     public float u(int vertexIndex) {
         return UVPair.unpackU(uvs[vertexIndex]);
     }
 
-    /**
-     * {@return the vertical texture coordinate in atlas-space for a vertex}
-     */
+    /// {@return the vertical texture coordinate in atlas-space for a vertex}
     @Contract(pure = true)
     public float v(int vertexIndex) {
         return UVPair.unpackV(uvs[vertexIndex]);
     }
 
-    /**
-     * {@return the a texture coordinate in atlas-space for a vertex}
-     */
+    /// {@return the a texture coordinate in atlas-space for a vertex}
     @Contract(pure = true)
     public float uvComponent(int vertexIndex, int componentIndex) {
         return switch (componentIndex) {
@@ -312,28 +273,22 @@ public class MutableQuad {
         };
     }
 
-    /**
-     * {@return the texture coordinates in atlas-space for a vertex in packed form}
-     *
-     * @see UVPair#unpackU(long)
-     * @see UVPair#unpackV(long)
-     */
+    /// {@return the texture coordinates in atlas-space for a vertex in packed form}
+    ///
+    /// @see UVPair#unpackU(long)
+    /// @see UVPair#unpackV(long)
     @Contract(pure = true)
     public long packedUv(int vertexIndex) {
         return uvs[vertexIndex];
     }
 
-    /**
-     * Same as {@link #copyUv(int, Vector2f)}, but constructs a destination vector automatically.
-     */
+    /// Same as [#copyUv(int, Vector2f)], but constructs a destination vector automatically.
     @Contract(pure = true)
     public Vector2f copyUv(int vertexIndex) {
         return copyUv(vertexIndex, new Vector2f());
     }
 
-    /**
-     * Copies the texture coordinates of a vertex into a given vector and returns it.
-     */
+    /// Copies the texture coordinates of a vertex into a given vector and returns it.
     public Vector2f copyUv(int vertexIndex, Vector2f dest) {
         var packedUv = uvs[vertexIndex];
         dest.x = UVPair.unpackU(packedUv);
@@ -341,36 +296,30 @@ public class MutableQuad {
         return dest;
     }
 
-    /**
-     * Sets the texture coordinate of a vertex.
-     *
-     * <p>Note that this method expects texture coordinates in the coordinate space of the atlas, not the sprite.
-     *
-     * @see #setUvFromSprite(int, float, float)
-     */
+    /// Sets the texture coordinate of a vertex.
+    ///
+    /// Note that this method expects texture coordinates in the coordinate space of the atlas, not the sprite.
+    ///
+    /// @see #setUvFromSprite(int, float, float)
     public MutableQuad setUv(int vertexIndex, float u, float v) {
         uvs[vertexIndex] = UVPair.pack(u, v);
         return this;
     }
 
-    /**
-     * Sets the texture coordinate of a vertex.
-     *
-     * <p>Note that this method expects texture coordinates in the coordinate space of the atlas, not the sprite.
-     *
-     * @see #setUvFromSprite(int, Vector2fc)
-     */
+    /// Sets the texture coordinate of a vertex.
+    ///
+    /// Note that this method expects texture coordinates in the coordinate space of the atlas, not the sprite.
+    ///
+    /// @see #setUvFromSprite(int, Vector2fc)
     public MutableQuad setUv(int vertexIndex, Vector2fc uv) {
         return setUv(vertexIndex, uv.x(), uv.y());
     }
 
-    /**
-     * Sets a component of the texture coordinate of a vertex.
-     *
-     * <p>Note that this method expects texture coordinates in the coordinate space of the atlas, not the sprite.
-     *
-     * @see #setUvFromSprite(int, float, float)
-     */
+    /// Sets a component of the texture coordinate of a vertex.
+    ///
+    /// Note that this method expects texture coordinates in the coordinate space of the atlas, not the sprite.
+    ///
+    /// @see #setUvFromSprite(int, float, float)
     public MutableQuad setUvComponent(int vertexIndex, int componentIndex, float value) {
         return switch (componentIndex) {
             case 0 -> setUv(vertexIndex, value, v(vertexIndex));
@@ -379,48 +328,38 @@ public class MutableQuad {
         };
     }
 
-    /**
-     * Sets the texture coordinate of a vertex from their packed representation.
-     *
-     * <p>Note that this method expects texture coordinates in the coordinate space of the atlas, not the sprite.
-     *
-     * @see UVPair
-     */
+    /// Sets the texture coordinate of a vertex from their packed representation.
+    ///
+    /// Note that this method expects texture coordinates in the coordinate space of the atlas, not the sprite.
+    ///
+    /// @see UVPair
     public MutableQuad setPackedUv(int vertexIndex, long packedUv) {
         uvs[vertexIndex] = packedUv;
         return this;
     }
 
-    /**
-     * Assigns UV coordinates to a vertex of the current quad based on its {@linkplain #sprite() sprite} and the
-     * given UV coordinates within that sprite.
-     */
+    /// Assigns UV coordinates to a vertex of the current quad based on its [sprite][#sprite()] and the
+    /// given UV coordinates within that sprite.
     public MutableQuad setUvFromSprite(int vertexIndex, float u, float v) {
         TextureAtlasSprite sprite = requiredSprite();
         return setUv(vertexIndex, sprite.getU(u), sprite.getV(v));
     }
 
-    /**
-     * Assigns UV coordinates to a vertex of the current quad based on its {@linkplain #sprite() sprite} and the
-     * given UV coordinates within that sprite.
-     */
+    /// Assigns UV coordinates to a vertex of the current quad based on its [sprite][#sprite()] and the
+    /// given UV coordinates within that sprite.
     public MutableQuad setUvFromSprite(int vertexIndex, Vector2fc uv) {
         return setUvFromSprite(vertexIndex, uv.x(), uv.y());
     }
 
-    /**
-     * Projects each vertex onto the cube face the quad is sourcing its block lighting from,
-     * and derives the vertex UV that way.
-     *
-     * <p>Requires {@link #sprite()} to be set.
-     */
+    /// Projects each vertex onto the cube face the quad is sourcing its block lighting from,
+    /// and derives the vertex UV that way.
+    ///
+    /// Requires [#sprite()] to be set.
     public MutableQuad bakeUvsFromPosition() {
         return bakeUvsFromPosition(UVTransform.IDENTITY);
     }
 
-    /**
-     * Same as {@link #bakeUvsFromPosition()}, but applies a transform to the generated UVs before baking.
-     */
+    /// Same as [#bakeUvsFromPosition()], but applies a transform to the generated UVs before baking.
     public MutableQuad bakeUvsFromPosition(UVTransform transform) {
         switch (direction) {
             case DOWN -> {
@@ -485,22 +424,18 @@ public class MutableQuad {
         return this;
     }
 
-    /**
-     * {@return the sprite associated with the quad or null if no sprite has been set yet}
-     *
-     * <p>Note that {@link BakedQuad} must have an associated sprite.
-     */
+    /// {@return the sprite associated with the quad or null if no sprite has been set yet}
+    ///
+    /// Note that [BakedQuad] must have an associated sprite.
     @Contract(pure = true)
     @Nullable
     public TextureAtlasSprite sprite() {
         return sprite;
     }
 
-    /**
-     * Same as {@link #sprite()}, but throws an exception if no sprite is set on the quad yet.
-     *
-     * @throws IllegalStateException If no sprite is set yet.
-     */
+    /// Same as [#sprite()], but throws an exception if no sprite is set on the quad yet.
+    ///
+    /// @throws IllegalStateException If no sprite is set yet.
     @Contract(pure = true)
     public TextureAtlasSprite requiredSprite() {
         if (sprite == null) {
@@ -549,13 +484,11 @@ public class MutableQuad {
         return itemRenderType;
     }
 
-    /**
-     * Changes the texture atlas sprite used by this quad.
-     *
-     * <p>Note that changing the sprite does not automatically translate the current UV coordinates within the atlas
-     * to be within this new sprite. Use {@link #setSpriteAndMoveUv(Material.Baked, Transparency)}
-     * to change sprites and remap them, {@link #bakeUvsFromPosition()} to generate texture coordinates from scratch, or set them manually.
-     */
+    /// Changes the texture atlas sprite used by this quad.
+    ///
+    /// Note that changing the sprite does not automatically translate the current UV coordinates within the atlas
+    /// to be within this new sprite. Use [#setSpriteAndMoveUv(Material.Baked, Transparency)]
+    /// to change sprites and remap them, [#bakeUvsFromPosition()] to generate texture coordinates from scratch, or set them manually.
     @SuppressWarnings("deprecation")
     public MutableQuad setSprite(Material.Baked material, Transparency transparency) {
         RenderType itemRenderType;
@@ -568,13 +501,11 @@ public class MutableQuad {
         return this;
     }
 
-    /**
-     * Changes the texture atlas sprite used by this quad.
-     *
-     * <p>Note that changing the sprite does not automatically translate the current UV coordinates within the atlas
-     * to be within this new sprite. Use {@link #setSpriteAndMoveUv(TextureAtlasSprite, ChunkSectionLayer, RenderType)}
-     * to change sprites and remap them, {@link #bakeUvsFromPosition()} to generate texture coordinates from scratch, or set them manually.
-     */
+    /// Changes the texture atlas sprite used by this quad.
+    ///
+    /// Note that changing the sprite does not automatically translate the current UV coordinates within the atlas
+    /// to be within this new sprite. Use [#setSpriteAndMoveUv(TextureAtlasSprite, ChunkSectionLayer, RenderType)]
+    /// to change sprites and remap them, [#bakeUvsFromPosition()] to generate texture coordinates from scratch, or set them manually.
     public MutableQuad setSprite(TextureAtlasSprite sprite, ChunkSectionLayer chunkLayer, RenderType itemRenderType) {
         this.sprite = sprite;
         this.chunkLayer = chunkLayer;
@@ -582,11 +513,9 @@ public class MutableQuad {
         return this;
     }
 
-    /**
-     * Changes the sprite and remaps the UV to the new sprites position in the texture atlas.
-     *
-     * @throws IllegalStateException If no sprite is currently set. There would be nothing to remap from.
-     */
+    /// Changes the sprite and remaps the UV to the new sprites position in the texture atlas.
+    ///
+    /// @throws IllegalStateException If no sprite is currently set. There would be nothing to remap from.
     public MutableQuad setSpriteAndMoveUv(Material.Baked material, Transparency transparency) {
         transformUvsFromAtlasToSprite();
         setSprite(material, transparency);
@@ -594,11 +523,9 @@ public class MutableQuad {
         return this;
     }
 
-    /**
-     * Changes the sprite and remaps the UV to the new sprites position in the texture atlas.
-     *
-     * @throws IllegalStateException If no sprite is currently set. There would be nothing to remap from.
-     */
+    /// Changes the sprite and remaps the UV to the new sprites position in the texture atlas.
+    ///
+    /// @throws IllegalStateException If no sprite is currently set. There would be nothing to remap from.
     public MutableQuad setSpriteAndMoveUv(TextureAtlasSprite sprite, ChunkSectionLayer chunkLayer, RenderType itemRenderType) {
         transformUvsFromAtlasToSprite();
         setSprite(sprite, chunkLayer, itemRenderType);
@@ -626,35 +553,27 @@ public class MutableQuad {
         return this;
     }
 
-    /**
-     * {@return the x-component of a vertex's normal or NaN if the normal is undefined}
-     */
+    /// {@return the x-component of a vertex's normal or NaN if the normal is undefined}
     @Contract(pure = true)
     public float normalX(int vertexIndex) {
         return normalComponent(vertexIndex, 0);
     }
 
-    /**
-     * {@return the y-component of a vertex's normal or NaN if the normal is undefined}
-     */
+    /// {@return the y-component of a vertex's normal or NaN if the normal is undefined}
     @Contract(pure = true)
     public float normalY(int vertexIndex) {
         return normalComponent(vertexIndex, 1);
     }
 
-    /**
-     * {@return the z-component of a vertex's normal or NaN if the normal is undefined}
-     */
+    /// {@return the z-component of a vertex's normal or NaN if the normal is undefined}
     @Contract(pure = true)
     public float normalZ(int vertexIndex) {
         return normalComponent(vertexIndex, 2);
     }
 
-    /**
-     * {@return a component of a vertex's normal or NaN if the normal is undefined}
-     *
-     * @see Vector3f#get(int)
-     */
+    /// {@return a component of a vertex's normal or NaN if the normal is undefined}
+    ///
+    /// @see Vector3f#get(int)
     @Contract(pure = true)
     public float normalComponent(int vertexIndex, int componentIndex) {
         var packedNormal = normals[vertexIndex];
@@ -665,55 +584,43 @@ public class MutableQuad {
         }
     }
 
-    /**
-     * {@return a vertex normal in packed form}
-     *
-     * @see BakedNormals#unpack(int, Vector3f)
-     * @see BakedNormals#pack(float, float, float)
-     */
+    /// {@return a vertex normal in packed form}
+    ///
+    /// @see BakedNormals#unpack(int, Vector3f)
+    /// @see BakedNormals#pack(float, float, float)
     @Contract(pure = true)
     public int packedNormal(int vertexIndex) {
         return normals[vertexIndex];
     }
 
-    /**
-     * Same as {@link #copyNormal(int, Vector3f)}, but constructs a new destination vector automatically.
-     */
+    /// Same as [#copyNormal(int, Vector3f)], but constructs a new destination vector automatically.
     @Contract(pure = true)
     public Vector3f copyNormal(int vertexIndex) {
         return copyNormal(vertexIndex, new Vector3f());
     }
 
-    /**
-     * Copies the normal vector of a vertex into a given vector and returns it.
-     */
+    /// Copies the normal vector of a vertex into a given vector and returns it.
     public Vector3f copyNormal(int vertexIndex, Vector3f dest) {
         return BakedNormals.unpack(normals[vertexIndex], dest);
     }
 
-    /**
-     * Sets the normal vector of a vertex.
-     */
+    /// Sets the normal vector of a vertex.
     public MutableQuad setNormal(int vertexIndex, float x, float y, float z) {
         normals[vertexIndex] = BakedNormals.pack(x, y, z);
         return this;
     }
 
-    /**
-     * Sets the normal vector of a vertex.
-     */
+    /// Sets the normal vector of a vertex.
     public MutableQuad setNormal(int vertexIndex, Vector3fc normal) {
         normals[vertexIndex] = BakedNormals.pack(normal);
         return this;
     }
 
-    /**
-     * Sets a component of a vertex's normal.
-     *
-     * <p>If a normal was unspecified before this method was called, its other components will be set to 0.
-     *
-     * @see Vector3f#setComponent(int, float)
-     */
+    /// Sets a component of a vertex's normal.
+    ///
+    /// If a normal was unspecified before this method was called, its other components will be set to 0.
+    ///
+    /// @see Vector3f#setComponent(int, float)
     public MutableQuad setNormalComponent(int vertexIndex, int componentIndex, float value) {
         int normal = normals[vertexIndex];
         float x, y, z;
@@ -738,19 +645,15 @@ public class MutableQuad {
         return this;
     }
 
-    /**
-     * Sets the normal vector of a vertex from its packed representation.
-     *
-     * @see BakedNormals
-     */
+    /// Sets the normal vector of a vertex from its packed representation.
+    ///
+    /// @see BakedNormals
     public MutableQuad setPackedNormal(int vertexIndex, int packedNormal) {
         normals[vertexIndex] = packedNormal;
         return this;
     }
 
-    /**
-     * Sets the normal vector of all vertices to the normal vectors encoded in the given baked normals object.
-     */
+    /// Sets the normal vector of all vertices to the normal vectors encoded in the given baked normals object.
     public MutableQuad setNormal(BakedNormals bakedNormals) {
         normals[0] = bakedNormals.normal(0);
         normals[1] = bakedNormals.normal(1);
@@ -759,11 +662,9 @@ public class MutableQuad {
         return this;
     }
 
-    /**
-     * Recomputes the quad normal from the vertex positions.
-     *
-     * <p>Assumes that the quad is planar.
-     */
+    /// Recomputes the quad normal from the vertex positions.
+    ///
+    /// Assumes that the quad is planar.
     public MutableQuad recomputeNormals(boolean updateDirection) {
         int normal = BakedNormals.computeQuadNormal(positions[0], positions[1], positions[2], positions[3]);
         Arrays.fill(normals, normal);
@@ -776,21 +677,17 @@ public class MutableQuad {
         return this;
     }
 
-    /**
-     * {@return the color of a given vertex in ARGB form}
-     *
-     * @see ARGB
-     */
+    /// {@return the color of a given vertex in ARGB form}
+    ///
+    /// @see ARGB
     @Contract(pure = true)
     public int color(int vertexIndex) {
         return colors[vertexIndex];
     }
 
-    /**
-     * Sets the color of all vertices to a packed ARGB color.
-     *
-     * @see ARGB
-     */
+    /// Sets the color of all vertices to a packed ARGB color.
+    ///
+    /// @see ARGB
     public MutableQuad setColor(int packedColor) {
         colors[0] = packedColor;
         colors[1] = packedColor;
@@ -799,28 +696,22 @@ public class MutableQuad {
         return this;
     }
 
-    /**
-     * Sets the color of a vertex to a packed ARGB color.
-     *
-     * @see ARGB
-     */
+    /// Sets the color of a vertex to a packed ARGB color.
+    ///
+    /// @see ARGB
     public MutableQuad setColor(int vertexIndex, int packedColor) {
         colors[vertexIndex] = packedColor;
         return this;
     }
 
-    /**
-     * Sets the color of a vertex from integer components (0-255).
-     *
-     * @see ARGB
-     */
+    /// Sets the color of a vertex from integer components (0-255).
+    ///
+    /// @see ARGB
     public MutableQuad setColor(int vertexIndex, int r, int g, int b, int a) {
         return setColor(vertexIndex, ARGB.color(a, r, g, b));
     }
 
-    /**
-     * Sets the color of all vertices to a packed ARGB color.
-     */
+    /// Sets the color of all vertices to a packed ARGB color.
     public MutableQuad setColor(BakedColors bakedColors) {
         colors[0] = bakedColors.color(0);
         colors[1] = bakedColors.color(1);
@@ -859,10 +750,8 @@ public class MutableQuad {
         return this;
     }
 
-    /**
-     * Assumes that the UV coordinates are in sprite-space and transforms
-     * them to atlas-space.
-     */
+    /// Assumes that the UV coordinates are in sprite-space and transforms
+    /// them to atlas-space.
     private void transformUvsFromSpriteToAtlas() {
         TextureAtlasSprite sprite = requiredSprite();
         for (int i = 0; i < 4; i++) {
@@ -871,10 +760,8 @@ public class MutableQuad {
         }
     }
 
-    /**
-     * Assumes that the UV coordinates are in atlas-space and transforms
-     * them to sprite-space.
-     */
+    /// Assumes that the UV coordinates are in atlas-space and transforms
+    /// them to sprite-space.
     private void transformUvsFromAtlasToSprite() {
         TextureAtlasSprite sprite = requiredSprite();
         float uOrigin = sprite.getU0();
@@ -969,11 +856,9 @@ public class MutableQuad {
                 bakedColors);
     }
 
-    /**
-     * Tries to reuse the position vectors of the last quad we sourced any data from.
-     * This avoids unnecessary allocations if the positions of the quad were not transformed,
-     * or if a rotation simply rotated the order of positions.
-     */
+    /// Tries to reuse the position vectors of the last quad we sourced any data from.
+    /// This avoids unnecessary allocations if the positions of the quad were not transformed,
+    /// or if a rotation simply rotated the order of positions.
     private static Vector3fc reuseVector(BakedQuad quad, Vector3f position) {
         for (int i = 0; i < 4; i++) {
             if (quad.position(i).equals(position)) {
@@ -983,10 +868,9 @@ public class MutableQuad {
         return new Vector3f(position); // Copy if reuse is not possible
     }
 
-    /**
-     * Applies the given matrix to this quads position and normals (if specified).
-     * <p>Note that the {@linkplain #direction()} is not transformed.
-     */
+    /// Applies the given matrix to this quads position and normals (if specified).
+    ///
+    /// Note that the [#direction()][#direction()] is not transformed.
     public MutableQuad transform(Matrix4f rotation) {
         Vector3f tmp = null;
         for (int i = 0; i < 4; i++) {
@@ -1002,28 +886,22 @@ public class MutableQuad {
         return this;
     }
 
-    /**
-     * Recalculates the order of vertices to conform to the order expected by the Vanilla AO algorithm.
-     *
-     * <p>It uses the current {@linkplain #direction() direction} and <strong>only works correctly for axis-aligned quads</strong>.
-     *
-     * @see FaceBakery#recalculateWinding
-     */
+    /// Recalculates the order of vertices to conform to the order expected by the Vanilla AO algorithm.
+    ///
+    /// It uses the current [direction][#direction()] and **only works correctly for axis-aligned quads**.
+    ///
+    /// @see FaceBakery#recalculateWinding
     public MutableQuad recalculateWinding() {
         FaceBakery.recalculateWinding(positions, uvs, direction, colors, normals);
         return this;
     }
 
-    /**
-     * {@return a copy of this mutable quad}
-     */
+    /// {@return a copy of this mutable quad}
     public MutableQuad copy() {
         return copyInto(new MutableQuad());
     }
 
-    /**
-     * Copies the contents of this mutable quad into the provided mutable quad and returns it.
-     */
+    /// Copies the contents of this mutable quad into the provided mutable quad and returns it.
     public MutableQuad copyInto(MutableQuad dest) {
         for (int i = 0; i < 4; i++) {
             dest.positions[i].set(positions[i]);

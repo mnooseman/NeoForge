@@ -54,9 +54,7 @@ import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.loot.CanItemPerformAbility;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Currently used only for replacing shears item to shears_dig item ability
- */
+/// Currently used only for replacing shears item to shears\_dig item ability
 public final class NeoForgeLootTableProvider extends LootTableProvider {
     private final List<Function<LootItemCondition, LootItemCondition.Builder>> conditionReplacers = new ArrayList<>();
 

@@ -9,9 +9,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.transfer.EmptyResourceHandler;
 
-/**
- * @deprecated Use {@link EmptyResourceHandler} instead.
- */
+/// @deprecated Use [EmptyResourceHandler] instead.
 @Deprecated(since = "1.21.9", forRemoval = true)
 public class EmptyFluidHandler implements IFluidHandler {
     public static final EmptyFluidHandler INSTANCE = new EmptyFluidHandler();

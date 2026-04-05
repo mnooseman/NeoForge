@@ -21,24 +21,18 @@ import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * This event allows each {@link EntityType} to have a {@link SpawnPlacements.SpawnPredicate} registered or modified.
- * Spawn Predicates are checked whenever an {@link Entity} of the given {@link EntityType} spawns in the world naturally.
- *
- * If registering your own entity's spawn placements, you should use {@link RegisterSpawnPlacementsEvent#register(EntityType, SpawnPlacementType, Heightmap.Types, SpawnPlacements.SpawnPredicate, Operation)}
- * So that you ensure that your entity has a heightmap type and placement type registered.
- *
- * If modifying vanilla or another mod's spawn placements, you can use three operations:
- * REPLACE: checked first, the last mod to replace the predicate wipes out all other predicates. Listen with a low {@link EventPriority} if you need to do this.
- * OR: checked second, only one of these predicates must pass along with the original predicate
- * AND: checked third, these predicates must all pass along with the original predicate
- *
- * <p>
- * This event is not {@linkplain ICancellableEvent cancellable} and does not {@linkplain Event.HasResult have a result}.
- * <p>
- *
- * Fired on the Mod bus {@link IModBusEvent}.<br>
- */
+/// This event allows each [EntityType] to have a [SpawnPlacements.SpawnPredicate] registered or modified.
+/// Spawn Predicates are checked whenever an [Entity] of the given [EntityType] spawns in the world naturally.
+/// If registering your own entity's spawn placements, you should use [RegisterSpawnPlacementsEvent#register(EntityType, SpawnPlacementType, Heightmap.Types, SpawnPlacements.SpawnPredicate, Operation)]
+/// So that you ensure that your entity has a heightmap type and placement type registered.
+/// If modifying vanilla or another mod's spawn placements, you can use three operations:
+/// REPLACE: checked first, the last mod to replace the predicate wipes out all other predicates. Listen with a low [EventPriority] if you need to do this.
+/// OR: checked second, only one of these predicates must pass along with the original predicate
+/// AND: checked third, these predicates must all pass along with the original predicate
+///
+/// This event is not [cancellable][ICancellableEvent] and does not [have a result][Event.HasResult].
+///
+/// Fired on the Mod bus [IModBusEvent].
 public class RegisterSpawnPlacementsEvent extends Event implements IModBusEvent {
     private final Map<EntityType<?>, MergedSpawnPredicate<?>> map;
 
@@ -47,25 +41,19 @@ public class RegisterSpawnPlacementsEvent extends Event implements IModBusEvent 
         this.map = map;
     }
 
-    /**
-     * Register an optional spawn placement {@code predicate} for a given {@code entityType}
-     */
+    /// Register an optional spawn placement `predicate` for a given `entityType`
     public <T extends Entity> void register(EntityType<T> entityType, SpawnPlacements.SpawnPredicate<T> predicate) {
         register(entityType, null, null, predicate, Operation.OR);
     }
 
-    /**
-     * Register a {@code predicate} for a given {@code entityType} with a given {@code operation} for handling
-     */
+    /// Register a `predicate` for a given `entityType` with a given `operation` for handling
     public <T extends Entity> void register(EntityType<T> entityType, SpawnPlacements.SpawnPredicate<T> predicate, Operation operation) {
         register(entityType, null, null, predicate, operation);
     }
 
-    /**
-     * Register a {@code predicate} for a given {@code entityType} and {@code operation}
-     * With the option of changing the {@code placementType} and {@code heightmap}. These are only applied if {@link Operation#REPLACE} is used.
-     * Use {@code null} for the placement or heightmap to leave them as is (which should be done in almost every case)
-     */
+    /// Register a `predicate` for a given `entityType` and `operation`
+    /// With the option of changing the `placementType` and `heightmap`. These are only applied if [Operation#REPLACE] is used.
+    /// Use `null` for the placement or heightmap to leave them as is (which should be done in almost every case)
     @SuppressWarnings("unchecked")
     public <T extends Entity> void register(EntityType<T> entityType, @Nullable SpawnPlacementType placementType, Heightmap.@Nullable Types heightmap, SpawnPlacements.SpawnPredicate<T> predicate, Operation operation) {
         if (!map.containsKey(entityType)) {
@@ -85,17 +73,11 @@ public class RegisterSpawnPlacementsEvent extends Event implements IModBusEvent 
     }
 
     public enum Operation {
-        /**
-         * Checked third, these predicates must all pass along with the original predicate
-         */
+        /// Checked third, these predicates must all pass along with the original predicate
         AND,
-        /**
-         * Checked second, only one of these predicates must pass along with the original predicate
-         */
+        /// Checked second, only one of these predicates must pass along with the original predicate
         OR,
-        /**
-         * Checked first, the last mod to replace the predicate wipes out all other predicates. Listen with a low {@link EventPriority} if you need to do this.
-         */
+        /// Checked first, the last mod to replace the predicate wipes out all other predicates. Listen with a low [EventPriority] if you need to do this.
         REPLACE
     }
 

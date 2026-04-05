@@ -13,16 +13,12 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforgespi.language.IModInfo;
 
-/**
- * Register an instance to {@link ModContainer#registerExtensionPoint(Class, Supplier)}
- * to supply a config screen for your mod.
- *
- * <p>The config screen will be accessible from the mod list menu.
- */
+/// Register an instance to [ModContainer#registerExtensionPoint(Class, Supplier)]
+/// to supply a config screen for your mod.
+///
+/// The config screen will be accessible from the mod list menu.
 public interface IConfigScreenFactory extends IExtensionPoint {
-    /**
-     * Creates a new config screen. The {@code modListScreen} parameter can be used for a "back" button.
-     */
+    /// Creates a new config screen. The `modListScreen` parameter can be used for a "back" button.
     Screen createScreen(ModContainer container, Screen modListScreen);
 
     static Optional<IConfigScreenFactory> getForMod(IModInfo selectedMod) {

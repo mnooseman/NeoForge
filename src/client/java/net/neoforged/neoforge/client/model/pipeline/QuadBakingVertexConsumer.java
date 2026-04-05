@@ -25,14 +25,12 @@ import net.neoforged.neoforge.client.model.quad.BakedNormals;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Vertex consumer that outputs {@linkplain BakedQuad baked quads}.
- * <p>
- * This consumer accepts data in {@link com.mojang.blaze3d.vertex.DefaultVertexFormat#BLOCK} and is not picky about
- * ordering or missing elements, but will not automatically populate missing data (color will be black, for example).
- * <p>
- * Built quads must be retrieved after building four vertices
- */
+/// Vertex consumer that outputs [baked quads][BakedQuad].
+///
+/// This consumer accepts data in [com.mojang.blaze3d.vertex.DefaultVertexFormat#BLOCK] and is not picky about
+/// ordering or missing elements, but will not automatically populate missing data (color will be black, for example).
+///
+/// Built quads must be retrieved after building four vertices
 public class QuadBakingVertexConsumer implements VertexConsumer {
     private final Vector3f[] positions = new Vector3f[4];
     private final long[] uvs = new long[4];

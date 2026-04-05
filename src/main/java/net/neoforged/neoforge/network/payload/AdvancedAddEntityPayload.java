@@ -17,12 +17,10 @@ import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
 import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Payload that can be sent from the server to the client to add an entity to the world, with custom data.
- *
- * @param entityId      The id of the entity to add.
- * @param customPayload The custom data of the entity to add.
- */
+/// Payload that can be sent from the server to the client to add an entity to the world, with custom data.
+///
+/// @param entityId      The id of the entity to add.
+/// @param customPayload The custom data of the entity to add.
 @ApiStatus.Internal
 public record AdvancedAddEntityPayload(int entityId, byte[] customPayload) implements CustomPacketPayload {
     public static final Type<AdvancedAddEntityPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(NeoForgeMod.MOD_ID, "advanced_add_entity"));

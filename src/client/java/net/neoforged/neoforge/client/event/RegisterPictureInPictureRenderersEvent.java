@@ -16,11 +16,9 @@ import net.neoforged.fml.event.IModBusEvent;
 import net.neoforged.neoforge.client.gui.PictureInPictureRendererRegistration;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Event to register custom {@link PictureInPictureRenderer}s for specialized rendering in UIs.
- *
- * <p>This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.
- */
+/// Event to register custom [PictureInPictureRenderer]s for specialized rendering in UIs.
+///
+/// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
 public final class RegisterPictureInPictureRenderersEvent extends Event implements IModBusEvent {
     private final List<PictureInPictureRendererRegistration<?>> renderers;
 
@@ -29,12 +27,10 @@ public final class RegisterPictureInPictureRenderersEvent extends Event implemen
         this.renderers = renderers;
     }
 
-    /**
-     * Register a custom {@link PictureInPictureRenderer} factory.
-     *
-     * @param stateClass The type of state that the renderers constructed by the given factory can handle.
-     * @param factory    A function to construct a PiP renderer
-     */
+    /// Register a custom [PictureInPictureRenderer] factory.
+    ///
+    /// @param stateClass The type of state that the renderers constructed by the given factory can handle.
+    /// @param factory    A function to construct a PiP renderer
     public <T extends PictureInPictureRenderState> void register(Class<T> stateClass,
             Function<MultiBufferSource.BufferSource, PictureInPictureRenderer<T>> factory) {
         this.renderers.add(new PictureInPictureRendererRegistration<>(stateClass, factory));

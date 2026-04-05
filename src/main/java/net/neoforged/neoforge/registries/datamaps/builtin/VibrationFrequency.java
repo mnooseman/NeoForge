@@ -8,11 +8,9 @@ package net.neoforged.neoforge.registries.datamaps.builtin;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-/**
- * Data map value for {@linkplain NeoForgeDataMaps#VIBRATION_FREQUENCIES vibration frequencies}.
- *
- * @param frequency the vibration frequency of the game event
- */
+/// Data map value for [vibration frequencies][NeoForgeDataMaps#VIBRATION\_FREQUENCIES].
+///
+/// @param frequency the vibration frequency of the game event
 public record VibrationFrequency(int frequency) {
     public static final Codec<VibrationFrequency> FREQUENCY_CODEC = Codec.intRange(1, 15)
             .xmap(VibrationFrequency::new, VibrationFrequency::frequency);

@@ -16,12 +16,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 
-/**
- * Slider widget implementation which allows inputting values in a certain range with optional step size.
- *
- * @implNote Note that {@link ExtendedSlider#value} is the fractional progress of the slider from 0 to 1,
- *           whereas {@link ExtendedSlider#getValue()} is the actual value from {@code minValue} to {@code maxValue}.
- */
+/// Slider widget implementation which allows inputting values in a certain range with optional step size.
+///
+/// @implNote Note that [ExtendedSlider#value] is the fractional progress of the slider from 0 to 1,
+///           whereas [ExtendedSlider#getValue()] is the actual value from `minValue` to `maxValue`.
 public class ExtendedSlider extends AbstractSliderButton {
     protected Component prefix;
     protected Component suffix;
@@ -29,27 +27,25 @@ public class ExtendedSlider extends AbstractSliderButton {
     protected double minValue;
     protected double maxValue;
 
-    /** Allows input of discontinuous values with a certain step */
+    /// Allows input of discontinuous values with a certain step
     protected double stepSize;
 
     protected boolean drawString;
 
     private final DecimalFormat format;
 
-    /**
-     * @param x            x position of upper left corner
-     * @param y            y position of upper left corner
-     * @param width        Width of the widget
-     * @param height       Height of the widget
-     * @param prefix       {@link Component} displayed before the value string
-     * @param suffix       {@link Component} displayed after the value string
-     * @param minValue     Minimum (left) value of slider
-     * @param maxValue     Maximum (right) value of slider
-     * @param currentValue Starting value when widget is first displayed
-     * @param stepSize     Size of step used. Precision will automatically be calculated based on this value if this value is not 0.
-     * @param precision    Only used when {@code stepSize} is 0. Limited to a maximum of 4 (inclusive).
-     * @param drawString   Should text be displayed on the widget
-     */
+    /// @param x            x position of upper left corner
+    /// @param y            y position of upper left corner
+    /// @param width        Width of the widget
+    /// @param height       Height of the widget
+    /// @param prefix       [Component] displayed before the value string
+    /// @param suffix       [Component] displayed after the value string
+    /// @param minValue     Minimum (left) value of slider
+    /// @param maxValue     Maximum (right) value of slider
+    /// @param currentValue Starting value when widget is first displayed
+    /// @param stepSize     Size of step used. Precision will automatically be calculated based on this value if this value is not 0.
+    /// @param precision    Only used when `stepSize` is 0. Limited to a maximum of 4 (inclusive).
+    /// @param drawString   Should text be displayed on the widget
     public ExtendedSlider(int x, int y, int width, int height, Component prefix, Component suffix, double minValue, double maxValue, double currentValue, double stepSize, int precision, boolean drawString) {
         super(x, y, width, height, Component.empty(), 0D);
         this.prefix = prefix;
@@ -81,37 +77,27 @@ public class ExtendedSlider extends AbstractSliderButton {
         this.updateMessage();
     }
 
-    /**
-     * Overload with {@code stepSize} set to 1, useful for sliders with whole number values.
-     */
+    /// Overload with `stepSize` set to 1, useful for sliders with whole number values.
     public ExtendedSlider(int x, int y, int width, int height, Component prefix, Component suffix, double minValue, double maxValue, double currentValue, boolean drawString) {
         this(x, y, width, height, prefix, suffix, minValue, maxValue, currentValue, 1D, 0, drawString);
     }
 
-    /**
-     * @return Current slider value as a double
-     */
+    /// @return Current slider value as a double
     public double getValue() {
         return this.value * (maxValue - minValue) + minValue;
     }
 
-    /**
-     * @return Current slider value as an long
-     */
+    /// @return Current slider value as an long
     public long getValueLong() {
         return Math.round(this.getValue());
     }
 
-    /**
-     * @return Current slider value as an int
-     */
+    /// @return Current slider value as an int
     public int getValueInt() {
         return (int) this.getValueLong();
     }
 
-    /**
-     * @param value The new slider value
-     */
+    /// @param value The new slider value
     public void setValue(double value) {
         setFractionalValue((value - this.minValue) / (this.maxValue - this.minValue));
     }
@@ -152,9 +138,7 @@ public class ExtendedSlider extends AbstractSliderButton {
         this.setFractionalValue((mouseX - (this.getX() + 4)) / (this.width - 8));
     }
 
-    /**
-     * @param fractionalValue fractional progress between 0 and 1
-     */
+    /// @param fractionalValue fractional progress between 0 and 1
     private void setFractionalValue(double fractionalValue) {
         double oldValue = this.value;
         this.value = this.snapToNearest(fractionalValue);
@@ -164,13 +148,11 @@ public class ExtendedSlider extends AbstractSliderButton {
         this.updateMessage();
     }
 
-    /**
-     * Snaps the value, so that the displayed value is the nearest multiple of {@code stepSize}.
-     * If {@code stepSize} is 0, no snapping occurs.
-     *
-     * @param value fractional progress between 0 and 1
-     * @return fractional progress between 0 and 1, snapped to the nearest allowed value
-     */
+    /// Snaps the value, so that the displayed value is the nearest multiple of `stepSize`.
+    /// If `stepSize` is 0, no snapping occurs.
+    ///
+    /// @param value fractional progress between 0 and 1
+    /// @return fractional progress between 0 and 1, snapped to the nearest allowed value
     private double snapToNearest(double value) {
         if (stepSize <= 0D)
             return Mth.clamp(value, 0D, 1D);

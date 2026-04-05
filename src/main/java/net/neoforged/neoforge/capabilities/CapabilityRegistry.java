@@ -11,12 +11,10 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import net.minecraft.resources.Identifier;
 
-/**
- * Helper class to manage registering capabilities.
- * You only need this if you are creating your own type (block, entity, item...) of capabilities!
- *
- * <p>Look at the source code of {@link BlockCapability}, {@link EntityCapability}, ... for an example.
- */
+/// Helper class to manage registering capabilities.
+/// You only need this if you are creating your own type (block, entity, item...) of capabilities!
+///
+/// Look at the source code of [BlockCapability], [EntityCapability], ... for an example.
 public class CapabilityRegistry<C> {
     private final ConcurrentMap<Identifier, StoredCap<C>> caps = new ConcurrentHashMap<>();
     private final CapabilityConstructor<C> constructor;
@@ -26,15 +24,13 @@ public class CapabilityRegistry<C> {
         this.constructor = constructor;
     }
 
-    /**
-     * Creates a new capability with the given name, type class and context class,
-     * or returns an existing one if it was already created.
-     *
-     * @param name         name of the capability
-     * @param typeClass    class of the queried object
-     * @param contextClass class of the additional context
-     * @throws IllegalStateException if a capability with the same name but different type or context class was already created
-     */
+    /// Creates a new capability with the given name, type class and context class,
+    /// or returns an existing one if it was already created.
+    ///
+    /// @param name         name of the capability
+    /// @param typeClass    class of the queried object
+    /// @param contextClass class of the additional context
+    /// @throws IllegalStateException if a capability with the same name but different type or context class was already created
     public C create(Identifier name, Class<?> typeClass, Class<?> contextClass) {
         Objects.requireNonNull(name);
         Objects.requireNonNull(typeClass);
@@ -54,20 +50,16 @@ public class CapabilityRegistry<C> {
         return ret.cap;
     }
 
-    /**
-     * Returns an immutable copy of all the currently known capabilities.
-     */
+    /// Returns an immutable copy of all the currently known capabilities.
     public List<C> getAll() {
         return caps.values().stream().map(StoredCap::cap).toList();
     }
 
     @FunctionalInterface
     public interface CapabilityConstructor<C> {
-        /**
-         * Creates a new capability with the given name, type class and context class.
-         *
-         * <p>Implementations should use a subclass of {@link BaseCapability} to easily store this metadata.
-         */
+        /// Creates a new capability with the given name, type class and context class.
+        ///
+        /// Implementations should use a subclass of [BaseCapability] to easily store this metadata.
         C create(Identifier name, Class<?> typeClass, Class<?> contextClass);
     }
 

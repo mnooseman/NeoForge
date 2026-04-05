@@ -16,7 +16,7 @@ import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.common.util.NeoForgeExtraCodecs;
 
-/** Ingredient that matches if any of the child ingredients match */
+/// Ingredient that matches if any of the child ingredients match
 public record CompoundIngredient(List<Ingredient> children) implements ICustomIngredient {
     public CompoundIngredient {
         if (children.isEmpty()) {
@@ -27,7 +27,7 @@ public record CompoundIngredient(List<Ingredient> children) implements ICustomIn
 
     public static final MapCodec<CompoundIngredient> CODEC = NeoForgeExtraCodecs.aliasedFieldOf(Ingredient.CODEC.listOf(1, Integer.MAX_VALUE), "children", "ingredients").xmap(CompoundIngredient::new, CompoundIngredient::children);
 
-    /** Creates a compound ingredient from the given list of ingredients */
+    /// Creates a compound ingredient from the given list of ingredients
     public static Ingredient of(Ingredient... children) {
         if (children.length == 1)
             return children[0];

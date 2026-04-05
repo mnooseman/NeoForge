@@ -15,14 +15,12 @@ public interface IAdvancementBuilderExtension {
         return (Advancement.Builder) this;
     }
 
-    /**
-     * Saves this builder with the given id.
-     *
-     * @param saver a {@link Consumer} which saves any advancements provided
-     * @param id    the {@link Identifier} id for the new advancement
-     * @return the built advancement
-     * @throws IllegalStateException if the parent of the advancement is not known
-     */
+    /// Saves this builder with the given id.
+    ///
+    /// @param saver a [Consumer] which saves any advancements provided
+    /// @param id    the [Identifier] id for the new advancement
+    /// @return the built advancement
+    /// @throws IllegalStateException if the parent of the advancement is not known
     default AdvancementHolder save(Consumer<AdvancementHolder> saver, Identifier id) {
         AdvancementHolder advancementholder = self().build(id);
         saver.accept(advancementholder);

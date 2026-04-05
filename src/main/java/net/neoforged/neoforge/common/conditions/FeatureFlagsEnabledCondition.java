@@ -11,11 +11,9 @@ import net.minecraft.world.flag.FeatureFlag;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.flag.FeatureFlags;
 
-/**
- * Condition checking that a set of {@link FeatureFlag feature flags} are enabled.
- *
- * @apiNote Mainly to be used when flagged content is not contained within the same feature pack which also enables said {@link FeatureFlag feature flags}.
- */
+/// Condition checking that a set of [`feature flags`][FeatureFlag] are enabled.
+///
+/// @apiNote Mainly to be used when flagged content is not contained within the same feature pack which also enables said [`feature flags`][FeatureFlag].
 public record FeatureFlagsEnabledCondition(FeatureFlagSet flags) implements ICondition {
     public static final MapCodec<FeatureFlagsEnabledCondition> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             FeatureFlags.CODEC.fieldOf("flags").forGetter(FeatureFlagsEnabledCondition::flags)).apply(instance, FeatureFlagsEnabledCondition::new));

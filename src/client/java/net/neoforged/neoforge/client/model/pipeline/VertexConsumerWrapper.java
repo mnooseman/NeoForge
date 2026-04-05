@@ -8,11 +8,9 @@ package net.neoforged.neoforge.client.model.pipeline;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormatElement;
 
-/**
- * Wrapper for {@link VertexConsumer} which delegates all operations to its parent.
- * <p>
- * Useful for defining custom pipeline elements that only process certain data.
- */
+/// Wrapper for [VertexConsumer] which delegates all operations to its parent.
+///
+/// Useful for defining custom pipeline elements that only process certain data.
 public abstract class VertexConsumerWrapper implements VertexConsumer {
     protected final VertexConsumer parent;
 

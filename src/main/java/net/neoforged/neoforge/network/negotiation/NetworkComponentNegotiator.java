@@ -19,39 +19,29 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.VisibleForTesting;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Negotiates the network components between the server and client.
- */
+/// Negotiates the network components between the server and client.
 @ApiStatus.Internal
 public class NetworkComponentNegotiator {
-    /**
-     * Negotiates the network components between the server and client.
-     * <p>
-     * The following rules are followed:
-     * <ul>
-     * <li>Any component that is optional on the client but is not present on the server is removed from the client's list.</li>
-     * <li>Any component that is optional on the server but is not present on the client is removed from the server's list.</li>
-     * <li>If the client has none optional components that are not present on the server, then negotiation fails</li>
-     * <li>If the server has none optional components that are not present on the client, then negotiation fails</li>
-     * <li>For each of the matching channels the following is executed:</li>
-     * <ul>
-     * <li>Check if packet flow directions are set, and if at least one is set match it to the other, by missing or wrong value fail the negotiation.</li>
-     * <li>Check if both sides have the same version, or none set.</li>
-     * </ul>
-     * <li>At this point the channels are considered compatible, pick the servers version. It does not matter what side is picked since either both have the same version, or no version at all.</li>
-     * </ul>
-     * </p>
-     * <p>
-     * If negotiation succeeds then a list of agreed upon channels and their versions is returned.
-     * </p>
-     * <p>
-     * If negotiation fails then a {@link Component} is returned with the reason for failure.
-     * </p>
-     *
-     * @param server The list of server components that the server wishes to use for communication.
-     * @param client The list of client components that the client wishes to use for communication.
-     * @return A {@link NegotiationResult} that contains the agreed upon channels and their versions if negotiation succeeded, or a {@link Component} with the reason for failure if negotiation failed.
-     */
+    /// Negotiates the network components between the server and client.
+    ///
+    /// The following rules are followed:
+    ///
+    ///   - Any component that is optional on the client but is not present on the server is removed from the client's list.
+    ///   - Any component that is optional on the server but is not present on the client is removed from the server's list.
+    ///   - If the client has none optional components that are not present on the server, then negotiation fails
+    ///   - If the server has none optional components that are not present on the client, then negotiation fails
+    ///   - For each of the matching channels the following is executed:
+    ///       - Check if packet flow directions are set, and if at least one is set match it to the other, by missing or wrong value fail the negotiation.
+    ///       - Check if both sides have the same version, or none set.
+    ///   - At this point the channels are considered compatible, pick the servers version. It does not matter what side is picked since either both have the same version, or no version at all.
+    ///
+    /// If negotiation succeeds then a list of agreed upon channels and their versions is returned.
+    ///
+    /// If negotiation fails then a [Component] is returned with the reason for failure.
+    ///
+    /// @param server The list of server components that the server wishes to use for communication.
+    /// @param client The list of client components that the client wishes to use for communication.
+    /// @return A [NegotiationResult] that contains the agreed upon channels and their versions if negotiation succeeded, or a [Component] with the reason for failure if negotiation failed.
     public static NegotiationResult negotiate(List<NegotiableNetworkComponent> server, List<NegotiableNetworkComponent> client) {
         //Ensure the inputs are modifiable
         server = new ArrayList<>(server);
@@ -125,13 +115,11 @@ public class NetworkComponentNegotiator {
         return new NegotiationResult(List.of(), false, failureReasons);
     }
 
-    /**
-     * Builds a list of disabled optional components.
-     *
-     * @param currentSide The current side to check for disabled optional components.
-     * @param otherSide   The other side to check for missing components.
-     * @return The list of disabled optional components.
-     */
+    /// Builds a list of disabled optional components.
+    ///
+    /// @param currentSide The current side to check for disabled optional components.
+    /// @param otherSide   The other side to check for missing components.
+    /// @return The list of disabled optional components.
     private static List<NegotiableNetworkComponent> buildDisabledOptionalComponents(List<NegotiableNetworkComponent> currentSide, List<NegotiableNetworkComponent> otherSide) {
         return currentSide.stream()
                 .filter(NegotiableNetworkComponent::optional)
@@ -139,27 +127,21 @@ public class NetworkComponentNegotiator {
                 .toList();
     }
 
-    /**
-     * Checks if two components are compatible.
-     * <p>
-     * The following rules are followed:
-     * <ul>
-     * <li>Check if packet flow directions are set, and if at least one is set match it to the other, by missing or wrong value fail the negotiation.</li>
-     * <li>Check if both sides have the same version, or none set.</li>
-     * </ul>
-     * </p>
-     * <p>
-     * If negotiation succeeds then an empty {@link Optional} is returned.
-     * </p>
-     * <p>
-     * If negotiation fails then a {@link NegotiationResult} is returned with the reason for failure.
-     * </p>
-     *
-     * @param left           The verification component to compare.
-     * @param right          The requesting component to compare.
-     * @param requestingSide The side of the requesting component.
-     * @return An empty {@link Optional} if negotiation succeeded, or a {@link NegotiationResult} with the reason for failure if negotiation failed.
-     */
+    /// Checks if two components are compatible.
+    ///
+    /// The following rules are followed:
+    ///
+    ///   - Check if packet flow directions are set, and if at least one is set match it to the other, by missing or wrong value fail the negotiation.
+    ///   - Check if both sides have the same version, or none set.
+    ///
+    /// If negotiation succeeds then an empty [Optional] is returned.
+    ///
+    /// If negotiation fails then a [NegotiationResult] is returned with the reason for failure.
+    ///
+    /// @param left           The verification component to compare.
+    /// @param right          The requesting component to compare.
+    /// @param requestingSide The side of the requesting component.
+    /// @return An empty [Optional] if negotiation succeeded, or a [NegotiationResult] with the reason for failure if negotiation failed.
     @VisibleForTesting
     public static Optional<ComponentNegotiationResult> validateComponent(NegotiableNetworkComponent left, NegotiableNetworkComponent right, String requestingSide) {
         if (left.flow().isPresent()) {
@@ -188,11 +170,9 @@ public class NetworkComponentNegotiator {
         return Optional.empty();
     }
 
-    /**
-     * The result of a negotiation.
-     *
-     * @param success       If negotiation succeeded.
-     * @param failureReason The reason for failure if negotiation failed.
-     */
+    /// The result of a negotiation.
+    ///
+    /// @param success       If negotiation succeeded.
+    /// @param failureReason The reason for failure if negotiation failed.
     public record ComponentNegotiationResult(boolean success, @Nullable Component failureReason) {}
 }

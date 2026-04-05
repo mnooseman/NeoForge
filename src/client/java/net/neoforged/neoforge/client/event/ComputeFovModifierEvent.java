@@ -12,16 +12,14 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired after the field of vision (FOV) modifier for the player is calculated to allow developers to adjust it further.
- *
- * <p>This event is not {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.</p>
- *
- * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
- * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- *
- * @see ViewportEvent.ComputeFov
- */
+/// Fired after the field of vision (FOV) modifier for the player is calculated to allow developers to adjust it further.
+///
+/// This event is not [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+///
+/// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+/// only on the [logical client][LogicalSide#CLIENT].
+///
+/// @see ViewportEvent.ComputeFov
 public class ComputeFovModifierEvent extends Event {
     private final Player player;
     private final float fovModifier;
@@ -36,39 +34,29 @@ public class ComputeFovModifierEvent extends Event {
         this.setNewFovModifier(Mth.lerp(fovScale, 1.0F, fovModifier));
     }
 
-    /**
-     * {@return the player affected by this event}
-     */
+    /// {@return the player affected by this event}
     public Player getPlayer() {
         return player;
     }
 
-    /**
-     * {@return the original field of vision (FOV) of the player, before any modifications or interpolation}
-     */
+    /// {@return the original field of vision (FOV) of the player, before any modifications or interpolation}
     public float getFovModifier() {
         return fovModifier;
     }
 
-    /**
-     * {@return the FOV scale to use for interpolating the final FOV modifier}
-     */
+    /// {@return the FOV scale to use for interpolating the final FOV modifier}
     public float getFovScale() {
         return fovScale;
     }
 
-    /**
-     * {@return the current field of vision (FOV) of the player}
-     */
+    /// {@return the current field of vision (FOV) of the player}
     public float getNewFovModifier() {
         return newFovModifier;
     }
 
-    /**
-     * Sets the new field of vision (FOV) of the player.
-     *
-     * @param newFovModifier the new field of vision (FOV)
-     */
+    /// Sets the new field of vision (FOV) of the player.
+    ///
+    /// @param newFovModifier the new field of vision (FOV)
     public void setNewFovModifier(float newFovModifier) {
         this.newFovModifier = newFovModifier;
     }

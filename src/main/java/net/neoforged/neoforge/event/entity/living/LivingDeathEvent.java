@@ -13,22 +13,22 @@ import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.NeoForge;
 
-/**
- * LivingDeathEvent is fired when an Entity dies. <br>
- * This event is fired whenever an Entity dies in
- * {@link LivingEntity#die(DamageSource)},
- * {@link Player#die(DamageSource)}, and
- * {@link ServerPlayer#die(DamageSource)}. <br>
- * <br>
- * This event is fired via the {@link CommonHooks#onLivingDeath(LivingEntity, DamageSource)}.<br>
- * <br>
- * {@link #source} contains the DamageSource that caused the entity to die. <br>
- * <br>
- * This event is {@link ICancellableEvent}.<br>
- * If this event is canceled, the Entity does not die.<br>
- * <br>
- * This event is fired on the {@link NeoForge#EVENT_BUS}.
- **/
+/// LivingDeathEvent is fired when an Entity dies.
+///
+/// This event is fired whenever an Entity dies in
+/// [LivingEntity#die(DamageSource)],
+/// [Player#die(DamageSource)], and
+/// [ServerPlayer#die(DamageSource)].
+///
+/// This event is fired via the [CommonHooks#onLivingDeath(LivingEntity, DamageSource)].
+///
+/// [#source] contains the DamageSource that caused the entity to die.
+///
+/// This event is [ICancellableEvent].
+///
+/// If this event is canceled, the Entity does not die.
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
 public class LivingDeathEvent extends LivingEvent implements ICancellableEvent {
     private final DamageSource source;
 

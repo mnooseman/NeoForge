@@ -21,12 +21,10 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.network.registration.PayloadRegistration;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Payload for the modded network query request.
- * Sent clientbound with no data to ask for the client's channels. The client will then reply with {@link #fromRegistry(Map)}.
- *
- * @param queries The query components
- */
+/// Payload for the modded network query request.
+/// Sent clientbound with no data to ask for the client's channels. The client will then reply with [#fromRegistry(Map)].
+///
+/// @param queries The query components
 @ApiStatus.Internal
 public record ModdedNetworkQueryPayload(Map<ConnectionProtocol, Set<ModdedNetworkQueryComponent>> queries) implements CustomPacketPayload {
     public static final Identifier ID = Identifier.fromNamespaceAndPath(NeoForgeMod.MOD_ID, "register");

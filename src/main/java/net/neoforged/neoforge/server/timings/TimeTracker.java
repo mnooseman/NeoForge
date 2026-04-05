@@ -14,19 +14,13 @@ import java.util.concurrent.TimeUnit;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-/**
- * A class to assist in the collection of data to measure the update times of ticking objects {currently Tile Entities and Entities}
- *
- * @param <T>
- */
+/// A class to assist in the collection of data to measure the update times of ticking objects {currently Tile Entities and Entities}
+///
+/// @param <T>
 public class TimeTracker<T> {
-    /**
-     * A tracker for timing tile entity update
-     */
+    /// A tracker for timing tile entity update
     public static final TimeTracker<BlockEntity> BLOCK_ENTITY_UPDATE = new TimeTracker<>();
-    /**
-     * A tracker for timing entity updates
-     */
+    /// A tracker for timing entity updates
     public static final TimeTracker<Entity> ENTITY_UPDATE = new TimeTracker<>();
 
     private boolean enabled;
@@ -36,11 +30,9 @@ public class TimeTracker<T> {
     private long trackTime;
     private long timing;
 
-    /**
-     * Returns the timings data recorded by the tracker
-     *
-     * @return An immutable list of timings data collected by this tracker
-     */
+    /// Returns the timings data recorded by the tracker
+    ///
+    /// @return An immutable list of timings data collected by this tracker
     public ImmutableList<ObjectTimings<T>> getTimingData() {
         ImmutableList.Builder<ObjectTimings<T>> builder = ImmutableList.builder();
 
@@ -50,41 +42,33 @@ public class TimeTracker<T> {
         return builder.build();
     }
 
-    /**
-     * Resets the tracker (clears timings and stops any in-progress timings)
-     */
+    /// Resets the tracker (clears timings and stops any in-progress timings)
     public void reset() {
         enabled = false;
         trackTime = 0;
         timings.clear();
     }
 
-    /**
-     * Ends the timing of the currently tracking object
-     *
-     * @param tracking The object to stop timing
-     */
+    /// Ends the timing of the currently tracking object
+    ///
+    /// @param tracking The object to stop timing
     public void trackEnd(T tracking) {
         if (!enabled)
             return;
         this.trackEnd(tracking, System.nanoTime());
     }
 
-    /**
-     * Starts recording tracking data for the given duration in seconds
-     *
-     * @param duration The duration for the time to track
-     */
+    /// Starts recording tracking data for the given duration in seconds
+    ///
+    /// @param duration The duration for the time to track
     public void enable(int duration) {
         this.trackingDuration = duration;
         this.enabled = true;
     }
 
-    /**
-     * Starts timing of the provided object
-     *
-     * @param toTrack The object to start timing
-     */
+    /// Starts timing of the provided object
+    ///
+    /// @param toTrack The object to start timing
     public void trackStart(T toTrack) {
         if (!enabled)
             return;

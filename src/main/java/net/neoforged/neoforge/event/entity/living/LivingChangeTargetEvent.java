@@ -13,23 +13,21 @@ import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jspecify.annotations.Nullable;
 
-/**
- * This event allows you to change what target an entity is about to have.
- * <p>
- * This event is fired via the {@link CommonHooks#onLivingChangeTarget(LivingEntity, LivingEntity, ILivingTargetType)}
- * <ul>
- * <li>{@link #getOriginalAboutToBeSetTarget()} returns the target that should originally be set.
- * The return value <strong>cannot</strong> be changed.</li>
- * <li>{@link #getNewAboutToBeSetTarget()} returns the new target that this entity will have.
- * The return value can be affected by calling {@link #setNewAboutToBeSetTarget(LivingEntity)}.</li>
- * <li>{@link #getTargetType()} returns the target type that caused the change of targets.</li>
- * </ul>
- * This event is {@link net.neoforged.bus.api.ICancellableEvent}.
- * <p>
- * If you cancel this event, the target will stay the same to what the entity already is targeting and not be changed.
- * <p>
- * This event is fired on the {@link NeoForge#EVENT_BUS}.
- */
+/// This event allows you to change what target an entity is about to have.
+///
+/// This event is fired via the [CommonHooks#onLivingChangeTarget(LivingEntity, LivingEntity, ILivingTargetType)]
+///
+///   - [#getOriginalAboutToBeSetTarget()] returns the target that should originally be set.
+///     The return value **cannot** be changed.
+///   - [#getNewAboutToBeSetTarget()] returns the new target that this entity will have.
+///     The return value can be affected by calling [#setNewAboutToBeSetTarget(LivingEntity)].
+///   - [#getTargetType()] returns the target type that caused the change of targets.
+///
+/// This event is [net.neoforged.bus.api.ICancellableEvent].
+///
+/// If you cancel this event, the target will stay the same to what the entity already is targeting and not be changed.
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
 public class LivingChangeTargetEvent extends LivingEvent implements ICancellableEvent {
     private final ILivingTargetType targetType;
     @Nullable
@@ -44,58 +42,42 @@ public class LivingChangeTargetEvent extends LivingEvent implements ICancellable
         this.targetType = targetType;
     }
 
-    /**
-     * {@return the new target that this entity will begin to track.}
-     */
+    /// {@return the new target that this entity will begin to track.}
     @Nullable
     public LivingEntity getNewAboutToBeSetTarget() {
         return newAboutToBeSetTarget;
     }
 
-    /**
-     * Sets the new target this entity shall have.
-     * 
-     * @param newAboutToBeSetTarget The new target that this entity will begin to track
-     */
+    /// Sets the new target this entity shall have.
+    ///
+    /// @param newAboutToBeSetTarget The new target that this entity will begin to track
     public void setNewAboutToBeSetTarget(@Nullable LivingEntity newAboutToBeSetTarget) {
         this.newAboutToBeSetTarget = newAboutToBeSetTarget;
     }
 
-    /**
-     * {@return the living target type.}
-     */
+    /// {@return the living target type.}
     public ILivingTargetType getTargetType() {
         return targetType;
     }
 
-    /**
-     * {@return the original entity MC intended to use as a target before firing this event.}
-     */
+    /// {@return the original entity MC intended to use as a target before firing this event.}
     @Nullable
     public LivingEntity getOriginalAboutToBeSetTarget() {
         return originalAboutToBeSetTarget;
     }
 
-    /**
-     * A living target type indicates what kind of system caused a change of
-     * targets. For a list of default target types, take a look at
-     * {@link LivingTargetType}.
-     */
+    /// A living target type indicates what kind of system caused a change of
+    /// targets. For a list of default target types, take a look at
+    /// [LivingTargetType].
     public interface ILivingTargetType {
 
     }
 
-    /**
-     * This enum contains two default living target types.
-     */
+    /// This enum contains two default living target types.
     public enum LivingTargetType implements ILivingTargetType {
-        /**
-         * This target type indicates that the target has been set by calling {@link Mob#setTarget(LivingEntity)}.
-         */
+        /// This target type indicates that the target has been set by calling [Mob#setTarget(LivingEntity)].
         MOB_TARGET,
-        /**
-         * This target type indicates that the target has been set by the {@link StartAttacking} behavior.
-         */
+        /// This target type indicates that the target has been set by the [StartAttacking] behavior.
         BEHAVIOR_TARGET
     }
 }

@@ -12,9 +12,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 
-/**
- * @deprecated Use {@link ResourceHandlerSlot} instead.
- */
+/// @deprecated Use [ResourceHandlerSlot] instead.
 @Deprecated(since = "1.21.9", forRemoval = true)
 public class SlotItemHandler extends Slot {
     private static final Container EMPTY_INVENTORY = new SimpleContainer(0);

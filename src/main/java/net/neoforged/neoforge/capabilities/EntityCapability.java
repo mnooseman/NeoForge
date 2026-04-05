@@ -15,70 +15,59 @@ import net.minecraft.world.entity.EntityType;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * An {@code EntityCapability} gives flexible access to objects of type {@code T} from entities.
- *
- * <h3>Querying an entity capability</h3>
- * <p>To get an object of type {@code T}, use {@link Entity#getCapability(EntityCapability)}.
- * For example, to query an item handler from an entity:
- * 
- * <pre>{@code
- * Entity entity = ...;
- *
- * IItemHandler maybeHandler = entity.getCapability(Capabilities.ItemHandler.ENTITY);
- * if (maybeHandler != null) {
- *     // Use maybeHandler
- * }
- * }</pre>
- *
- * <h3>Providing an entity capability</h3>
- * <p>To provide objects of type {@code T}, register providers to {@link RegisterCapabilitiesEvent}. For example:
- * 
- * <pre>{@code
- * modBus.addListener((RegisterCapabilitiesEvent event) -> {
- *     event.registerEntity(
- *         Capabilities.ItemHandler.ENTITY, // capability to register for
- *         MY_ENTITY_TYPE,
- *         (myEntity, context) -> <return the IItemHandler for myEntity>);
- * });
- * }</pre>
- *
- * @param <T> type of queried objects
- * @param <C> type of the additional context
- */
+/// An `EntityCapability` gives flexible access to objects of type `T` from entities.
+/// ### Querying an entity capability
+///
+/// To get an object of type `T`, use [Entity#getCapability(EntityCapability)].
+/// For example, to query an item handler from an entity:
+///
+/// ```
+/// Entity entity = ...;
+/// IItemHandler maybeHandler = entity.getCapability(Capabilities.ItemHandler.ENTITY);
+/// if (maybeHandler != null) {
+///     // Use maybeHandler
+/// }
+/// ```
+/// ### Providing an entity capability
+///
+/// To provide objects of type `T`, register providers to [RegisterCapabilitiesEvent]. For example:
+///
+/// ```
+/// modBus.addListener((RegisterCapabilitiesEvent event) -> {
+///     event.registerEntity(
+///         Capabilities.ItemHandler.ENTITY, // capability to register for
+///         MY_ENTITY_TYPE,
+///         (myEntity, context) -> <return the IItemHandler for myEntity>);
+/// });
+/// ```
+///
+/// @param <T> type of queried objects
+/// @param <C> type of the additional context
 public final class EntityCapability<T, C extends @Nullable Object> extends BaseCapability<T, C> {
-    /**
-     * Creates a new entity capability, or gets it if it already exists.
-     *
-     * @param name         name of the capability
-     * @param typeClass    type of the queried API
-     * @param contextClass type of the additional context
-     */
+    /// Creates a new entity capability, or gets it if it already exists.
+    ///
+    /// @param name         name of the capability
+    /// @param typeClass    type of the queried API
+    /// @param contextClass type of the additional context
     public static <T, C extends @Nullable Object> EntityCapability<T, C> create(Identifier name, Class<T> typeClass, Class<C> contextClass) {
         return (EntityCapability<T, C>) registry.create(name, typeClass, contextClass);
     }
 
-    /**
-     * Creates a new entity capability with {@code Void} context, or gets it if it already exists.
-     * This should be used for capabilities that do not require any additional context.
-     *
-     * @see #create(Identifier, Class, Class)
-     */
+    /// Creates a new entity capability with `Void` context, or gets it if it already exists.
+    /// This should be used for capabilities that do not require any additional context.
+    ///
+    /// @see #create(Identifier, Class, Class)
     public static <T> EntityCapability<T, @Nullable Void> createVoid(Identifier name, Class<T> typeClass) {
         return create(name, typeClass, void.class);
     }
 
-    /**
-     * Creates a new entity capability with nullable {@code Direction} context, or gets it if it already exists.
-     * The side is generally the side from which the entity is being accessed, or {@code null} if it is not known or not a specific side.
-     */
+    /// Creates a new entity capability with nullable `Direction` context, or gets it if it already exists.
+    /// The side is generally the side from which the entity is being accessed, or `null` if it is not known or not a specific side.
     public static <T> EntityCapability<T, @Nullable Direction> createSided(Identifier name, Class<T> typeClass) {
         return create(name, typeClass, Direction.class);
     }
 
-    /**
-     * {@return a new immutable copy of all the currently known entity capabilities}
-     */
+    /// {@return a new immutable copy of all the currently known entity capabilities}
     public static synchronized List<EntityCapability<?, ?>> getAll() {
         return registry.getAll();
     }

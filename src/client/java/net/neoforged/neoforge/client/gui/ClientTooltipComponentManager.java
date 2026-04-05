@@ -15,17 +15,13 @@ import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactori
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Manager for {@link ClientTooltipComponent} factories.
- * <p>
- * Provides a lookup.
- */
+/// Manager for [ClientTooltipComponent] factories.
+///
+/// Provides a lookup.
 public final class ClientTooltipComponentManager {
     private static ImmutableMap<Class<? extends TooltipComponent>, Function<TooltipComponent, ClientTooltipComponent>> FACTORIES;
 
-    /**
-     * Creates a client component for the given argument, or null if unsupported.
-     */
+    /// Creates a client component for the given argument, or null if unsupported.
     @Nullable
     public static ClientTooltipComponent createClientTooltipComponent(TooltipComponent component) {
         var factory = FACTORIES.get(component.getClass());

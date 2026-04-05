@@ -16,10 +16,8 @@ import net.neoforged.neoforge.client.model.item.DynamicFluidContainerModel;
 import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Returns the tint color of the fluid contained in the item stack.
- * Notably, this is used internally by {@link DynamicFluidContainerModel}.
- */
+/// Returns the tint color of the fluid contained in the item stack.
+/// Notably, this is used internally by [DynamicFluidContainerModel].
 public final class FluidContentsTint implements ItemTintSource {
     public static final FluidContentsTint INSTANCE = new FluidContentsTint();
     public static final MapCodec<FluidContentsTint> MAP_CODEC = MapCodec.unit(INSTANCE);

@@ -9,9 +9,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * General configuration that doesn't need to be synchronized but needs to be available before server startup
- */
+/// General configuration that doesn't need to be synchronized but needs to be available before server startup
 public final class NeoForgeCommonConfig {
     @ApiStatus.Internal
     public static final ModConfigSpec SPEC;

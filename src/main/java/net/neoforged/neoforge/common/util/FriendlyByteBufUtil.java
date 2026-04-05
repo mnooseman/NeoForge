@@ -12,21 +12,17 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.neoforged.neoforge.network.connection.ConnectionType;
 
-/**
- * Utility class for working with {@link FriendlyByteBuf}s.
- */
+/// Utility class for working with [FriendlyByteBuf]s.
 public class FriendlyByteBufUtil {
     private FriendlyByteBufUtil() {
         throw new IllegalStateException("Tried to create utility class!");
     }
 
-    /**
-     * Writes custom data to a {@link RegistryFriendlyByteBuf}, then returns the written data as a byte array.
-     *
-     * @param dataWriter     The data writer.
-     * @param registryAccess The registry access used by registry dependent writers on the buffer
-     * @return The written data.
-     */
+    /// Writes custom data to a [RegistryFriendlyByteBuf], then returns the written data as a byte array.
+    ///
+    /// @param dataWriter     The data writer.
+    /// @param registryAccess The registry access used by registry dependent writers on the buffer
+    /// @return The written data.
     public static byte[] writeCustomData(Consumer<RegistryFriendlyByteBuf> dataWriter, RegistryAccess registryAccess) {
         final RegistryFriendlyByteBuf buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), registryAccess, ConnectionType.NEOFORGE);
         try {

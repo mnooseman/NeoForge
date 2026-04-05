@@ -12,9 +12,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
-/**
- * Extension interface for {@link GuiGraphicsExtractor}.
- */
+/// Extension interface for [GuiGraphicsExtractor].
 public interface GuiGraphicsExtractorExtension {
     private GuiGraphicsExtractor self() {
         return (GuiGraphicsExtractor) this;
@@ -34,9 +32,7 @@ public interface GuiGraphicsExtractorExtension {
         return TEXT_COLOR_CODES[isLighter ? "0123456789abcdef".indexOf(c) : "0123456789abcdef".indexOf(c) + 16];
     }
 
-    /**
-     * Draws a left-aligned string, with a scrolling effect if the string is too long.
-     */
+    /// Draws a left-aligned string, with a scrolling effect if the string is too long.
     default void drawScrollingString(ActiveTextCollector textCollector, Font font, Component text, int minX, int maxX, int y) {
         int maxWidth = maxX - minX;
         int textWidth = font.width(text.getVisualOrderText());

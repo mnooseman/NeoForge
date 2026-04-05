@@ -17,18 +17,16 @@ import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Fired when a chat message is received on the client.
- * This can be used for filtering and detecting messages with specific words or phrases, and suppressing them.
- *
- * <p>This event is {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.
- * If the event is cancelled, the message is not displayed in the chat message window.</p>
- *
- * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
- * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- *
- * @see ChatType
- */
+/// Fired when a chat message is received on the client.
+/// This can be used for filtering and detecting messages with specific words or phrases, and suppressing them.
+///
+/// This event is [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+/// If the event is cancelled, the message is not displayed in the chat message window.
+///
+/// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+/// only on the [logical client][LogicalSide#CLIENT].
+///
+/// @see ChatType
 public class ClientChatReceivedEvent extends Event implements ICancellableEvent {
     private Component message;
     private final ChatType.@Nullable Bound boundChatType;
@@ -41,58 +39,46 @@ public class ClientChatReceivedEvent extends Event implements ICancellableEvent 
         this.sender = sender;
     }
 
-    /**
-     * {@return the message that will be displayed in the chat message window, if the event is not cancelled}
-     */
+    /// {@return the message that will be displayed in the chat message window, if the event is not cancelled}
     public Component getMessage() {
         return message;
     }
 
-    /**
-     * Sets the new message to be displayed in the chat message window, if the event is not cancelled.
-     *
-     * @param message the new message to be displayed
-     */
+    /// Sets the new message to be displayed in the chat message window, if the event is not cancelled.
+    ///
+    /// @param message the new message to be displayed
     public void setMessage(Component message) {
         this.message = message;
     }
 
-    /**
-     * {@return the bound chat type of the chat message}.
-     * This contains the chat type, display name of the sender, and nullable target name depending on the chat type.
-     * <p>
-     * This may be {@code null} when the message doesn't have a specific source (i.e. for system messages).
-     */
+    /// {@return the bound chat type of the chat message}.
+    /// This contains the chat type, display name of the sender, and nullable target name depending on the chat type.
+    ///
+    /// This may be `null` when the message doesn't have a specific source (i.e. for system messages).
     public ChatType.@Nullable Bound getBoundChatType() {
         return this.boundChatType;
     }
 
-    /**
-     * {@return the message sender}.
-     * This will be {@link Util#NIL_UUID} if the message is a system message.
-     */
+    /// {@return the message sender}.
+    /// This will be [Util#NIL\_UUID] if the message is a system message.
     public UUID getSender() {
         return this.sender;
     }
 
-    /**
-     * {@return {@code true} if the message was sent by the system, {@code false} otherwise}
-     */
+    /// {@return {@code true} if the message was sent by the system, {@code false} otherwise}
     public boolean isSystem() {
         return this.sender.equals(Util.NIL_UUID);
     }
 
-    /**
-     * Fired when a player chat message is received on the client.
-     *
-     * <p>This event is {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.
-     * If the event is cancelled, the message is not displayed in the chat message window.</p>
-     *
-     * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
-     * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
-     *
-     * @see ChatType
-     */
+    /// Fired when a player chat message is received on the client.
+    ///
+    /// This event is [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+    /// If the event is cancelled, the message is not displayed in the chat message window.
+    ///
+    /// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+    /// only on the [logical client][LogicalSide#CLIENT].
+    ///
+    /// @see ChatType
     public static class Player extends ClientChatReceivedEvent {
         private final PlayerChatMessage playerChatMessage;
 
@@ -102,24 +88,20 @@ public class ClientChatReceivedEvent extends Event implements ICancellableEvent 
             this.playerChatMessage = playerChatMessage;
         }
 
-        /**
-         * {@return the full player chat message}.
-         * This contains the sender UUID, various signing data, and the optional unsigned contents.
-         */
+        /// {@return the full player chat message}.
+        /// This contains the sender UUID, various signing data, and the optional unsigned contents.
         public PlayerChatMessage getPlayerChatMessage() {
             return this.playerChatMessage;
         }
     }
 
-    /**
-     * Fired when a system chat message is received on the client.
-     *
-     * <p>This event is {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.
-     * If the event is cancelled, the message is not displayed in the chat message window or in the overlay.</p>
-     *
-     * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
-     * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
-     */
+    /// Fired when a system chat message is received on the client.
+    ///
+    /// This event is [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+    /// If the event is cancelled, the message is not displayed in the chat message window or in the overlay.
+    ///
+    /// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+    /// only on the [logical client][LogicalSide#CLIENT].
     public static class System extends ClientChatReceivedEvent {
         private final boolean overlay;
 
@@ -129,9 +111,7 @@ public class ClientChatReceivedEvent extends Event implements ICancellableEvent 
             this.overlay = overlay;
         }
 
-        /**
-         * {@return whether the message goes to the overlay}
-         */
+        /// {@return whether the message goes to the overlay}
         public boolean isOverlay() {
             return this.overlay;
         }

@@ -7,11 +7,11 @@ package net.neoforged.neoforge.event.entity.player;
 
 import net.minecraft.world.entity.player.Player;
 
-/**
- * This event is fired when the player is waking up.<br/>
- * This is merely for purposes of listening for this to happen.<br/>
- * There is nothing that can be manipulated with this event.
- */
+/// This event is fired when the player is waking up.
+///
+/// This is merely for purposes of listening for this to happen.
+///
+/// There is nothing that can be manipulated with this event.
 public class PlayerWakeUpEvent extends PlayerEvent {
     private final boolean wakeImmediately;
 
@@ -23,18 +23,14 @@ public class PlayerWakeUpEvent extends PlayerEvent {
         this.updateLevel = updateLevel;
     }
 
-    /**
-     * Used for the 'wake up animation'.
-     * This is false if the player is considered 'sleepy' and the overlay should slowly fade away.
-     */
+    /// Used for the 'wake up animation'.
+    /// This is false if the player is considered 'sleepy' and the overlay should slowly fade away.
     public boolean wakeImmediately() {
         return wakeImmediately;
     }
 
-    /**
-     * Indicates if the server should be notified of sleeping changes.
-     * This will only be false if the server is considered 'up to date' already, because, for example, it initiated the call.
-     */
+    /// Indicates if the server should be notified of sleeping changes.
+    /// This will only be false if the server is considered 'up to date' already, because, for example, it initiated the call.
     public boolean updateLevel() {
         return updateLevel;
     }

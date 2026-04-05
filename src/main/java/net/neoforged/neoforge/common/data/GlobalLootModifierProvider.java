@@ -28,11 +28,8 @@ import net.neoforged.neoforge.common.conditions.WithConditions;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
 
-/**
- * Provider for forge's GlobalLootModifier system. See {@link LootModifier}
- *
- * This provider only requires implementing {@link #start()} and calling {@link #add} from it.
- */
+/// Provider for forge's GlobalLootModifier system. See [LootModifier]
+/// This provider only requires implementing [#start()] and calling [#add] from it.
 public abstract class GlobalLootModifierProvider implements DataProvider {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private final PackOutput output;
@@ -48,16 +45,12 @@ public abstract class GlobalLootModifierProvider implements DataProvider {
         this.modid = modid;
     }
 
-    /**
-     * Sets the "replace" key in global_loot_modifiers to true.
-     */
+    /// Sets the "replace" key in global\_loot\_modifiers to true.
     protected void replacing() {
         this.replace = true;
     }
 
-    /**
-     * Call {@link #add} here, which will pass in the necessary information to write the jsons.
-     */
+    /// Call [#add] here, which will pass in the necessary information to write the jsons.
     protected abstract void start();
 
     @Override
@@ -92,24 +85,20 @@ public abstract class GlobalLootModifierProvider implements DataProvider {
         return CompletableFuture.allOf(futuresBuilder.build().toArray(CompletableFuture[]::new));
     }
 
-    /**
-     * Passes in the data needed to create the file without any extra objects.
-     *
-     * @param modifier   the name of the modifier, which will be the file name
-     * @param instance   the instance to serialize
-     * @param conditions a list of conditions to add to the GLM file
-     */
+    /// Passes in the data needed to create the file without any extra objects.
+    ///
+    /// @param modifier   the name of the modifier, which will be the file name
+    /// @param instance   the instance to serialize
+    /// @param conditions a list of conditions to add to the GLM file
     public <T extends IGlobalLootModifier> void add(String modifier, T instance, List<ICondition> conditions) {
         this.toSerialize.put(modifier, new WithConditions<>(conditions, instance));
     }
 
-    /**
-     * Passes in the data needed to create the file without any extra objects.
-     *
-     * @param modifier   the name of the modifier, which will be the file name
-     * @param instance   the instance to serialize
-     * @param conditions a list of conditions to add to the GLM file
-     */
+    /// Passes in the data needed to create the file without any extra objects.
+    ///
+    /// @param modifier   the name of the modifier, which will be the file name
+    /// @param instance   the instance to serialize
+    /// @param conditions a list of conditions to add to the GLM file
     public <T extends IGlobalLootModifier> void add(String modifier, T instance, ICondition... conditions) {
         add(modifier, instance, Arrays.asList(conditions));
     }

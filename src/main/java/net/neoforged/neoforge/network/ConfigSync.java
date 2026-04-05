@@ -29,15 +29,13 @@ import org.jetbrains.annotations.ApiStatus;
 @ApiStatus.Internal
 public final class ConfigSync {
     private static final Object lock = new Object();
-    /**
-     * Connection -> Config file name -> byte[] of the config serialized to TOML.
-     *
-     * <p>Pending config updates get sent to players in the PLAY phase only,
-     * but start being tracked as soon as the {@link SyncConfig} configuration task runs.
-     * This ensures that all updates during the configuration phase will eventually arrive to the clients.
-     *
-     * <p>Connections get removed when GC'ed thanks to the WeakHashMap.
-     */
+    /// Connection -> Config file name -> byte[] of the config serialized to TOML.
+    ///
+    /// Pending config updates get sent to players in the PLAY phase only,
+    /// but start being tracked as soon as the [SyncConfig] configuration task runs.
+    /// This ensures that all updates during the configuration phase will eventually arrive to the clients.
+    ///
+    /// Connections get removed when GC'ed thanks to the WeakHashMap.
     private static final Map<Connection, Map<String, byte[]>> configsToSync = new WeakHashMap<>();
 
     private ConfigSync() {}
@@ -65,10 +63,8 @@ public final class ConfigSync {
         }
     }
 
-    /**
-     * Registers a listener for {@link ModConfigEvent.Reloading} for all mod busses,
-     * that will sync changes to server configs to connected clients.
-     */
+    /// Registers a listener for [ModConfigEvent.Reloading] for all mod busses,
+    /// that will sync changes to server configs to connected clients.
     public static void registerEventListeners() {
         for (var modContainer : ModList.get().getSortedMods()) {
             var modBus = modContainer.getEventBus();

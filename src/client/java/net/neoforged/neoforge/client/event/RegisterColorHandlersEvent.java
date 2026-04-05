@@ -21,27 +21,23 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired for registering block and item color handlers at the appropriate time.
- * See the two subclasses for registering block or item color handlers.
- *
- * <p>These events are fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- *
- * @see BlockTintSources
- * @see RegisterColorHandlersEvent.ItemTintSources
- * @see RegisterColorHandlersEvent.ColorResolvers
- */
+/// Fired for registering block and item color handlers at the appropriate time.
+/// See the two subclasses for registering block or item color handlers.
+///
+/// These events are fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
+///
+/// @see BlockTintSources
+/// @see RegisterColorHandlersEvent.ItemTintSources
+/// @see RegisterColorHandlersEvent.ColorResolvers
 public abstract class RegisterColorHandlersEvent extends Event implements IModBusEvent {
     @ApiStatus.Internal
     protected RegisterColorHandlersEvent() {}
 
-    /**
-     * Fired for registering block color handlers.
-     *
-     * <p>This event is not {@linkplain ICancellableEvent cancellable}.</p>
-     *
-     * <p>This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
-     */
+    /// Fired for registering block color handlers.
+    ///
+    /// This event is not [cancellable][ICancellableEvent].
+    ///
+    /// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
     public static class BlockTintSources extends RegisterColorHandlersEvent {
         private final BlockColors blockColors;
 
@@ -50,30 +46,24 @@ public abstract class RegisterColorHandlersEvent extends Event implements IModBu
             this.blockColors = blockColors;
         }
 
-        /**
-         * {@return the block colors registry}
-         *
-         * @see BlockColors#register(List, net.minecraft.world.level.block.Block...)
-         */
+        /// {@return the block colors registry}
+        ///
+        /// @see BlockColors#register(List, net.minecraft.world.level.block.Block...)
         public BlockColors getBlockColors() {
             return blockColors;
         }
 
-        /**
-         * Registers a list of {@link BlockTintSource}s for a set of blocks.
-         *
-         * @param tintSources The color provider
-         * @param blocks      The blocks
-         */
+        /// Registers a list of [BlockTintSource]s for a set of blocks.
+        ///
+        /// @param tintSources The color provider
+        /// @param blocks      The blocks
         public void register(List<BlockTintSource> tintSources, net.minecraft.world.level.block.Block... blocks) {
             blockColors.register(tintSources, blocks);
         }
     }
 
-    /**
-     * Allows registration of custom {@link ColorResolver} implementations to be used with
-     * {@link net.minecraft.client.renderer.block.BlockAndTintGetter#getBlockTint(BlockPos, ColorResolver)}.
-     */
+    /// Allows registration of custom [ColorResolver] implementations to be used with
+    /// [net.minecraft.client.renderer.block.BlockAndTintGetter#getBlockTint(BlockPos, ColorResolver)].
     public static class ColorResolvers extends RegisterColorHandlersEvent {
         private final ImmutableList.Builder<ColorResolver> builder;
 
@@ -87,14 +77,12 @@ public abstract class RegisterColorHandlersEvent extends Event implements IModBu
         }
     }
 
-    /**
-     * Fired for registering item color handlers.
-     * <p>
-     * This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}
-     *
-     * @see ItemTintSource
-     * @see ItemTintSources
-     */
+    /// Fired for registering item color handlers.
+    ///
+    /// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT]
+    ///
+    /// @see ItemTintSource
+    /// @see ItemTintSources
     public static class ItemTintSources extends RegisterColorHandlersEvent {
         private final ExtraCodecs.LateBoundIdMapper<Identifier, MapCodec<? extends ItemTintSource>> idMapper;
 

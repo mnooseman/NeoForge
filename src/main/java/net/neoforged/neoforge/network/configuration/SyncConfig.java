@@ -13,11 +13,9 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.network.ConfigSync;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Configuration task that syncs the config files to the client
- * 
- * @param listener the listener to indicate to that the task is complete
- */
+/// Configuration task that syncs the config files to the client
+///
+/// @param listener the listener to indicate to that the task is complete
 @ApiStatus.Internal
 public record SyncConfig(ServerConfigurationPacketListener listener) implements ICustomConfigurationTask {
     private static final Identifier ID = Identifier.fromNamespaceAndPath(NeoForgeMod.MOD_ID, "sync_config");

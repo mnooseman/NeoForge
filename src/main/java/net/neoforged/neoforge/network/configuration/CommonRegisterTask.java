@@ -15,10 +15,8 @@ import net.neoforged.neoforge.network.payload.CommonRegisterPayload;
 import net.neoforged.neoforge.network.registration.NetworkRegistry;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Common Register configuration task. After completion of {@link CommonVersionTask}, sends a {@link CommonRegisterPayload} to the client
- * containing all known serverbound channels, and awaits a response containing the client's known clientbound channels.
- */
+/// Common Register configuration task. After completion of [CommonVersionTask], sends a [CommonRegisterPayload] to the client
+/// containing all known serverbound channels, and awaits a response containing the client's known clientbound channels.
 @ApiStatus.Internal
 public record CommonRegisterTask() implements ICustomConfigurationTask {
     public static final Type TYPE = new Type(Identifier.fromNamespaceAndPath(NeoForgeMod.MOD_ID, "common_register"));

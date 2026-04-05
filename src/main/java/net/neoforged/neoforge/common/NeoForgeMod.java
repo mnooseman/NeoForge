@@ -174,9 +174,7 @@ import org.jspecify.annotations.Nullable;
 @SuppressWarnings("unused")
 @Mod(NeoForgeMod.MOD_ID)
 public class NeoForgeMod {
-    /**
-     * This is NeoForge's Mod Id, used for the NeoForgeMod and resource locations
-     */
+    /// This is NeoForge's Mod Id, used for the NeoForgeMod and resource locations
     public static final String MOD_ID = "neoforge";
 
     public static final String VERSION_CHECK_CAT = "version_checking";
@@ -200,30 +198,22 @@ public class NeoForgeMod {
     public static final Holder<Attribute> SWIM_SPEED = ATTRIBUTES.register("swim_speed", () -> new PercentageAttribute("neoforge.swim_speed", 1.0D, 0.0D, 1024.0D).setSyncable(true));
     public static final Holder<Attribute> NAMETAG_DISTANCE = ATTRIBUTES.register("nametag_distance", () -> new RangedAttribute("neoforge.name_tag_distance", 32.0D, 0.0D, 32.0).setSyncable(true).setSentiment(Sentiment.NEUTRAL));
 
-    /**
-     * This attribute controls if the player may use creative flight when not in creative mode.
-     * <p>
-     * This is a {@link BooleanAttribute}, and should only be modified using the standards established by that class.
-     * <p>
-     * To determine if a player may fly (either via game mode or attribute), use {@link IPlayerExtension#mayFly}
-     * <p>
-     * Game mode flight cannot be disabled via this attribute.
-     */
+    /// This attribute controls if the player may use creative flight when not in creative mode.
+    ///
+    /// This is a [BooleanAttribute], and should only be modified using the standards established by that class.
+    ///
+    /// To determine if a player may fly (either via game mode or attribute), use [IPlayerExtension#mayFly]
+    ///
+    /// Game mode flight cannot be disabled via this attribute.
     public static final Holder<Attribute> CREATIVE_FLIGHT = ATTRIBUTES.register("creative_flight", () -> new BooleanAttribute("neoforge.creative_flight", false).setSyncable(true));
 
-    /**
-     * Stock loot modifier type that adds loot from a subtable to the final loot.
-     */
+    /// Stock loot modifier type that adds loot from a subtable to the final loot.
     public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<AddTableLootModifier>> ADD_TABLE_LOOT_MODIFIER_TYPE = GLOBAL_LOOT_MODIFIER_SERIALIZERS.register("add_table", () -> AddTableLootModifier.CODEC);
 
-    /**
-     * Noop biome modifier. Can be used in a biome modifier json with "type": "neoforge:none".
-     */
+    /// Noop biome modifier. Can be used in a biome modifier json with "type": "neoforge:none".
     public static final DeferredHolder<MapCodec<? extends BiomeModifier>, MapCodec<NoneBiomeModifier>> NONE_BIOME_MODIFIER_TYPE = BIOME_MODIFIER_SERIALIZERS.register("none", () -> MapCodec.unit(NoneBiomeModifier.INSTANCE));
 
-    /**
-     * Stock biome modifier for adding features to biomes.
-     */
+    /// Stock biome modifier for adding features to biomes.
     public static final DeferredHolder<MapCodec<? extends BiomeModifier>, MapCodec<AddFeaturesBiomeModifier>> ADD_FEATURES_BIOME_MODIFIER_TYPE = BIOME_MODIFIER_SERIALIZERS.register("add_features", () -> RecordCodecBuilder.mapCodec(
             builder -> builder
                     .group(
@@ -232,9 +222,7 @@ public class NeoForgeMod {
                             Decoration.CODEC.fieldOf("step").forGetter(AddFeaturesBiomeModifier::step))
                     .apply(builder, AddFeaturesBiomeModifier::new)));
 
-    /**
-     * Stock biome modifier for removing features from biomes.
-     */
+    /// Stock biome modifier for removing features from biomes.
     public static final DeferredHolder<MapCodec<? extends BiomeModifier>, MapCodec<RemoveFeaturesBiomeModifier>> REMOVE_FEATURES_BIOME_MODIFIER_TYPE = BIOME_MODIFIER_SERIALIZERS.register("remove_features", () -> RecordCodecBuilder.mapCodec(
             builder -> builder
                     .group(
@@ -245,9 +233,7 @@ public class NeoForgeMod {
                                     set -> set.size() == 1 ? Either.right(set.toArray(Decoration[]::new)[0]) : Either.left(List.copyOf(set))).optionalFieldOf("steps", EnumSet.allOf(Decoration.class)).forGetter(RemoveFeaturesBiomeModifier::steps))
                     .apply(builder, RemoveFeaturesBiomeModifier::new)));
 
-    /**
-     * Stock biome modifier for adding mob spawns to biomes.
-     */
+    /// Stock biome modifier for adding mob spawns to biomes.
     public static final DeferredHolder<MapCodec<? extends BiomeModifier>, MapCodec<AddSpawnsBiomeModifier>> ADD_SPAWNS_BIOME_MODIFIER_TYPE = BIOME_MODIFIER_SERIALIZERS.register("add_spawns", () -> RecordCodecBuilder.mapCodec(
             builder -> builder
                     .group(
@@ -260,9 +246,7 @@ public class NeoForgeMod {
                             ).fieldOf("spawners").forGetter(AddSpawnsBiomeModifier::spawners))
                     .apply(builder, AddSpawnsBiomeModifier::new)));
 
-    /**
-     * Stock biome modifier for removing mob spawns from biomes.
-     */
+    /// Stock biome modifier for removing mob spawns from biomes.
     public static final DeferredHolder<MapCodec<? extends BiomeModifier>, MapCodec<RemoveSpawnsBiomeModifier>> REMOVE_SPAWNS_BIOME_MODIFIER_TYPE = BIOME_MODIFIER_SERIALIZERS.register("remove_spawns", () -> RecordCodecBuilder.mapCodec(
             builder -> builder
                     .group(
@@ -270,44 +254,32 @@ public class NeoForgeMod {
                             RegistryCodecs.homogeneousList(Registries.ENTITY_TYPE).fieldOf("entity_types").forGetter(RemoveSpawnsBiomeModifier::entityTypes))
                     .apply(builder, RemoveSpawnsBiomeModifier::new)));
 
-    /**
-     * Stock biome modifier for adding carvers to biomes.
-     */
+    /// Stock biome modifier for adding carvers to biomes.
     public static final DeferredHolder<MapCodec<? extends BiomeModifier>, MapCodec<BiomeModifiers.AddCarversBiomeModifier>> ADD_CARVERS_BIOME_MODIFIER_TYPE = BIOME_MODIFIER_SERIALIZERS.register("add_carvers", () -> RecordCodecBuilder.mapCodec(builder -> builder.group(
             Biome.LIST_CODEC.fieldOf("biomes").forGetter(BiomeModifiers.AddCarversBiomeModifier::biomes),
             ConfiguredWorldCarver.LIST_CODEC.fieldOf("carvers").forGetter(BiomeModifiers.AddCarversBiomeModifier::carvers)).apply(builder, BiomeModifiers.AddCarversBiomeModifier::new)));
 
-    /**
-     * Stock biome modifier for removing carvers from biomes.
-     */
+    /// Stock biome modifier for removing carvers from biomes.
     public static final DeferredHolder<MapCodec<? extends BiomeModifier>, MapCodec<BiomeModifiers.RemoveCarversBiomeModifier>> REMOVE_CARVERS_BIOME_MODIFIER_TYPE = BIOME_MODIFIER_SERIALIZERS.register("remove_carvers", () -> RecordCodecBuilder.mapCodec(builder -> builder.group(
             Biome.LIST_CODEC.fieldOf("biomes").forGetter(BiomeModifiers.RemoveCarversBiomeModifier::biomes),
             ConfiguredWorldCarver.LIST_CODEC.fieldOf("carvers").forGetter(BiomeModifiers.RemoveCarversBiomeModifier::carvers))
             .apply(builder, BiomeModifiers.RemoveCarversBiomeModifier::new)));
 
-    /**
-     * Stock biome modifier for adding mob spawn costs to biomes.
-     */
+    /// Stock biome modifier for adding mob spawn costs to biomes.
     public static final DeferredHolder<MapCodec<? extends BiomeModifier>, MapCodec<BiomeModifiers.AddSpawnCostsBiomeModifier>> ADD_SPAWN_COSTS_BIOME_MODIFIER_TYPE = BIOME_MODIFIER_SERIALIZERS.register("add_spawn_costs", () -> RecordCodecBuilder.mapCodec(builder -> builder.group(
             Biome.LIST_CODEC.fieldOf("biomes").forGetter(BiomeModifiers.AddSpawnCostsBiomeModifier::biomes),
             RegistryCodecs.homogeneousList(Registries.ENTITY_TYPE).fieldOf("entity_types").forGetter(BiomeModifiers.AddSpawnCostsBiomeModifier::entityTypes),
             MobSpawnSettings.MobSpawnCost.CODEC.fieldOf("spawn_cost").forGetter(BiomeModifiers.AddSpawnCostsBiomeModifier::spawnCost)).apply(builder, BiomeModifiers.AddSpawnCostsBiomeModifier::new)));
 
-    /**
-     * Stock biome modifier for removing mob spawn costs from biomes.
-     */
+    /// Stock biome modifier for removing mob spawn costs from biomes.
     public static final DeferredHolder<MapCodec<? extends BiomeModifier>, MapCodec<BiomeModifiers.RemoveSpawnCostsBiomeModifier>> REMOVE_SPAWN_COSTS_BIOME_MODIFIER_TYPE = BIOME_MODIFIER_SERIALIZERS.register("remove_spawn_costs", () -> RecordCodecBuilder.mapCodec(builder -> builder.group(
             Biome.LIST_CODEC.fieldOf("biomes").forGetter(BiomeModifiers.RemoveSpawnCostsBiomeModifier::biomes),
             RegistryCodecs.homogeneousList(Registries.ENTITY_TYPE).fieldOf("entity_types").forGetter(BiomeModifiers.RemoveSpawnCostsBiomeModifier::entityTypes)).apply(builder, BiomeModifiers.RemoveSpawnCostsBiomeModifier::new)));
 
-    /**
-     * Noop structure modifier. Can be used in a structure modifier json with "type": "neoforge:none".
-     */
+    /// Noop structure modifier. Can be used in a structure modifier json with "type": "neoforge:none".
     public static final DeferredHolder<MapCodec<? extends StructureModifier>, MapCodec<NoneStructureModifier>> NONE_STRUCTURE_MODIFIER_TYPE = STRUCTURE_MODIFIER_SERIALIZERS.register("none", () -> MapCodec.unit(NoneStructureModifier.INSTANCE));
 
-    /**
-     * Stock structure modifier for adding mob spawns to structures.
-     */
+    /// Stock structure modifier for adding mob spawns to structures.
     public static final DeferredHolder<MapCodec<? extends StructureModifier>, MapCodec<StructureModifiers.AddSpawnsStructureModifier>> ADD_SPAWNS_STRUCTURE_MODIFIER_TYPE = STRUCTURE_MODIFIER_SERIALIZERS.register("add_spawns", () -> RecordCodecBuilder.mapCodec(builder -> builder.group(
             RegistryCodecs.homogeneousList(Registries.STRUCTURE, Structure.DIRECT_CODEC).fieldOf("structures").forGetter(StructureModifiers.AddSpawnsStructureModifier::structures),
             // Allow either a list or single spawner, attempting to decode the list format first.
@@ -317,16 +289,12 @@ public class NeoForgeMod {
                     list -> list.unwrap().size() == 1 ? Either.right(list.unwrap().get(0)) : Either.left(list) // convert list to singleton/list when encoding
             ).fieldOf("spawners").forGetter(StructureModifiers.AddSpawnsStructureModifier::spawners)).apply(builder, StructureModifiers.AddSpawnsStructureModifier::new)));
 
-    /**
-     * Stock structure modifier for removing mob spawns from structures.
-     */
+    /// Stock structure modifier for removing mob spawns from structures.
     public static final DeferredHolder<MapCodec<? extends StructureModifier>, MapCodec<StructureModifiers.RemoveSpawnsStructureModifier>> REMOVE_SPAWNS_STRUCTURE_MODIFIER_TYPE = STRUCTURE_MODIFIER_SERIALIZERS.register("remove_spawns", () -> RecordCodecBuilder.mapCodec(builder -> builder.group(
             RegistryCodecs.homogeneousList(Registries.STRUCTURE, Structure.DIRECT_CODEC).fieldOf("structures").forGetter(StructureModifiers.RemoveSpawnsStructureModifier::structures),
             RegistryCodecs.homogeneousList(Registries.ENTITY_TYPE).fieldOf("entity_types").forGetter(StructureModifiers.RemoveSpawnsStructureModifier::entityTypes)).apply(builder, StructureModifiers.RemoveSpawnsStructureModifier::new)));
 
-    /**
-     * Stock structure modifier for removing spawn override lists from structures.
-     */
+    /// Stock structure modifier for removing spawn override lists from structures.
     public static final DeferredHolder<MapCodec<? extends StructureModifier>, MapCodec<StructureModifiers.ClearSpawnsStructureModifier>> CLEAR_SPAWNS_STRUCTURE_MODIFIER_TYPE = STRUCTURE_MODIFIER_SERIALIZERS.register("clear_spawns", () -> RecordCodecBuilder.mapCodec(builder -> builder.group(
             RegistryCodecs.homogeneousList(Registries.STRUCTURE, Structure.DIRECT_CODEC).fieldOf("structures").forGetter(StructureModifiers.ClearSpawnsStructureModifier::structures),
             Codec.<List<MobCategory>, MobCategory>either(MobCategory.CODEC.listOf(), MobCategory.CODEC).<Set<MobCategory>>xmap(
@@ -334,25 +302,17 @@ public class NeoForgeMod {
                     set -> set.size() == 1 ? Either.right(set.toArray(MobCategory[]::new)[0]) : Either.left(List.copyOf(set))).optionalFieldOf("categories", EnumSet.allOf(MobCategory.class)).forGetter(StructureModifiers.ClearSpawnsStructureModifier::categories))
             .apply(builder, StructureModifiers.ClearSpawnsStructureModifier::new)));
 
-    /**
-     * Stock holder set type that represents any/all values in a registry. Can be used in a holderset object with {@code { "type": "neoforge:any" }}
-     */
+    /// Stock holder set type that represents any/all values in a registry. Can be used in a holderset object with `{ "type": "neoforge:any" }`
     public static final Holder<HolderSetType> ANY_HOLDER_SET = HOLDER_SET_TYPES.register("any", AnyHolderSet.Type::new);
 
-    /**
-     * Stock holder set type that represents an intersection of other holdersets. Can be used in a holderset object with {@code { "type": "neoforge:and", "values": [list of holdersets] }}
-     */
+    /// Stock holder set type that represents an intersection of other holdersets. Can be used in a holderset object with `{ "type": "neoforge:and", "values": [list of holdersets] }`
     public static final Holder<HolderSetType> AND_HOLDER_SET = HOLDER_SET_TYPES.register("and", AndHolderSet.Type::new);
 
-    /**
-     * Stock holder set type that represents a union of other holdersets. Can be used in a holderset object with {@code { "type": "neoforge:or", "values": [list of holdersets] }}
-     */
+    /// Stock holder set type that represents a union of other holdersets. Can be used in a holderset object with `{ "type": "neoforge:or", "values": [list of holdersets] }`
     public static final Holder<HolderSetType> OR_HOLDER_SET = HOLDER_SET_TYPES.register("or", OrHolderSet.Type::new);
 
-    /**
-     * <p>Stock holder set type that represents all values in a registry except those in another given set.
-     * Can be used in a holderset object with {@code { "type": "neoforge:not", "value": holderset }}</p>
-     */
+    /// Stock holder set type that represents all values in a registry except those in another given set.
+    /// Can be used in a holderset object with `{ "type": "neoforge:not", "value": holderset }`
     public static final Holder<HolderSetType> NOT_HOLDER_SET = HOLDER_SET_TYPES.register("not", NotHolderSet.Type::new);
 
     private static final DeferredRegister<SlotDisplay.Type<?>> SLOT_DISPLAY_TYPES = DeferredRegister.create(Registries.SLOT_DISPLAY, MOD_ID);
@@ -501,33 +461,25 @@ public class NeoForgeMod {
     public static final DeferredHolder<Fluid, Fluid> MILK = DeferredHolder.create(Registries.FLUID, Identifier.withDefaultNamespace("milk"));
     public static final DeferredHolder<Fluid, Fluid> FLOWING_MILK = DeferredHolder.create(Registries.FLUID, Identifier.withDefaultNamespace("flowing_milk"));
 
-    /**
-     * Used in place of {@link DamageSources#magic()} for damage dealt by {@link MobEffects#POISON}.
-     * <p>
-     * May also be used by mods providing poison-like effects.
-     *
-     * @see Tags.DamageTypes#IS_POISON
-     */
+    /// Used in place of [DamageSources#magic()] for damage dealt by [MobEffects#POISON].
+    ///
+    /// May also be used by mods providing poison-like effects.
+    ///
+    /// @see Tags.DamageTypes#IS\_POISON
     public static final ResourceKey<DamageType> POISON_DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath(MOD_ID, "poison"));
 
-    /**
-     * Run this method during mod constructor to enable milk and add it to the Minecraft milk bucket
-     */
+    /// Run this method during mod constructor to enable milk and add it to the Minecraft milk bucket
     public static void enableMilkFluid() {
         enableMilkFluid = true;
     }
 
-    /**
-     * Run this during mod construction to enable merged attribute tooltip functionality.
-     */
+    /// Run this during mod construction to enable merged attribute tooltip functionality.
     public static void enableMergedAttributeTooltips() {
         enableMergedAttributeTooltips = true;
     }
 
-    /**
-     * Run this method during mod constructor to enable {@link net.minecraft.util.FileUtil#RESERVED_WINDOWS_FILENAMES_NEOFORGE} regex being used for filepath validation.
-     * Fixes MC-268617 at cost of vanilla incompat edge cases with files generated with this activated and them migrated to vanilla instance - See PR #767
-     */
+    /// Run this method during mod constructor to enable [net.minecraft.util.FileUtil#RESERVED\_WINDOWS\_FILENAMES\_NEOFORGE] regex being used for filepath validation.
+    /// Fixes MC-268617 at cost of vanilla incompat edge cases with files generated with this activated and them migrated to vanilla instance - See PR #767
     public static void enableProperFilenameValidation() {
         enableProperFilenameValidation = true;
     }

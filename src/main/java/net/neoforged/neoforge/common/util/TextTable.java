@@ -13,9 +13,7 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 import org.apache.commons.lang3.StringUtils;
 
-/**
- * Utility to format data into a textual (markdown-compliant) table.
- */
+/// Utility to format data into a textual (markdown-compliant) table.
 public class TextTable {
     public static Column column(String header) {
         return new Column(header);
@@ -38,17 +36,15 @@ public class TextTable {
         return destination.toString();
     }
 
-    /**
-     * Appends the data formatted as a table to the given string builder.
-     * The padding character used for the column alignments is a single space (' '),
-     * the separate between column headers and values is a dash ('-').
-     * Note that you *have* to specify a line ending, '\n' isn't used by default.
-     * <p>
-     * The generated table is compliant with the markdown file format.
-     *
-     * @param destination a string builder to append the table to
-     * @param lineEnding  the line ending to use for each row of the table
-     */
+    /// Appends the data formatted as a table to the given string builder.
+    /// The padding character used for the column alignments is a single space (' '),
+    /// the separate between column headers and values is a dash ('-').
+    /// Note that you \*have\* to specify a line ending, '\n' isn't used by default.
+    ///
+    /// The generated table is compliant with the markdown file format.
+    ///
+    /// @param destination a string builder to append the table to
+    /// @param lineEnding  the line ending to use for each row of the table
     public void append(StringBuilder destination, String lineEnding) {
         List<String> headers = columns.stream().map(c -> c.formatHeader(" ")).collect(Collectors.toList());
         printRow(destination, headers);

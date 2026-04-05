@@ -12,11 +12,10 @@ import net.minecraft.world.clock.ClockTimeMarker;
 import net.minecraft.world.clock.ServerClockManager;
 import net.minecraft.world.clock.WorldClock;
 
-/**
- * This models how the current time of a {@linkplain net.minecraft.world.clock.ClockManager clock} is to be adjusted.
- * <p>It's used in events to express the desired adjustment as a data model so other event listeners can inspect
- * and further change it.
- */
+/// This models how the current time of a [clock][net.minecraft.world.clock.ClockManager] is to be adjusted.
+///
+/// It's used in events to express the desired adjustment as a data model so other event listeners can inspect
+/// and further change it.
 public sealed interface ClockAdjustment {
     void apply(ServerClockManager clockManager, Holder<WorldClock> clock);
 

@@ -10,11 +10,9 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.ICancellableEvent;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Event for when an entity drops experience on its death, can be used to change
- * the amount of experience points dropped or completely prevent dropping of experience
- * by canceling the event.
- */
+/// Event for when an entity drops experience on its death, can be used to change
+/// the amount of experience points dropped or completely prevent dropping of experience
+/// by canceling the event.
 public class LivingExperienceDropEvent extends LivingEvent implements ICancellableEvent {
     @Nullable
     private final Player attackingPlayer;
@@ -37,9 +35,7 @@ public class LivingExperienceDropEvent extends LivingEvent implements ICancellab
         this.droppedExperiencePoints = droppedExperience;
     }
 
-    /**
-     * @return The player that last attacked the entity and thus caused the experience. This can be null, in case the player has since logged out.
-     */
+    /// @return The player that last attacked the entity and thus caused the experience. This can be null, in case the player has since logged out.
     @Nullable
     public Player getAttackingPlayer() {
         return attackingPlayer;

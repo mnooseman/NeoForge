@@ -14,16 +14,13 @@ import net.minecraft.world.damagesource.DeathMessageType;
 import net.minecraft.world.entity.LivingEntity;
 import org.jspecify.annotations.Nullable;
 
-/**
- * An {@link IDeathMessageProvider} is used by custom {@link DeathMessageType} instances.<br>
- * This allows providing custom death messages based on the available parameters, instead of the hard-coded vanilla defaults.
- */
+/// An [IDeathMessageProvider] is used by custom [DeathMessageType] instances.
+///
+/// This allows providing custom death messages based on the available parameters, instead of the hard-coded vanilla defaults.
 public interface IDeathMessageProvider {
-    /**
-     * Default death message provider used by the vanilla {@link DeathMessageType}s.
-     * 
-     * @implNote Based off of the implementation in {@link CombatTracker#getDeathMessage()}.
-     */
+    /// Default death message provider used by the vanilla [DeathMessageType]s.
+    ///
+    /// @implNote Based off of the implementation in [CombatTracker#getDeathMessage()].
     IDeathMessageProvider DEFAULT = (entity, lastEntry, sigFall) -> {
         DamageSource dmgSrc = lastEntry.source();
         DeathMessageType msgType = dmgSrc.type().deathMessageType();
@@ -39,15 +36,14 @@ public interface IDeathMessageProvider {
         }
     };
 
-    /**
-     * Computes the death message from the available context.<br>
-     * This method is not invoked if there are no available combat entries, since the damage source would not be available.
-     * 
-     * @param entity              The entity being killed.
-     * @param lastEntry           The last entry from the entity's {@link CombatTracker}
-     * @param mostSignificantFall The most significant fall inflicted to the entity, from {@link CombatTracker#getMostSignificantFall()}.
-     * @return The death message for the slain entity.
-     * @see {@link LivingEntity#getCombatTracker()} for additional context.
-     */
+    /// Computes the death message from the available context.
+    ///
+    /// This method is not invoked if there are no available combat entries, since the damage source would not be available.
+    ///
+    /// @param entity              The entity being killed.
+    /// @param lastEntry           The last entry from the entity's [CombatTracker]
+    /// @param mostSignificantFall The most significant fall inflicted to the entity, from [CombatTracker#getMostSignificantFall()].
+    /// @return The death message for the slain entity.
+    /// @see [LivingEntity#getCombatTracker()] for additional context.
     Component getDeathMessage(LivingEntity entity, CombatEntry lastEntry, @Nullable CombatEntry mostSignificantFall);
 }

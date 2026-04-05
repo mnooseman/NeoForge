@@ -14,16 +14,14 @@ import java.util.function.Predicate;
 import org.jspecify.annotations.Nullable;
 
 public class RecipeMatcher {
-    /**
-     * Attempts to match inputs to the specified tests. In the best way that all inputs are used by one test.
-     * Will return null in any of these cases:
-     * input/test lengths don't match. This is only for matching paired outputs.
-     * any input doesn't match a test
-     * any test doesn't match a input
-     * If we are unable to determine a proper pair
-     *
-     * @return An array mapping inputs to tests. ret[x] = y means input[x] = test[y]
-     */
+    /// Attempts to match inputs to the specified tests. In the best way that all inputs are used by one test.
+    /// Will return null in any of these cases:
+    /// input/test lengths don't match. This is only for matching paired outputs.
+    /// any input doesn't match a test
+    /// any test doesn't match a input
+    /// If we are unable to determine a proper pair
+    ///
+    /// @return An array mapping inputs to tests. ret[x] = y means input[x] = test[y]
     public static <T> int @Nullable [] findMatches(List<T> inputs, List<? extends Predicate<T>> tests) {
         int elements = inputs.size();
         if (elements != tests.size())

@@ -14,9 +14,7 @@ public interface ITagAppenderExtension<E, T> {
         return (TagAppender<E, T>) this;
     }
 
-    /**
-     * @see TagAppender#addTag(TagKey)
-     */
+    /// @see TagAppender#addTag(TagKey)
     @SuppressWarnings("unchecked")
     default TagAppender<E, T> addTags(TagKey<T>... values) {
         var appender = self();
@@ -26,9 +24,7 @@ public interface ITagAppenderExtension<E, T> {
         return appender;
     }
 
-    /**
-     * @see TagAppender#addOptionalTag(TagKey)
-     */
+    /// @see TagAppender#addOptionalTag(TagKey)
     @SuppressWarnings("unchecked")
     default TagAppender<E, T> addOptionalTags(TagKey<T>... values) {
         var appender = self();
@@ -38,45 +34,35 @@ public interface ITagAppenderExtension<E, T> {
         return appender;
     }
 
-    /**
-     * Add the given {@code entry} to the tag.
-     *
-     * @param entry the entry to add
-     * @return The appender for chaining
-     */
+    /// Add the given `entry` to the tag.
+    ///
+    /// @param entry the entry to add
+    /// @return The appender for chaining
     TagAppender<E, T> add(TagEntry entry);
 
-    /**
-     * Marks this tag as replacing previous entries.
-     *
-     * @return The appender for chaining
-     */
+    /// Marks this tag as replacing previous entries.
+    ///
+    /// @return The appender for chaining
     default TagAppender<E, T> replace() {
         return replace(true);
     }
 
-    /**
-     * Set whether this tag replaces previous entries.
-     *
-     * @param value whether the tag replaces previous entries
-     * @return The appender for chaining
-     */
+    /// Set whether this tag replaces previous entries.
+    ///
+    /// @param value whether the tag replaces previous entries
+    /// @return The appender for chaining
     TagAppender<E, T> replace(boolean value);
 
-    /**
-     * Adds a resource key to the tag json's remove list. Callable during datageneration.
-     *
-     * @param resourceKey The resource key of the element to remove
-     * @return The appender for chaining
-     */
+    /// Adds a resource key to the tag json's remove list. Callable during datageneration.
+    ///
+    /// @param resourceKey The resource key of the element to remove
+    /// @return The appender for chaining
     TagAppender<E, T> remove(final E e);
 
-    /**
-     * Adds multiple resource keys to the tag json's remove list. Callable during datageneration.
-     *
-     * @param resourceKeys The resource keys of the elements to remove
-     * @return The appender for chaining
-     */
+    /// Adds multiple resource keys to the tag json's remove list. Callable during datageneration.
+    ///
+    /// @param resourceKeys The resource keys of the elements to remove
+    /// @return The appender for chaining
     @SuppressWarnings("unchecked")
     default TagAppender<E, T> remove(final E firstE, final E... es) {
         this.remove(firstE);
@@ -86,20 +72,16 @@ public interface ITagAppenderExtension<E, T> {
         return self();
     }
 
-    /**
-     * Adds a tag to the tag json's remove list. Callable during datageneration.
-     *
-     * @param tag The ID of the tag to remove
-     * @return The builder for chaining
-     */
+    /// Adds a tag to the tag json's remove list. Callable during datageneration.
+    ///
+    /// @param tag The ID of the tag to remove
+    /// @return The builder for chaining
     TagAppender<E, T> remove(TagKey<T> tag);
 
-    /**
-     * Adds multiple tags to the tag json's remove list. Callable during datageneration.
-     *
-     * @param tags The IDs of the tags to remove
-     * @return The builder for chaining
-     */
+    /// Adds multiple tags to the tag json's remove list. Callable during datageneration.
+    ///
+    /// @param tags The IDs of the tags to remove
+    /// @return The builder for chaining
     @SuppressWarnings("unchecked")
     default TagAppender<E, T> remove(TagKey<T> first, TagKey<T>... tags) {
         this.remove(first);

@@ -10,12 +10,10 @@ import it.unimi.dsi.fastutil.objects.ObjectLinkedOpenCustomHashSet;
 import java.util.Set;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Utility class for creating {@linkplain ObjectLinkedOpenCustomHashSet linked set} for {@link FluidStack}
- * with specific {@linkplain Hash.Strategy hash strategy} as {@link FluidStack} does not override {@link #hashCode()} and {@link #equals(Object)}.
- * 
- * @see net.minecraft.world.item.ItemStackLinkedSet
- */
+/// Utility class for creating [linked set][ObjectLinkedOpenCustomHashSet] for [FluidStack]
+/// with specific [hash strategy][Hash.Strategy] as [FluidStack] does not override [#hashCode()] and [#equals(Object)].
+///
+/// @see net.minecraft.world.item.ItemStackLinkedSet
 public class FluidStackLinkedSet {
     public static final Hash.Strategy<? super FluidStack> TYPE_AND_COMPONENTS = new Hash.Strategy<>() {
         public int hashCode(@Nullable FluidStack stack) {

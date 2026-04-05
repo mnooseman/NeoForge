@@ -12,15 +12,13 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired <b>after</b> a texture atlas is stitched together and all textures therein have been loaded.
- *
- * <p>This event is not {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.</p>
- *
- * <p>This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- *
- * @see TextureAtlas
- */
+/// Fired **after** a texture atlas is stitched together and all textures therein have been loaded.
+///
+/// This event is not [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+///
+/// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
+///
+/// @see TextureAtlas
 public class TextureAtlasStitchedEvent extends Event implements IModBusEvent {
     private final TextureAtlas atlas;
 
@@ -29,9 +27,7 @@ public class TextureAtlasStitchedEvent extends Event implements IModBusEvent {
         this.atlas = atlas;
     }
 
-    /**
-     * {@return the texture atlas}
-     */
+    /// {@return the texture atlas}
     public TextureAtlas getAtlas() {
         return atlas;
     }

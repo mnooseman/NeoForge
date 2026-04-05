@@ -90,9 +90,7 @@ public class LootModifierManager extends SimpleJsonResourceReloadListener<JsonEl
         this.registeredLootModifiers = builder.build();
     }
 
-    /**
-     * An immutable collection of the registered loot modifiers in layered order.
-     */
+    /// An immutable collection of the registered loot modifiers in layered order.
     public Collection<IGlobalLootModifier> getAllLootMods() {
         return registeredLootModifiers.values();
     }

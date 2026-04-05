@@ -9,9 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.neoforged.neoforge.items.IItemHandler;
 
-/**
- * @deprecated Implement {@link RecipeInput} directly instead.
- */
+/// @deprecated Implement [RecipeInput] directly instead.
 @Deprecated(since = "1.21.9", forRemoval = true)
 public class RecipeWrapper implements RecipeInput {
     protected final IItemHandler inv;
@@ -20,17 +18,13 @@ public class RecipeWrapper implements RecipeInput {
         this.inv = inv;
     }
 
-    /**
-     * Returns the size of this inventory.
-     */
+    /// Returns the size of this inventory.
     @Override
     public int size() {
         return inv.getSlots();
     }
 
-    /**
-     * Returns the stack in this slot. This stack should be a modifiable reference, not a copy of a stack in your inventory.
-     */
+    /// Returns the stack in this slot. This stack should be a modifiable reference, not a copy of a stack in your inventory.
     @Override
     public ItemStack getItem(int slot) {
         return inv.getStackInSlot(slot);

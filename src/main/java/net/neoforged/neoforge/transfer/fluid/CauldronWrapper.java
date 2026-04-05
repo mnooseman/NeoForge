@@ -22,25 +22,19 @@ import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * A handler for cauldrons. This handler is used to interact with the fluid content of a cauldron.
- */
+/// A handler for cauldrons. This handler is used to interact with the fluid content of a cauldron.
 @ApiStatus.Internal
 public final class CauldronWrapper extends SnapshotJournal<BlockState> implements ResourceHandler<FluidResource> {
-    /**
-     * To make sure multiple accesses to the same cauldron return the same wrapper,
-     * we maintain a {@code (Level, BlockPos) -> Wrapper} cache.
-     */
+    /// To make sure multiple accesses to the same cauldron return the same wrapper,
+    /// we maintain a `(Level, BlockPos) -> Wrapper` cache.
     private record WrapperLocation(Level level, BlockPos pos) {
         public BlockState getBlockState() {
             return level.getBlockState(pos);
         }
     }
 
-    /**
-     * Wrapper map, similar to {@link VanillaContainerWrapper#wrappers}.
-     * We need the cauldron wrapper to hold a strong reference to the wrapper location to avoid the weak keys being cleared too early.
-     */
+    /// Wrapper map, similar to [VanillaContainerWrapper#wrappers].
+    /// We need the cauldron wrapper to hold a strong reference to the wrapper location to avoid the weak keys being cleared too early.
     private static final Map<WrapperLocation, CauldronWrapper> wrappers = new MapMaker().concurrencyLevel(1).weakKeys().weakValues().makeMap();
 
     public static CauldronWrapper get(Level level, BlockPos pos) {
@@ -103,10 +97,8 @@ public final class CauldronWrapper extends SnapshotJournal<BlockState> implement
         return resource.isComponentsPatchEmpty() && CauldronFluidContent.getForFluid(resource.getFluid()) != null;
     }
 
-    /**
-     * Temporarily updates the block state in the level in a transactional way.
-     * See {@link #onRootCommit} for the final modification.
-     */
+    /// Temporarily updates the block state in the level in a transactional way.
+    /// See [#onRootCommit] for the final modification.
     private void setLevel(CauldronFluidContent newContent, int fluidLevel, TransactionContext transaction) {
         updateSnapshots(transaction);
 

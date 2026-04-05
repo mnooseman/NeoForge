@@ -16,12 +16,10 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Allows common code to call client-only methods, through {@code NeoForgeClientProxy}.
- *
- * <p>Try not to add methods to this class, there are generally better ways to
- * handle this kind of thing, possibly through different API design.
- */
+/// Allows common code to call client-only methods, through `NeoForgeClientProxy`.
+///
+/// Try not to add methods to this class, there are generally better ways to
+/// handle this kind of thing, possibly through different API design.
 @ApiStatus.Internal // Already internal package, but let's be doubly clear
 public class NeoForgeProxy {
     public static final NeoForgeProxy INSTANCE = instantiate();

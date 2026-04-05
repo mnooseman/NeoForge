@@ -18,30 +18,24 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.CombinedResourceHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 
-/**
- * Exposes the armor or hands inventory of an {@link LivingEntity} as a {@code ResourceHandler<ItemResource>}
- * using {@link LivingEntity#getItemBySlot(EquipmentSlot)} and {@link LivingEntity#setItemSlot(EquipmentSlot, ItemStack)}.
- *
- * @see PlayerInventoryWrapper
- */
+/// Exposes the armor or hands inventory of an [LivingEntity] as a `ResourceHandler<ItemResource>`
+/// using [LivingEntity#getItemBySlot(EquipmentSlot)] and [LivingEntity#setItemSlot(EquipmentSlot, ItemStack)].
+///
+/// @see PlayerInventoryWrapper
 public class LivingEntityEquipmentWrapper {
-    /**
-     * See {@link VanillaContainerWrapper#wrappers} which is similar.
-     *
-     * <p>We use weak keys and values to avoid keeping a strong reference to the {@link LivingEntity} until the next time the map is cleaned.
-     * As long as a slot wrapper is used, there is a strong reference to the outer {@link LivingEntityEquipmentWrapper} class,
-     * which also references the living entity. This ensures that the entries remain in the map at least as long as the wrappers are in use.
-     */
+    /// See [VanillaContainerWrapper#wrappers] which is similar.
+    ///
+    /// We use weak keys and values to avoid keeping a strong reference to the [LivingEntity] until the next time the map is cleaned.
+    /// As long as a slot wrapper is used, there is a strong reference to the outer [LivingEntityEquipmentWrapper] class,
+    /// which also references the living entity. This ensures that the entries remain in the map at least as long as the wrappers are in use.
     private static final Map<LivingEntity, LivingEntityEquipmentWrapper> wrappers = new MapMaker().weakKeys().weakValues().makeMap();
 
-    /**
-     * Gets a wrapper for all equipment slots of a {@linkplain EquipmentSlot.Type given type}.
-     *
-     * @param entity        the entity whose equipment slots should be wrapped
-     * @param equipmentType the type of equipment slots to wrap
-     * @throws IllegalArgumentException if the entity is a player and the equipment type is neither
-     *                                  {@link EquipmentSlot.Type#HAND} nor {@link EquipmentSlot.Type#HUMANOID_ARMOR}
-     */
+    /// Gets a wrapper for all equipment slots of a [given type][EquipmentSlot.Type].
+    ///
+    /// @param entity        the entity whose equipment slots should be wrapped
+    /// @param equipmentType the type of equipment slots to wrap
+    /// @throws IllegalArgumentException if the entity is a player and the equipment type is neither
+    ///                                  [EquipmentSlot.Type#HAND] nor [EquipmentSlot.Type#HUMANOID\_ARMOR]
     public static ResourceHandler<ItemResource> of(LivingEntity entity, EquipmentSlot.Type equipmentType) {
         if (entity instanceof Player player) {
             return switch (equipmentType) {
@@ -54,14 +48,12 @@ public class LivingEntityEquipmentWrapper {
         return internalOf(entity, equipmentType);
     }
 
-    /**
-     * Gets a wrapper for a single {@linkplain EquipmentSlot equipment slot}.
-     *
-     * @param entity        the entity whose equipment slots should be wrapped
-     * @param equipmentSlot the equipment slot to wrap
-     * @throws IllegalArgumentException if the entity is a player and the equipment slot's type is neither
-     *                                  {@link EquipmentSlot.Type#HAND} nor {@link EquipmentSlot.Type#HUMANOID_ARMOR}
-     */
+    /// Gets a wrapper for a single [equipment slot][EquipmentSlot].
+    ///
+    /// @param entity        the entity whose equipment slots should be wrapped
+    /// @param equipmentSlot the equipment slot to wrap
+    /// @throws IllegalArgumentException if the entity is a player and the equipment slot's type is neither
+    ///                                  [EquipmentSlot.Type#HAND] nor [EquipmentSlot.Type#HUMANOID\_ARMOR]
     public static ResourceHandler<ItemResource> of(LivingEntity entity, EquipmentSlot equipmentSlot) {
         if (entity instanceof Player player) {
             if (equipmentSlot == EquipmentSlot.MAINHAND) {
@@ -108,9 +100,7 @@ public class LivingEntityEquipmentWrapper {
         }
     }
 
-    /**
-     * The wrapper for a single {@link EquipmentSlot}, used as a building block.
-     */
+    /// The wrapper for a single [EquipmentSlot], used as a building block.
     private class SlotWrapper extends ItemStackResourceHandler {
         private final EquipmentSlot slot;
 

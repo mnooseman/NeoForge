@@ -45,49 +45,35 @@ import net.neoforged.neoforge.internal.NeoForgeProxy;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/**
- * Utility code to support {@link IAttributeExtension}.
- */
+/// Utility code to support [IAttributeExtension].
 public class AttributeUtil {
-    /**
-     * ID of the base modifier for Attack Damage
-     */
+    /// ID of the base modifier for Attack Damage
     public static final Identifier BASE_ATTACK_DAMAGE_ID = Item.BASE_ATTACK_DAMAGE_ID;
 
-    /**
-     * ID of the base modifier for Attack Speed
-     */
+    /// ID of the base modifier for Attack Speed
     public static final Identifier BASE_ATTACK_SPEED_ID = Item.BASE_ATTACK_SPEED_ID;
 
-    /**
-     * ID of the base modifier for Attack Range
-     */
+    /// ID of the base modifier for Attack Range
     public static final Identifier BASE_ENTITY_REACH_ID = Identifier.withDefaultNamespace("base_entity_reach");
 
-    /**
-     * ID used for attribute modifiers used to hold merged values when {@link NeoForgeMod#enableMergedAttributeTooltips()} is active.
-     * <p>
-     * Should not be used by any real attribute modifiers for gameplay purposes.
-     */
+    /// ID used for attribute modifiers used to hold merged values when [NeoForgeMod#enableMergedAttributeTooltips()] is active.
+    ///
+    /// Should not be used by any real attribute modifiers for gameplay purposes.
     public static final Identifier FAKE_MERGED_ID = Identifier.fromNamespaceAndPath(NeoForgeMod.MOD_ID, "fake_merged_modifier");
 
-    /**
-     * Comparator for {@link AttributeModifier}. First compares by operation, then amount, then the ID.
-     */
+    /// Comparator for [AttributeModifier]. First compares by operation, then amount, then the ID.
     public static final Comparator<AttributeModifier> ATTRIBUTE_MODIFIER_COMPARATOR = Comparator.comparing(AttributeModifier::operation)
             .thenComparingDouble(a -> -Math.abs(a.amount())) // Sort most impactful modifiers first
             .thenComparing(AttributeModifier::id);
 
     private static final Logger LOGGER = LogManager.getLogger();
 
-    /**
-     * Checks if attribute modifier tooltips should show, and if they should, adds tooltips for all attribute modifiers present on an item stack to the stack's tooltip lines.
-     * <p>
-     * After the tooltip lines have been added, fires the {@link AddAttributeTooltipsEvent} to allow mods to add additional attribute-related lines.
-     * 
-     * @param tooltip A consumer to add the tooltip lines to.
-     * @param ctx     The tooltip context.
-     */
+    /// Checks if attribute modifier tooltips should show, and if they should, adds tooltips for all attribute modifiers present on an item stack to the stack's tooltip lines.
+    ///
+    /// After the tooltip lines have been added, fires the [AddAttributeTooltipsEvent] to allow mods to add additional attribute-related lines.
+    ///
+    /// @param tooltip A consumer to add the tooltip lines to.
+    /// @param ctx     The tooltip context.
     public static void addAttributeTooltips(ItemStack stack, Consumer<Component> tooltip, TooltipDisplay tooltipDisplay, AttributeTooltipContext ctx) {
         if (tooltipDisplay.shows(DataComponents.ATTRIBUTE_MODIFIERS)) {
             applyModifierTooltips(stack, tooltip, ctx);
@@ -95,16 +81,14 @@ public class AttributeUtil {
         NeoForge.EVENT_BUS.post(new AddAttributeTooltipsEvent(stack, tooltip, ctx));
     }
 
-    /**
-     * Applies the attribute modifier tooltips for all attribute modifiers present on the item stack.
-     * <p>
-     * Before application, this method posts the {@link GatherSkippedAttributeTooltipsEvent} to determine which tooltips should be skipped.
-     * <p>
-     * This method is also responsible for adding the modifier group category labels.
-     * 
-     * @param tooltip A consumer to add the tooltip lines to.
-     * @param ctx     The tooltip context.
-     */
+    /// Applies the attribute modifier tooltips for all attribute modifiers present on the item stack.
+    ///
+    /// Before application, this method posts the [GatherSkippedAttributeTooltipsEvent] to determine which tooltips should be skipped.
+    ///
+    /// This method is also responsible for adding the modifier group category labels.
+    ///
+    /// @param tooltip A consumer to add the tooltip lines to.
+    /// @param ctx     The tooltip context.
     public static void applyModifierTooltips(ItemStack stack, Consumer<Component> tooltip, AttributeTooltipContext ctx) {
         var event = NeoForge.EVENT_BUS.post(new GatherSkippedAttributeTooltipsEvent(stack, ctx));
         if (event.isSkippingAll()) {
@@ -133,16 +117,14 @@ public class AttributeUtil {
         }
     }
 
-    /**
-     * Applies the text for the provided attribute modifiers to the tooltip for a given item stack.
-     * <p>
-     * This method will attempt to merge multiple modifiers for a single attribute into a single modifier if {@linkplain NeoForgeMod#enableMergedAttributeTooltips()} was called.
-     * 
-     * @param stack       The item stack that owns the modifiers.
-     * @param tooltip     The consumer to append tooltip components to.
-     * @param modifierMap A mutable map of modifiers to convert into tooltip lines.
-     * @param ctx         The tooltip context.
-     */
+    /// Applies the text for the provided attribute modifiers to the tooltip for a given item stack.
+    ///
+    /// This method will attempt to merge multiple modifiers for a single attribute into a single modifier if [NeoForgeMod#enableMergedAttributeTooltips()][NeoForgeMod#enableMergedAttributeTooltips()] was called.
+    ///
+    /// @param stack       The item stack that owns the modifiers.
+    /// @param tooltip     The consumer to append tooltip components to.
+    /// @param modifierMap A mutable map of modifiers to convert into tooltip lines.
+    /// @param ctx         The tooltip context.
     public static void applyTextFor(ItemStack stack, Consumer<Component> tooltip, Multimap<Holder<Attribute>, AttributeModifier> modifierMap, AttributeTooltipContext ctx) {
         // Don't add anything if there is nothing in the group
         if (modifierMap.isEmpty()) {
@@ -268,33 +250,27 @@ public class AttributeUtil {
         }
     }
 
-    /**
-     * Adds tooltip lines for the attribute modifiers contained in a {@link PotionContents}.
-     * 
-     * @param list     The list of attribute modifiers generated by calling {@link MobEffect#createModifiers} for each mob effect instance on the potion.
-     * @param tooltips The tooltip consumer to add lines to.
-     */
+    /// Adds tooltip lines for the attribute modifiers contained in a [PotionContents].
+    ///
+    /// @param list     The list of attribute modifiers generated by calling [MobEffect#createModifiers] for each mob effect instance on the potion.
+    /// @param tooltips The tooltip consumer to add lines to.
     public static void addPotionTooltip(List<Pair<Holder<Attribute>, AttributeModifier>> list, Consumer<Component> tooltips) {
         for (Pair<Holder<Attribute>, AttributeModifier> pair : list) {
             tooltips.accept(pair.getFirst().value().toComponent(pair.getSecond(), NeoForgeProxy.INSTANCE.getTooltipFlag()));
         }
     }
 
-    /**
-     * Creates a sorted {@link TreeMultimap} used to ensure a stable iteration order of item attribute modifiers.
-     */
+    /// Creates a sorted [TreeMultimap] used to ensure a stable iteration order of item attribute modifiers.
     public static Multimap<Holder<Attribute>, AttributeModifier> sortedMap() {
         return TreeMultimap.create(Comparator.comparing(Holder::getKey), ATTRIBUTE_MODIFIER_COMPARATOR);
     }
 
-    /**
-     * Returns a sorted, mutable {@link Multimap} containing all the attribute modifiers on an item stack for the given group.
-     * <p>
-     * This includes attribute modifiers from components (or default modifiers, if not present), enchantments, and the {@link ItemAttributeModifierEvent}.
-     * 
-     * @param stack The stack to query modifiers for.
-     * @param slot  The slot group to query modifiers for.
-     */
+    /// Returns a sorted, mutable [Multimap] containing all the attribute modifiers on an item stack for the given group.
+    ///
+    /// This includes attribute modifiers from components (or default modifiers, if not present), enchantments, and the [ItemAttributeModifierEvent].
+    ///
+    /// @param stack The stack to query modifiers for.
+    /// @param slot  The slot group to query modifiers for.
     public static Multimap<Holder<Attribute>, AttributeModifier> getSortedModifiers(ItemStack stack, EquipmentSlotGroup slot) {
         Multimap<Holder<Attribute>, AttributeModifier> map = LinkedListMultimap.create();
         stack.forEachModifier(slot, (attr, modif, display) -> {
@@ -307,23 +283,17 @@ public class AttributeUtil {
         return map;
     }
 
-    /**
-     * Creates a mutable component starting with the char used to represent a drop-down list.
-     */
+    /// Creates a mutable component starting with the char used to represent a drop-down list.
     private static MutableComponent listHeader() {
         return Component.literal(" \u2507 ").withStyle(ChatFormatting.GRAY);
     }
 
-    /**
-     * Stores a single base modifier (determined by {@link IAttributeExtension#getBaseId()}) and any other children non-base modifiers for the same attribute.
-     * <p>
-     * Used during attribute merging logic within {@link AttributeUtil#applyTextFor}.
-     */
+    /// Stores a single base modifier (determined by [IAttributeExtension#getBaseId()]) and any other children non-base modifiers for the same attribute.
+    ///
+    /// Used during attribute merging logic within [AttributeUtil#applyTextFor].
     private static record BaseModifier(AttributeModifier base, List<AttributeModifier> children) {}
 
-    /**
-     * State-tracking object used to merge attribute modifier tooltips in {@link AttributeUtil#applyTextFor}.
-     */
+    /// State-tracking object used to merge attribute modifier tooltips in [AttributeUtil#applyTextFor].
     private static class MergedModifierData {
         double sum = 0;
         boolean isMerged = false;

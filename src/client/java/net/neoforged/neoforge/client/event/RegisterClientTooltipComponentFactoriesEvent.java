@@ -15,14 +15,12 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Allows users to register custom {@link net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent}
- * factories for their {@link net.minecraft.world.inventory.tooltip.TooltipComponent} types.
- *
- * <p>This event is not {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.
- *
- * <p>This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- */
+/// Allows users to register custom [net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent]
+/// factories for their [net.minecraft.world.inventory.tooltip.TooltipComponent] types.
+///
+/// This event is not [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+///
+/// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
 public class RegisterClientTooltipComponentFactoriesEvent extends Event implements IModBusEvent {
     private final Map<Class<? extends TooltipComponent>, Function<TooltipComponent, ClientTooltipComponent>> factories;
 
@@ -31,9 +29,7 @@ public class RegisterClientTooltipComponentFactoriesEvent extends Event implemen
         this.factories = factories;
     }
 
-    /**
-     * Registers a {@link ClientTooltipComponent} factory for a {@link TooltipComponent}.
-     */
+    /// Registers a [ClientTooltipComponent] factory for a [TooltipComponent].
     @SuppressWarnings("unchecked")
     public <T extends TooltipComponent> void register(Class<T> type, Function<? super T, ? extends ClientTooltipComponent> factory) {
         factories.put(type, (Function<TooltipComponent, ClientTooltipComponent>) factory);

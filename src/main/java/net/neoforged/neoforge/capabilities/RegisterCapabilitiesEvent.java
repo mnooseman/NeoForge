@@ -22,21 +22,17 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.fml.event.IModBusEvent;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Fired to register capability providers at an appropriate time.
- */
+/// Fired to register capability providers at an appropriate time.
 public class RegisterCapabilitiesEvent extends Event implements IModBusEvent {
     RegisterCapabilitiesEvent() {}
 
     // BLOCKS
 
-    /**
-     * Register a capability provider for some blocks.
-     *
-     * <p><b>If a previously returned capability is not valid anymore, or if a new capability is available,
-     * {@link Level#invalidateCapabilities(BlockPos)} MUST be called to notify the caches.</b>
-     * See {@link IBlockCapabilityProvider} for details.
-     */
+    /// Register a capability provider for some blocks.
+    ///
+    /// **If a previously returned capability is not valid anymore, or if a new capability is available,
+    /// [Level#invalidateCapabilities(BlockPos)] MUST be called to notify the caches.**
+    /// See [IBlockCapabilityProvider] for details.
     public <T, C extends @Nullable Object> void registerBlock(BlockCapability<T, C> capability, IBlockCapabilityProvider<T, C> provider, Block... blocks) {
         Objects.requireNonNull(provider);
         // Probably a programmer error
@@ -49,13 +45,11 @@ public class RegisterCapabilitiesEvent extends Event implements IModBusEvent {
         }
     }
 
-    /**
-     * Register a capability provider for a block entity type.
-     *
-     * <p><b>If a previously returned capability is not valid anymore, or if a new capability is available,
-     * {@link Level#invalidateCapabilities(BlockPos)} MUST be called to notify the caches.</b>
-     * See {@link IBlockCapabilityProvider} for details.
-     */
+    /// Register a capability provider for a block entity type.
+    ///
+    /// **If a previously returned capability is not valid anymore, or if a new capability is available,
+    /// [Level#invalidateCapabilities(BlockPos)] MUST be called to notify the caches.**
+    /// See [IBlockCapabilityProvider] for details.
     public <T, C extends @Nullable Object, BE extends BlockEntity> void registerBlockEntity(BlockCapability<T, C> capability, BlockEntityType<BE> blockEntityType, ICapabilityProvider<? super BE, C, T> provider) {
         Objects.requireNonNull(provider);
 
@@ -72,57 +66,47 @@ public class RegisterCapabilitiesEvent extends Event implements IModBusEvent {
         }
     }
 
-    /**
-     * Return {@code true} if a provider is registered for the given block and capability.
-     */
+    /// Return `true` if a provider is registered for the given block and capability.
     public boolean isBlockRegistered(BlockCapability<?, ?> capability, Block block) {
         Objects.requireNonNull(block);
         return capability.providers.containsKey(block);
     }
 
-    /**
-     * Makes a block capability proxyable,
-     * indicating that it is always safe to forward a request for this capability to another block.
-     * (e.g. for "remote access" blocks)
-     *
-     * <p>This method should only be called by the mod that defines the capability,
-     * in the {@link EventPriority#HIGH} or {@link EventPriority#HIGHEST} phase.
-     *
-     * @throws IllegalStateException if the capability was already marked as non-proxyable
-     * @see BlockCapability#isProxyable()
-     */
+    /// Makes a block capability proxyable,
+    /// indicating that it is always safe to forward a request for this capability to another block.
+    /// (e.g. for "remote access" blocks)
+    ///
+    /// This method should only be called by the mod that defines the capability,
+    /// in the [EventPriority#HIGH] or [EventPriority#HIGHEST] phase.
+    ///
+    /// @throws IllegalStateException if the capability was already marked as non-proxyable
+    /// @see BlockCapability#isProxyable()
     public void setProxyable(BlockCapability<?, ?> capability) {
         capability.setProxyable(true);
     }
 
-    /**
-     * Makes a block capability non-proxyable.
-     * This should typically be called when unexpectedly proxying the capability (e.g. to a different block position)
-     * would cause crashes, for example because the returned capability is tied to the query position.
-     *
-     * <p>This method should only be called by the mod that defines the capability,
-     * in the {@link EventPriority#HIGH} or {@link EventPriority#HIGHEST} phase.
-     *
-     * @throws IllegalStateException if the capability was already marked as proxyable
-     * @see BlockCapability#isProxyable()
-     */
+    /// Makes a block capability non-proxyable.
+    /// This should typically be called when unexpectedly proxying the capability (e.g. to a different block position)
+    /// would cause crashes, for example because the returned capability is tied to the query position.
+    ///
+    /// This method should only be called by the mod that defines the capability,
+    /// in the [EventPriority#HIGH] or [EventPriority#HIGHEST] phase.
+    ///
+    /// @throws IllegalStateException if the capability was already marked as proxyable
+    /// @see BlockCapability#isProxyable()
     public void setNonProxyable(BlockCapability<?, ?> capability) {
         capability.setProxyable(false);
     }
 
     // ENTITIES
 
-    /**
-     * Register a capability provider for some entity type.
-     */
+    /// Register a capability provider for some entity type.
     public <T, C extends @Nullable Object, E extends Entity> void registerEntity(EntityCapability<T, C> capability, EntityType<E> entityType, ICapabilityProvider<? super E, C, T> provider) {
         Objects.requireNonNull(provider);
         capability.providers.computeIfAbsent(entityType, et -> new ArrayList<>()).add((ICapabilityProvider<Entity, C, T>) provider);
     }
 
-    /**
-     * Return {@code true} if a provider is registered for the given entity type and capability.
-     */
+    /// Return `true` if a provider is registered for the given entity type and capability.
     public boolean isEntityRegistered(EntityCapability<?, ?> capability, EntityType<?> entityType) {
         Objects.requireNonNull(entityType);
         return capability.providers.containsKey(entityType);
@@ -130,9 +114,7 @@ public class RegisterCapabilitiesEvent extends Event implements IModBusEvent {
 
     // ITEMS
 
-    /**
-     * Register a capability provider for some items.
-     */
+    /// Register a capability provider for some items.
     public <T, C extends @Nullable Object> void registerItem(ItemCapability<T, C> capability, ICapabilityProvider<ItemStack, C, T> provider, ItemLike... items) {
         Objects.requireNonNull(provider);
         // Probably a programmer error
@@ -145,9 +127,7 @@ public class RegisterCapabilitiesEvent extends Event implements IModBusEvent {
         }
     }
 
-    /**
-     * Return {@code true} if a provider is registered for the given item and capability.
-     */
+    /// Return `true` if a provider is registered for the given item and capability.
     public boolean isItemRegistered(ItemCapability<?, ?> capability, Item item) {
         Objects.requireNonNull(item);
         return capability.providers.containsKey(item);

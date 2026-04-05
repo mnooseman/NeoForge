@@ -9,14 +9,10 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.neoforged.neoforge.client.event.RegisterBlockStateModels;
 
-/**
- * Interface for modded {@link BlockStateModel.Unbaked} implementations.
- *
- * <p>The codecs must be registered in {@link RegisterBlockStateModels}.
- */
+/// Interface for modded [BlockStateModel.Unbaked] implementations.
+///
+/// The codecs must be registered in [RegisterBlockStateModels].
 public interface CustomUnbakedBlockStateModel extends BlockStateModel.Unbaked {
-    /**
-     * Returns the codec for this type of unbaked block state model.
-     */
+    /// Returns the codec for this type of unbaked block state model.
     MapCodec<? extends CustomUnbakedBlockStateModel> codec();
 }

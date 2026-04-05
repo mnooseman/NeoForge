@@ -13,29 +13,24 @@ import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.level.CardinalLighting;
 import net.minecraft.world.level.block.state.BlockState;
 
-/**
- * Calculates AO for a full cube face.
- * There are 24 possible configurations for each block, depending on: the direction,
- * whether the quad wants to be shaded, and whether the sample is taken outside the block.
- *
- * <p>The {@link EnhancedBlockModelLighter} then works by combining the results of multiple configurations,
- * using various interpolation schemes depending on the quad.
- *
- * <p>The logic is mostly contained in {@link #calculateFaceUncached},
- * and derives from vanilla's {@link BlockModelLighter#prepareQuadAmbientOcclusion},
- * with a few fixes applied:
- * <ul>
- * <li>Fix vanilla sampling adjacent blocks 2 blocks away instead of 1 block away.</li>
- * <li>Fix vanilla using the wrong edges when computing some corners when both `sideClear`s are false.</li>
- * <li>Replace vanilla lightmap blending formula which can cause seams by an improved formula.</li>
- * <li>Always use the sampling position to compute the inner light, even if the block outside of the face
- * is not solid. This is not guaranteed to be an improvement in all cases, but it does at least fix some cases.</li>
- * </ul>
- */
+/// Calculates AO for a full cube face.
+/// There are 24 possible configurations for each block, depending on: the direction,
+/// whether the quad wants to be shaded, and whether the sample is taken outside the block.
+///
+/// The [EnhancedBlockModelLighter] then works by combining the results of multiple configurations,
+/// using various interpolation schemes depending on the quad.
+///
+/// The logic is mostly contained in [#calculateFaceUncached],
+/// and derives from vanilla's [BlockModelLighter#prepareQuadAmbientOcclusion],
+/// with a few fixes applied:
+///
+///   - Fix vanilla sampling adjacent blocks 2 blocks away instead of 1 block away.
+///   - Fix vanilla using the wrong edges when computing some corners when both \`sideClear\`s are false.
+///   - Replace vanilla lightmap blending formula which can cause seams by an improved formula.
+///   - Always use the sampling position to compute the inner light, even if the block outside of the face
+///     is not solid. This is not guaranteed to be an improvement in all cases, but it does at least fix some cases.
 class FullFaceCalculator {
-    /**
-     * Debug option to disable the lightmap blending formula fix. See below for an explanation.
-     */
+    /// Debug option to disable the lightmap blending formula fix. See below for an explanation.
     private static final boolean DISABLE_LIGHTMAP_BLENDING_FIX = Boolean.getBoolean("neoforge.ao.disableLightmapBlendingFix");
 
     final BlockPos.MutableBlockPos scratchPos = new BlockPos.MutableBlockPos();
@@ -73,13 +68,11 @@ class FullFaceCalculator {
         return fullFace;
     }
 
-    /**
-     * Computes the AO for a full face.
-     *
-     * @param out           storage for the computed lightmap and brightness.
-     * @param sampleOutside {@code true} to sample the light outside the block, {@code false} to sample the light inside the block.
-     *                      In vanilla, this is equivalent to {@code faceCubic}.
-     */
+    /// Computes the AO for a full face.
+    ///
+    /// @param out           storage for the computed lightmap and brightness.
+    /// @param sampleOutside`true` to sample the light outside the block, `false` to sample the light inside the block.
+    ///                      In vanilla, this is equivalent to `faceCubic`.
     private void calculateFaceUncached(AoCalculatedFace out, BlockAndTintGetter level, BlockState renderedState, BlockPos renderedPos, Direction direction, boolean shade, boolean sampleOutside) {
         BlockPos samplePos = sampleOutside ? renderedPos.relative(direction) : renderedPos;
         BlockModelLighter.AdjacencyInfo adjacencyInfo = BlockModelLighter.AdjacencyInfo.fromFacing(direction);
@@ -200,10 +193,8 @@ class FullFaceCalculator {
         out.lightmap3 = blend(sideLightmap3, sideLightmap1, cornerLightmap3, insideLightmap, sideClear3, sideClear1, cornerClear3, insideClear);
     }
 
-    /**
-     * Computes the lightmap of the corner of an AO face,
-     * by combining the lightmap values on the two neighbor blocks, on the corner block, and inside the block.
-     */
+    /// Computes the lightmap of the corner of an AO face,
+    /// by combining the lightmap values on the two neighbor blocks, on the corner block, and inside the block.
     private static int blend(
             int sideLightmapA, int sideLightmapB, int cornerLightmap, int insideLightmap,
             boolean sideClearA, boolean sideClearB, boolean cornerClear, boolean insideClear) {

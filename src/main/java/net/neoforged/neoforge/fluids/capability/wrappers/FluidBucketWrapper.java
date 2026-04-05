@@ -17,12 +17,10 @@ import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import net.neoforged.neoforge.transfer.fluid.BucketResourceHandler;
 
-/**
- * Wrapper for vanilla and forge buckets.
- * Swaps between empty bucket and filled bucket of the correct type.
- *
- * @deprecated Use {@link BucketResourceHandler} instead.
- */
+/// Wrapper for vanilla and forge buckets.
+/// Swaps between empty bucket and filled bucket of the correct type.
+///
+/// @deprecated Use [BucketResourceHandler] instead.
 @Deprecated(since = "1.21.9", forRemoval = true)
 public class FluidBucketWrapper implements IFluidHandlerItem {
     protected ItemStack container;

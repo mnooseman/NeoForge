@@ -14,19 +14,15 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 
-/**
- * Custom block model definition to allow completely taking over the loading of a blockstate file
- */
+/// Custom block model definition to allow completely taking over the loading of a blockstate file
 public interface CustomBlockModelDefinition {
-    /**
-     * Instantiate this definition.
-     *
-     * @param states         The {@link StateDefinition} of the block this definition is being instantiated for
-     * @param sourceSupplier A {@link Supplier} providing the source file and source pack name for debugging
-     * @return a map of {@link BlockState}s to {@link BlockStateModel.UnbakedRoot}s for all states of the provided state definition
-     *
-     * @see BlockStateModelDispatcher#instantiateVanilla(StateDefinition, Supplier)
-     */
+    /// Instantiate this definition.
+    ///
+    /// @param states         The [StateDefinition] of the block this definition is being instantiated for
+    /// @param sourceSupplier A [Supplier] providing the source file and source pack name for debugging
+    /// @return a map of [BlockState]s to [BlockStateModel.UnbakedRoot]s for all states of the provided state definition
+    ///
+    /// @see BlockStateModelDispatcher#instantiateVanilla(StateDefinition, Supplier)
     Map<BlockState, BlockStateModel.UnbakedRoot> instantiate(StateDefinition<Block, BlockState> states, Supplier<String> sourceSupplier);
 
     MapCodec<? extends CustomBlockModelDefinition> codec();

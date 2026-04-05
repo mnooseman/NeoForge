@@ -34,14 +34,12 @@ import net.neoforged.neoforge.common.util.VanillaClassToKey;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Keys for vanilla {@link PreparableReloadListener reload listeners}, used to specify dependency ordering in the {@link AddClientReloadListenersEvent}.
- * <p>
- * Due to the volume of vanilla listeners, these keys are automatically generated based on the class name.
- * 
- * @see {@link VanillaServerListeners} for vanilla server listener names.
- * @see {@link NeoForgeReloadListeners} for Neo-added listener names.
- */
+/// Keys for vanilla [`reload listeners`][PreparableReloadListener], used to specify dependency ordering in the [AddClientReloadListenersEvent].
+///
+/// Due to the volume of vanilla listeners, these keys are automatically generated based on the class name.
+///
+/// @see [VanillaServerListeners] for vanilla server listener names.
+/// @see [NeoForgeReloadListeners] for Neo-added listener names.
 public class VanillaClientListeners {
     private static final Map<Class<?>, Identifier> KNOWN_CLASSES = new LinkedHashMap<>();
 
@@ -85,14 +83,10 @@ public class VanillaClientListeners {
 
     public static final Identifier REGIONAL_COMPLIANCES = key(PeriodicNotificationManager.class);
 
-    /**
-     * Sentinel field that will always reference the first reload listener in the vanilla order.
-     */
+    /// Sentinel field that will always reference the first reload listener in the vanilla order.
     public static final Identifier FIRST = LANGUAGE;
 
-    /**
-     * Sentinel field that will always reference the last reload listener in the vanilla order.
-     */
+    /// Sentinel field that will always reference the last reload listener in the vanilla order.
     public static final Identifier LAST = REGIONAL_COMPLIANCES;
 
     private static Identifier key(Class<? extends PreparableReloadListener> cls) {

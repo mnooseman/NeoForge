@@ -27,169 +27,141 @@ public class RootTransformsBuilder {
     @Nullable
     private Vector3fc originVec;
 
-    /**
-     * Sets the translation of the root transform.
-     *
-     * @param translation the translation
-     * @return this builder
-     * @throws NullPointerException if {@code translation} is {@code null}
-     */
+    /// Sets the translation of the root transform.
+    ///
+    /// @param translation the translation
+    /// @return this builder
+    /// @throws NullPointerException if `translation` is `null`
     public RootTransformsBuilder translation(Vector3f translation) {
         this.translation = Preconditions.checkNotNull(translation, "Translation must not be null");
         return this;
     }
 
-    /**
-     * Sets the translation of the root transform.
-     *
-     * @param x x translation
-     * @param y y translation
-     * @param z z translation
-     * @return this builder
-     */
+    /// Sets the translation of the root transform.
+    ///
+    /// @param x x translation
+    /// @param y y translation
+    /// @param z z translation
+    /// @return this builder
     public RootTransformsBuilder translation(float x, float y, float z) {
         return translation(new Vector3f(x, y, z));
     }
 
-    /**
-     * Sets the left rotation of the root transform.
-     *
-     * @param rotation the left rotation
-     * @return this builder
-     * @throws NullPointerException if {@code rotation} is {@code null}
-     */
+    /// Sets the left rotation of the root transform.
+    ///
+    /// @param rotation the left rotation
+    /// @return this builder
+    /// @throws NullPointerException if `rotation` is `null`
     public RootTransformsBuilder rotation(Quaternionf rotation) {
         this.leftRotation = Preconditions.checkNotNull(rotation, "Rotation must not be null");
         return this;
     }
 
-    /**
-     * Sets the left rotation of the root transform.
-     *
-     * @param x         x rotation
-     * @param y         y rotation
-     * @param z         z rotation
-     * @param isDegrees whether the rotation is in degrees or radians
-     * @return this builder
-     */
+    /// Sets the left rotation of the root transform.
+    ///
+    /// @param x         x rotation
+    /// @param y         y rotation
+    /// @param z         z rotation
+    /// @param isDegrees whether the rotation is in degrees or radians
+    /// @return this builder
     public RootTransformsBuilder rotation(float x, float y, float z, boolean isDegrees) {
         return rotation(TransformationHelper.quatFromXYZ(x, y, z, isDegrees));
     }
 
-    /**
-     * Sets the left rotation of the root transform.
-     *
-     * @param leftRotation the left rotation
-     * @return this builder
-     * @throws NullPointerException if {@code leftRotation} is {@code null}
-     */
+    /// Sets the left rotation of the root transform.
+    ///
+    /// @param leftRotation the left rotation
+    /// @return this builder
+    /// @throws NullPointerException if `leftRotation` is `null`
     public RootTransformsBuilder leftRotation(Quaternionf leftRotation) {
         return rotation(leftRotation);
     }
 
-    /**
-     * Sets the left rotation of the root transform.
-     *
-     * @param x         x rotation
-     * @param y         y rotation
-     * @param z         z rotation
-     * @param isDegrees whether the rotation is in degrees or radians
-     * @return this builder
-     */
+    /// Sets the left rotation of the root transform.
+    ///
+    /// @param x         x rotation
+    /// @param y         y rotation
+    /// @param z         z rotation
+    /// @param isDegrees whether the rotation is in degrees or radians
+    /// @return this builder
     public RootTransformsBuilder leftRotation(float x, float y, float z, boolean isDegrees) {
         return leftRotation(TransformationHelper.quatFromXYZ(x, y, z, isDegrees));
     }
 
-    /**
-     * Sets the right rotation of the root transform.
-     *
-     * @param rightRotation the right rotation
-     * @return this builder
-     * @throws NullPointerException if {@code rightRotation} is {@code null}
-     */
+    /// Sets the right rotation of the root transform.
+    ///
+    /// @param rightRotation the right rotation
+    /// @return this builder
+    /// @throws NullPointerException if `rightRotation` is `null`
     public RootTransformsBuilder rightRotation(Quaternionf rightRotation) {
         this.rightRotation = Preconditions.checkNotNull(rightRotation, "Rotation must not be null");
         return this;
     }
 
-    /**
-     * Sets the right rotation of the root transform.
-     *
-     * @param x         x rotation
-     * @param y         y rotation
-     * @param z         z rotation
-     * @param isDegrees whether the rotation is in degrees or radians
-     * @return this builder
-     */
+    /// Sets the right rotation of the root transform.
+    ///
+    /// @param x         x rotation
+    /// @param y         y rotation
+    /// @param z         z rotation
+    /// @param isDegrees whether the rotation is in degrees or radians
+    /// @return this builder
     public RootTransformsBuilder rightRotation(float x, float y, float z, boolean isDegrees) {
         return rightRotation(TransformationHelper.quatFromXYZ(x, y, z, isDegrees));
     }
 
-    /**
-     * Sets the right rotation of the root transform.
-     *
-     * @param postRotation the right rotation
-     * @return this builder
-     * @throws NullPointerException if {@code rightRotation} is {@code null}
-     */
+    /// Sets the right rotation of the root transform.
+    ///
+    /// @param postRotation the right rotation
+    /// @return this builder
+    /// @throws NullPointerException if `rightRotation` is `null`
     public RootTransformsBuilder postRotation(Quaternionf postRotation) {
         return rightRotation(postRotation);
     }
 
-    /**
-     * Sets the right rotation of the root transform.
-     *
-     * @param x         x rotation
-     * @param y         y rotation
-     * @param z         z rotation
-     * @param isDegrees whether the rotation is in degrees or radians
-     * @return this builder
-     */
+    /// Sets the right rotation of the root transform.
+    ///
+    /// @param x         x rotation
+    /// @param y         y rotation
+    /// @param z         z rotation
+    /// @param isDegrees whether the rotation is in degrees or radians
+    /// @return this builder
     public RootTransformsBuilder postRotation(float x, float y, float z, boolean isDegrees) {
         return postRotation(TransformationHelper.quatFromXYZ(x, y, z, isDegrees));
     }
 
-    /**
-     * Sets the scale of the root transform.
-     *
-     * @param scale the scale
-     * @return this builder
-     */
+    /// Sets the scale of the root transform.
+    ///
+    /// @param scale the scale
+    /// @return this builder
     public RootTransformsBuilder scale(float scale) {
         return scale(new Vector3f(scale, scale, scale));
     }
 
-    /**
-     * Sets the scale of the root transform.
-     *
-     * @param xScale x scale
-     * @param yScale y scale
-     * @param zScale z scale
-     * @return this builder
-     */
+    /// Sets the scale of the root transform.
+    ///
+    /// @param xScale x scale
+    /// @param yScale y scale
+    /// @param zScale z scale
+    /// @return this builder
     public RootTransformsBuilder scale(float xScale, float yScale, float zScale) {
         return scale(new Vector3f(xScale, yScale, zScale));
     }
 
-    /**
-     * Sets the scale of the root transform.
-     *
-     * @param scale the scale vector
-     * @return this builder
-     * @throws NullPointerException if {@code scale} is {@code null}
-     */
+    /// Sets the scale of the root transform.
+    ///
+    /// @param scale the scale vector
+    /// @return this builder
+    /// @throws NullPointerException if `scale` is `null`
     public RootTransformsBuilder scale(Vector3f scale) {
         this.scale = Preconditions.checkNotNull(scale, "Scale must not be null");
         return this;
     }
 
-    /**
-     * Sets the root transform.
-     *
-     * @param transformation the transformation to use
-     * @return this builder
-     * @throws NullPointerException if {@code transformation} is {@code null}
-     */
+    /// Sets the root transform.
+    ///
+    /// @param transformation the transformation to use
+    /// @return this builder
+    /// @throws NullPointerException if `transformation` is `null`
     public RootTransformsBuilder transform(Transformation transformation) {
         Preconditions.checkNotNull(transformation, "Transformation must not be null");
         this.translation = transformation.translation();
@@ -199,27 +171,23 @@ public class RootTransformsBuilder {
         return this;
     }
 
-    /**
-     * Sets the origin of the root transform.
-     *
-     * @param origin the origin vector
-     * @return this builder
-     * @throws NullPointerException if {@code origin} is {@code null}
-     */
+    /// Sets the origin of the root transform.
+    ///
+    /// @param origin the origin vector
+    /// @return this builder
+    /// @throws NullPointerException if `origin` is `null`
     public RootTransformsBuilder origin(Vector3f origin) {
         this.originVec = Preconditions.checkNotNull(origin, "Origin must not be null");
         this.origin = null;
         return this;
     }
 
-    /**
-     * Sets the origin of the root transform.
-     *
-     * @param origin the origin name
-     * @return this builder
-     * @throws NullPointerException     if {@code origin} is {@code null}
-     * @throws IllegalArgumentException if {@code origin} is not {@code center}, {@code corner} or {@code opposing-corner}
-     */
+    /// Sets the origin of the root transform.
+    ///
+    /// @param origin the origin name
+    /// @return this builder
+    /// @throws NullPointerException     if `origin` is `null`
+    /// @throws IllegalArgumentException if `origin` is not `center`, `corner` or `opposing-corner`
     public RootTransformsBuilder origin(TransformationHelper.TransformOrigin origin) {
         this.origin = Preconditions.checkNotNull(origin, "Origin must not be null");
         this.originVec = null;

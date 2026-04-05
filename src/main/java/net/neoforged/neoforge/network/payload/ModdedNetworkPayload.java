@@ -13,12 +13,10 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.network.registration.NetworkPayloadSetup;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * A payload that contains the modded network configuration and play components.
- *
- * @param configuration The configuration components.
- * @param play          The play components.
- */
+/// A payload that contains the modded network configuration and play components.
+///
+/// @param configuration The configuration components.
+/// @param play          The play components.
 @ApiStatus.Internal
 public record ModdedNetworkPayload(NetworkPayloadSetup setup) implements CustomPacketPayload {
     public static final Identifier ID = Identifier.fromNamespaceAndPath(NeoForgeMod.MOD_ID, "network");

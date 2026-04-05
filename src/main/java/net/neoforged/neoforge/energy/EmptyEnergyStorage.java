@@ -7,18 +7,15 @@ package net.neoforged.neoforge.energy;
 
 import net.neoforged.neoforge.transfer.energy.EmptyEnergyHandler;
 
-/**
- * Implementation of {@link IEnergyStorage} that cannot store, receive, or provide energy.
- * Use the {@link #INSTANCE}, don't instantiate. Example:
- * 
- * <pre>{@code
- * ItemStack stack = ...;
- * IEnergyStorage storage = stack.getCapability(ForgeCapabilities.ENERGY).orElse(EmptyEnergyStorage.INSTANCE);
- * // Use storage without checking whether it's present.
- * }</pre>
- *
- * @deprecated Use {@link EmptyEnergyHandler} instead.
- */
+/// Implementation of [IEnergyStorage] that cannot store, receive, or provide energy.
+/// Use the [#INSTANCE], don't instantiate. Example:
+/// ```
+/// ItemStack stack = ...;
+/// IEnergyStorage storage = stack.getCapability(ForgeCapabilities.ENERGY).orElse(EmptyEnergyStorage.INSTANCE);
+/// // Use storage without checking whether it's present.
+/// ```
+///
+/// @deprecated Use [EmptyEnergyHandler] instead.
 @Deprecated(since = "1.21.9", forRemoval = true)
 public class EmptyEnergyStorage implements IEnergyStorage {
     public static final EmptyEnergyStorage INSTANCE = new EmptyEnergyStorage();

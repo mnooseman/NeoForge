@@ -11,12 +11,10 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired during {@link Minecraft} initialization and datagen startup to allow initializing
- * custom client-only "registries".
- * <p>
- * This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.
- */
+/// Fired during [Minecraft] initialization and datagen startup to allow initializing
+/// custom client-only "registries".
+///
+/// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
 public final class InitializeClientRegistriesEvent extends Event implements IModBusEvent {
     @ApiStatus.Internal
     public InitializeClientRegistriesEvent() {}

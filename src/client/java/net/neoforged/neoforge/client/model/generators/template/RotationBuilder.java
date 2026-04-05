@@ -17,44 +17,36 @@ public final class RotationBuilder {
     private CuboidRotation.@Nullable RotationValue value;
     private boolean rescale;
 
-    /**
-     * Sets the origin point for this rotation.
-     */
+    /// Sets the origin point for this rotation.
     public RotationBuilder origin(float x, float y, float z) {
         this.origin = new Vector3f(x, y, z);
         return this;
     }
 
-    /**
-     * Specify a rotation around a single axis.
-     *
-     * @param axis  the axis of rotation
-     * @param angle the rotation angle around the specified axis
-     * @return this builder
-     * @throws NullPointerException if {@code axis} is {@code null}
-     */
+    /// Specify a rotation around a single axis.
+    ///
+    /// @param axis  the axis of rotation
+    /// @param angle the rotation angle around the specified axis
+    /// @return this builder
+    /// @throws NullPointerException if `axis` is `null`
     public RotationBuilder singleAxis(Direction.Axis axis, float angle) {
         Preconditions.checkNotNull(axis, "Axis must not be null");
         this.value = new CuboidRotation.SingleAxisRotation(axis, angle);
         return this;
     }
 
-    /**
-     * Specify a rotation around multiple axis.
-     *
-     * @param angleX the rotation angle around the X axis
-     * @param angleY the rotation angle around the Y axis
-     * @param angleZ the rotation angle around the Z axis
-     * @return this builder
-     */
+    /// Specify a rotation around multiple axis.
+    ///
+    /// @param angleX the rotation angle around the X axis
+    /// @param angleY the rotation angle around the Y axis
+    /// @param angleZ the rotation angle around the Z axis
+    /// @return this builder
     public RotationBuilder eulerXYZ(float angleX, float angleY, float angleZ) {
         this.value = new CuboidRotation.EulerXYZRotation(angleX, angleY, angleZ);
         return this;
     }
 
-    /**
-     * Sets whether or not the quad should be scaled after rotation to maintain its relative size.
-     */
+    /// Sets whether or not the quad should be scaled after rotation to maintain its relative size.
     public RotationBuilder rescale(boolean rescale) {
         this.rescale = rescale;
         return this;

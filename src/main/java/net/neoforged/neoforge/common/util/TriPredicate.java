@@ -7,9 +7,7 @@ package net.neoforged.neoforge.common.util;
 
 import java.util.Objects;
 
-/**
- * A predicate that takes three arguments and returns a boolean.
- */
+/// A predicate that takes three arguments and returns a boolean.
 @FunctionalInterface
 public interface TriPredicate<T, U, V> {
     boolean test(T t, U u, V v);

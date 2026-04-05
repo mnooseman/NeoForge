@@ -106,15 +106,13 @@ public class GameData {
         }
     }
 
-    /**
-     * Creates a {@link LinkedHashSet} containing the ordered list of registry names in the registration order.
-     * <p>
-     * The order is Attributes, then the remaining vanilla registries in vanilla order, then modded registries in alphabetical order.
-     * <p>
-     * Due to static init issues, this is not necessarily the order that vanilla objects are bootstrapped in.
-     * 
-     * @return A {@link LinkedHashSet} containing the registration order.
-     */
+    /// Creates a [LinkedHashSet] containing the ordered list of registry names in the registration order.
+    ///
+    /// The order is Attributes, then the remaining vanilla registries in vanilla order, then modded registries in alphabetical order.
+    ///
+    /// Due to static init issues, this is not necessarily the order that vanilla objects are bootstrapped in.
+    ///
+    /// @return A [LinkedHashSet] containing the registration order.
     public static Set<Identifier> getRegistrationOrder() {
         Set<Identifier> ordered = new LinkedHashSet<>();
         ordered.add(Registries.ATTRIBUTE.identifier()); // Vanilla order is incorrect, both Item and MobEffect depend on Attribute at construction time.

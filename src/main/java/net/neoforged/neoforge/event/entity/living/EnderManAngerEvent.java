@@ -10,13 +10,11 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.common.extensions.IItemExtension;
 
-/**
- * This event is fired on the forge bus before an Enderman detects that a player is looking at them.
- * It will not be fired if the detection is already prevented by {@link IItemExtension#isGazeDisguise}
- * <p>
- * This event is {@link ICancellableEvent}.
- * If this event is canceled, the Enderman will not target the player.
- */
+/// This event is fired on the forge bus before an Enderman detects that a player is looking at them.
+/// It will not be fired if the detection is already prevented by [IItemExtension#isGazeDisguise]
+///
+/// This event is [ICancellableEvent].
+/// If this event is canceled, the Enderman will not target the player.
 public class EnderManAngerEvent extends LivingEvent implements ICancellableEvent {
     private final Player player;
 
@@ -25,9 +23,7 @@ public class EnderManAngerEvent extends LivingEvent implements ICancellableEvent
         this.player = player;
     }
 
-    /**
-     * The player that is being checked.
-     */
+    /// The player that is being checked.
     public Player getPlayer() {
         return player;
     }

@@ -7,15 +7,13 @@ package net.neoforged.neoforge.server.permission.nodes;
 
 import java.util.Objects;
 
-/**
- * Pair of a PermissionDynamicContextKey and a value of the corresponding type.
- * Use {@link PermissionDynamicContextKey#createContext(Object)} )} for constructing.
- *
- * <p>Note: While the DynamicContext behaves similar to BlockStates, it does not oblige to the same limitations.
- * There is no string representation that you have to follow, nor is there a limit on how many unique value a DynamicContext may have</p>
- *
- * @implNote this class could be a record but is not in favor of a package private constructor
- */
+/// Pair of a PermissionDynamicContextKey and a value of the corresponding type.
+/// Use [PermissionDynamicContextKey#createContext(Object)] )} for constructing.
+///
+/// Note: While the DynamicContext behaves similar to BlockStates, it does not oblige to the same limitations.
+/// There is no string representation that you have to follow, nor is there a limit on how many unique value a DynamicContext may have
+///
+/// @implNote this class could be a record but is not in favor of a package private constructor
 public final class PermissionDynamicContext<T> {
     private PermissionDynamicContextKey<T> dynamic;
     private T value;

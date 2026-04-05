@@ -100,14 +100,11 @@ public class CrashReportExtender {
         return file2;
     }
 
-    /**
-     * Dummy exception used as the 'root' exception in {@linkplain #dumpModLoadingCrashReport(Logger, List, File) mod
-     * loading crash reports}, which has no stack trace.
-     *
-     * <p>The stacktrace is very likely to be constant (since its only invoked by the sided mod loader classes), so their
-     * stacktrace is irrelevant for debugging and only serve to distract the reader from the actual exceptions further
-     * down in the crash report.</p>
-     */
+    /// Dummy exception used as the 'root' exception in [mod loading crash reports][#dumpModLoadingCrashReport(Logger, List, File)], which has no stack trace.
+    ///
+    /// The stacktrace is very likely to be constant (since its only invoked by the sided mod loader classes), so their
+    /// stacktrace is irrelevant for debugging and only serve to distract the reader from the actual exceptions further
+    /// down in the crash report.
     private static class ModLoadingCrashException extends Exception {
         public ModLoadingCrashException(String message) {
             super(message);

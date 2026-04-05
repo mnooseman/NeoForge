@@ -28,12 +28,10 @@ import net.minecraft.world.level.material.FluidState;
 import net.neoforged.neoforge.common.SoundActions;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Base implementation of a {@link FlowingFluid} for mods to use.
- * 
- * @see Flowing
- * @see Source
- */
+/// Base implementation of a [FlowingFluid] for mods to use.
+///
+/// @see Flowing
+/// @see Source
 public abstract class BaseFlowingFluid extends FlowingFluid {
     private final Supplier<? extends FluidType> fluidType;
     private final Supplier<? extends Fluid> flowing;

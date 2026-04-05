@@ -26,9 +26,7 @@ public class NeoForgeRegistriesSetup {
         modEventBus.addListener(NeoForgeRegistriesSetup::modifyRegistries);
     }
 
-    /**
-     * The set of vanilla registries which should be synced to the client.
-     */
+    /// The set of vanilla registries which should be synced to the client.
     private static final Set<Registry<?>> VANILLA_SYNC_REGISTRIES = Set.of(
             BuiltInRegistries.SOUND_EVENT, // Required for SoundEvent packets
             BuiltInRegistries.MOB_EFFECT, // Required for MobEffect packets

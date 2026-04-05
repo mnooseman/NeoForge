@@ -23,27 +23,23 @@ import net.neoforged.fml.event.IModBusEvent;
 import net.neoforged.neoforge.mixins.BlockEntityTypeAccessor;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Allows injecting new blocks into a block entity's {@link BlockEntityType#validBlocks} field in a safe manner.
- * The class of the newly injected block should share the highest common class that all existing blocks in the targeted validBlocks has.
- * Please use this event instead of manipulating {@link BlockEntityType} directly.
- * <p>
- * Example: If the valid blocks list has {@linkplain StandingSignBlock} entry and {@linkplain WallSignBlock} entry, the common class is {@linkplain SignBlock},
- * the given block must be a {@linkplain SignBlock} or have {@link SignBlock} as a parent class in its hierarchy. Example:
- * {@snippet :
- * public static void onBlockEntityValidBlocks(BlockEntityTypeAddBlocksEvent event) {
- *     event.modify(BlockEntityType.SIGN, MODDED_SIGN_BLOCK.get());
- * }
- * }
- */
+/// Allows injecting new blocks into a block entity's [BlockEntityType#validBlocks] field in a safe manner.
+/// The class of the newly injected block should share the highest common class that all existing blocks in the targeted validBlocks has.
+/// Please use this event instead of manipulating [BlockEntityType] directly.
+///
+/// Example: If the valid blocks list has [StandingSignBlock][StandingSignBlock] entry and [WallSignBlock][WallSignBlock] entry, the common class is [SignBlock][SignBlock],
+/// the given block must be a [SignBlock][SignBlock] or have [SignBlock] as a parent class in its hierarchy. Example:
+/// {@snippet :
+///  public static void onBlockEntityValidBlocks(BlockEntityTypeAddBlocksEvent event) {
+///      event.modify(BlockEntityType.SIGN, MODDED\_SIGN\_BLOCK.get());
+///  }
+///  }
 public class BlockEntityTypeAddBlocksEvent extends Event implements IModBusEvent {
     private final Function<BlockEntityType<?>, ? extends Class<?>> memoizedCommonSuperClass = Util.memoize((BlockEntityType<?> blockEntityType) -> getCommonSuperClassForExistingValidBlocks(blockEntityType.getValidBlocks()));
 
     public BlockEntityTypeAddBlocksEvent() {}
 
-    /**
-     * Will add the given blocks to the provided {@link BlockEntityType}'s set of valid blocks.
-     */
+    /// Will add the given blocks to the provided [BlockEntityType]'s set of valid blocks.
     public void modify(BlockEntityType<?> blockEntityType, Block... blocksToAdd) {
         if (blocksToAdd.length == 0) {
             return;
@@ -59,17 +55,13 @@ public class BlockEntityTypeAddBlocksEvent extends Event implements IModBusEvent
         ((BlockEntityTypeAccessor) blockEntityType).neoforge$setValidBlocks(currentValidBlocks);
     }
 
-    /**
-     * Will add the given blocks to the {@link BlockEntityType}'s set of valid blocks.
-     */
+    /// Will add the given blocks to the [BlockEntityType]'s set of valid blocks.
     public void modify(ResourceKey<BlockEntityType<?>> blockEntityTypeKey, Block... blocksToAdd) {
         BuiltInRegistries.BLOCK_ENTITY_TYPE.getOptional(blockEntityTypeKey)
                 .ifPresent(blockEntityType -> modify(blockEntityType, blocksToAdd));
     }
 
-    /**
-     * Will add the given blocks to the matching {@link BlockEntityType}'s set of valid blocks.
-     */
+    /// Will add the given blocks to the matching [BlockEntityType]'s set of valid blocks.
     public void modify(BiPredicate<ResourceKey<BlockEntityType<?>>, BlockEntityType<?>> blockEntityTypeToMatch, Block... blocksToAdd) {
         for (Map.Entry<ResourceKey<BlockEntityType<?>>, BlockEntityType<?>> blockEntityTypeEntry : BuiltInRegistries.BLOCK_ENTITY_TYPE.entrySet()) {
             if (blockEntityTypeToMatch.test(blockEntityTypeEntry.getKey(), blockEntityTypeEntry.getValue())) {

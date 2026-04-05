@@ -16,9 +16,7 @@ import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * @deprecated Use {@link ItemStacksResourceHandler} instead.
- */
+/// @deprecated Use [ItemStacksResourceHandler] instead.
 @Deprecated(since = "1.21.9", forRemoval = true)
 public class ItemStackHandler implements IItemHandler, IItemHandlerModifiable, ValueIOSerializable {
     private static final Logger LOGGER = LoggerFactory.getLogger(ItemStackHandler.class);

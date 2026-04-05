@@ -10,21 +10,15 @@ import net.minecraft.network.protocol.common.ClientCommonPacketListener;
 import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
-/**
- * Extension interface for {@link ClientCommonPacketListener}
- */
+/// Extension interface for [ClientCommonPacketListener]
 public interface IClientCommonPacketListenerExtension extends ICommonPacketListener {
-    /**
-     * {@inheritDoc}
-     */
+    /// {@inheritDoc}
     @Override
     default void send(CustomPacketPayload payload) {
         this.send(new ServerboundCustomPayloadPacket(payload));
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /// {@inheritDoc}
     @Override
     default void disconnect(Component reason) {
         this.getConnection().disconnect(reason);

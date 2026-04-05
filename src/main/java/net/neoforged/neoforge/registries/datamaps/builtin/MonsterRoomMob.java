@@ -9,11 +9,9 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.ExtraCodecs;
 
-/**
- * Data map value for {@linkplain NeoForgeDataMaps#MONSTER_ROOM_MOBS monster room spawner mobs}.
- *
- * @param weight The weight that will be used for this type when selecting a type for the spawner
- */
+/// Data map value for [monster room spawner mobs][NeoForgeDataMaps#MONSTER\_ROOM\_MOBS].
+///
+/// @param weight The weight that will be used for this type when selecting a type for the spawner
 public record MonsterRoomMob(int weight) {
     public static final Codec<MonsterRoomMob> WEIGHT_CODEC = ExtraCodecs.NON_NEGATIVE_INT
             .xmap(MonsterRoomMob::new, MonsterRoomMob::weight);

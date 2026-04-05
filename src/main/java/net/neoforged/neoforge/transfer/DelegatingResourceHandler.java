@@ -10,9 +10,7 @@ import java.util.function.Supplier;
 import net.neoforged.neoforge.transfer.resource.Resource;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
-/**
- * A resource handler that delegates all calls to another handler.
- */
+/// A resource handler that delegates all calls to another handler.
 public class DelegatingResourceHandler<T extends Resource> implements ResourceHandler<T> {
     protected final Supplier<ResourceHandler<T>> delegate;
 
@@ -30,9 +28,7 @@ public class DelegatingResourceHandler<T extends Resource> implements ResourceHa
         return getDelegate().size();
     }
 
-    /**
-     * Converts the external index to the internal index to use for the delegated-to handler.
-     */
+    /// Converts the external index to the internal index to use for the delegated-to handler.
     protected int convertIndex(int index) {
         Objects.checkIndex(index, size());
         return index;

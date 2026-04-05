@@ -24,122 +24,103 @@ public interface IFluidStateExtension {
         return (FluidState) this;
     }
 
-    /**
-     * Returns the explosion resistance of the fluid.
-     *
-     * @param level     the level the fluid is in
-     * @param pos       the position of the fluid
-     * @param explosion the explosion the fluid is absorbing
-     * @return the amount of the explosion the fluid can absorb
-     */
+    /// Returns the explosion resistance of the fluid.
+    ///
+    /// @param level     the level the fluid is in
+    /// @param pos       the position of the fluid
+    /// @param explosion the explosion the fluid is absorbing
+    /// @return the amount of the explosion the fluid can absorb
     default float getExplosionResistance(BlockGetter level, BlockPos pos, Explosion explosion) {
         return self().getType().getExplosionResistance(self(), level, pos, explosion);
     }
 
-    /**
-     * Returns the type of this fluid.
-     *
-     * @return the type of this fluid
-     */
+    /// Returns the type of this fluid.
+    ///
+    /// @return the type of this fluid
     default FluidType getFluidType() {
         return self().getType().getFluidType();
     }
 
-    /**
-     * Performs how an entity moves when within the fluid. If using custom
-     * movement logic, the method should return {@code true}. Otherwise, the
-     * movement logic will default to water.
-     *
-     * @param entity         the entity moving within the fluid
-     * @param movementVector the velocity of how the entity wants to move
-     * @param gravity        the gravity to apply to the entity
-     * @return {@code true} if custom movement logic is performed, {@code false} otherwise
-     */
+    /// Performs how an entity moves when within the fluid. If using custom
+    /// movement logic, the method should return `true`. Otherwise, the
+    /// movement logic will default to water.
+    ///
+    /// @param entity         the entity moving within the fluid
+    /// @param movementVector the velocity of how the entity wants to move
+    /// @param gravity        the gravity to apply to the entity
+    /// @return `true` if custom movement logic is performed, `false` otherwise
     default boolean move(LivingEntity entity, Vec3 movementVector, double gravity) {
         return self().getType().move(self(), entity, movementVector, gravity);
     }
 
-    /**
-     * Returns whether the fluid can create a source.
-     *
-     * @param level the level that can get the fluid
-     * @param pos   the location of the fluid
-     * @return {@code true} if the fluid can create a source, {@code false} otherwise
-     */
+    /// Returns whether the fluid can create a source.
+    ///
+    /// @param level the level that can get the fluid
+    /// @param pos   the location of the fluid
+    /// @return `true` if the fluid can create a source, `false` otherwise
     default boolean canConvertToSource(ServerLevel level, BlockPos pos) {
         return self().getType().canConvertToSource(self(), level, pos);
     }
 
-    /**
-     * Returns whether the boat can be used on the fluid.
-     *
-     * @param boat the boat trying to be used on the fluid
-     * @return {@code true} if the boat can be used, {@code false} otherwise
-     */
+    /// Returns whether the boat can be used on the fluid.
+    ///
+    /// @param boat the boat trying to be used on the fluid
+    /// @return `true` if the boat can be used, `false` otherwise
     default boolean supportsBoating(AbstractBoat boat) {
         return self().getType().supportsBoating(self(), boat);
     }
 
-    /**
-     * Gets the path type of this fluid when an entity is pathfinding. When
-     * {@code null}, uses vanilla behavior.
-     *
-     * @param level       the level which contains this fluid
-     * @param pos         the position of the fluid
-     * @param mob         the mob currently pathfinding, may be {@code null}
-     * @param canFluidLog {@code true} if the path is being applied for fluids that can log blocks,
-     *                    should be checked against if the fluid can log a block
-     * @return the path type of this fluid
-     */
+    /// Gets the path type of this fluid when an entity is pathfinding. When
+    /// `null`, uses vanilla behavior.
+    ///
+    /// @param level       the level which contains this fluid
+    /// @param pos         the position of the fluid
+    /// @param mob         the mob currently pathfinding, may be `null`
+    /// @param canFluidLog`true` if the path is being applied for fluids that can log blocks,
+    ///                    should be checked against if the fluid can log a block
+    /// @return the path type of this fluid
     @Nullable
     default PathType getBlockPathType(BlockGetter level, BlockPos pos, @org.jspecify.annotations.Nullable Mob mob, boolean canFluidLog) {
         return self().getType().getBlockPathType(self(), level, pos, mob, canFluidLog);
     }
 
-    /**
-     * Gets the path type of the adjacent fluid to a pathfinding entity.
-     * Path types with a negative malus are not traversable for the entity.
-     * Pathfinding entities will favor paths consisting of a lower malus.
-     * When {@code null}, uses vanilla behavior.
-     *
-     * @param level        the level which contains this fluid
-     * @param pos          the position of the fluid
-     * @param mob          the mob currently pathfinding, may be {@code null}
-     * @param originalType the path type of the source the entity is on
-     * @return the path type of this fluid
-     */
+    /// Gets the path type of the adjacent fluid to a pathfinding entity.
+    /// Path types with a negative malus are not traversable for the entity.
+    /// Pathfinding entities will favor paths consisting of a lower malus.
+    /// When `null`, uses vanilla behavior.
+    ///
+    /// @param level        the level which contains this fluid
+    /// @param pos          the position of the fluid
+    /// @param mob          the mob currently pathfinding, may be `null`
+    /// @param originalType the path type of the source the entity is on
+    /// @return the path type of this fluid
     @Nullable
     default PathType getAdjacentBlockPathType(BlockGetter level, BlockPos pos, @org.jspecify.annotations.Nullable Mob mob, PathType originalType) {
         return self().getType().getAdjacentBlockPathType(self(), level, pos, mob, originalType);
     }
 
-    /**
-     * Returns whether the block can be hydrated by a fluid.
-     *
-     * <p>Hydration is an arbitrary word which depends on the block.
-     * <ul>
-     * <li>A farmland has moisture</li>
-     * <li>A sponge can soak up the liquid</li>
-     * <li>A coral can live</li>
-     * </ul>
-     *
-     * @param getter    the getter which can get the fluid
-     * @param pos       the position of the fluid
-     * @param source    the state of the block being hydrated
-     * @param sourcePos the position of the block being hydrated
-     * @return {@code true} if the block can be hydrated, {@code false} otherwise
-     */
+    /// Returns whether the block can be hydrated by a fluid.
+    ///
+    /// Hydration is an arbitrary word which depends on the block.
+    ///
+    ///   - A farmland has moisture
+    ///   - A sponge can soak up the liquid
+    ///   - A coral can live
+    ///
+    /// @param getter    the getter which can get the fluid
+    /// @param pos       the position of the fluid
+    /// @param source    the state of the block being hydrated
+    /// @param sourcePos the position of the block being hydrated
+    /// @return `true` if the block can be hydrated, `false` otherwise
     default boolean canHydrate(BlockGetter getter, BlockPos pos, BlockState source, BlockPos sourcePos) {
         return self().getType().canHydrate(self(), getter, pos, source, sourcePos);
     }
 
-    /**
-     * Returns whether the block can be extinguished by this fluid.
-     *
-     * @param getter the getter which can get the fluid
-     * @param pos    the position of the fluid
-     * @return {@code true} if the block can be extinguished, {@code false} otherwise
-     */
+    /// Returns whether the block can be extinguished by this fluid.
+    ///
+    /// @param getter the getter which can get the fluid
+    /// @param pos    the position of the fluid
+    /// @return `true` if the block can be extinguished, `false` otherwise
     default boolean canExtinguish(BlockGetter getter, BlockPos pos) {
         return self().getType().canExtinguish(self(), getter, pos);
     }

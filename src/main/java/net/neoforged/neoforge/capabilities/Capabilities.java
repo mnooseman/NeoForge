@@ -14,9 +14,7 @@ import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Capabilities provided by NeoForge itself, for modders to directly reference.
- */
+/// Capabilities provided by NeoForge itself, for modders to directly reference.
 public final class Capabilities {
     public static final class Energy {
         public static final BlockCapability<EnergyHandler, @Nullable Direction> BLOCK = BlockCapability.createSided(create("energy_handler"), EnergyHandler.class);
@@ -36,15 +34,11 @@ public final class Capabilities {
 
     public static final class Item {
         public static final BlockCapability<ResourceHandler<ItemResource>, @Nullable Direction> BLOCK = BlockCapability.createSided(create("item_handler"), ResourceHandler.asClass());
-        /**
-         * Capability for the inventory of an entity.
-         * If an entity has multiple inventory "subparts", this capability should give a combined view of all the subparts.
-         */
+        /// Capability for the inventory of an entity.
+        /// If an entity has multiple inventory "subparts", this capability should give a combined view of all the subparts.
         public static final EntityCapability<ResourceHandler<ItemResource>, @Nullable Void> ENTITY = EntityCapability.createVoid(create("item_handler"), ResourceHandler.asClass());
-        /**
-         * Capability for an inventory of entity that should be accessible to automation,
-         * in the sense that droppers, hoppers, and similar modded devices will try to use it.
-         */
+        /// Capability for an inventory of entity that should be accessible to automation,
+        /// in the sense that droppers, hoppers, and similar modded devices will try to use it.
         public static final EntityCapability<ResourceHandler<ItemResource>, @Nullable Direction> ENTITY_AUTOMATION = EntityCapability.createSided(create("item_handler_automation"), ResourceHandler.asClass());
         public static final ItemCapability<ResourceHandler<ItemResource>, ItemAccess> ITEM = ItemCapability.create(create("item_handler"), ResourceHandler.asClass(), ItemAccess.class);
 

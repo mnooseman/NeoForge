@@ -9,11 +9,9 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.ExtraCodecs;
 
-/**
- * Data map value for {@linkplain NeoForgeDataMaps#FURNACE_FUELS furnace fuels}.
- *
- * @param burnTime how long (in ticks) the item will burn for
- */
+/// Data map value for [furnace fuels][NeoForgeDataMaps#FURNACE\_FUELS].
+///
+/// @param burnTime how long (in ticks) the item will burn for
 public record FurnaceFuel(int burnTime) {
     public static final Codec<FurnaceFuel> BURN_TIME_CODEC = ExtraCodecs.POSITIVE_INT
             .xmap(FurnaceFuel::new, FurnaceFuel::burnTime);

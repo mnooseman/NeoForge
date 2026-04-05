@@ -14,14 +14,11 @@ import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Packet payload sent to the client to start the frozen registry sync.
- * <p>
- * It indicates to the client which registries it should expect to receive.
- * </p>
- * 
- * @param toAccess The registries to access.
- */
+/// Packet payload sent to the client to start the frozen registry sync.
+///
+/// It indicates to the client which registries it should expect to receive.
+///
+/// @param toAccess The registries to access.
 @ApiStatus.Internal
 public record FrozenRegistrySyncStartPayload(List<Identifier> toAccess) implements CustomPacketPayload {
     public static final Type<FrozenRegistrySyncStartPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(NeoForgeMod.MOD_ID, "frozen_registry_sync_start"));

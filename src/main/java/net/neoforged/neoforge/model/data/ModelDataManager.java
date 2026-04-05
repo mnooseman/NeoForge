@@ -23,12 +23,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 import org.jetbrains.annotations.UnmodifiableView;
 
-/**
- * A manager for the lifecycle of all the {@link ModelData} instances in a {@link Level}.
- *
- * Users should not instantiate this unless they know what they are doing. The manager is also not thread-safe,
- * it should only be interacted with on the main client thread.
- */
+/// A manager for the lifecycle of all the [ModelData] instances in a [Level].
+/// Users should not instantiate this unless they know what they are doing. The manager is also not thread-safe,
+/// it should only be interacted with on the main client thread.
 @EventBusSubscriber(modid = "neoforge", value = Dist.CLIENT)
 public class ModelDataManager {
     private final Thread owningThread = Thread.currentThread();
@@ -41,10 +38,8 @@ public class ModelDataManager {
         this.level = level;
     }
 
-    /**
-     * Request a refresh of the stored data for the given {@link BlockEntity}. The given {@code BlockEntity}
-     * must be in the level owning this manager
-     */
+    /// Request a refresh of the stored data for the given [BlockEntity]. The given `BlockEntity`
+    /// must be in the level owning this manager
     public void requestRefresh(BlockEntity blockEntity) {
         if (isOtherThread()) {
             throw new UnsupportedOperationException("Cannot request ModelData refresh outside the owning thread: " + owningThread);
@@ -56,16 +51,14 @@ public class ModelDataManager {
                 .add(blockEntity.getBlockPos());
     }
 
-    /**
-     * Provides all the model data for a given chunk section. This is useful for mods which wish to retrieve
-     * a fast view of the model data for a single section in a level.
-     *
-     * <p>The returned map must be copied if it needs to be accessed from another thread, as it may be modified
-     * by this data manager.
-     *
-     * @param pos the section to query
-     * @return an (unmodifiable) map containing the {@link ModelData} stored for the given chunk section
-     */
+    /// Provides all the model data for a given chunk section. This is useful for mods which wish to retrieve
+    /// a fast view of the model data for a single section in a level.
+    ///
+    /// The returned map must be copied if it needs to be accessed from another thread, as it may be modified
+    /// by this data manager.
+    ///
+    /// @param pos the section to query
+    /// @return an (unmodifiable) map containing the [ModelData] stored for the given chunk section
     @UnmodifiableView
     public Long2ObjectMap<ModelData> getAt(SectionPos pos) {
         long sectionKey = pos.asLong();
@@ -78,12 +71,10 @@ public class ModelDataManager {
         }
     }
 
-    /**
-     * Retrieves model data for a block at the given position.
-     *
-     * @param pos the position to query
-     * @return the model data at this position, or {@link ModelData#EMPTY} if none exists
-     */
+    /// Retrieves model data for a block at the given position.
+    ///
+    /// @param pos the position to query
+    /// @return the model data at this position, or [ModelData#EMPTY] if none exists
     public ModelData getAt(BlockPos pos) {
         Preconditions.checkArgument(level.isClientSide(), "Cannot request model data for server level");
         long sectionPos = SectionPos.asLong(pos);
@@ -91,10 +82,8 @@ public class ModelDataManager {
         return modelDataCache.getOrDefault(sectionPos, Long2ObjectMaps.emptyMap()).getOrDefault(pos.asLong(), ModelData.EMPTY);
     }
 
-    /**
-     * Snapshot the state of this manager for all sections in the volume specified by the given section coordinates.
-     * The snapshot will return {@link ModelData#EMPTY} for nonexistent keys.
-     */
+    /// Snapshot the state of this manager for all sections in the volume specified by the given section coordinates.
+    /// The snapshot will return [ModelData#EMPTY] for nonexistent keys.
     public Long2ObjectFunction<ModelData> snapshotSectionRegion(int sectionMinX, int sectionMinY, int sectionMinZ, int sectionMaxX, int sectionMaxY, int sectionMaxZ) {
         if (isOtherThread()) {
             throw new UnsupportedOperationException("Cannot snapshot active manager outside the owning thread: " + owningThread);

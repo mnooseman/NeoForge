@@ -9,10 +9,8 @@ import java.util.function.Consumer;
 import net.neoforged.bus.api.Event;
 import net.neoforged.fml.event.IModBusEvent;
 
-/**
- * Fired in order to register chunk {@link TicketController ticket controllers}.
- * This event is fired on the mod-specific event bus.
- */
+/// Fired in order to register chunk [`ticket controllers`][TicketController].
+/// This event is fired on the mod-specific event bus.
 public class RegisterTicketControllersEvent extends Event implements IModBusEvent {
     private final Consumer<TicketController> registrar;
 
@@ -20,12 +18,10 @@ public class RegisterTicketControllersEvent extends Event implements IModBusEven
         this.registrar = registrar;
     }
 
-    /**
-     * Registers a controller.
-     *
-     * @param controller the controller to register
-     * @throws IllegalArgumentException if a controller with the same {@link TicketController#id() id} is already registered
-     */
+    /// Registers a controller.
+    ///
+    /// @param controller the controller to register
+    /// @throws IllegalArgumentException if a controller with the same [`id`][TicketController#id()] is already registered
     public void register(TicketController controller) {
         registrar.accept(controller);
     }

@@ -10,18 +10,15 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.StacksResourceHandler;
 
-/**
- * Base implementation of a {@code ResourceHandler<ItemResource>} backed by a list of {@link ItemStack}s.
- *
- * <p>The following methods will typically be overridden:
- * <ul>
- * <li>(optional) {@link #isValid} to limit which resources are allowed in this handler; by default any resource is allowed.</li>
- * <li>(optional) {@link #getCapacity} to specify the capacity of this handler; by default the maximum stack size is used.</li>
- * <li>(recommended) {@link #onContentsChanged} to react to changes in this handler, for example to trigger {@code setChanged()}.</li>
- * </ul>
- *
- * @see StacksResourceHandler
- */
+/// Base implementation of a `ResourceHandler<ItemResource>` backed by a list of [ItemStack]s.
+///
+/// The following methods will typically be overridden:
+///
+///   - (optional) [#isValid] to limit which resources are allowed in this handler; by default any resource is allowed.
+///   - (optional) [#getCapacity] to specify the capacity of this handler; by default the maximum stack size is used.
+///   - (recommended) [#onContentsChanged] to react to changes in this handler, for example to trigger `setChanged()`.
+///
+/// @see StacksResourceHandler
 public class ItemStacksResourceHandler extends StacksResourceHandler<ItemStack, ItemResource> {
     public ItemStacksResourceHandler(int size) {
         super(size, ItemStack.EMPTY, ItemStack.OPTIONAL_CODEC);

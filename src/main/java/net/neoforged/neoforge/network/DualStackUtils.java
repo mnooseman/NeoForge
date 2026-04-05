@@ -25,20 +25,16 @@ public class DualStackUtils {
 
     private static final Logger LOGGER = LogUtils.getLogger();
 
-    /**
-     * Called by {@link NeoForge} to load this class so that the initial network
-     * property constants are set before any of the other methods in this class are called. This is so we can
-     * distinguish what Java's read once on JVM start vs what we've set for Netty.
-     */
+    /// Called by [NeoForge] to load this class so that the initial network
+    /// property constants are set before any of the other methods in this class are called. This is so we can
+    /// distinguish what Java's read once on JVM start vs what we've set for Netty.
     @ApiStatus.Internal
     public static void initialise() {}
 
-    /**
-     * Checks if an address is an IPv6 one or an IPv4 one, lets Netty know accordingly and returns the result.
-     *
-     * @param inetAddress The address you want to check
-     * @return true if IPv6, false if IPv4
-     */
+    /// Checks if an address is an IPv6 one or an IPv4 one, lets Netty know accordingly and returns the result.
+    ///
+    /// @param inetAddress The address you want to check
+    /// @return true if IPv6, false if IPv4
     public static boolean checkIPv6(final InetAddress inetAddress) {
         // only log debug messages if we're not in the server pinger thread, as otherwise it's unclear which IP
         // corresponds to which server as soon as you have more than one server in the multiplayer server list
@@ -83,12 +79,10 @@ public class DualStackUtils {
         }
     }
 
-    /**
-     * Get the device's local IP address, taking into account scenarios where the client's network adapter
-     * supports IPv6 and has it enabled but the router's LAN does not.
-     *
-     * @return the client's local IP address or {@code null} if unable to determine it
-     */
+    /// Get the device's local IP address, taking into account scenarios where the client's network adapter
+    /// supports IPv6 and has it enabled but the router's LAN does not.
+    ///
+    /// @return the client's local IP address or `null` if unable to determine it
     @Nullable
     public static InetAddress getLocalAddress() {
         final InetAddress localAddr = new InetSocketAddress(HttpUtil.getAvailablePort()).getAddress();
@@ -101,28 +95,22 @@ public class DualStackUtils {
         }
     }
 
-    /**
-     * Used for the "Open to LAN" feature.
-     * 
-     * @return The multicast group to use for LAN discovery - IPv6 if available, IPv4 otherwise.
-     */
+    /// Used for the "Open to LAN" feature.
+    ///
+    /// @return The multicast group to use for LAN discovery - IPv6 if available, IPv4 otherwise.
     public static String getMulticastGroup() {
         if (checkIPv6(getLocalAddress())) return "FF75:230::60";
         else return "224.0.2.60";
     }
 
-    /**
-     * Logs the initial values of the {@code java.net.preferIPv4Stack} and {@code java.net.preferIPv6Addresses} system
-     * properties that Java has read on JVM start. Useful for debugging hostname lookup failures.
-     */
+    /// Logs the initial values of the `java.net.preferIPv4Stack` and `java.net.preferIPv6Addresses` system
+    /// properties that Java has read on JVM start. Useful for debugging hostname lookup failures.
     public static void logInitialPreferences() {
         LOGGER.debug("Initial IPv4 stack preference: " + INITIAL_PREFER_IPv4_STACK);
         LOGGER.debug("Initial IPv6 addresses preference: " + INITIAL_PREFER_IPv6_ADDRESSES);
     }
 
-    /**
-     * {@link SocketAddress#toString()} but with IPv6 address compression support
-     */
+    /// [SocketAddress#toString()] but with IPv6 address compression support
     public static String getAddressString(final SocketAddress address) {
         if (address instanceof final InetSocketAddress inetAddress) {
             String formatted;

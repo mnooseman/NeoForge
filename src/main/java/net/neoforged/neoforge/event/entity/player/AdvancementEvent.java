@@ -11,12 +11,10 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.Event;
 import net.neoforged.neoforge.common.NeoForge;
 
-/**
- * Base class used for advancement-related events. Should not be used directly.
- * 
- * @see AdvancementEarnEvent
- * @see AdvancementProgressEvent
- */
+/// Base class used for advancement-related events. Should not be used directly.
+///
+/// @see AdvancementEarnEvent
+/// @see AdvancementProgressEvent
 public abstract class AdvancementEvent extends PlayerEvent {
     private final AdvancementHolder advancement;
 
@@ -29,37 +27,33 @@ public abstract class AdvancementEvent extends PlayerEvent {
         return advancement;
     }
 
-    /**
-     * Fired when the player earns an advancement. An advancement is earned once its requirements are complete.
-     *
-     * <p>Note that advancements may be hidden from the player or used in background mechanics, such as recipe
-     * advancements for unlocking recipes in the recipe book.</p>
-     *
-     * <p>This event is not {@linkplain net.neoforged.bus.api.ICancellableEvent cancellable}, and does not {@linkplain Event.HasResult have a result}.</p>
-     *
-     * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
-     * only on the {@linkplain net.neoforged.fml.LogicalSide#SERVER logical server}.</p>
-     *
-     * @see AdvancementProgress#isDone()
-     */
+    /// Fired when the player earns an advancement. An advancement is earned once its requirements are complete.
+    ///
+    /// Note that advancements may be hidden from the player or used in background mechanics, such as recipe
+    /// advancements for unlocking recipes in the recipe book.
+    ///
+    /// This event is not [cancellable][net.neoforged.bus.api.ICancellableEvent], and does not [have a result][Event.HasResult].
+    ///
+    /// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+    /// only on the [logical server][net.neoforged.fml.LogicalSide#SERVER].
+    ///
+    /// @see AdvancementProgress#isDone()
     public static class AdvancementEarnEvent extends AdvancementEvent {
         public AdvancementEarnEvent(Player player, AdvancementHolder earned) {
             super(player, earned);
         }
     }
 
-    /**
-     * Fired when the player's progress on an advancement criterion is granted or revoked.
-     *
-     * <p>This event is not {@linkplain net.neoforged.bus.api.ICancellableEvent cancellable}, and does not {@linkplain Event.HasResult have a result}.</p>
-     *
-     * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
-     * only on the {@linkplain net.neoforged.fml.LogicalSide#SERVER logical server}.</p>
-     *
-     * @see AdvancementEarnEvent
-     * @see net.minecraft.server.PlayerAdvancements#award(AdvancementHolder, String)
-     * @see net.minecraft.server.PlayerAdvancements#revoke(AdvancementHolder, String)
-     */
+    /// Fired when the player's progress on an advancement criterion is granted or revoked.
+    ///
+    /// This event is not [cancellable][net.neoforged.bus.api.ICancellableEvent], and does not [have a result][Event.HasResult].
+    ///
+    /// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+    /// only on the [logical server][net.neoforged.fml.LogicalSide#SERVER].
+    ///
+    /// @see AdvancementEarnEvent
+    /// @see net.minecraft.server.PlayerAdvancements#award(AdvancementHolder, String)
+    /// @see net.minecraft.server.PlayerAdvancements#revoke(AdvancementHolder, String)
     public static class AdvancementProgressEvent extends AdvancementEvent {
         private final AdvancementProgress advancementProgress;
         private final String criterionName;
@@ -72,23 +66,17 @@ public abstract class AdvancementEvent extends PlayerEvent {
             this.progressType = progressType;
         }
 
-        /**
-         * {@return the progress of the advancement}
-         */
+        /// {@return the progress of the advancement}
         public AdvancementProgress getAdvancementProgress() {
             return advancementProgress;
         }
 
-        /**
-         * {@return name of the criterion that was progressed}
-         */
+        /// {@return name of the criterion that was progressed}
         public String getCriterionName() {
             return criterionName;
         }
 
-        /**
-         * {@return The type of progress for the criterion in this event}
-         */
+        /// {@return The type of progress for the criterion in this event}
         public ProgressType getProgressType() {
             return progressType;
         }

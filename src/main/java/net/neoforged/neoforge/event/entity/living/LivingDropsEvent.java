@@ -13,23 +13,26 @@ import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.NeoForge;
 
-/**
- * LivingDropsEvent is fired when an Entity's death causes dropped items to appear.<br>
- * This event is fired whenever an Entity dies and drops items in
- * {@link LivingEntity#die(DamageSource)}.<br>
- * <br>
- * This event is fired via the {@link CommonHooks#onLivingDrops(LivingEntity, DamageSource, Collection, int, boolean)} .<br>
- * <br>
- * {@link #source} contains the DamageSource that caused the drop to occur.<br>
- * {@link #drops} contains the ArrayList of EntityItems that will be dropped.<br>
- * {@link #lootingLevel} contains the amount of loot that will be dropped.<br>
- * {@link #recentlyHit} determines whether the Entity doing the drop has recently been damaged.<br>
- * <br>
- * This event is {@link ICancellableEvent}.<br>
- * If this event is canceled, the Entity does not drop anything.<br>
- * <br>
- * This event is fired on the {@link NeoForge#EVENT_BUS}.
- **/
+/// LivingDropsEvent is fired when an Entity's death causes dropped items to appear.
+///
+/// This event is fired whenever an Entity dies and drops items in
+/// [LivingEntity#die(DamageSource)].
+///
+/// This event is fired via the [CommonHooks#onLivingDrops(LivingEntity, DamageSource, Collection, int, boolean)] .
+///
+/// [#source] contains the DamageSource that caused the drop to occur.
+///
+/// [#drops] contains the ArrayList of EntityItems that will be dropped.
+///
+/// [#lootingLevel] contains the amount of loot that will be dropped.
+///
+/// [#recentlyHit] determines whether the Entity doing the drop has recently been damaged.
+///
+/// This event is [ICancellableEvent].
+///
+/// If this event is canceled, the Entity does not drop anything.
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
 public class LivingDropsEvent extends LivingEvent implements ICancellableEvent {
     private final DamageSource source;
     private final Collection<ItemEntity> drops;

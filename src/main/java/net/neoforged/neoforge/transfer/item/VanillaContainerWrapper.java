@@ -26,38 +26,32 @@ import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.transaction.RootCommitJournal;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
-/**
- * An implementation of {@code ResourceHandler<ItemResource>} for vanilla's {@link Container}.
- *
- * <p><b>Important note:</b> This wrapper assumes that the container owns its slots.
- * If the container does not own its slots, for example because it delegates to another container, this wrapper should not be used!
- *
- * @see PlayerInventoryWrapper
- * @see WorldlyContainerWrapper
- */
+/// An implementation of `ResourceHandler<ItemResource>` for vanilla's [Container].
+///
+/// **Important note:** This wrapper assumes that the container owns its slots.
+/// If the container does not own its slots, for example because it delegates to another container, this wrapper should not be used!
+///
+/// @see PlayerInventoryWrapper
+/// @see WorldlyContainerWrapper
 public class VanillaContainerWrapper implements ResourceHandler<ItemResource> {
-    /**
-     * Global wrapper concurrent map.
-     *
-     * <p>Note on thread-safety: we assume that Containers are inherently single-threaded, and no attempt is made at synchronization.
-     * However, the access to implementations can happen on multiple threads concurrently, which is why we use a thread-safe wrapper map.
-     *
-     * <p>We use weak keys and values to avoid keeping a strong reference to the Container until the next time the map is cleaned.
-     * As long as a slot wrapper is used, there is a strong reference to the outer {@link VanillaContainerWrapper} class,
-     * which also references the container. This ensures that the entries remain in the map at least as long as the wrappers are in use.
-     *
-     * <p>Note that {@link MapMaker#weakKeys()} makes the map use identity semantics for the keys, which is desirable here.
-     */
+    /// Global wrapper concurrent map.
+    ///
+    /// Note on thread-safety: we assume that Containers are inherently single-threaded, and no attempt is made at synchronization.
+    /// However, the access to implementations can happen on multiple threads concurrently, which is why we use a thread-safe wrapper map.
+    ///
+    /// We use weak keys and values to avoid keeping a strong reference to the Container until the next time the map is cleaned.
+    /// As long as a slot wrapper is used, there is a strong reference to the outer [VanillaContainerWrapper] class,
+    /// which also references the container. This ensures that the entries remain in the map at least as long as the wrappers are in use.
+    ///
+    /// Note that [MapMaker#weakKeys()] makes the map use identity semantics for the keys, which is desirable here.
     // TODO: look into promoting the weak reference to a soft reference if building the wrappers becomes a performance bottleneck.
     private static final Map<Container, VanillaContainerWrapper> wrappers = new MapMaker().weakKeys().weakValues().makeMap();
 
-    /**
-     * Wraps a vanilla container into a {@link ResourceHandler} of {@link ItemResource}s.
-     *
-     * <p>If the container is a player {@link Inventory}, use {@link PlayerInventoryWrapper} instead which adds convenience methods for players.
-     *
-     * <p>If the container is a {@link WorldlyContainer}, use {@link WorldlyContainerWrapper} instead which checks the extra methods of worldy containers.
-     */
+    /// Wraps a vanilla container into a [ResourceHandler] of [ItemResource]s.
+    ///
+    /// If the container is a player [Inventory], use [PlayerInventoryWrapper] instead which adds convenience methods for players.
+    ///
+    /// If the container is a [WorldlyContainer], use [WorldlyContainerWrapper] instead which checks the extra methods of worldy containers.
     public static ResourceHandler<ItemResource> of(Container container) {
         // Only expose a ResourceHandler in this method.
         return internalOf(container);
@@ -164,15 +158,12 @@ public class VanillaContainerWrapper implements ResourceHandler<ItemResource> {
             return container.canPlaceItem(index, resource.toStack());
         }
 
-        /**
-         * Special cases because vanilla checks the current stack in the following functions (which it shouldn't):
-         * <ul>
-         * <li>{@link AbstractFurnaceBlockEntity#canPlaceItem(int, ItemStack)}.</li>
-         * <li>{@link BrewingStandBlockEntity#canPlaceItem(int, ItemStack)}.</li>
-         * </ul>
-         *
-         * <p>Should these extra checks cause performance issues, we can switch to subclasses.
-         */
+        /// Special cases because vanilla checks the current stack in the following functions (which it shouldn't):
+        ///
+        ///   - [AbstractFurnaceBlockEntity#canPlaceItem(int, ItemStack)].
+        ///   - [BrewingStandBlockEntity#canPlaceItem(int, ItemStack)].
+        ///
+        /// Should these extra checks cause performance issues, we can switch to subclasses.
         @Override
         protected int getCapacity(ItemResource resource) {
             // Special case to limit buckets to 1 in furnace fuel inputs.

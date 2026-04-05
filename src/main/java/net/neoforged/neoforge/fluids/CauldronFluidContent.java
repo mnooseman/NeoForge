@@ -22,51 +22,35 @@ import net.neoforged.neoforge.transfer.fluid.CauldronWrapper;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Fluid content information for cauldrons.
- *
- * <p>Empty, water and lava cauldrons are registered by default,
- * and additional cauldrons must be registered with {@link RegisterCauldronFluidContentEvent}.
- * Contents can be queried with {@link #getForBlock} and {@link #getForFluid}.
- *
- * <p>The {@code CauldronFluidContent} itself defines:
- * <ul>
- * <li>The block of the cauldron.</li>
- * <li>The fluid that can be accepted by the cauldron. NBT is discarded when entering the cauldron.</li>
- * <li>Which fluid amounts can be stored in the cauldron, and how they map to the level property of the cauldron.
- * If {@link #levelProperty} is {@code null}, then {@code maxLevel = 1}, and there is only one level.
- * Otherwise, the levels are all the integer values between {@code 1} and {@link #maxLevel} (included).
- * </li>
- * <li>{@link #totalAmount} defines how much fluid (in millibuckets) there is in one level of the cauldron.</li>
- * </ul>
- */
+/// Fluid content information for cauldrons.
+///
+/// Empty, water and lava cauldrons are registered by default,
+/// and additional cauldrons must be registered with [RegisterCauldronFluidContentEvent].
+/// Contents can be queried with [#getForBlock] and [#getForFluid].
+///
+/// The `CauldronFluidContent` itself defines:
+///
+///   - The block of the cauldron.
+///   - The fluid that can be accepted by the cauldron. NBT is discarded when entering the cauldron.
+///   - Which fluid amounts can be stored in the cauldron, and how they map to the level property of the cauldron.
+///     If [#levelProperty] is `null`, then `maxLevel = 1`, and there is only one level.
+///     Otherwise, the levels are all the integer values between `1` and [#maxLevel] (included).
+///   - [#totalAmount] defines how much fluid (in millibuckets) there is in one level of the cauldron.
 public final class CauldronFluidContent {
-    /**
-     * Block of the cauldron.
-     */
+    /// Block of the cauldron.
     public final Block block;
-    /**
-     * Fluid stored inside the cauldron.
-     */
+    /// Fluid stored inside the cauldron.
     public final Fluid fluid;
-    /**
-     * Amount of {@code #fluid} in millibuckets in the entire full cauldron.
-     */
+    /// Amount of `#fluid` in millibuckets in the entire full cauldron.
     public final int totalAmount;
-    /**
-     * Maximum level for {@link #levelProperty}. {@code 1} if {@code levelProperty} is null, otherwise a number {@code >= 1}.
-     * The minimum level is always 1.
-     */
+    /// Maximum level for [#levelProperty]. `1` if `levelProperty` is null, otherwise a number `>= 1`.
+    /// The minimum level is always 1.
     public final int maxLevel;
-    /**
-     * Property storing the level of the cauldron. If it's {@code null}, only one level is possible.
-     */
+    /// Property storing the level of the cauldron. If it's `null`, only one level is possible.
     @Nullable
     public final IntegerProperty levelProperty;
 
-    /**
-     * Return the current level of the cauldron given its block state, or 0 if it's an empty cauldron.
-     */
+    /// Return the current level of the cauldron given its block state, or 0 if it's an empty cauldron.
     public int currentLevel(BlockState state) {
         if (fluid == Fluids.EMPTY) {
             return 0;
@@ -88,17 +72,13 @@ public final class CauldronFluidContent {
     private static final Map<Block, CauldronFluidContent> BLOCK_TO_CAULDRON = new IdentityHashMap<>();
     private static final Map<Fluid, CauldronFluidContent> FLUID_TO_CAULDRON = new IdentityHashMap<>();
 
-    /**
-     * Get the cauldron fluid content for a cauldron block, or {@code null} if none was registered (yet).
-     */
+    /// Get the cauldron fluid content for a cauldron block, or `null` if none was registered (yet).
     @Nullable
     public static CauldronFluidContent getForBlock(Block block) {
         return BLOCK_TO_CAULDRON.get(block);
     }
 
-    /**
-     * Get the cauldron fluid content for a fluid, or {@code null} if no cauldron was registered for that fluid (yet).
-     */
+    /// Get the cauldron fluid content for a fluid, or `null` if no cauldron was registered for that fluid (yet).
     @Nullable
     public static CauldronFluidContent getForFluid(Fluid fluid) {
         return FLUID_TO_CAULDRON.get(fluid);
@@ -115,9 +95,7 @@ public final class CauldronFluidContent {
         ModLoader.postEvent(registerEvent);
     }
 
-    /**
-     * Do not try to call, use the {@link RegisterCauldronFluidContentEvent} event instead.
-     */
+    /// Do not try to call, use the [RegisterCauldronFluidContentEvent] event instead.
     static void register(Block block, Fluid fluid, int totalAmount, @Nullable IntegerProperty levelProperty) {
         if (BLOCK_TO_CAULDRON.get(block) != null) {
             throw new IllegalArgumentException("Duplicate cauldron registration for block %s.".formatted(block));

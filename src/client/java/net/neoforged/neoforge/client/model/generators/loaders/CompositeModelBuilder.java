@@ -28,12 +28,10 @@ public class CompositeModelBuilder extends CustomLoaderBuilder {
         super(Identifier.fromNamespaceAndPath(NeoForgeMod.MOD_ID, "composite"), false);
     }
 
-    /**
-     * Add a child model by reference. The child model will be loaded from a separate file at the given location
-     * 
-     * @param name  The part name of the child
-     * @param model The child model's path relative to the models folder
-     */
+    /// Add a child model by reference. The child model will be loaded from a separate file at the given location
+    ///
+    /// @param name  The part name of the child
+    /// @param model The child model's path relative to the models folder
     public CompositeModelBuilder child(String name, Identifier model) {
         Preconditions.checkNotNull(name, "name must not be null");
         Preconditions.checkNotNull(model, "model must not be null");
@@ -42,13 +40,11 @@ public class CompositeModelBuilder extends CustomLoaderBuilder {
         return this;
     }
 
-    /**
-     * Add an inline child model. The child model will be loaded from a nested object in the same JSON file
-     *
-     * @param name     The part name of the child
-     * @param template The {@link ModelTemplate} to create the child model from
-     * @param textures The {@link TextureMapping} this child model uses
-     */
+    /// Add an inline child model. The child model will be loaded from a nested object in the same JSON file
+    ///
+    /// @param name     The part name of the child
+    /// @param template The [ModelTemplate] to create the child model from
+    /// @param textures The [TextureMapping] this child model uses
     public CompositeModelBuilder inlineChild(String name, ModelTemplate template, TextureMapping textures) {
         Preconditions.checkNotNull(name, "name must not be null");
         Preconditions.checkNotNull(template, "model template must not be null");

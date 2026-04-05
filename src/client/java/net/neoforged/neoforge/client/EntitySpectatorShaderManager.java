@@ -15,17 +15,13 @@ import net.neoforged.neoforge.client.event.RegisterEntitySpectatorShadersEvent;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Manager for entity spectator mode shaders.
- * <p>
- * Provides a lookup.
- */
+/// Manager for entity spectator mode shaders.
+///
+/// Provides a lookup.
 public final class EntitySpectatorShaderManager {
     private static Map<EntityType<?>, Identifier> SHADERS;
 
-    /**
-     * Finds the path to the spectator mode shader used for the specified entity type, or null if none is registered.
-     */
+    /// Finds the path to the spectator mode shader used for the specified entity type, or null if none is registered.
     @Nullable
     public static Identifier get(EntityType<?> entityType) {
         return SHADERS.get(entityType);

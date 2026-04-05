@@ -53,10 +53,8 @@ public final class ClientNetworkRegistry extends NetworkRegistry {
 
     private ClientNetworkRegistry() {}
 
-    /**
-     * Sets up the client network registry by firing {@link RegisterClientPayloadHandlersEvent}, updating the payload
-     * registrations for clientbound payloads in {@link #PAYLOAD_REGISTRATIONS}.
-     */
+    /// Sets up the client network registry by firing [RegisterClientPayloadHandlersEvent], updating the payload
+    /// registrations for clientbound payloads in [#PAYLOAD\_REGISTRATIONS].
     public static void setup() {
         if (!NetworkRegistry.setup) {
             throw new IllegalStateException("ClientNetworkRegistry cannot be set up before main NetworkRegistry");
@@ -126,14 +124,12 @@ public final class ClientNetworkRegistry extends NetworkRegistry {
         }
     }
 
-    /**
-     * Handles modded payloads on the client. Invoked after built-in handling.
-     * <p>
-     * Called on the network thread.
-     *
-     * @param listener The listener which received the packet.
-     * @param packet   The packet that was received.
-     */
+    /// Handles modded payloads on the client. Invoked after built-in handling.
+    ///
+    /// Called on the network thread.
+    ///
+    /// @param listener The listener which received the packet.
+    /// @param packet   The packet that was received.
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public static void handleModdedPayload(ClientCommonPacketListener listener, ClientboundCustomPayloadPacket packet) {
         NetworkPayloadSetup payloadSetup = ChannelAttributes.getPayloadSetup(listener.getConnection());
@@ -173,28 +169,24 @@ public final class ClientNetworkRegistry extends NetworkRegistry {
         }
     }
 
-    /**
-     * Invoked by the client when a modded server queries it for its available channels. The negotiation happens solely on the server side, and the result is later transmitted to the client.
-     * <p>
-     * Invoked on the network thread.
-     *
-     * @param listener The listener which received the query.
-     */
+    /// Invoked by the client when a modded server queries it for its available channels. The negotiation happens solely on the server side, and the result is later transmitted to the client.
+    ///
+    /// Invoked on the network thread.
+    ///
+    /// @param listener The listener which received the query.
     public static void onNetworkQuery(ClientConfigurationPacketListener listener) {
         listener.send(ModdedNetworkQueryPayload.fromRegistry(PAYLOAD_REGISTRATIONS));
     }
 
-    /**
-     * Invoked by the client to indicate that it detect a connection to a modded server, by receiving a {@link ModdedNetworkPayload}.
-     * This will configure the active connection to the server to use the channels that were negotiated.
-     * <p>
-     * Once this method completes a {@link NetworkPayloadSetup} will be present on the connection.
-     * <p>
-     * Invoked on the network thread.
-     *
-     * @param listener The listener which received the payload.
-     * @param setup    The network channels that were negotiated.
-     */
+    /// Invoked by the client to indicate that it detect a connection to a modded server, by receiving a [ModdedNetworkPayload].
+    /// This will configure the active connection to the server to use the channels that were negotiated.
+    ///
+    /// Once this method completes a [NetworkPayloadSetup] will be present on the connection.
+    ///
+    /// Invoked on the network thread.
+    ///
+    /// @param listener The listener which received the payload.
+    /// @param setup    The network channels that were negotiated.
     public static void initializeNeoForgeConnection(ClientConfigurationPacketListener listener, NetworkPayloadSetup setup) {
         ChannelAttributes.setPayloadSetup(listener.getConnection(), setup);
         ChannelAttributes.setConnectionType(listener.getConnection(), listener.getConnectionType());
@@ -208,18 +200,16 @@ public final class ClientNetworkRegistry extends NetworkRegistry {
         listener.send(new MinecraftRegisterPayload(nowListeningOn.build()));
     }
 
-    /**
-     * Invoked by the client when no {@link ModdedNetworkQueryPayload} has been received, but instead a {@link BrandPayload} has been received as the first packet during negotiation in the configuration phase.
-     * <p>
-     * If this happens then the client will do a negotiation of its own internal channel configuration, to check if any mods are installed that require a modded connection to the server.
-     * If those are found then the connection is aborted and the client disconnects from the server.
-     * <p>
-     * This method should never be invoked on a connection where the server is {@link ConnectionType#NEOFORGE}.
-     * <p>
-     * Invoked on the network thread.
-     *
-     * @param listener The listener which received the brand payload.
-     */
+    /// Invoked by the client when no [ModdedNetworkQueryPayload] has been received, but instead a [BrandPayload] has been received as the first packet during negotiation in the configuration phase.
+    ///
+    /// If this happens then the client will do a negotiation of its own internal channel configuration, to check if any mods are installed that require a modded connection to the server.
+    /// If those are found then the connection is aborted and the client disconnects from the server.
+    ///
+    /// This method should never be invoked on a connection where the server is [ConnectionType#NEOFORGE].
+    ///
+    /// Invoked on the network thread.
+    ///
+    /// @param listener The listener which received the brand payload.
     public static void initializeOtherConnection(ClientConfigurationPacketListener listener) {
         // Because we are in vanilla land, no matter what we are not able to support any custom channels.
         ChannelAttributes.setPayloadSetup(listener.getConnection(), NetworkPayloadSetup.empty());
@@ -263,9 +253,7 @@ public final class ClientNetworkRegistry extends NetworkRegistry {
         listener.send(new MinecraftRegisterPayload(nowListeningOn.build()));
     }
 
-    /**
-     * Used in place of {@link Thread#dumpStack()} as that logs to {@link System#err}.
-     */
+    /// Used in place of [Thread#dumpStack()] as that logs to [System#err].
     private static void dumpStackToLog() {
         LOGGER.error("", new Exception("Stack Trace"));
     }

@@ -10,12 +10,10 @@ import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.model.AbstractUnbakedModel;
 import net.neoforged.neoforge.client.model.StandardModelParameters;
 
-/**
- * A model loaded from an OBJ file.
- * <p>
- * Supports positions, texture coordinates, normals and colors. The {@link ObjMaterialLibrary material library}
- * has support for numerous features, including support for {@link Identifier} textures (non-standard).
- */
+/// A model loaded from an OBJ file.
+///
+/// Supports positions, texture coordinates, normals and colors. The [`material library`][ObjMaterialLibrary]
+/// has support for numerous features, including support for [Identifier] textures (non-standard).
 public class ObjModel extends AbstractUnbakedModel {
     private final ObjGeometry geometry;
 

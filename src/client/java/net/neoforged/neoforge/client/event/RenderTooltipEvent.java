@@ -26,14 +26,12 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Fired during tooltip rendering.
- * See the various subclasses for listening to specific events.
- *
- * @see RenderTooltipEvent.GatherComponents
- * @see RenderTooltipEvent.Pre
- * @see RenderTooltipEvent.Texture
- */
+/// Fired during tooltip rendering.
+/// See the various subclasses for listening to specific events.
+///
+/// @see RenderTooltipEvent.GatherComponents
+/// @see RenderTooltipEvent.Pre
+/// @see RenderTooltipEvent.Texture
 public abstract class RenderTooltipEvent extends Event {
     protected final ItemStack itemStack;
     protected final GuiGraphicsExtractor graphics;
@@ -52,62 +50,48 @@ public abstract class RenderTooltipEvent extends Event {
         this.font = font;
     }
 
-    /**
-     * {@return the item stack which the tooltip is being rendered for, or an {@linkplain ItemStack#isEmpty() empty
-     * item stack} if there is no associated item stack}
-     */
+    /// {@return the item stack which the tooltip is being rendered for, or an {@linkplain ItemStack#isEmpty() empty
+    ///  item stack} if there is no associated item stack}
     public ItemStack getItemStack() {
         return itemStack;
     }
 
-    /**
-     * {@return the graphics helper for the gui}
-     */
+    /// {@return the graphics helper for the gui}
     public GuiGraphicsExtractor getGraphics() {
         return this.graphics;
     }
 
-    /**
-     * {@return the unmodifiable list of tooltip components}
-     *
-     * <p>Use {@link ItemTooltipEvent} or {@link GatherComponents} to modify tooltip contents or components.</p>
-     */
+    /// {@return the unmodifiable list of tooltip components}
+    ///
+    /// Use [ItemTooltipEvent] or [GatherComponents] to modify tooltip contents or components.
     public List<ClientTooltipComponent> getComponents() {
         return components;
     }
 
-    /**
-     * {@return the X position of the tooltip box} By default, this is the mouse X position.
-     */
+    /// {@return the X position of the tooltip box} By default, this is the mouse X position.
     public int getX() {
         return x;
     }
 
-    /**
-     * {@return the Y position of the tooltip box} By default, this is the mouse Y position.
-     */
+    /// {@return the Y position of the tooltip box} By default, this is the mouse Y position.
     public int getY() {
         return y;
     }
 
-    /**
-     * {@return The font used to render the text}
-     */
+    /// {@return The font used to render the text}
     public Font getFont() {
         return font;
     }
 
-    /**
-     * Fired when a tooltip gathers the {@link TooltipComponent}s to be rendered, before any text wrapping or processing.
-     * The list of components and the maximum width of the tooltip can be modified through this event.
-     *
-     * <p>This event is {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.
-     * If this event is cancelled, then the list of components will be empty, causing the tooltip to not be rendered and
-     * the corresponding {@link RenderTooltipEvent.Pre} and {@link RenderTooltipEvent.Texture} to not be fired.</p>
-     *
-     * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
-     * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
-     */
+    /// Fired when a tooltip gathers the [TooltipComponent]s to be rendered, before any text wrapping or processing.
+    /// The list of components and the maximum width of the tooltip can be modified through this event.
+    ///
+    /// This event is [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+    /// If this event is cancelled, then the list of components will be empty, causing the tooltip to not be rendered and
+    /// the corresponding [RenderTooltipEvent.Pre] and [RenderTooltipEvent.Texture] to not be fired.
+    ///
+    /// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+    /// only on the [logical client][LogicalSide#CLIENT].
     public static class GatherComponents extends Event implements ICancellableEvent {
         private final ItemStack itemStack;
         private final int screenWidth;
@@ -124,70 +108,56 @@ public abstract class RenderTooltipEvent extends Event {
             this.maxWidth = maxWidth;
         }
 
-        /**
-         * {@return the item stack which the tooltip is being rendered for, or an {@linkplain ItemStack#isEmpty() empty
-         * item stack} if there is no associated item stack}
-         */
+        /// {@return the item stack which the tooltip is being rendered for, or an {@linkplain ItemStack#isEmpty() empty
+        ///  item stack} if there is no associated item stack}
         public ItemStack getItemStack() {
             return itemStack;
         }
 
-        /**
-         * {@return the width of the screen}.
-         * The lines of text within the tooltip are wrapped to be within the screen width, and the tooltip box itself
-         * is moved to be within the screen width.
-         */
+        /// {@return the width of the screen}.
+        /// The lines of text within the tooltip are wrapped to be within the screen width, and the tooltip box itself
+        /// is moved to be within the screen width.
         public int getScreenWidth() {
             return screenWidth;
         }
 
-        /**
-         * {@return the height of the screen}
-         * The tooltip box is moved to be within the screen height.
-         */
+        /// {@return the height of the screen}
+        /// The tooltip box is moved to be within the screen height.
         public int getScreenHeight() {
             return screenHeight;
         }
 
-        /**
-         * {@return the modifiable list of elements to be rendered on the tooltip} These elements can be either
-         * formatted text or custom tooltip components.
-         */
+        /// {@return the modifiable list of elements to be rendered on the tooltip} These elements can be either
+        /// formatted text or custom tooltip components.
         public List<Either<FormattedText, TooltipComponent>> getTooltipElements() {
             return tooltipElements;
         }
 
-        /**
-         * {@return the maximum width of the tooltip when being rendered}
-         *
-         * <p>A value of {@code -1} means an unlimited maximum width. However, an unlimited maximum width will still
-         * be wrapped to be within the screen bounds.</p>
-         */
+        /// {@return the maximum width of the tooltip when being rendered}
+        ///
+        /// A value of `-1` means an unlimited maximum width. However, an unlimited maximum width will still
+        /// be wrapped to be within the screen bounds.
         public int getMaxWidth() {
             return maxWidth;
         }
 
-        /**
-         * Sets the maximum width of the tooltip. Use {@code -1} for unlimited maximum width.
-         *
-         * @param maxWidth the new maximum width
-         */
+        /// Sets the maximum width of the tooltip. Use `-1` for unlimited maximum width.
+        ///
+        /// @param maxWidth the new maximum width
         public void setMaxWidth(int maxWidth) {
             this.maxWidth = maxWidth;
         }
     }
 
-    /**
-     * Fired <b>before</b> the tooltip is rendered.
-     * This can be used to modify the positioning and font of the tooltip.
-     *
-     * <p>This event is {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.
-     * If this event is cancelled, then the tooltip will not be rendered and the corresponding
-     * {@link RenderTooltipEvent.Texture} will not be fired.</p>
-     *
-     * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
-     * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
-     */
+    /// Fired **before** the tooltip is rendered.
+    /// This can be used to modify the positioning and font of the tooltip.
+    ///
+    /// This event is [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+    /// If this event is cancelled, then the tooltip will not be rendered and the corresponding
+    /// [RenderTooltipEvent.Texture] will not be fired.
+    ///
+    /// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+    /// only on the [logical client][LogicalSide#CLIENT].
     public static class Pre extends RenderTooltipEvent implements ICancellableEvent {
         private final int screenWidth;
         private final int screenHeight;
@@ -201,19 +171,15 @@ public abstract class RenderTooltipEvent extends Event {
             this.positioner = positioner;
         }
 
-        /**
-         * {@return the width of the screen}.
-         * The lines of text within the tooltip are wrapped to be within the screen width, and the tooltip box itself
-         * is moved to be within the screen width.
-         */
+        /// {@return the width of the screen}.
+        /// The lines of text within the tooltip are wrapped to be within the screen width, and the tooltip box itself
+        /// is moved to be within the screen width.
         public int getScreenWidth() {
             return screenWidth;
         }
 
-        /**
-         * {@return the height of the screen}
-         * The tooltip box is moved to be within the screen height.
-         */
+        /// {@return the height of the screen}
+        /// The tooltip box is moved to be within the screen height.
         public int getScreenHeight() {
             return screenHeight;
         }
@@ -222,43 +188,35 @@ public abstract class RenderTooltipEvent extends Event {
             return positioner;
         }
 
-        /**
-         * Sets the font to be used to render text.
-         *
-         * @param fr the new font
-         */
+        /// Sets the font to be used to render text.
+        ///
+        /// @param fr the new font
         public void setFont(Font fr) {
             this.font = fr;
         }
 
-        /**
-         * Sets the X origin of the tooltip.
-         *
-         * @param x the new X origin
-         */
+        /// Sets the X origin of the tooltip.
+        ///
+        /// @param x the new X origin
         public void setX(int x) {
             this.x = x;
         }
 
-        /**
-         * Sets the Y origin of the tooltip.
-         *
-         * @param y the new Y origin
-         */
+        /// Sets the Y origin of the tooltip.
+        ///
+        /// @param y the new Y origin
         public void setY(int y) {
             this.y = y;
         }
     }
 
-    /**
-     * Fired when the textures for the tooltip background are determined.
-     * This can be used to modify the background and frame texture.
-     *
-     * <p>This event is not {@linkplain ICancellableEvent cancellable}.</p>
-     *
-     * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
-     * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
-     */
+    /// Fired when the textures for the tooltip background are determined.
+    /// This can be used to modify the background and frame texture.
+    ///
+    /// This event is not [cancellable][ICancellableEvent].
+    ///
+    /// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+    /// only on the [logical client][LogicalSide#CLIENT].
     public static class Texture extends RenderTooltipEvent {
         @Nullable
         private final Identifier originalTexture;
@@ -272,28 +230,22 @@ public abstract class RenderTooltipEvent extends Event {
             this.texture = texture;
         }
 
-        /**
-         * {@return the original texture location given to the tooltip render method (may originate from {@link DataComponents#TOOLTIP_STYLE})}
-         */
+        /// {@return the original texture location given to the tooltip render method (may originate from {@link DataComponents#TOOLTIP\_STYLE})}
         @Nullable
         public Identifier getOriginalTexture() {
             return originalTexture;
         }
 
-        /**
-         * {@return the texture location that will be used to render the tooltip}
-         */
+        /// {@return the texture location that will be used to render the tooltip}
         @Nullable
         public Identifier getTexture() {
             return texture;
         }
 
-        /**
-         * Set the texture to use for the tooltip background and frame or {@code null} to use the default textures.
-         * <p>
-         * The given {@link Identifier} will be prefixed with {@code tooltip/} and suffixed with {@code _background}
-         * and {@code _frame} to determine the background and frame texture respectively
-         */
+        /// Set the texture to use for the tooltip background and frame or `null` to use the default textures.
+        ///
+        /// The given [Identifier] will be prefixed with `tooltip/` and suffixed with `_background`
+        /// and `_frame` to determine the background and frame texture respectively
         public void setTexture(@Nullable Identifier texture) {
             this.texture = texture;
         }

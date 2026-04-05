@@ -10,11 +10,9 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvent;
 
-/**
- * Data map value for {@link NeoForgeDataMaps#PARROT_IMITATIONS parrot imitations}.
- * 
- * @param sound the sound that the parrot will emit when imitating the mob
- */
+/// Data map value for [`parrot imitations`][NeoForgeDataMaps#PARROT\_IMITATIONS].
+///
+/// @param sound the sound that the parrot will emit when imitating the mob
 public record ParrotImitation(SoundEvent sound) {
     public static final Codec<ParrotImitation> SOUND_CODEC = BuiltInRegistries.SOUND_EVENT.byNameCodec()
             .xmap(ParrotImitation::new, ParrotImitation::sound);

@@ -18,9 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 import org.slf4j.Logger;
 
-/**
- * Key and value decoded independently, unknown set of keys
- */
+/// Key and value decoded independently, unknown set of keys
 public class LenientUnboundedMapCodec<K, V> implements BaseMapCodec<K, V>, Codec<Map<K, V>> {
     private static final Logger LOGGER = LogUtils.getLogger();
     private final Codec<K> keyCodec;

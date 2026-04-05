@@ -13,14 +13,12 @@ import net.minecraft.network.Connection;
 import net.neoforged.bus.api.Event;
 import net.neoforged.neoforge.common.NeoForge;
 
-/**
- * This event is fired on the server when a connection has started the Forge handshake,
- * Forge will wait for all enqueued work to be completed before proceeding further with the login process.
- * <br>
- * This event can be used to delay the player login until any necessary work such as preloading user data has completed.
- * <br>
- * This event is fired on the {@link NeoForge#EVENT_BUS}.
- */
+/// This event is fired on the server when a connection has started the Forge handshake,
+/// Forge will wait for all enqueued work to be completed before proceeding further with the login process.
+///
+/// This event can be used to delay the player login until any necessary work such as preloading user data has completed.
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
 public class PlayerNegotiationEvent extends Event {
     private final Connection connection;
     private final GameProfile profile;
@@ -32,16 +30,12 @@ public class PlayerNegotiationEvent extends Event {
         this.futures = futures;
     }
 
-    /**
-     * Enqueue work to be completed asynchronously before the login proceeds.
-     */
+    /// Enqueue work to be completed asynchronously before the login proceeds.
     public void enqueueWork(Runnable runnable) {
         enqueueWork(CompletableFuture.runAsync(runnable));
     }
 
-    /**
-     * Enqueue work to be completed asynchronously before the login proceeds.
-     */
+    /// Enqueue work to be completed asynchronously before the login proceeds.
     public void enqueueWork(Future<Void> future) {
         futures.add(future);
     }

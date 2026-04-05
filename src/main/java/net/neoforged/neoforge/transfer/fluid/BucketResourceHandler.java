@@ -14,10 +14,8 @@ import net.neoforged.neoforge.transfer.ItemAccessResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
-/**
- * A handler for empty and filled buckets.
- * Swaps between empty bucket and filled bucket of the correct type.
- */
+/// A handler for empty and filled buckets.
+/// Swaps between empty bucket and filled bucket of the correct type.
 public final class BucketResourceHandler extends ItemAccessResourceHandler<FluidResource> {
     public BucketResourceHandler(ItemAccess itemAccess) {
         super(itemAccess, 1);

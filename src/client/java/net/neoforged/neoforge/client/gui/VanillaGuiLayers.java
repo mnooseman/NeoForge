@@ -8,11 +8,9 @@ package net.neoforged.neoforge.client.gui;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.resources.Identifier;
 
-/**
- * Identifiers for the vanilla HUD components, in the order that they render.
- *
- * <p>The corresponding rendering code can be found in the source code of {@link Gui}.
- */
+/// Identifiers for the vanilla HUD components, in the order that they render.
+///
+/// The corresponding rendering code can be found in the source code of [Gui].
 public final class VanillaGuiLayers {
     public static final Identifier CAMERA_OVERLAYS = Identifier.withDefaultNamespace("camera_overlays");
     public static final Identifier CROSSHAIR = Identifier.withDefaultNamespace("crosshair");

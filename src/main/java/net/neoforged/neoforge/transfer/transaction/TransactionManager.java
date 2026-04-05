@@ -11,11 +11,9 @@ import java.util.List;
 import java.util.Queue;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Manager for handling opening new {@link Transaction Transactions} or querying status of a transaction chain in a given thread.
- *
- * @see Transaction
- */
+/// Manager for handling opening new [`Transactions`][Transaction] or querying status of a transaction chain in a given thread.
+///
+/// @see Transaction
 final class TransactionManager {
     private static final ThreadLocal<TransactionManager> MANAGERS = ThreadLocal.withInitial(TransactionManager::new);
     final Thread thread = Thread.currentThread();
@@ -26,9 +24,7 @@ final class TransactionManager {
     final Queue<SnapshotJournal<?>> rootCommitQueue = new ArrayDeque<>();
     boolean processingRootCommitQueue = false;
 
-    /**
-     * @return The manager for the current thread.
-     */
+    /// @return The manager for the current thread.
     static TransactionManager getManagerForThread() {
         return MANAGERS.get();
     }
@@ -55,13 +51,11 @@ final class TransactionManager {
         return current;
     }
 
-    /**
-     * Return the transaction with the specified depth.
-     *
-     * @param depth Queried depth of the transaction desired.
-     * @throws IndexOutOfBoundsException If there is no open transaction with the requested depth.
-     * @throws IllegalStateException     If this function is not called on the thread this transaction was opened in.
-     */
+    /// Return the transaction with the specified depth.
+    ///
+    /// @param depth Queried depth of the transaction desired.
+    /// @throws IndexOutOfBoundsException If there is no open transaction with the requested depth.
+    /// @throws IllegalStateException     If this function is not called on the thread this transaction was opened in.
     Transaction getOpenTransaction(int depth) {
         validateCurrentThread();
 

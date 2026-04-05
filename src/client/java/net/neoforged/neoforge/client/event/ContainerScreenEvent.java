@@ -12,16 +12,14 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired for hooking into {@link AbstractContainerScreen} events.
- * See the subclasses to listen for specific events.
- *
- * <p>These events are fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
- * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- *
- * @see Render.Foreground
- * @see Render.Background
- */
+/// Fired for hooking into [AbstractContainerScreen] events.
+/// See the subclasses to listen for specific events.
+///
+/// These events are fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+/// only on the [logical client][LogicalSide#CLIENT].
+///
+/// @see Render.Foreground
+/// @see Render.Background
 public abstract class ContainerScreenEvent extends Event {
     private final AbstractContainerScreen<?> containerScreen;
 
@@ -30,23 +28,19 @@ public abstract class ContainerScreenEvent extends Event {
         this.containerScreen = containerScreen;
     }
 
-    /**
-     * {@return the container screen}
-     */
+    /// {@return the container screen}
     public AbstractContainerScreen<?> getContainerScreen() {
         return containerScreen;
     }
 
-    /**
-     * Fired every time an {@link AbstractContainerScreen} renders.
-     * See the two subclasses to listen for foreground or background rendering.
-     *
-     * <p>These events are fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
-     * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
-     *
-     * @see Foreground
-     * @see Background
-     */
+    /// Fired every time an [AbstractContainerScreen] renders.
+    /// See the two subclasses to listen for foreground or background rendering.
+    ///
+    /// These events are fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+    /// only on the [logical client][LogicalSide#CLIENT].
+    ///
+    /// @see Foreground
+    /// @see Background
     public static abstract class Render extends ContainerScreenEvent {
         private final GuiGraphicsExtractor guiGraphics;
         private final int mouseX;
@@ -60,41 +54,33 @@ public abstract class ContainerScreenEvent extends Event {
             this.mouseY = mouseY;
         }
 
-        /**
-         * {@return the gui graphics used for rendering}
-         */
+        /// {@return the gui graphics used for rendering}
         public GuiGraphicsExtractor getGuiGraphics() {
             return guiGraphics;
         }
 
-        /**
-         * {@return the X coordinate of the mouse pointer}
-         */
+        /// {@return the X coordinate of the mouse pointer}
         public int getMouseX() {
             return mouseX;
         }
 
-        /**
-         * {@return the Y coordinate of the mouse pointer}
-         */
+        /// {@return the Y coordinate of the mouse pointer}
         public int getMouseY() {
             return mouseY;
         }
 
-        /**
-         * Fired after the container screen's foreground layer and elements are drawn, but
-         * before rendering the tooltips and the item stack being dragged by the player.
-         *
-         * <p>This can be used for rendering elements that must be above other screen elements, but
-         * below tooltips and the dragged stack, such as slot or item stack specific overlays.</p>
-         *
-         * <p>This event is not {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.</p>
-         *
-         * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
-         * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
-         *
-         * @see ScreenEvent.Render.Background ScreenEvent.Render.Background, for listening to the background being drawn
-         */
+        /// Fired after the container screen's foreground layer and elements are drawn, but
+        /// before rendering the tooltips and the item stack being dragged by the player.
+        ///
+        /// This can be used for rendering elements that must be above other screen elements, but
+        /// below tooltips and the dragged stack, such as slot or item stack specific overlays.
+        ///
+        /// This event is not [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+        ///
+        /// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+        /// only on the [logical client][LogicalSide#CLIENT].
+        ///
+        /// @see ScreenEvent.Render.Background ScreenEvent.Render.Background, for listening to the background being drawn
         public static class Foreground extends Render {
             @ApiStatus.Internal
             public Foreground(AbstractContainerScreen<?> guiContainer, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {

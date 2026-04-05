@@ -31,9 +31,7 @@ import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.fml.loading.FMLLoader;
 import org.slf4j.Logger;
 
-/**
- * The {@code /neoforge dump registry} command for printing out the contents of a registry to a file in the game directory's dumps/registry folder.
- */
+/// The `/neoforge dump registry` command for printing out the contents of a registry to a file in the game directory's dumps/registry folder.
 class DumpCommand {
     private static final Logger LOGGER = LogUtils.getLogger();
 

@@ -19,19 +19,17 @@ import net.neoforged.neoforge.client.IRenderableSection;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * This event can be used to submit custom geometry outside of {@link BlockEntityRenderer}s,
- * {@link EntityRenderer}s and {@link Particle}s.
- * Custom render state used by the submits must be extracted in {@link ExtractLevelRenderStateEvent} and
- * stored in the provided {@link LevelRenderState}
- *
- * <p>This event is fired between particle submission and rendering of opaque submits.
- *
- * <p>This event is not {@linkplain ICancellableEvent cancellable}</p>
- *
- * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main NeoForge event bus}, only on the
- * {@linkplain LogicalSide#CLIENT logical client}.</p>
- */
+/// This event can be used to submit custom geometry outside of [BlockEntityRenderer]s,
+/// [EntityRenderer]s and [Particle]s.
+/// Custom render state used by the submits must be extracted in [ExtractLevelRenderStateEvent] and
+/// stored in the provided [LevelRenderState]
+///
+/// This event is fired between particle submission and rendering of opaque submits.
+///
+/// This event is not [cancellable][ICancellableEvent]
+///
+/// This event is fired on the [main NeoForge event bus][NeoForge#EVENT\_BUS], only on the
+/// [logical client][LogicalSide#CLIENT].
 public final class SubmitCustomGeometryEvent extends Event {
     private final LevelRenderState levelRenderState;
     private final SubmitNodeCollector submitNodeCollector;
@@ -46,33 +44,25 @@ public final class SubmitCustomGeometryEvent extends Event {
         this.renderableSections = renderableSections;
     }
 
-    /**
-     * {@return the level render state}
-     */
+    /// {@return the level render state}
     public LevelRenderState getLevelRenderState() {
         return levelRenderState;
     }
 
-    /**
-     * {@return the submit node collector to submit the geometry to}
-     */
+    /// {@return the submit node collector to submit the geometry to}
     public SubmitNodeCollector getSubmitNodeCollector() {
         return submitNodeCollector;
     }
 
-    /**
-     * {@return the pose stack to use for geometry submission}
-     */
+    /// {@return the pose stack to use for geometry submission}
     public PoseStack getPoseStack() {
         return poseStack;
     }
 
-    /**
-     * Returns an iterable of all visible sections.
-     * <p>
-     * Calling {@link Iterable#forEach(Consumer)} on the returned iterable allows the underlying renderer
-     * to optimize how it fetches the visible sections, and is recommended.
-     */
+    /// Returns an iterable of all visible sections.
+    ///
+    /// Calling [Iterable#forEach(Consumer)] on the returned iterable allows the underlying renderer
+    /// to optimize how it fetches the visible sections, and is recommended.
     public Iterable<? extends IRenderableSection> getRenderableSections() {
         return renderableSections;
     }

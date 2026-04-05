@@ -8,17 +8,15 @@ package net.neoforged.neoforge.capabilities;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Base class to reuse code common between most/all {@code *Capability} implementation.
- *
- * <p>This is only relevant for authors of new capability types
- * (i.e. which are not {@linkplain BlockCapability blocks}, {@linkplain EntityCapability entities},
- * or {@linkplain ItemCapability items}).
- * Otherwise, use one of the subclasses directly.
- *
- * @param <T> Type of queried objects.
- * @param <C> Type of the additional context.
- */
+/// Base class to reuse code common between most/all `*Capability` implementation.
+///
+/// This is only relevant for authors of new capability types
+/// (i.e. which are not [blocks][BlockCapability], [entities][EntityCapability],
+/// or [items][ItemCapability]).
+/// Otherwise, use one of the subclasses directly.
+///
+/// @param <T> Type of queried objects.
+/// @param <C> Type of the additional context.
 public abstract class BaseCapability<T, C extends @Nullable Object> {
     private final Identifier name;
     private final Class<T> typeClass;
@@ -30,23 +28,17 @@ public abstract class BaseCapability<T, C extends @Nullable Object> {
         this.contextClass = contextClass;
     }
 
-    /**
-     * {@return the name of this capability}
-     */
+    /// {@return the name of this capability}
     public final Identifier name() {
         return name;
     }
 
-    /**
-     * {@return the type of queried objects}
-     */
+    /// {@return the type of queried objects}
     public final Class<T> typeClass() {
         return typeClass;
     }
 
-    /**
-     * {@return the type of the additional context}
-     */
+    /// {@return the type of the additional context}
     public final Class<C> contextClass() {
         return contextClass;
     }

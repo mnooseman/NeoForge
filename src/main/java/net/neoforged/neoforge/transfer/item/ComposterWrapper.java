@@ -25,26 +25,20 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * {@code ResourceHandler<ItemResource>} implementation for the composter block.
- */
+/// `ResourceHandler<ItemResource>` implementation for the composter block.
 @ApiStatus.Internal
 public class ComposterWrapper extends SnapshotJournal<BlockState> {
-    /**
-     * To make sure multiple accesses to the same composter return the same wrapper,
-     * we maintain a {@code (Level, BlockPos) -> Wrapper} cache.
-     */
+    /// To make sure multiple accesses to the same composter return the same wrapper,
+    /// we maintain a `(Level, BlockPos) -> Wrapper` cache.
     private record WrapperLocation(Level level, BlockPos pos) {
         public BlockState getBlockState() {
             return level.getBlockState(pos);
         }
     }
 
-    /**
-     * Wrapper map, similar to {@link VanillaContainerWrapper#wrappers}.
-     * We need the composter wrapper to hold a strong reference to the wrapper location to avoid the weak key being cleared too early,
-     * and we need each sub-handler to hold a strong reference to the composter wrapper to avoid the weak value being cleared too early.
-     */
+    /// Wrapper map, similar to [VanillaContainerWrapper#wrappers].
+    /// We need the composter wrapper to hold a strong reference to the wrapper location to avoid the weak key being cleared too early,
+    /// and we need each sub-handler to hold a strong reference to the composter wrapper to avoid the weak value being cleared too early.
     private static final Map<WrapperLocation, ComposterWrapper> wrappers = new MapMaker().concurrencyLevel(1).weakKeys().weakValues().makeMap();
 
     @Nullable
@@ -110,9 +104,7 @@ public class ComposterWrapper extends SnapshotJournal<BlockState> {
         return ComposterBlock.getValue(resource.toStack());
     }
 
-    /**
-     * Sets the composter's level, without sending notifications, which are deferred until {@link #onRootCommit}.
-     */
+    /// Sets the composter's level, without sending notifications, which are deferred until [#onRootCommit].
     private void setLevel(BlockState state, int newLevel) {
         BlockState newState = state.setValue(ComposterBlock.LEVEL, newLevel);
         location.level.setBlock(location.pos, newState, 0);

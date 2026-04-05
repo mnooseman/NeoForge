@@ -17,24 +17,22 @@ import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jspecify.annotations.Nullable;
 
-/**
- * PlayLevelSoundEvent is fired when a sound is played on a {@link Level}.
- * This event is fired from {@link Level#playSound}, {@link Level#playSeededSound}, and {@link LocalPlayer#playSound}.
- * <p>
- * {@link #getLevel()} contains the level the sound is being played in.
- * {@link #getSound()} contains the sound event to be played.
- * {@link #getOriginalVolume()} contains the original volume for the sound to be played at.
- * {@link #getOriginalPitch()} contains the original pitch for the sound to be played at.
- * {@link #getNewVolume()} contains the volume the sound will be played at.
- * {@link #getNewPitch()} contains the pitch the sound will be played at.
- * <p>
- * This event is {@link ICancellableEvent cancelable}.
- * If this event is canceled, the sound is not played.
- * <p>
- * This event does not have a result.
- * <p>
- * This event is fired on the {@link NeoForge#EVENT_BUS}.
- */
+/// PlayLevelSoundEvent is fired when a sound is played on a [Level].
+/// This event is fired from [Level#playSound], [Level#playSeededSound], and [LocalPlayer#playSound].
+///
+/// [#getLevel()] contains the level the sound is being played in.
+/// [#getSound()] contains the sound event to be played.
+/// [#getOriginalVolume()] contains the original volume for the sound to be played at.
+/// [#getOriginalPitch()] contains the original pitch for the sound to be played at.
+/// [#getNewVolume()] contains the volume the sound will be played at.
+/// [#getNewPitch()] contains the pitch the sound will be played at.
+///
+/// This event is [`cancelable`][ICancellableEvent].
+/// If this event is canceled, the sound is not played.
+///
+/// This event does not have a result.
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
 public class PlayLevelSoundEvent extends Event implements ICancellableEvent {
     private final Level level;
     private final float originalVolume;
@@ -54,96 +52,72 @@ public class PlayLevelSoundEvent extends Event implements ICancellableEvent {
         this.newPitch = pitch;
     }
 
-    /**
-     * {@return the level the sound is being played in}
-     */
+    /// {@return the level the sound is being played in}
     public Level getLevel() {
         return this.level;
     }
 
-    /**
-     * {@return the sound event to be played}
-     */
+    /// {@return the sound event to be played}
     @Nullable
     public Holder<SoundEvent> getSound() {
         return this.sound;
     }
 
-    /**
-     * Sets the sound event to be played.
-     */
+    /// Sets the sound event to be played.
     public void setSound(@Nullable Holder<SoundEvent> sound) {
         this.sound = sound;
     }
 
-    /**
-     * {@return the sound source}
-     */
+    /// {@return the sound source}
     public SoundSource getSource() {
         return this.source;
     }
 
-    /**
-     * Sets the sound source.
-     */
+    /// Sets the sound source.
     public void setSource(SoundSource source) {
         Objects.requireNonNull(source, "Sound source cannot be null");
         this.source = source;
     }
 
-    /**
-     * {@return the original volume for the sound to be played at}
-     */
+    /// {@return the original volume for the sound to be played at}
     public float getOriginalVolume() {
         return this.originalVolume;
     }
 
-    /**
-     * {@return the original pitch for the sound to be played at}
-     */
+    /// {@return the original pitch for the sound to be played at}
     public float getOriginalPitch() {
         return this.originalPitch;
     }
 
-    /**
-     * {@return the volume the sound will be played at}
-     */
+    /// {@return the volume the sound will be played at}
     public float getNewVolume() {
         return this.newVolume;
     }
 
-    /**
-     * Sets the volume the sound will be played at.
-     */
+    /// Sets the volume the sound will be played at.
     public void setNewVolume(float newVolume) {
         this.newVolume = newVolume;
     }
 
-    /**
-     * {@return the pitch the sound will be played at}
-     */
+    /// {@return the pitch the sound will be played at}
     public float getNewPitch() {
         return this.newPitch;
     }
 
-    /**
-     * Sets the pitch the sound will be played at.
-     */
+    /// Sets the pitch the sound will be played at.
     public void setNewPitch(float newPitch) {
         this.newPitch = newPitch;
     }
 
-    /**
-     * PlayLevelSoundEvent.AtEntity is fired when a sound is played on the {@link Level} at an {@link Entity Entity}'s position.
-     * This event is fired from {@link Level#playSound}, {@link Level#playSeededSound}, and {@link LocalPlayer#playSound}.
-     * <p>
-     * This event is {@link ICancellableEvent cancelable}.
-     * If this event is canceled, the sound is not played.
-     * <p>
-     * This event does not have a result.
-     * <p>
-     * This event is fired on the {@link NeoForge#EVENT_BUS}.
-     */
+    /// PlayLevelSoundEvent.AtEntity is fired when a sound is played on the [Level] at an [`Entity`][Entity]'s position.
+    /// This event is fired from [Level#playSound], [Level#playSeededSound], and [LocalPlayer#playSound].
+    ///
+    /// This event is [`cancelable`][ICancellableEvent].
+    /// If this event is canceled, the sound is not played.
+    ///
+    /// This event does not have a result.
+    ///
+    /// This event is fired on the [NeoForge#EVENT\_BUS].
     public static class AtEntity extends PlayLevelSoundEvent {
         private final Entity entity;
 
@@ -152,25 +126,21 @@ public class PlayLevelSoundEvent extends Event implements ICancellableEvent {
             this.entity = entity;
         }
 
-        /**
-         * {@return the entity the sound is being played on}
-         */
+        /// {@return the entity the sound is being played on}
         public Entity getEntity() {
             return this.entity;
         }
     }
 
-    /**
-     * PlayLevelSoundEvent.AtPosition is fired when a sound is played on the {@link Level} at a specific position.
-     * This event is fired from {@link Level#playSound} and {@link Level#playSeededSound}.
-     * <p>
-     * This event is {@link ICancellableEvent cancelable}.
-     * If this event is canceled, the sound is not played.
-     * <p>
-     * This event does not have a result.
-     * <p>
-     * This event is fired on the {@link NeoForge#EVENT_BUS}.
-     */
+    /// PlayLevelSoundEvent.AtPosition is fired when a sound is played on the [Level] at a specific position.
+    /// This event is fired from [Level#playSound] and [Level#playSeededSound].
+    ///
+    /// This event is [`cancelable`][ICancellableEvent].
+    /// If this event is canceled, the sound is not played.
+    ///
+    /// This event does not have a result.
+    ///
+    /// This event is fired on the [NeoForge#EVENT\_BUS].
     public static class AtPosition extends PlayLevelSoundEvent {
         private final Vec3 position;
 
@@ -179,9 +149,7 @@ public class PlayLevelSoundEvent extends Event implements ICancellableEvent {
             this.position = position;
         }
 
-        /**
-         * {@return the position the sound is being played at}
-         */
+        /// {@return the position the sound is being played at}
         public Vec3 getPosition() {
             return this.position;
         }

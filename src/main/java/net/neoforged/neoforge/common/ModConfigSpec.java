@@ -64,26 +64,16 @@ public class ModConfigSpec implements IConfigSpec {
      * Intermediate levels cannot be represented inside a Config like that,
      * so their metadata is stored in `levelComments` and `levelTranslationKeys`.
      */
-    /**
-     * Stores the comments for intermediate levels.
-     */
+    /// Stores the comments for intermediate levels.
     private final Map<List<String>, String> levelComments;
-    /**
-     * Stores the translation keys for intermediate levels.
-     */
+    /// Stores the translation keys for intermediate levels.
     private final Map<List<String>, String> levelTranslationKeys;
 
-    /**
-     * Stores the {@link ValueSpec}s, (ab)using the hierarchical structure of {@link Config}.
-     */
+    /// Stores the [ValueSpec]s, (ab)using the hierarchical structure of [Config].
     private final UnmodifiableConfig spec;
-    /**
-     * Stores the {@link ConfigValue}s, (ab)using the hierarchical structure of {@link Config}.
-     */
+    /// Stores the [ConfigValue]s, (ab)using the hierarchical structure of [Config].
     private final UnmodifiableConfig values;
-    /**
-     * The currently loaded config values.
-     */
+    /// The currently loaded config values.
     @Nullable
     private ILoadedConfig loadedConfig;
 
@@ -171,9 +161,7 @@ public class ModConfigSpec implements IConfigSpec {
         });
     }
 
-    /**
-     * Saves the current config values to the config file, and fires the config reloading event.
-     */
+    /// Saves the current config values to the config file, and fires the config reloading event.
     public void save() {
         Preconditions.checkNotNull(loadedConfig, "Cannot save config value without assigned Config object present");
         loadedConfig.save();
@@ -198,9 +186,7 @@ public class ModConfigSpec implements IConfigSpec {
         return correct(this.spec, config, parentPath, Collections.unmodifiableList(parentPath), listener, commentListener, false);
     }
 
-    /**
-     * {@code config} will be downcast to {@link CommentedConfig} if {@code dryRun} is {@code false} and a modification needs to be made.
-     */
+    /// `config` will be downcast to [CommentedConfig] if `dryRun` is `false` and a modification needs to be made.
     private int correct(UnmodifiableConfig spec, UnmodifiableCommentedConfig config, LinkedList<String> parentPath, List<String> parentPathUnmodifiable, CorrectionListener listener, @Nullable CorrectionListener commentListener, boolean dryRun) {
         int count = 0;
 
@@ -384,231 +370,201 @@ public class ModConfigSpec implements IConfigSpec {
             return define(path, defaultSupplier, acceptableValues::contains);
         }
 
-        /**
-         * See {@link #defineList(List, Supplier, Supplier, Predicate)} for details.<p>
-         * 
-         * This variant takes its key as a string and splits it on ".".<br>
-         * This variant takes its default value directly and wraps it in a supplier.<br>
-         * This variant has no supplier for new elements, so no new elements can be added in the config UI.
-         * 
-         * @deprecated Use {@link #defineList(String, List, Supplier, Predicate)}
-         */
+        /// See [#defineList(List, Supplier, Supplier, Predicate)] for details.
+        ///
+        /// This variant takes its key as a string and splits it on ".".
+        ///
+        /// This variant takes its default value directly and wraps it in a supplier.
+        ///
+        /// This variant has no supplier for new elements, so no new elements can be added in the config UI.
+        ///
+        /// @deprecated Use [#defineList(String, List, Supplier, Predicate)]
         @Deprecated
         public <T> ConfigValue<List<? extends T>> defineList(String path, List<? extends T> defaultValue, Predicate<Object> elementValidator) {
             return defineList(split(path), defaultValue, elementValidator);
         }
 
-        /**
-         * See {@link #defineList(List, Supplier, Supplier, Predicate)} for details.<p>
-         * 
-         * This variant takes its key as a string and splits it on ".".<br>
-         * This variant takes its default value directly and wraps it in a supplier.
-         * 
-         */
+        /// See [#defineList(List, Supplier, Supplier, Predicate)] for details.
+        ///
+        /// This variant takes its key as a string and splits it on ".".
+        ///
+        /// This variant takes its default value directly and wraps it in a supplier.
         public <T> ConfigValue<List<? extends T>> defineList(String path, List<? extends T> defaultValue, Supplier<T> newElementSupplier, Predicate<Object> elementValidator) {
             return defineList(split(path), defaultValue, newElementSupplier, elementValidator);
         }
 
-        /**
-         * See {@link #defineList(List, Supplier, Supplier, Predicate)} for details.<p>
-         * 
-         * This variant takes its key as a string and splits it on ".".<br>
-         * This variant has no supplier for new elements, so no new elements can be added in the config UI.
-         * 
-         * @deprecated Use {@link #defineList(String, Supplier, Supplier, Predicate)}
-         */
+        /// See [#defineList(List, Supplier, Supplier, Predicate)] for details.
+        ///
+        /// This variant takes its key as a string and splits it on ".".
+        ///
+        /// This variant has no supplier for new elements, so no new elements can be added in the config UI.
+        ///
+        /// @deprecated Use [#defineList(String, Supplier, Supplier, Predicate)]
         @Deprecated
         public <T> ConfigValue<List<? extends T>> defineList(String path, Supplier<List<? extends T>> defaultSupplier, Predicate<Object> elementValidator) {
             return defineList(split(path), defaultSupplier, elementValidator);
         }
 
-        /**
-         * See {@link #defineList(List, Supplier, Supplier, Predicate)} for details.<p>
-         * 
-         * This variant takes its key as a string and splits it on ".".
-         * 
-         */
+        /// See [#defineList(List, Supplier, Supplier, Predicate)] for details.
+        ///
+        /// This variant takes its key as a string and splits it on ".".
         public <T> ConfigValue<List<? extends T>> defineList(String path, Supplier<List<? extends T>> defaultSupplier, Supplier<T> newElementSupplier, Predicate<Object> elementValidator) {
             return defineList(split(path), defaultSupplier, newElementSupplier, elementValidator);
         }
 
-        /**
-         * See {@link #defineList(List, Supplier, Supplier, Predicate)} for details.<p>
-         * 
-         * This variant takes its default value directly and wraps it in a supplier.<br>
-         * This variant has no supplier for new elements, so no new elements can be added in the config UI.
-         * 
-         * @deprecated Use {@link #defineList(List, List, Supplier, Predicate)}
-         */
+        /// See [#defineList(List, Supplier, Supplier, Predicate)] for details.
+        ///
+        /// This variant takes its default value directly and wraps it in a supplier.
+        ///
+        /// This variant has no supplier for new elements, so no new elements can be added in the config UI.
+        ///
+        /// @deprecated Use [#defineList(List, List, Supplier, Predicate)]
         @Deprecated
         public <T> ConfigValue<List<? extends T>> defineList(List<String> path, List<? extends T> defaultValue, Predicate<Object> elementValidator) {
             return defineList(path, () -> defaultValue, elementValidator);
         }
 
-        /**
-         * See {@link #defineList(List, Supplier, Supplier, Predicate)} for details.<p>
-         * 
-         * This variant takes its default value directly and wraps it in a supplier.
-         * 
-         */
+        /// See [#defineList(List, Supplier, Supplier, Predicate)] for details.
+        ///
+        /// This variant takes its default value directly and wraps it in a supplier.
         public <T> ConfigValue<List<? extends T>> defineList(List<String> path, List<? extends T> defaultValue, Supplier<T> newElementSupplier, Predicate<Object> elementValidator) {
             return defineList(path, () -> defaultValue, newElementSupplier, elementValidator);
         }
 
-        /**
-         * See {@link #defineList(List, Supplier, Supplier, Predicate)} for details.<p>
-         * 
-         * This variant has no supplier for new elements, so no new elements can be added in the config UI.
-         * 
-         * @deprecated Use {@link #defineList(List, Supplier, Supplier, Predicate)}
-         */
+        /// See [#defineList(List, Supplier, Supplier, Predicate)] for details.
+        ///
+        /// This variant has no supplier for new elements, so no new elements can be added in the config UI.
+        ///
+        /// @deprecated Use [#defineList(List, Supplier, Supplier, Predicate)]
         @Deprecated
         public <T> ConfigValue<List<? extends T>> defineList(List<String> path, Supplier<List<? extends T>> defaultSupplier, Predicate<Object> elementValidator) {
             return defineList(path, defaultSupplier, null, elementValidator);
         }
 
-        /**
-         * Build a new config value that holds a {@link List}.<p>
-         * 
-         * This list cannot be empty. See also {@link #defineList(List, Supplier, Supplier, Predicate, Range)} for more control over the list size.
-         * 
-         * @param <T>                The class of element of the list. Directly supported are {@link String}, {@link Boolean}, {@link Integer}, {@link Long} and {@link Double}.
-         *                           Other classes will be saved using their string representation and will be read back from the config file as strings.
-         * @param path               The key for the config value in list form, i.e. pre-split into section and key.
-         * @param defaultSupplier    A {@link Supplier} for the default value of the list. This will be used if the config file doesn't exist or if it reads as invalid.
-         * @param newElementSupplier A {@link Supplier} for new elements to be added to the list. This is only used in the UI when the user presses the "add" button.
-         *                           The supplied value doesn't have to validate as correct, but it should provide a good starting point for the user to make it correct.
-         *                           If this parameter is null, there will be no "add" button in the UI (if the default UI is used).
-         * @param elementValidator   A {@link Predicate} to verify if a list element is valid. Elements that are read from the config file are removed from the list if the
-         *                           validator rejects them.
-         * @return A {@link ConfigValue} object that can be used to access the config value and that will live-update if the value changed, i.e. because the config file
-         *         was updated or the config UI was used.
-         */
+        /// Build a new config value that holds a [List].
+        ///
+        /// This list cannot be empty. See also [#defineList(List, Supplier, Supplier, Predicate, Range)] for more control over the list size.
+        ///
+        /// @param <T>                The class of element of the list. Directly supported are [String], [Boolean], [Integer], [Long] and [Double].
+        ///                           Other classes will be saved using their string representation and will be read back from the config file as strings.
+        /// @param path               The key for the config value in list form, i.e. pre-split into section and key.
+        /// @param defaultSupplier    A [Supplier] for the default value of the list. This will be used if the config file doesn't exist or if it reads as invalid.
+        /// @param newElementSupplier A [Supplier] for new elements to be added to the list. This is only used in the UI when the user presses the "add" button.
+        ///                           The supplied value doesn't have to validate as correct, but it should provide a good starting point for the user to make it correct.
+        ///                           If this parameter is null, there will be no "add" button in the UI (if the default UI is used).
+        /// @param elementValidator   A [Predicate] to verify if a list element is valid. Elements that are read from the config file are removed from the list if the
+        ///                           validator rejects them.
+        /// @return A [ConfigValue] object that can be used to access the config value and that will live-update if the value changed, i.e. because the config file
+        ///         was updated or the config UI was used.
         public <T> ConfigValue<List<? extends T>> defineList(List<String> path, Supplier<List<? extends T>> defaultSupplier, Supplier<T> newElementSupplier, Predicate<Object> elementValidator) {
             return defineList(path, defaultSupplier, newElementSupplier, elementValidator, ListValueSpec.NON_EMPTY);
         }
 
-        /**
-         * See {@link #defineListAllowEmpty(List, Supplier, Supplier, Predicate)} for details.<p>
-         * 
-         * This variant takes its key as a string and splits it on ".".<br>
-         * This variant takes its default value directly and wraps it in a supplier.<br>
-         * This variant has no supplier for new elements, so no new elements can be added in the config UI.
-         * 
-         * @deprecated Use {@link #defineListAllowEmpty(String, List, Supplier, Predicate)}
-         */
+        /// See [#defineListAllowEmpty(List, Supplier, Supplier, Predicate)] for details.
+        ///
+        /// This variant takes its key as a string and splits it on ".".
+        ///
+        /// This variant takes its default value directly and wraps it in a supplier.
+        ///
+        /// This variant has no supplier for new elements, so no new elements can be added in the config UI.
+        ///
+        /// @deprecated Use [#defineListAllowEmpty(String, List, Supplier, Predicate)]
         @Deprecated
         public <T> ConfigValue<List<? extends T>> defineListAllowEmpty(String path, List<? extends T> defaultValue, Predicate<Object> elementValidator) {
             return defineListAllowEmpty(split(path), defaultValue, elementValidator);
         }
 
-        /**
-         * See {@link #defineListAllowEmpty(List, Supplier, Supplier, Predicate)} for details.<p>
-         * 
-         * This variant takes its key as a string and splits it on ".".<br>
-         * This variant takes its default value directly and wraps it in a supplier.
-         * 
-         */
+        /// See [#defineListAllowEmpty(List, Supplier, Supplier, Predicate)] for details.
+        ///
+        /// This variant takes its key as a string and splits it on ".".
+        ///
+        /// This variant takes its default value directly and wraps it in a supplier.
         public <T> ConfigValue<List<? extends T>> defineListAllowEmpty(String path, List<? extends T> defaultValue, Supplier<T> newElementSupplier, Predicate<Object> elementValidator) {
             return defineListAllowEmpty(split(path), defaultValue, newElementSupplier, elementValidator);
         }
 
-        /**
-         * See {@link #defineListAllowEmpty(List, Supplier, Supplier, Predicate)} for details.<p>
-         * 
-         * This variant takes its key as a string and splits it on ".".<br>
-         * This variant has no supplier for new elements, so no new elements can be added in the config UI.
-         * 
-         * @deprecated Use {@link #defineListAllowEmpty(String, Supplier, Supplier, Predicate)}
-         */
+        /// See [#defineListAllowEmpty(List, Supplier, Supplier, Predicate)] for details.
+        ///
+        /// This variant takes its key as a string and splits it on ".".
+        ///
+        /// This variant has no supplier for new elements, so no new elements can be added in the config UI.
+        ///
+        /// @deprecated Use [#defineListAllowEmpty(String, Supplier, Supplier, Predicate)]
         @Deprecated
         public <T> ConfigValue<List<? extends T>> defineListAllowEmpty(String path, Supplier<List<? extends T>> defaultSupplier, Predicate<Object> elementValidator) {
             return defineListAllowEmpty(split(path), defaultSupplier, elementValidator);
         }
 
-        /**
-         * See {@link #defineListAllowEmpty(List, Supplier, Supplier, Predicate)} for details.<p>
-         * 
-         * This variant takes its key as a string and splits it on ".".
-         * 
-         */
+        /// See [#defineListAllowEmpty(List, Supplier, Supplier, Predicate)] for details.
+        ///
+        /// This variant takes its key as a string and splits it on ".".
         public <T> ConfigValue<List<? extends T>> defineListAllowEmpty(String path, Supplier<List<? extends T>> defaultSupplier, Supplier<T> newElementSupplier, Predicate<Object> elementValidator) {
             return defineListAllowEmpty(split(path), defaultSupplier, newElementSupplier, elementValidator);
         }
 
-        /**
-         * See {@link #defineListAllowEmpty(List, Supplier, Supplier, Predicate)} for details.<p>
-         * 
-         * This variant takes its default value directly and wraps it in a supplier.<br>
-         * This variant has no supplier for new elements, so no new elements can be added in the config UI.
-         * 
-         * @deprecated Use {@link #defineListAllowEmpty(List, List, Supplier, Predicate)}
-         */
+        /// See [#defineListAllowEmpty(List, Supplier, Supplier, Predicate)] for details.
+        ///
+        /// This variant takes its default value directly and wraps it in a supplier.
+        ///
+        /// This variant has no supplier for new elements, so no new elements can be added in the config UI.
+        ///
+        /// @deprecated Use [#defineListAllowEmpty(List, List, Supplier, Predicate)]
         @Deprecated
         public <T> ConfigValue<List<? extends T>> defineListAllowEmpty(List<String> path, List<? extends T> defaultValue, Predicate<Object> elementValidator) {
             return defineListAllowEmpty(path, () -> defaultValue, elementValidator);
         }
 
-        /**
-         * See {@link #defineListAllowEmpty(List, Supplier, Supplier, Predicate)} for details.<p>
-         * 
-         * This variant takes its default value directly and wraps it in a supplier.
-         * 
-         */
+        /// See [#defineListAllowEmpty(List, Supplier, Supplier, Predicate)] for details.
+        ///
+        /// This variant takes its default value directly and wraps it in a supplier.
         public <T> ConfigValue<List<? extends T>> defineListAllowEmpty(List<String> path, List<? extends T> defaultValue, Supplier<T> newElementSupplier, Predicate<Object> elementValidator) {
             return defineListAllowEmpty(path, () -> defaultValue, newElementSupplier, elementValidator);
         }
 
-        /**
-         * See {@link #defineListAllowEmpty(List, Supplier, Supplier, Predicate)} for details.<p>
-         * 
-         * This variant has no supplier for new elements, so no new elements can be added in the config UI.
-         * 
-         * @deprecated Use {@link #defineListAllowEmpty(List, Supplier, Supplier, Predicate)}
-         */
+        /// See [#defineListAllowEmpty(List, Supplier, Supplier, Predicate)] for details.
+        ///
+        /// This variant has no supplier for new elements, so no new elements can be added in the config UI.
+        ///
+        /// @deprecated Use [#defineListAllowEmpty(List, Supplier, Supplier, Predicate)]
         @Deprecated
         public <T> ConfigValue<List<? extends T>> defineListAllowEmpty(List<String> path, Supplier<List<? extends T>> defaultSupplier, Predicate<Object> elementValidator) {
             return defineListAllowEmpty(path, defaultSupplier, null, elementValidator);
         }
 
-        /**
-         * Build a new config value that holds a {@link List}.<p>
-         * 
-         * This list can be empty. See also {@link #defineList(List, Supplier, Supplier, Predicate, Range)} for more control over the list size.
-         * 
-         * @param <T>                The class of element of the list. Directly supported are {@link String}, {@link Boolean}, {@link Integer}, {@link Long} and {@link Double}.
-         *                           Other classes will be saved using their string representation and will be read back from the config file as strings.
-         * @param path               The key for the config value in list form, i.e. pre-split into section and key.
-         * @param defaultSupplier    A {@link Supplier} for the default value of the list. This will be used if the config file doesn't exist or if it reads as invalid.
-         * @param newElementSupplier A {@link Supplier} for new elements to be added to the list. This is only used in the UI when the user presses the "add" button.
-         *                           The supplied value doesn't have to validate as correct, but it should provide a good starting point for the user to make it correct.
-         *                           If this parameter is null, there will be no "add" button in the UI (if the default UI is used).
-         * @param elementValidator   A {@link Predicate} to verify if a list element is valid. Elements that are read from the config file are removed from the list if the
-         *                           validator rejects them.
-         * @return A {@link ConfigValue} object that can be used to access the config value and that will live-update if the value changed, i.e. because the config file
-         *         was updated or the config UI was used.
-         */
+        /// Build a new config value that holds a [List].
+        ///
+        /// This list can be empty. See also [#defineList(List, Supplier, Supplier, Predicate, Range)] for more control over the list size.
+        ///
+        /// @param <T>                The class of element of the list. Directly supported are [String], [Boolean], [Integer], [Long] and [Double].
+        ///                           Other classes will be saved using their string representation and will be read back from the config file as strings.
+        /// @param path               The key for the config value in list form, i.e. pre-split into section and key.
+        /// @param defaultSupplier    A [Supplier] for the default value of the list. This will be used if the config file doesn't exist or if it reads as invalid.
+        /// @param newElementSupplier A [Supplier] for new elements to be added to the list. This is only used in the UI when the user presses the "add" button.
+        ///                           The supplied value doesn't have to validate as correct, but it should provide a good starting point for the user to make it correct.
+        ///                           If this parameter is null, there will be no "add" button in the UI (if the default UI is used).
+        /// @param elementValidator   A [Predicate] to verify if a list element is valid. Elements that are read from the config file are removed from the list if the
+        ///                           validator rejects them.
+        /// @return A [ConfigValue] object that can be used to access the config value and that will live-update if the value changed, i.e. because the config file
+        ///         was updated or the config UI was used.
         public <T> ConfigValue<List<? extends T>> defineListAllowEmpty(List<String> path, Supplier<List<? extends T>> defaultSupplier, Supplier<T> newElementSupplier, Predicate<Object> elementValidator) {
             return defineList(path, defaultSupplier, newElementSupplier, elementValidator, null);
         }
 
-        /**
-         * Build a new config value that holds a {@link List}.<p>
-         * 
-         * @param <T>                The class of element of the list. Directly supported are {@link String}, {@link Boolean}, {@link Integer}, {@link Long} and {@link Double}.
-         *                           Other classes will be saved using their string representation and will be read back from the config file as strings.
-         * @param path               The key for the config value in list form, i.e. pre-split into section and key.
-         * @param defaultSupplier    A {@link Supplier} for the default value of the list. This will be used if the config file doesn't exist or if it reads as invalid.
-         * @param newElementSupplier A {@link Supplier} for new elements to be added to the list. This is only used in the UI when the user presses the "add" button.
-         *                           The supplied value doesn't have to validate as correct, but it should provide a good starting point for the user to make it correct.
-         *                           If this parameter is null, there will be no "add" button in the UI (if the default UI is used).
-         * @param elementValidator   A {@link Predicate} to verify if a list element is valid. Elements that are read from the config file are removed from the list if the
-         *                           validator rejects them.
-         * @param sizeRange          A {@link Range} defining the valid length of the list. Lists read from the config file that don't validate with this Range will be replaced
-         *                           with the default. When <code>null</code>, the list size is unbounded.
-         * @return A {@link ConfigValue} object that can be used to access the config value and that will live-update if the value changed, i.e. because the config file
-         *         was updated or the config UI was used.
-         */
+        /// Build a new config value that holds a [List].
+        ///
+        /// @param <T>                The class of element of the list. Directly supported are [String], [Boolean], [Integer], [Long] and [Double].
+        ///                           Other classes will be saved using their string representation and will be read back from the config file as strings.
+        /// @param path               The key for the config value in list form, i.e. pre-split into section and key.
+        /// @param defaultSupplier    A [Supplier] for the default value of the list. This will be used if the config file doesn't exist or if it reads as invalid.
+        /// @param newElementSupplier A [Supplier] for new elements to be added to the list. This is only used in the UI when the user presses the "add" button.
+        ///                           The supplied value doesn't have to validate as correct, but it should provide a good starting point for the user to make it correct.
+        ///                           If this parameter is null, there will be no "add" button in the UI (if the default UI is used).
+        /// @param elementValidator   A [Predicate] to verify if a list element is valid. Elements that are read from the config file are removed from the list if the
+        ///                           validator rejects them.
+        /// @param sizeRange          A [Range] defining the valid length of the list. Lists read from the config file that don't validate with this Range will be replaced
+        ///                           with the default. When `null`, the list size is unbounded.
+        /// @return A [ConfigValue] object that can be used to access the config value and that will live-update if the value changed, i.e. because the config file
+        ///         was updated or the config UI was used.
         public <T> ConfigValue<List<? extends T>> defineList(List<String> path, Supplier<List<? extends T>> defaultSupplier, @Nullable Supplier<T> newElementSupplier, Predicate<Object> elementValidator, @Nullable Range<Integer> sizeRange) {
             context.setClazz(List.class);
             return define(path, new ListValueSpec(defaultSupplier, newElementSupplier, x -> x instanceof List && ((List<?>) x).stream().allMatch(elementValidator), elementValidator, context, path, sizeRange) {
@@ -822,18 +778,14 @@ public class ModConfigSpec implements IConfigSpec {
             return this;
         }
 
-        /**
-         * Config values marked as needing a world restart will not reset their {@linkplain ConfigValue#get() cached value} until they are unloaded
-         * (i.e. when a world is closed).
-         */
+        /// Config values marked as needing a world restart will not reset their [cached value][ConfigValue#get()] until they are unloaded
+        /// (i.e. when a world is closed).
         public Builder worldRestart() {
             context.worldRestart();
             return this;
         }
 
-        /**
-         * Config values marked as needing a game restart will never reset their {@linkplain ConfigValue#get() cached value}.
-         */
+        /// Config values marked as needing a game restart will never reset their [cached value][ConfigValue#get()].
         public Builder gameRestart() {
             context.gameRestart();
             return this;
@@ -1148,36 +1100,30 @@ public class ModConfigSpec implements IConfigSpec {
             this.sizeRange = Objects.requireNonNullElse(sizeRange, MAX_ELEMENTS);
         }
 
-        /**
-         * Creates a new empty element that can be added to the end of the list or null if the list doesn't support adding elements.<p>
-         * 
-         * The element does not need to validate with either {@link #test(Object)} or {@link #testElement(Object)}, but it should give the user a good starting point for their edit.<p>
-         * 
-         * Only used by the UI!
-         */
+        /// Creates a new empty element that can be added to the end of the list or null if the list doesn't support adding elements.
+        ///
+        /// The element does not need to validate with either [#test(Object)] or [#testElement(Object)], but it should give the user a good starting point for their edit.
+        ///
+        /// Only used by the UI!
         @Nullable
         public Supplier<?> getNewElementSupplier() {
             return newElementSupplier;
         }
 
-        /**
-         * Determines if a given object can be part of the list.<p>
-         * 
-         * Note that the list-level validator overrules this.<p>
-         * 
-         * Only used by the UI!
-         */
+        /// Determines if a given object can be part of the list.
+        ///
+        /// Note that the list-level validator overrules this.
+        ///
+        /// Only used by the UI!
         public boolean testElement(Object value) {
             return elementValidator.test(value);
         }
 
-        /**
-         * The allowable range of the size of the list.
-         * <p>
-         * Note that the validator overrules this.
-         * <p>
-         * Only used by the UI!
-         */
+        /// The allowable range of the size of the list.
+        ///
+        /// Note that the validator overrules this.
+        ///
+        /// Only used by the UI!
         public Range<Integer> getSizeRange() {
             return sizeRange;
         }
@@ -1205,17 +1151,15 @@ public class ModConfigSpec implements IConfigSpec {
             return Lists.newArrayList(path);
         }
 
-        /**
-         * Returns the configured value for the configuration setting, throwing if the config has not yet been loaded.
-         * <p>
-         * This getter is cached, and will respect the {@link Builder#worldRestart() world restart} and {@link Builder#gameRestart() game restart}
-         * options by not clearing its cache if one of those options are set.
-         *
-         * @return the configured value for the setting
-         * @throws NullPointerException  if the {@link ModConfigSpec config spec} object that will contain this has
-         *                               not yet been built
-         * @throws IllegalStateException if the associated config has not yet been loaded
-         */
+        /// Returns the configured value for the configuration setting, throwing if the config has not yet been loaded.
+        ///
+        /// This getter is cached, and will respect the [`world restart`][Builder#worldRestart()] and [`game restart`][Builder#gameRestart()]
+        /// options by not clearing its cache if one of those options are set.
+        ///
+        /// @return the configured value for the setting
+        /// @throws NullPointerException  if the [`config spec`][ModConfigSpec] object that will contain this has
+        ///                               not yet been built
+        /// @throws IllegalStateException if the associated config has not yet been loaded
         @Override
         public T get() {
             if (cachedValue == null) {
@@ -1224,11 +1168,9 @@ public class ModConfigSpec implements IConfigSpec {
             return cachedValue;
         }
 
-        /**
-         * Returns the uncached value for the configuration setting, throwing if the config has not yet been loaded.
-         * <p>
-         * <em>Do not call this for any other purpose than editing the value. Use {@link #get()} instead.</em>
-         */
+        /// Returns the uncached value for the configuration setting, throwing if the config has not yet been loaded.
+        ///
+        /// _Do not call this for any other purpose than editing the value. Use [#get()] instead._
         public T getRaw() {
             Preconditions.checkNotNull(spec, "Cannot get config value before spec is built");
             var loadedConfig = spec.loadedConfig;
@@ -1240,9 +1182,7 @@ public class ModConfigSpec implements IConfigSpec {
             return config.getOrElse(path, defaultSupplier);
         }
 
-        /**
-         * {@return the default value for the configuration setting}
-         */
+        /// {@return the default value for the configuration setting}
         public T getDefault() {
             return defaultSupplier.get();
         }
@@ -1257,10 +1197,8 @@ public class ModConfigSpec implements IConfigSpec {
             spec.save();
         }
 
-        /**
-         * Directly sets the value, without firing events or writing the config to disk.
-         * Make sure to call {@link ModConfigSpec#save()} eventually.
-         */
+        /// Directly sets the value, without firing events or writing the config to disk.
+        /// Make sure to call [ModConfigSpec#save()] eventually.
         public void set(T value) {
             Preconditions.checkNotNull(spec, "Cannot set config value before spec is built");
             var loadedConfig = spec.loadedConfig;
@@ -1373,23 +1311,15 @@ public class ModConfigSpec implements IConfigSpec {
         return Lists.newArrayList(DOT_SPLITTER.split(path));
     }
 
-    /**
-     * Used to prevent cached config values from being updated unless the game or the world is restarted.
-     */
+    /// Used to prevent cached config values from being updated unless the game or the world is restarted.
     public enum RestartType {
-        /**
-         * Do not require a restart to update the cached config value.
-         */
+        /// Do not require a restart to update the cached config value.
         NONE,
-        /**
-         * Require a world restart.
-         */
+        /// Require a world restart.
         WORLD,
-        /**
-         * Require a game restart.
-         * <p>
-         * Cannot be used for {@linkplain ModConfig.Type#SERVER server configs}.
-         */
+        /// Require a game restart.
+        ///
+        /// Cannot be used for [server configs][ModConfig.Type#SERVER].
         GAME(ModConfig.Type.SERVER);
 
         private final Set<ModConfig.Type> invalidTypes;

@@ -8,12 +8,10 @@ package net.neoforged.neoforge.network.negotiation;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Represents a network component that has been negotiated between the client and server.
- *
- * @param id      The id of the component
- * @param version The version of the component, if any
- */
+/// Represents a network component that has been negotiated between the client and server.
+///
+/// @param id      The id of the component
+/// @param version The version of the component, if any
 @ApiStatus.Internal
 public record NegotiatedNetworkComponent(
         Identifier id,

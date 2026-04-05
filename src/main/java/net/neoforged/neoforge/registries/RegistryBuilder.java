@@ -44,10 +44,8 @@ public class RegistryBuilder<T> {
         return this;
     }
 
-    /**
-     * @deprecated Vanilla has deprecated intrusive holders and is in the process of moving away from them,
-     *             you should not use this unless you have no better option.
-     */
+    /// @deprecated Vanilla has deprecated intrusive holders and is in the process of moving away from them,
+    ///             you should not use this unless you have no better option.
     @Deprecated
     public RegistryBuilder<T> withIntrusiveHolders() {
         intrusiveHolders = true;
@@ -71,13 +69,11 @@ public class RegistryBuilder<T> {
         return this.callback(callback);
     }
 
-    /**
-     * Sets the highest numerical id that an entry in this registry
-     * is <i>allowed</i> to use.
-     * Must be greater than or equal to zero.
-     *
-     * @param maxId the highest numerical id
-     */
+    /// Sets the highest numerical id that an entry in this registry
+    /// is _allowed_ to use.
+    /// Must be greater than or equal to zero.
+    ///
+    /// @param maxId the highest numerical id
     public RegistryBuilder<T> maxId(int maxId) {
         if (maxId < 0)
             throw new IllegalArgumentException("maxId must be greater than or equal to zero");
@@ -85,33 +81,27 @@ public class RegistryBuilder<T> {
         return this;
     }
 
-    /**
-     * Sets whether this registry should have its numerical IDs synced to clients.
-     * Default: {@code false}.
-     */
+    /// Sets whether this registry should have its numerical IDs synced to clients.
+    /// Default: `false`.
     public RegistryBuilder<T> sync(boolean sync) {
         this.sync = sync;
         return this;
     }
 
-    /**
-     * Disables the safeguard that ensures this registry is registered to {@link NewRegistryEvent} in due time.
-     * <b>DO NOT CALL THIS METHOD UNLESS YOU KNOW WHAT YOU ARE DOING.</b>
-     */
+    /// Disables the safeguard that ensures this registry is registered to [NewRegistryEvent] in due time.
+    /// **DO NOT CALL THIS METHOD UNLESS YOU KNOW WHAT YOU ARE DOING.**
     public RegistryBuilder<T> disableRegistrationCheck() {
         this.registrationCheck = false;
         return this;
     }
 
-    /**
-     * Creates a new registry from this builder.
-     * Use {@link NewRegistryEvent#create(RegistryBuilder)} or {@link DeferredRegister#makeRegistry(Consumer)}
-     * to not have to call this manually.
-     * All created registries must be registered, see {@link NewRegistryEvent#register(Registry)}.
-     *
-     * @return the created registry
-     * @see NewRegistryEvent#register(Registry)
-     */
+    /// Creates a new registry from this builder.
+    /// Use [NewRegistryEvent#create(RegistryBuilder)] or [DeferredRegister#makeRegistry(Consumer)]
+    /// to not have to call this manually.
+    /// All created registries must be registered, see [NewRegistryEvent#register(Registry)].
+    ///
+    /// @return the created registry
+    /// @see NewRegistryEvent#register(Registry)
     public Registry<T> create() {
         BaseMappedRegistry<T> registry = this.defaultKey != null
                 ? new DefaultedMappedRegistry<>(this.defaultKey.toString(), this.registryKey, Lifecycle.stable(), intrusiveHolders)

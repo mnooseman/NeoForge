@@ -16,24 +16,16 @@ import net.minecraft.world.level.saveddata.maps.MapId;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Extended {@link TooltipContext} used when generating attribute tooltips.
- */
+/// Extended [TooltipContext] used when generating attribute tooltips.
 public interface AttributeTooltipContext extends Item.TooltipContext {
-    /**
-     * {@return the player for whom tooltips are being generated for, if known}
-     */
+    /// {@return the player for whom tooltips are being generated for, if known}
     @Nullable
     Player player();
 
-    /**
-     * {@return the tooltip display}
-     */
+    /// {@return the tooltip display}
     TooltipDisplay tooltipDisplay();
 
-    /**
-     * {@return the current tooltip flag}
-     */
+    /// {@return the current tooltip flag}
     TooltipFlag flag();
 
     public static AttributeTooltipContext of(@Nullable Player player, Item.TooltipContext itemCtx, TooltipDisplay tooltipDisplay, TooltipFlag flag) {

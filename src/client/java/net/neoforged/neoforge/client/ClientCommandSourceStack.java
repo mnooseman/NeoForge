@@ -36,42 +36,32 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.Scoreboard;
 import org.jspecify.annotations.Nullable;
 
-/**
- * overrides for {@link CommandSourceStack} so that the methods will run successfully client side
- */
+/// overrides for [CommandSourceStack] so that the methods will run successfully client side
 public class ClientCommandSourceStack extends CommandSourceStack {
     public ClientCommandSourceStack(CommandSource source, Vec3 position, Vec2 rotation, PermissionSet permissions, String plainTextName, Component displayName,
             Entity executing) {
         super(source, position, rotation, null, permissions, plainTextName, displayName, null, executing);
     }
 
-    /**
-     * {@return the current connection, used to shorten method calls and hide the nullability warnings}
-     */
+    /// {@return the current connection, used to shorten method calls and hide the nullability warnings}
     private ClientPacketListener connection() {
         return Minecraft.getInstance().getConnection();
     }
 
-    /**
-     * Sends a success message without attempting to get the server side list of admins
-     */
+    /// Sends a success message without attempting to get the server side list of admins
     @Override
     public void sendSuccess(Supplier<Component> message, boolean sendToAdmins) {
         //Don't send the message to admins, as that requires querying the server for the list of admins, and would cause a NPE
         super.sendSuccess(message, false);
     }
 
-    /**
-     * {@return the list of teams from the client side}
-     */
+    /// {@return the list of teams from the client side}
     @Override
     public Collection<String> getAllTeams() {
         return getScoreboard().getTeamNames();
     }
 
-    /**
-     * {@return the list of online player names from the client side}
-     */
+    /// {@return the list of online player names from the client side}
     @Override
     public Collection<String> getOnlinePlayerNames() {
         return connection().getOnlinePlayers().stream().map(player -> player.getProfile().name()).collect(Collectors.toList());
@@ -93,68 +83,52 @@ public class ClientCommandSourceStack extends CommandSourceStack {
         return super.suggestRegistryElements(registry, suggestionType, suggestionsBuilder, context);
     }
 
-    /**
-     * {@return a set of {@link ResourceKey} for levels from the client side}
-     */
+    /// {@return a set of {@link ResourceKey} for levels from the client side}
     @Override
     public Set<ResourceKey<Level>> levels() {
         return connection().levels();
     }
 
-    /**
-     * {@return the {@link RegistryAccess} from the client side}
-     */
+    /// {@return the {@link RegistryAccess} from the client side}
     @Override
     public RegistryAccess registryAccess() {
         return connection().registryAccess();
     }
 
-    /**
-     * {@return the {@link FeatureFlagSet} from the client side}
-     */
+    /// {@return the {@link FeatureFlagSet} from the client side}
     @Override
     public FeatureFlagSet enabledFeatures() {
         return connection().enabledFeatures();
     }
 
-    /**
-     * {@return the scoreboard from the client side}
-     */
+    /// {@return the scoreboard from the client side}
     @Override
     public Scoreboard getScoreboard() {
         return connection().scoreboard();
     }
 
-    /**
-     * {@return the advancement from the id from the client side where the advancement needs to be visible to the player}
-     */
+    /// {@return the advancement from the id from the client side where the advancement needs to be visible to the player}
     @Override
     @Nullable
     public AdvancementHolder getAdvancement(Identifier id) {
         return connection().getAdvancements().get(id);
     }
 
-    /**
-     * {@return the level from the client side}
-     */
+    /// {@return the level from the client side}
     @Override
     public Level getUnsidedLevel() {
         return connection().getLevel();
     }
 
-    /**
-     * @throws UnsupportedOperationException
-     *                                       because the server isn't available on the client
-     */
+    /// @throws UnsupportedOperationException
+    ///                                       because the server isn't available on the client
     @Override
     public MinecraftServer getServer() {
         throw new UnsupportedOperationException("Attempted to get server in client command");
     }
 
-    /**
-     * @throws UnsupportedOperationException
-     *                                       because the server side level isn't available on the client side
-     */
+    /// @throws UnsupportedOperationException
+    ///                                       because the server side level isn't available on the client side
     @Override
     public ServerLevel getLevel() {
         throw new UnsupportedOperationException("Attempted to get server level in client command");

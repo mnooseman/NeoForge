@@ -33,10 +33,8 @@ import net.neoforged.neoforge.registries.RegistryManager;
 import org.jetbrains.annotations.ApiStatus;
 import org.slf4j.Logger;
 
-/**
- * A filter for impl packets, used to filter/modify parts of vanilla impl messages that
- * will cause errors or warnings on vanilla clients, for example entity attributes that are added by Forge or mods.
- */
+/// A filter for impl packets, used to filter/modify parts of vanilla impl messages that
+/// will cause errors or warnings on vanilla clients, for example entity attributes that are added by Forge or mods.
 @ApiStatus.Internal
 @ChannelHandler.Sharable
 public class VanillaConnectionNetworkFilter extends VanillaPacketFilter {
@@ -60,10 +58,8 @@ public class VanillaConnectionNetworkFilter extends VanillaPacketFilter {
         return !connectionType.isNeoForge();
     }
 
-    /**
-     * Filter for SEntityPropertiesPacket. Filters out any entity attributes that are not in the "minecraft" namespace.
-     * A vanilla client would ignore these with an error log.
-     */
+    /// Filter for SEntityPropertiesPacket. Filters out any entity attributes that are not in the "minecraft" namespace.
+    /// A vanilla client would ignore these with an error log.
     private static ClientboundUpdateAttributesPacket filterEntityProperties(ClientboundUpdateAttributesPacket msg) {
         ClientboundUpdateAttributesPacket newPacket = new ClientboundUpdateAttributesPacket(msg.getEntityId(), Collections.emptyList());
         msg.getValues().stream()
@@ -75,10 +71,8 @@ public class VanillaConnectionNetworkFilter extends VanillaPacketFilter {
         return newPacket;
     }
 
-    /**
-     * Filter for SCommandListPacket. Uses {@link CommandTreeCleaner} to filter out any ArgumentTypes that are not in the "minecraft" or "brigadier" namespace.
-     * A vanilla client would fail to deserialize the packet and disconnect with an error message if these were sent.
-     */
+    /// Filter for SCommandListPacket. Uses [CommandTreeCleaner] to filter out any ArgumentTypes that are not in the "minecraft" or "brigadier" namespace.
+    /// A vanilla client would fail to deserialize the packet and disconnect with an error message if these were sent.
     private static ClientboundCommandsPacket filterCommandList(ClientboundCommandsPacket packet) {
         CommandBuildContext commandBuildContext = Commands.createValidationContext(VanillaRegistries.createLookup());
         var root = packet.getRoot(commandBuildContext, CommandTreeCleaner.COMMAND_NODE_BUILDER);
@@ -90,10 +84,8 @@ public class VanillaConnectionNetworkFilter extends VanillaPacketFilter {
         return new ClientboundCommandsPacket(newRoot, CommandTreeCleaner.COMMAND_NODE_INSPECTOR);
     }
 
-    /**
-     * Filters out custom tag types that the vanilla client won't recognize.
-     * It prevents a rare error from logging and reduces the packet size
-     */
+    /// Filters out custom tag types that the vanilla client won't recognize.
+    /// It prevents a rare error from logging and reduces the packet size
     private static ClientboundUpdateTagsPacket filterCustomTagTypes(ClientboundUpdateTagsPacket packet) {
         Map<ResourceKey<? extends Registry<?>>, TagNetworkSerialization.NetworkPayload> tags = packet.getTags()
                 .entrySet().stream().filter(e -> isVanillaRegistry(e.getKey().identifier()))

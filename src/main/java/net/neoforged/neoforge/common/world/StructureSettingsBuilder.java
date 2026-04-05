@@ -28,10 +28,8 @@ public class StructureSettingsBuilder {
     private GenerationStep.Decoration step;
     private TerrainAdjustment terrainAdaptation;
 
-    /**
-     * @param settings Existing StructureSettings.
-     * @return A new builder with a copy of that StructureSettings's values.
-     */
+    /// @param settings Existing StructureSettings.
+    /// @return A new builder with a copy of that StructureSettings's values.
     public static StructureSettingsBuilder copyOf(StructureSettings settings) {
         return new StructureSettingsBuilder(settings.biomes(), settings.spawnOverrides(), settings.step(), settings.terrainAdaptation());
     }
@@ -43,9 +41,7 @@ public class StructureSettingsBuilder {
         this.terrainAdaptation = terrainAdaptation;
     }
 
-    /**
-     * @return A new StructureSettings with the finalized values.
-     */
+    /// @return A new StructureSettings with the finalized values.
     public StructureSettings build() {
         Map<MobCategory, StructureSpawnOverride> overrides = Collections.unmodifiableMap(
                 this.spawnOverrides.entrySet().stream().collect(Collectors.toMap(Map.Entry::getKey, entry -> entry.getValue().build())));
@@ -60,60 +56,46 @@ public class StructureSettingsBuilder {
         this.biomes = biomes;
     }
 
-    /**
-     * Gets a mutable builder for the spawn overrides of a given mob category or {@code null} if no overrides are defined for that category.
-     * 
-     * @param category Mob category
-     */
+    /// Gets a mutable builder for the spawn overrides of a given mob category or `null` if no overrides are defined for that category.
+    ///
+    /// @param category Mob category
     @Nullable
     public StructureSpawnOverrideBuilder getSpawnOverrides(MobCategory category) {
         return spawnOverrides.get(category);
     }
 
-    /**
-     * Gets or creates a mutable builder for the spawn overrides of a given mob category. If the override needed to be created it will default to piece bounding.
-     * 
-     * @param category Mob category
-     */
+    /// Gets or creates a mutable builder for the spawn overrides of a given mob category. If the override needed to be created it will default to piece bounding.
+    ///
+    /// @param category Mob category
     public StructureSpawnOverrideBuilder getOrAddSpawnOverrides(MobCategory category) {
         return spawnOverrides.computeIfAbsent(category, c -> new StructureSpawnOverrideBuilder(StructureSpawnOverride.BoundingBoxType.PIECE, WeightedList.of()));
     }
 
-    /**
-     * Removes the spawn overrides for the given mob category.
-     * 
-     * @param category Mob category
-     */
+    /// Removes the spawn overrides for the given mob category.
+    ///
+    /// @param category Mob category
     public void removeSpawnOverrides(MobCategory category) {
         this.spawnOverrides.remove(category);
     }
 
-    /**
-     * Gets the world generation decoration step the structure spawns during.
-     */
+    /// Gets the world generation decoration step the structure spawns during.
     public GenerationStep.Decoration getDecorationStep() {
         return step;
     }
 
-    /**
-     * Sets the world generation decoration step the structure spawns during.
-     */
+    /// Sets the world generation decoration step the structure spawns during.
     public void setDecorationStep(GenerationStep.Decoration step) {
         this.step = step;
     }
 
-    /**
-     * Gets the way the structure adapts to the terrain during generation.
-     */
+    /// Gets the way the structure adapts to the terrain during generation.
     public TerrainAdjustment getTerrainAdaptation() {
         return terrainAdaptation;
     }
 
-    /**
-     * Sets the way the structure adapts to the terrain during generation.
-     * 
-     * @param terrainAdaptation New terrain adjustment
-     */
+    /// Sets the way the structure adapts to the terrain during generation.
+    ///
+    /// @param terrainAdaptation New terrain adjustment
     public void setTerrainAdaptation(TerrainAdjustment terrainAdaptation) {
         this.terrainAdaptation = terrainAdaptation;
     }
@@ -123,10 +105,8 @@ public class StructureSettingsBuilder {
         private final WeightedList.Builder<MobSpawnSettings.SpawnerData> spawns = WeightedList.builder();
         private final List<Weighted<MobSpawnSettings.SpawnerData>> spawnsView;
 
-        /**
-         * @param override Existing spawn override data.
-         * @return A new builder with a copy of that StructureSpawnOverride's values.
-         */
+        /// @param override Existing spawn override data.
+        /// @return A new builder with a copy of that StructureSpawnOverride's values.
         public static StructureSpawnOverrideBuilder copyOf(StructureSpawnOverride override) {
             return new StructureSpawnOverrideBuilder(override.boundingBox(), override.spawns());
         }
@@ -137,51 +117,37 @@ public class StructureSettingsBuilder {
             this.spawnsView = this.spawns.getList();
         }
 
-        /**
-         * Gets the type of bounding box for this structures spawn overrides.
-         */
+        /// Gets the type of bounding box for this structures spawn overrides.
         public StructureSpawnOverride.BoundingBoxType getBoundingBox() {
             return boundingBox;
         }
 
-        /**
-         * Sets the way the structure checks for spawn overrides. Whether it is on a piece by piece basis or within the bounds of the overall structure.
-         */
+        /// Sets the way the structure checks for spawn overrides. Whether it is on a piece by piece basis or within the bounds of the overall structure.
         public void setBoundingBox(StructureSpawnOverride.BoundingBoxType boundingBox) {
             this.boundingBox = boundingBox;
         }
 
-        /**
-         * Unmodifiable view of the possible spawns.
-         */
+        /// Unmodifiable view of the possible spawns.
         public List<Weighted<MobSpawnSettings.SpawnerData>> getSpawns() {
             return spawnsView;
         }
 
-        /**
-         * Adds a spawn to the overrides.
-         */
+        /// Adds a spawn to the overrides.
         public void addSpawn(Weighted<MobSpawnSettings.SpawnerData> spawn) {
             this.spawns.add(spawn);
         }
 
-        /**
-         * Adds a spawn to the overrides.
-         */
+        /// Adds a spawn to the overrides.
         public void addSpawn(MobSpawnSettings.SpawnerData spawn, int weight) {
             this.spawns.add(spawn, weight);
         }
 
-        /**
-         * Removes a given spawn from the list of overrides. Use {@link #getSpawns()} to get instances of spawn data to remove.
-         */
+        /// Removes a given spawn from the list of overrides. Use [#getSpawns()] to get instances of spawn data to remove.
         public void removeSpawn(Weighted<MobSpawnSettings.SpawnerData> spawn) {
             this.spawns.remove(spawn);
         }
 
-        /**
-         * Removes a given spawn from the list of overrides. Use {@link #getSpawns()} to get instances of spawn data to remove.
-         */
+        /// Removes a given spawn from the list of overrides. Use [#getSpawns()] to get instances of spawn data to remove.
         public void removeSpawn(MobSpawnSettings.SpawnerData spawn) {
             this.spawns.remove(spawn);
         }
@@ -190,9 +156,7 @@ public class StructureSettingsBuilder {
             this.spawns.removeIf(spawnPredicate);
         }
 
-        /**
-         * @return A new StructureSpawnOverride with the finalized values.
-         */
+        /// @return A new StructureSpawnOverride with the finalized values.
         public StructureSpawnOverride build() {
             return new StructureSpawnOverride(boundingBox, spawns.build());
         }

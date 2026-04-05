@@ -20,20 +20,16 @@ public interface ILevelReaderExtension {
         return self().hasChunksAt(center.offset(-range, -range, -range), center.offset(range, range, range));
     }
 
-    /**
-     * Shortcut method to get a holder from a ResourceKey.
-     * see {@link IHolderLookupProviderExtension}
-     *
-     * @throws IllegalStateException if the registry or key is not found.
-     */
+    /// Shortcut method to get a holder from a ResourceKey.
+    /// see [IHolderLookupProviderExtension]
+    ///
+    /// @throws IllegalStateException if the registry or key is not found.
     default <T> Holder<T> holderOrThrow(ResourceKey<T> key) {
         return this.self().registryAccess().holderOrThrow(key);
     }
 
-    /**
-     * Shortcut method to get an optional holder from a ResourceKey.
-     * see {@link IHolderLookupProviderExtension}
-     */
+    /// Shortcut method to get an optional holder from a ResourceKey.
+    /// see [IHolderLookupProviderExtension]
     default <T> Optional<Holder.Reference<T>> holder(ResourceKey<T> key) {
         return this.self().registryAccess().holder(key);
     }

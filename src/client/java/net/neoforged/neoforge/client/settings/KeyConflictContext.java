@@ -9,10 +9,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 
 public enum KeyConflictContext implements IKeyConflictContext {
-    /**
-     * Universal key bindings are used in every context and will conflict with any other context.
-     * Key Bindings are universal by default.
-     */
+    /// Universal key bindings are used in every context and will conflict with any other context.
+    /// Key Bindings are universal by default.
     UNIVERSAL {
         @Override
         public boolean isActive() {
@@ -25,9 +23,7 @@ public enum KeyConflictContext implements IKeyConflictContext {
         }
     },
 
-    /**
-     * Gui key bindings are only used when a {@link Screen} is open.
-     */
+    /// Gui key bindings are only used when a [Screen] is open.
     GUI {
         @Override
         public boolean isActive() {
@@ -40,9 +36,7 @@ public enum KeyConflictContext implements IKeyConflictContext {
         }
     },
 
-    /**
-     * In-game key bindings are only used when a {@link Screen} is not open.
-     */
+    /// In-game key bindings are only used when a [Screen] is not open.
     IN_GAME {
         @Override
         public boolean isActive() {

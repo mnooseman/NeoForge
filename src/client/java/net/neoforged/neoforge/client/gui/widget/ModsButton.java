@@ -16,9 +16,7 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Custom button subclass to draw an indicator overlay on the button when updates are available.
- */
+/// Custom button subclass to draw an indicator overlay on the button when updates are available.
 @ApiStatus.Internal
 public class ModsButton extends Button.Plain {
     private static final Identifier VERSION_CHECK_ICONS = Identifier.fromNamespaceAndPath(NeoForgeMod.MOD_ID, "textures/gui/version_check_icons.png");

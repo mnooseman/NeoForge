@@ -15,14 +15,12 @@ import net.neoforged.neoforge.client.resources.VanillaClientListeners;
 import net.neoforged.neoforge.event.SortedReloadListenerEvent;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * This event allows mods to register client-side reload listeners to the resource manager.
- * This event is fired once during the construction of the {@link Minecraft} instance.
- * <p>
- * This event is only fired on the {@linkplain LogicalSide#CLIENT logical client}.
- * 
- * @see {@link AddServerReloadListenersEvent} for registering server-side reload listeners.
- */
+/// This event allows mods to register client-side reload listeners to the resource manager.
+/// This event is fired once during the construction of the [Minecraft] instance.
+///
+/// This event is only fired on the [logical client][LogicalSide#CLIENT].
+///
+/// @see [AddServerReloadListenersEvent] for registering server-side reload listeners.
 public class AddClientReloadListenersEvent extends SortedReloadListenerEvent implements IModBusEvent {
     @ApiStatus.Internal
     public AddClientReloadListenersEvent(ReloadableResourceManager resourceManager) {

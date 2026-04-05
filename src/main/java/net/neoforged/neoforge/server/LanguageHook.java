@@ -22,10 +22,8 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Loads the built-in language files, and handles loading the default language ({@value Language#DEFAULT}) on the
- * dedicated server.
- */
+/// Loads the built-in language files, and handles loading the default language ({@value Language#DEFAULT}) on the
+/// dedicated server.
 @ApiStatus.Internal
 public class LanguageHook {
     private static final Logger LOGGER = LogManager.getLogger();

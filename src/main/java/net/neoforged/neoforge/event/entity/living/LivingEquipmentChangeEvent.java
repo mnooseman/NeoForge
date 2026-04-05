@@ -11,20 +11,23 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
-/**
- * {@link LivingEquipmentChangeEvent} is fired when the Equipment of a Entity changes. <br>
- * This event is fired whenever changes in Equipment are detected in {@link LivingEntity#tick()}. <br>
- * This also includes entities joining the World, as well as being cloned. <br>
- * This event is fired on server-side only. <br>
- * <br>
- * {@link #slot} contains the affected {@link EquipmentSlot}. <br>
- * {@link #from} contains the {@link ItemStack} that was equipped previously. <br>
- * {@link #to} contains the {@link ItemStack} that is equipped now. <br>
- * <br>
- * This event is not {@link ICancellableEvent}. <br>
- * <br>
- * This event is fired on the {@link NeoForge#EVENT_BUS}.
- **/
+/// [LivingEquipmentChangeEvent] is fired when the Equipment of a Entity changes.
+///
+/// This event is fired whenever changes in Equipment are detected in [LivingEntity#tick()].
+///
+/// This also includes entities joining the World, as well as being cloned.
+///
+/// This event is fired on server-side only.
+///
+/// [#slot] contains the affected [EquipmentSlot].
+///
+/// [#from] contains the [ItemStack] that was equipped previously.
+///
+/// [#to] contains the [ItemStack] that is equipped now.
+///
+/// This event is not [ICancellableEvent].
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
 public class LivingEquipmentChangeEvent extends LivingEvent {
     private final EquipmentSlot slot;
     private final ItemStack from;

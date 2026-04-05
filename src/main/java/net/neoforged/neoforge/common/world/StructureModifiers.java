@@ -24,58 +24,54 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 public final class StructureModifiers {
     private StructureModifiers() {} // Utility class.
 
-    /**
-     * <p>Stock structure modifier that adds a mob spawn override to a structure.
-     * If a structure has mob spawn overrides, random mob spawning will use the structure's spawns instead of the local biome's spawns.
-     * Has the following json format:</p>
-     * 
-     * <pre>
-     * {
-     *   "type": "neoforge:add_spawns", // Required
-     *   "structures": "#namespace:structure_tag", // Accepts a structure id, [list of structure ids], or #namespace:structure_tag
-     *   "spawners":
-     *   {
-     *     "type": "namespace:entity_type", // Type of mob to spawn
-     *     "weight": 100, // int, spawn weighting
-     *     "minCount": 1, // int, minimum pack size
-     *     "maxCount": 4, // int, maximum pack size
-     *   }
-     * }
-     * </pre>
-     * 
-     * <p>Optionally accepts a list of spawner objects instead of a single spawner:</p>
-     * 
-     * <pre>
-     * {
-     *   "type": "neoforge:add_spawns", // Required
-     *   "structure": "#namespace:structure_tag", // Accepts a structure id, [list of structure ids], or #namespace:structure_tag
-     *   "spawners":
-     *   [
-     *     {
-     *       "type": "namespace:entity_type", // Type of mob to spawn
-     *       "weight": 100, // int, spawn weighting
-     *       "minCount": 1, // int, minimum pack size
-     *       "maxCount": 4, // int, maximum pack size
-     *     },
-     *     {
-     *       // additional spawner object
-     *     }
-     *   ]
-     * }
-     * </pre>
-     *
-     * @param structures Structures to add mob spawns to.
-     * @param spawners   List of SpawnerDatas specifying EntityType, weight, and pack size.
-     */
+    /// Stock structure modifier that adds a mob spawn override to a structure.
+    /// If a structure has mob spawn overrides, random mob spawning will use the structure's spawns instead of the local biome's spawns.
+    /// Has the following json format:
+    ///
+    /// <pre>
+    /// {
+    ///   "type": "neoforge:add_spawns", // Required
+    ///   "structures": "#namespace:structure_tag", // Accepts a structure id, [list of structure ids], or #namespace:structure_tag
+    ///   "spawners":
+    ///   {
+    ///     "type": "namespace:entity_type", // Type of mob to spawn
+    ///     "weight": 100, // int, spawn weighting
+    ///     "minCount": 1, // int, minimum pack size
+    ///     "maxCount": 4, // int, maximum pack size
+    ///   }
+    /// }
+    /// </pre>
+    ///
+    /// Optionally accepts a list of spawner objects instead of a single spawner:
+    ///
+    /// <pre>
+    /// {
+    ///   "type": "neoforge:add_spawns", // Required
+    ///   "structure": "#namespace:structure_tag", // Accepts a structure id, [list of structure ids], or #namespace:structure_tag
+    ///   "spawners":
+    ///   [
+    ///     {
+    ///       "type": "namespace:entity_type", // Type of mob to spawn
+    ///       "weight": 100, // int, spawn weighting
+    ///       "minCount": 1, // int, minimum pack size
+    ///       "maxCount": 4, // int, maximum pack size
+    ///     },
+    ///     {
+    ///       // additional spawner object
+    ///     }
+    ///   ]
+    /// }
+    /// </pre>
+    ///
+    /// @param structures Structures to add mob spawns to.
+    /// @param spawners   List of SpawnerDatas specifying EntityType, weight, and pack size.
     public record AddSpawnsStructureModifier(HolderSet<Structure> structures,
             WeightedList<SpawnerData> spawners) implements StructureModifier {
-        /**
-         * Convenience method for using a single {@link SpawnerData}.
-         *
-         * @param structures Structures to add mob spawns to.
-         * @param spawner    SpawnerData specifying EntityTYpe, weight, and pack size.
-         * @return AddSpawnsStructureModifier that adds a single spawn entry to the specified biomes.
-         */
+        /// Convenience method for using a single [SpawnerData].
+        ///
+        /// @param structures Structures to add mob spawns to.
+        /// @param spawner    SpawnerData specifying EntityTYpe, weight, and pack size.
+        /// @return AddSpawnsStructureModifier that adds a single spawn entry to the specified biomes.
         public static AddSpawnsStructureModifier singleSpawn(HolderSet<Structure> structures, Weighted<SpawnerData> spawner) {
             return new AddSpawnsStructureModifier(structures, WeightedList.<SpawnerData>of(spawner));
         }
@@ -97,24 +93,22 @@ public final class StructureModifiers {
         }
     }
 
-    /**
-     * <p>Stock structure modifier that removes mob spawns from a structure.
-     * Does not remove the override list itself;
-     * see {@link ClearSpawnsStructureModifier} to remove override lists completely.
-     * </p>
-     * Has the following json format:</p>
-     * 
-     * <pre>
-     * {
-     *   "type": "neoforge:remove_spawns", // Required
-     *   "structures": "#namespace:structure_tag", // Accepts a structure id, [list of structure ids], or #namespace:structure_tag
-     *   "entity_types": #namespace:entitytype_tag // Accepts an entity type, [list of entity types], or #namespace:entitytype_tag
-     * }
-     * </pre>
-     *
-     * @param structures  Biomes to remove mob spawns from.
-     * @param entityTypes EntityTypes to remove from spawn lists.
-     */
+    /// Stock structure modifier that removes mob spawns from a structure.
+    /// Does not remove the override list itself;
+    /// see [ClearSpawnsStructureModifier] to remove override lists completely.
+    ///
+    /// Has the following json format:
+    ///
+    /// <pre>
+    /// {
+    ///   "type": "neoforge:remove_spawns", // Required
+    ///   "structures": "#namespace:structure_tag", // Accepts a structure id, [list of structure ids], or #namespace:structure_tag
+    ///   "entity_types": #namespace:entitytype_tag // Accepts an entity type, [list of entity types], or #namespace:entitytype_tag
+    /// }
+    /// </pre>
+    ///
+    /// @param structures  Biomes to remove mob spawns from.
+    /// @param entityTypes EntityTypes to remove from spawn lists.
     public record RemoveSpawnsStructureModifier(HolderSet<Structure> structures,
             HolderSet<EntityType<?>> entityTypes) implements StructureModifier {
         @Override
@@ -139,24 +133,22 @@ public final class StructureModifiers {
         }
     }
 
-    /**
-     * <p>Stock biome modifier that removes mob spawns from a structure modifier.
-     * Does not remove the override list itself;
-     * see {@link ClearSpawnsStructureModifier} to remove override lists completely.
-     * </p>
-     * Has the following json format:</p>
-     * 
-     * <pre>
-     * {
-     *   "type": "neoforge:clear_spawns", // Required
-     *   "structures": "#namespace:structure_tag", // Accepts a structure id, [list of structure ids], or #namespace:structure_tag
-     *   "categories": "monster" OR ["monster", "creature"] // Optional, one or more {@link MobCategory}; defaults to all categories if not specified.
-     * }
-     * </pre>
-     *
-     * @param structures Structures to remove mob spawn overrides from.
-     * @param categories Set of mob categories to remove spawn overrides for.
-     */
+    /// Stock biome modifier that removes mob spawns from a structure modifier.
+    /// Does not remove the override list itself;
+    /// see [ClearSpawnsStructureModifier] to remove override lists completely.
+    ///
+    /// Has the following json format:
+    ///
+    /// <pre>
+    /// {
+    ///   "type": "neoforge:clear_spawns", // Required
+    ///   "structures": "#namespace:structure_tag", // Accepts a structure id, [list of structure ids], or #namespace:structure_tag
+    ///   "categories": "monster" OR ["monster", "creature"] // Optional, one or more [MobCategory]; defaults to all categories if not specified.
+    /// }
+    /// </pre>
+    ///
+    /// @param structures Structures to remove mob spawn overrides from.
+    /// @param categories Set of mob categories to remove spawn overrides for.
     public record ClearSpawnsStructureModifier(HolderSet<Structure> structures,
             Set<MobCategory> categories) implements StructureModifier {
         @Override

@@ -17,14 +17,12 @@ import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Keys for vanilla {@link PreparableReloadListener reload listeners}, used to specify dependency ordering in the {@link AddServerReloadListenersEvent}.
- * <p>
- * Due to the volume of vanilla listeners, these keys are automatically generated based on the class name.
- * 
- * @see {@link VanillaClientListeners} for vanilla client listener names.
- * @see {@link NeoForgeReloadListeners} for Neo-added listener names.
- */
+/// Keys for vanilla [`reload listeners`][PreparableReloadListener], used to specify dependency ordering in the [AddServerReloadListenersEvent].
+///
+/// Due to the volume of vanilla listeners, these keys are automatically generated based on the class name.
+///
+/// @see [VanillaClientListeners] for vanilla client listener names.
+/// @see [NeoForgeReloadListeners] for Neo-added listener names.
 public class VanillaServerListeners {
     private static final Map<Class<?>, Identifier> KNOWN_CLASSES = new LinkedHashMap<>();
 
@@ -34,14 +32,10 @@ public class VanillaServerListeners {
 
     public static final Identifier ADVANCEMENTS = key(ServerAdvancementManager.class);
 
-    /**
-     * Sentinel field that will always reference the first reload listener in the vanilla order.
-     */
+    /// Sentinel field that will always reference the first reload listener in the vanilla order.
     public static final Identifier FIRST = RECIPES;
 
-    /**
-     * Sentinel field that will always reference the last reload listener in the vanilla order.
-     */
+    /// Sentinel field that will always reference the last reload listener in the vanilla order.
     public static final Identifier LAST = ADVANCEMENTS;
 
     private static Identifier key(Class<? extends PreparableReloadListener> cls) {

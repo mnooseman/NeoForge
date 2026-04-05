@@ -14,9 +14,7 @@ import org.joml.Vector4f;
 public final class QuadTransforms {
     private QuadTransforms() {}
 
-    /**
-     * Returns a baked quad with the passed transformation applied.
-     */
+    /// Returns a baked quad with the passed transformation applied.
     public static BakedQuad applyTransformation(BakedQuad quad, Transformation transformation) {
         if (transformation.isIdentity()) {
             return quad;

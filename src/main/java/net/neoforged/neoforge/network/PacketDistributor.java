@@ -22,32 +22,24 @@ import net.minecraft.world.level.ChunkPos;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Means to distribute packets in various ways.
- * <p>
- * Serverbound payloads can be sent via {@code ClientPacketDistributor#sendToServer()}.
- */
+/// Means to distribute packets in various ways.
+///
+/// Serverbound payloads can be sent via `ClientPacketDistributor#sendToServer()`.
 public final class PacketDistributor {
     private PacketDistributor() {}
 
-    /**
-     * Send the given payload(s) to the given player
-     */
+    /// Send the given payload(s) to the given player
     public static void sendToPlayer(ServerPlayer player, CustomPacketPayload payload, CustomPacketPayload... payloads) {
         player.connection.send(makeClientboundPacket(payload, payloads));
     }
 
-    /**
-     * Send the given payload(s) to all players in the given dimension
-     */
+    /// Send the given payload(s) to all players in the given dimension
     public static void sendToPlayersInDimension(ServerLevel level, CustomPacketPayload payload, CustomPacketPayload... payloads) {
         level.getServer().getPlayerList().broadcastAll(makeClientboundPacket(payload, payloads), level.dimension());
     }
 
-    /**
-     * Send the given payload(s) to all players in the area covered by the given radius around the given coordinates
-     * in the given dimension, except the given excluded player if present
-     */
+    /// Send the given payload(s) to all players in the area covered by the given radius around the given coordinates
+    /// in the given dimension, except the given excluded player if present
     public static void sendToPlayersNear(
             ServerLevel level,
             @Nullable ServerPlayer excluded,
@@ -61,17 +53,13 @@ public final class PacketDistributor {
         level.getServer().getPlayerList().broadcast(excluded, x, y, z, radius, level.dimension(), packet);
     }
 
-    /**
-     * Send the given payload(s) to all players on the server
-     */
+    /// Send the given payload(s) to all players on the server
     public static void sendToAllPlayers(CustomPacketPayload payload, CustomPacketPayload... payloads) {
         MinecraftServer server = Objects.requireNonNull(ServerLifecycleHooks.getCurrentServer(), "Cannot send clientbound payloads on the client");
         server.getPlayerList().broadcastAll(makeClientboundPacket(payload, payloads));
     }
 
-    /**
-     * Send the given payload(s) to all players tracking the given entity
-     */
+    /// Send the given payload(s) to all players tracking the given entity
     public static void sendToPlayersTrackingEntity(Entity entity, CustomPacketPayload payload, CustomPacketPayload... payloads) {
         if (entity.level().isClientSide()) {
             throw new IllegalStateException("Cannot send clientbound payloads on the client");
@@ -81,9 +69,7 @@ public final class PacketDistributor {
         // Silently ignore custom Level implementations which may not return ServerChunkCache.
     }
 
-    /**
-     * Send the given payload(s) to all players tracking the given entity and the entity itself if it is a player
-     */
+    /// Send the given payload(s) to all players tracking the given entity and the entity itself if it is a player
     public static void sendToPlayersTrackingEntityAndSelf(Entity entity, CustomPacketPayload payload, CustomPacketPayload... payloads) {
         if (entity.level().isClientSide()) {
             throw new IllegalStateException("Cannot send clientbound payloads on the client");
@@ -93,9 +79,7 @@ public final class PacketDistributor {
         // Silently ignore custom Level implementations which may not return ServerChunkCache.
     }
 
-    /**
-     * Send the given payload(s) to all players tracking the chunk at the given position in the given level
-     */
+    /// Send the given payload(s) to all players tracking the chunk at the given position in the given level
     public static void sendToPlayersTrackingChunk(ServerLevel level, ChunkPos chunkPos, CustomPacketPayload payload, CustomPacketPayload... payloads) {
         Packet<?> packet = makeClientboundPacket(payload, payloads);
         for (ServerPlayer player : level.getChunkSource().chunkMap.getPlayers(chunkPos, false)) {

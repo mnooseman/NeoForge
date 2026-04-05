@@ -28,12 +28,10 @@ import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.NeoForgeMod;
 
-/**
- * Ingredient that matches the given items, and components as defined by a {@link DataComponentPatch}.
- * <p>
- * Strict NBT ingredients will only match items that have <b>exactly</b> the provided tag, while partial ones will
- * match if the item's tags contain all of the elements of the provided one, while allowing for additional elements to exist.
- */
+/// Ingredient that matches the given items, and components as defined by a [DataComponentPatch].
+///
+/// Strict NBT ingredients will only match items that have **exactly** the provided tag, while partial ones will
+/// match if the item's tags contain all of the elements of the provided one, while allowing for additional elements to exist.
 public class DataComponentIngredient implements ICustomIngredient {
     public static final MapCodec<DataComponentIngredient> CODEC = RecordCodecBuilder.mapCodec(
             builder -> builder
@@ -120,9 +118,7 @@ public class DataComponentIngredient implements ICustomIngredient {
         return components;
     }
 
-    /**
-     * {@return true if item stacks that have any component not listed in the components of this ingredient will fail to match}
-     */
+    /// {@return true if item stacks that have any component not listed in the components of this ingredient will fail to match}
     public boolean componentsExhaustive() {
         return exhaustive;
     }
@@ -132,59 +128,43 @@ public class DataComponentIngredient implements ICustomIngredient {
         return exhaustive;
     }
 
-    /**
-     * Creates a new ingredient matching the given item, containing the given components
-     */
+    /// Creates a new ingredient matching the given item, containing the given components
     public static Ingredient of(boolean exhaustive, ItemStack stack) {
         return of(exhaustive, stack.getComponents(), stack.getItem());
     }
 
-    /**
-     * Creates a new ingredient matching the given item, containing the given components
-     */
+    /// Creates a new ingredient matching the given item, containing the given components
     public static Ingredient of(boolean exhaustive, ItemStackTemplate stack) {
         return of(exhaustive, stack.components(), stack.item());
     }
 
-    /**
-     * Creates a new ingredient matching any item from the list, containing the given components
-     */
+    /// Creates a new ingredient matching any item from the list, containing the given components
     public static <T> Ingredient of(DataComponentType<? super T> type, T value, ItemLike... items) {
         return of(false, DataComponentPatch.builder().set(type, value).build(), items);
     }
 
-    /**
-     * Creates a new ingredient matching any item from the list, containing the given components
-     */
+    /// Creates a new ingredient matching any item from the list, containing the given components
     public static <T> Ingredient of(boolean exhaustive, DataComponentType<? super T> type, T value, ItemLike... items) {
         return of(exhaustive, DataComponentPatch.builder().set(type, value).build(), items);
     }
 
-    /**
-     * Creates a new ingredient matching any item from the list, containing the given components
-     */
+    /// Creates a new ingredient matching any item from the list, containing the given components
     public static <T> Ingredient of(boolean exhaustive, Supplier<? extends DataComponentType<? super T>> type, T value, ItemLike... items) {
         return of(exhaustive, type.get(), value, items);
     }
 
-    /**
-     * Creates a new ingredient matching any item from the list, containing the given components
-     */
+    /// Creates a new ingredient matching any item from the list, containing the given components
     public static Ingredient of(boolean exhaustive, DataComponentMap map, ItemLike... items) {
         return of(exhaustive, asPatch(map), items);
     }
 
-    /**
-     * Creates a new ingredient matching any item from the list, containing the given components
-     */
+    /// Creates a new ingredient matching any item from the list, containing the given components
     @SafeVarargs
     public static Ingredient of(boolean exhaustive, DataComponentMap map, Holder<Item>... items) {
         return of(exhaustive, asPatch(map), items);
     }
 
-    /**
-     * Creates a new ingredient matching any item from the list, containing the given components
-     */
+    /// Creates a new ingredient matching any item from the list, containing the given components
     public static Ingredient of(boolean exhaustive, DataComponentMap map, HolderSet<Item> items) {
         return of(exhaustive, asPatch(map), items);
     }
@@ -197,35 +177,27 @@ public class DataComponentIngredient implements ICustomIngredient {
         return builder.build();
     }
 
-    /**
-     * Creates a new ingredient matching any item from the list, containing the given components
-     */
+    /// Creates a new ingredient matching any item from the list, containing the given components
     @SafeVarargs
     public static Ingredient of(boolean exhaustive, DataComponentPatch predicate, Holder<Item>... items) {
         return of(exhaustive, predicate, HolderSet.direct(items));
     }
 
-    /**
-     * Creates a new ingredient matching any item from the list, that contains the components set on the given patch
-     * and that does <strong>not</strong> contain the components removed by the given patch.
-     */
+    /// Creates a new ingredient matching any item from the list, that contains the components set on the given patch
+    /// and that does **not** contain the components removed by the given patch.
     public static Ingredient of(DataComponentPatch predicate, ItemLike... items) {
         return of(false, predicate, HolderSet.direct(Arrays.stream(items).map(ItemLike::asItem).map(Item::builtInRegistryHolder).toList()));
     }
 
-    /**
-     * Creates a new ingredient matching any item from the list, that contains the components set on the given patch
-     * and that does <strong>not</strong> contain the components removed by the given patch.
-     *
-     * @param exhaustive If true, no other components besides the components set on the patch are allowed on an item to match.
-     */
+    /// Creates a new ingredient matching any item from the list, that contains the components set on the given patch
+    /// and that does **not** contain the components removed by the given patch.
+    ///
+    /// @param exhaustive If true, no other components besides the components set on the patch are allowed on an item to match.
     public static Ingredient of(boolean exhaustive, DataComponentPatch predicate, ItemLike... items) {
         return of(exhaustive, predicate, HolderSet.direct(Arrays.stream(items).map(ItemLike::asItem).map(Item::builtInRegistryHolder).toList()));
     }
 
-    /**
-     * Creates a new ingredient matching any item from the list, containing the given components
-     */
+    /// Creates a new ingredient matching any item from the list, containing the given components
     public static Ingredient of(boolean exhaustive, DataComponentPatch predicate, HolderSet<Item> items) {
         return new DataComponentIngredient(items, predicate, exhaustive).toVanilla();
     }

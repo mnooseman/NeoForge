@@ -14,15 +14,12 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * A payload that contains a config file.
- * <p>
- * This is used to send config files to the client.
- * </p>
- *
- * @param fileName The name of the config file.
- * @param contents The contents of the config file.
- */
+/// A payload that contains a config file.
+///
+/// This is used to send config files to the client.
+///
+/// @param fileName The name of the config file.
+/// @param contents The contents of the config file.
 @ApiStatus.Internal
 public record ConfigFilePayload(String fileName, byte[] contents) implements CustomPacketPayload {
     public static final Type<ConfigFilePayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(NeoForgeMod.MOD_ID, "config_file"));

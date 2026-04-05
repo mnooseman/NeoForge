@@ -12,14 +12,12 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired when the client player is notified of a change of {@link GameType} from the server.
- *
- * <p>This event is not {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.</p>
- *
- * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
- * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- */
+/// Fired when the client player is notified of a change of [GameType] from the server.
+///
+/// This event is not [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+///
+/// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+/// only on the [logical client][LogicalSide#CLIENT].
 public class ClientPlayerChangeGameTypeEvent extends Event {
     private final PlayerInfo info;
     private final GameType currentGameType;
@@ -32,23 +30,17 @@ public class ClientPlayerChangeGameTypeEvent extends Event {
         this.newGameType = newGameType;
     }
 
-    /**
-     * {@return the client player information}
-     */
+    /// {@return the client player information}
     public PlayerInfo getInfo() {
         return info;
     }
 
-    /**
-     * {@return the current game type of the player}
-     */
+    /// {@return the current game type of the player}
     public GameType getCurrentGameType() {
         return currentGameType;
     }
 
-    /**
-     * {@return the new game type of the player}
-     */
+    /// {@return the new game type of the player}
     public GameType getNewGameType() {
         return newGameType;
     }

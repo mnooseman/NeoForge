@@ -11,15 +11,13 @@ import org.spongepowered.include.com.google.common.base.Preconditions;
 
 @ApiStatus.Internal
 public class VanillaClassToKey {
-    /**
-     * Converts a vanilla class name into an identifier compliant with the rules set by {@link Identifier}.
-     * <p>
-     * This conversion is done by translating all uppercase characters into an underscore plus the lowercase version of the original character.
-     * 
-     * @param cls The class to convert.
-     * @return A lower_snake_case representation of that class's original PascalCase name.
-     * @throws IllegalArgumentException if the class is not from Minecraft, or if the class does not have a {@link Class#getSimpleName() simple name}.
-     */
+    /// Converts a vanilla class name into an identifier compliant with the rules set by [Identifier].
+    ///
+    /// This conversion is done by translating all uppercase characters into an underscore plus the lowercase version of the original character.
+    ///
+    /// @param cls The class to convert.
+    /// @return A lower\_snake\_case representation of that class's original PascalCase name.
+    /// @throws IllegalArgumentException if the class is not from Minecraft, or if the class does not have a [`simple name`][Class#getSimpleName()].
     public static Identifier convert(Class<?> cls) {
         Preconditions.checkArgument(cls.getPackageName().startsWith("net.minecraft"), "Automatic name conversion can only be applied to net.minecraft classes. Provided: " + cls.getName());
         Preconditions.checkArgument(!cls.getSimpleName().isEmpty(), "Automatic name conversion can only happen for identifiable classes (per Class#getSimpleName()). Provided: " + cls.getName());

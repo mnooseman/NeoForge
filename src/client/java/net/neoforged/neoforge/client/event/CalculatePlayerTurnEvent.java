@@ -13,14 +13,12 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired in {@linkplain MouseHandler#turnPlayer() MouseHandler#turnPlayer()} when retrieving the values of {@linkplain Options#sensitivity() mouse sensitivity} and {@linkplain Options#smoothCamera cinematic camera}, prior to running calculations on these values.
- * 
- * <p>This event is not {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.</p>
- *
- * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
- * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- */
+/// Fired in [MouseHandler#turnPlayer()][MouseHandler#turnPlayer()] when retrieving the values of [mouse sensitivity][Options#sensitivity()] and [cinematic camera][Options#smoothCamera], prior to running calculations on these values.
+///
+/// This event is not [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+///
+/// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+/// only on the [logical client][LogicalSide#CLIENT].
 public class CalculatePlayerTurnEvent extends Event {
     private double mouseSensitivity;
     private boolean cinematicCameraEnabled;
@@ -31,34 +29,26 @@ public class CalculatePlayerTurnEvent extends Event {
         setCinematicCameraEnabled(cinematicCameraEnabled);
     }
 
-    /**
-     * Returns the raw {@linkplain Options#sensitivity() mouse sensitivity} value
-     */
+    /// Returns the raw [mouse sensitivity][Options#sensitivity()] value
     public double getMouseSensitivity() {
         return mouseSensitivity;
     }
 
-    /**
-     * Sets the {@linkplain Options#sensitivity() mouse sensitivity} value.
-     * 
-     * @param mouseSensitivity the new {@linkplain Options#sensitivity() mouse sensitivity} value
-     */
+    /// Sets the [mouse sensitivity][Options#sensitivity()] value.
+    ///
+    /// @param mouseSensitivity the new [mouse sensitivity][Options#sensitivity()] value
     public void setMouseSensitivity(double mouseSensitivity) {
         this.mouseSensitivity = mouseSensitivity;
     }
 
-    /**
-     * Returns the raw {@linkplain Options#smoothCamera cinematic camera} value
-     */
+    /// Returns the raw [cinematic camera][Options#smoothCamera] value
     public boolean getCinematicCameraEnabled() {
         return cinematicCameraEnabled;
     }
 
-    /**
-     * Sets the {@linkplain Options#smoothCamera cinematic camera} value.
-     *
-     * @param cinematicCameraEnabled the new {@linkplain Options#smoothCamera cinematic camera} value
-     */
+    /// Sets the [cinematic camera][Options#smoothCamera] value.
+    ///
+    /// @param cinematicCameraEnabled the new [cinematic camera][Options#smoothCamera] value
     public void setCinematicCameraEnabled(boolean cinematicCameraEnabled) {
         this.cinematicCameraEnabled = cinematicCameraEnabled;
     }

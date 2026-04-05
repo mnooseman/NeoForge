@@ -22,28 +22,23 @@ import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
 import net.neoforged.neoforge.client.model.standalone.UnbakedStandaloneModel;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Houses events related to models.
- */
+/// Houses events related to models.
 public abstract class ModelEvent extends Event {
     @ApiStatus.Internal
     protected ModelEvent() {}
 
-    /**
-     * Fired while the {@link ModelManager} is reloading models, after the model registry is set up, but before it's
-     * passed to the {@link net.minecraft.client.renderer.block.BlockModelShaper} for caching.
-     *
-     * <p>
-     * This event is fired from a worker thread and it is therefore not safe to access anything outside the
-     * model registry and {@link ModelBakery} provided in this event.<br>
-     * The {@link ModelManager} firing this event is not fully set up with the latest data when this event fires and
-     * must therefore not be accessed in this event.
-     * </p>
-     *
-     * <p>This event is not {@linkplain ICancellableEvent cancellable}.</p>
-     *
-     * <p>This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
-     */
+    /// Fired while the [ModelManager] is reloading models, after the model registry is set up, but before it's
+    /// passed to the [net.minecraft.client.renderer.block.BlockModelShaper] for caching.
+    ///
+    /// This event is fired from a worker thread and it is therefore not safe to access anything outside the
+    /// model registry and [ModelBakery] provided in this event.
+    ///
+    /// The [ModelManager] firing this event is not fully set up with the latest data when this event fires and
+    /// must therefore not be accessed in this event.
+    ///
+    /// This event is not [cancellable][ICancellableEvent].
+    ///
+    /// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
     public static class ModifyBakingResult extends ModelEvent implements IModBusEvent {
         private final ModelBakery.BakingResult bakingResult;
         private final Function<Identifier, TextureAtlasSprite> textureGetter;
@@ -56,40 +51,33 @@ public abstract class ModelEvent extends Event {
             this.modelBakery = modelBakery;
         }
 
-        /**
-         * @return The result of the model baking
-         */
+        /// @return The result of the model baking
         public ModelBakery.BakingResult getBakingResult() {
             return bakingResult;
         }
 
-        /**
-         * Returns a lookup function to retrieve {@link TextureAtlasSprite}s by name from the block atlas.
-         *
-         * @return a function to lookup sprites from an atlas by name
-         */
+        /// Returns a lookup function to retrieve [TextureAtlasSprite]s by name from the block atlas.
+        ///
+        /// @return a function to lookup sprites from an atlas by name
         public Function<Identifier, TextureAtlasSprite> getTextureGetter() {
             return textureGetter;
         }
 
-        /**
-         * @return the model loader
-         */
+        /// @return the model loader
         public ModelBakery getModelBakery() {
             return modelBakery;
         }
     }
 
-    /**
-     * Fired when the {@link ModelManager} is notified of the resource manager reloading.
-     * Called after the model registry is set up and cached in the {@link net.minecraft.client.renderer.block.BlockModelShaper}.<br>
-     * The model registry given by this event is unmodifiable. To modify the model registry, use
-     * {@link ModelEvent.ModifyBakingResult} instead.
-     *
-     * <p>This event is not {@linkplain ICancellableEvent cancellable}.</p>
-     *
-     * <p>This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
-     */
+    /// Fired when the [ModelManager] is notified of the resource manager reloading.
+    /// Called after the model registry is set up and cached in the [net.minecraft.client.renderer.block.BlockModelShaper].
+    ///
+    /// The model registry given by this event is unmodifiable. To modify the model registry, use
+    /// [ModelEvent.ModifyBakingResult] instead.
+    ///
+    /// This event is not [cancellable][ICancellableEvent].
+    ///
+    /// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
     public static class BakingCompleted extends ModelEvent implements IModBusEvent {
         private final ModelManager modelManager;
         private final ModelBakery.BakingResult bakingResult;
@@ -107,36 +95,28 @@ public abstract class ModelEvent extends Event {
             this.modelBakery = modelBakery;
         }
 
-        /**
-         * @return the model manager
-         */
+        /// @return the model manager
         public ModelManager getModelManager() {
             return modelManager;
         }
 
-        /**
-         * @return The result of the model baking
-         */
+        /// @return The result of the model baking
         public ModelBakery.BakingResult getBakingResult() {
             return bakingResult;
         }
 
-        /**
-         * @return the model loader
-         */
+        /// @return the model loader
         public ModelBakery getModelBakery() {
             return modelBakery;
         }
     }
 
-    /**
-     * Fired when the {@link net.minecraft.client.resources.model.ModelDiscovery} is notified of dependency discovery of its top models.
-     * Allows developers to register standalone models to be loaded, along with their dependencies.
-     *
-     * <p>This event is not {@linkplain ICancellableEvent cancellable}.</p>
-     *
-     * <p>This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
-     */
+    /// Fired when the [net.minecraft.client.resources.model.ModelDiscovery] is notified of dependency discovery of its top models.
+    /// Allows developers to register standalone models to be loaded, along with their dependencies.
+    ///
+    /// This event is not [cancellable][ICancellableEvent].
+    ///
+    /// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
     public static class RegisterStandalone extends ModelEvent implements IModBusEvent {
         private final Map<StandaloneModelKey<?>, UnbakedStandaloneModel<?>> modelMap;
 
@@ -145,21 +125,17 @@ public abstract class ModelEvent extends Event {
             this.modelMap = modelMap;
         }
 
-        /**
-         * Registers a {@linkplain UnbakedStandaloneModel model} to be loaded, along with its dependencies.
-         */
+        /// Registers a [model][UnbakedStandaloneModel] to be loaded, along with its dependencies.
         public <T> void register(StandaloneModelKey<T> modelKey, UnbakedStandaloneModel<T> baker) {
             modelMap.put(modelKey, baker);
         }
     }
 
-    /**
-     * Allows users to register their own {@link UnbakedModelLoader unbaked model loaders} for use in block/item models.
-     *
-     * <p>This event is not {@linkplain ICancellableEvent cancellable}.</p>
-     *
-     * <p>This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
-     */
+    /// Allows users to register their own [`unbaked model loaders`][UnbakedModelLoader] for use in block/item models.
+    ///
+    /// This event is not [cancellable][ICancellableEvent].
+    ///
+    /// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
     public static class RegisterLoaders extends ModelEvent implements IModBusEvent {
         private final Map<Identifier, UnbakedModelLoader<?>> loaders;
 
@@ -168,12 +144,10 @@ public abstract class ModelEvent extends Event {
             this.loaders = loaders;
         }
 
-        /**
-         * Registers a new unbaked model loader.
-         *
-         * @param key    the ID of the loader
-         * @param loader the loader to register
-         */
+        /// Registers a new unbaked model loader.
+        ///
+        /// @param key    the ID of the loader
+        /// @param loader the loader to register
         public void register(Identifier key, UnbakedModelLoader<?> loader) {
             Preconditions.checkArgument(!loaders.containsKey(key), "Unbaked model loader already registered: " + key);
             loaders.put(key, loader);

@@ -8,20 +8,14 @@ package net.neoforged.neoforge.network.connection;
 import net.neoforged.neoforge.network.payload.MinecraftRegisterPayload;
 import net.neoforged.neoforge.network.payload.ModdedNetworkPayload;
 
-/**
- * Declares categories of connections based on the other side.
- */
+/// Declares categories of connections based on the other side.
 public enum ConnectionType {
-    /**
-     * Indicates that the other end is Neo.
-     * Modded channels will be negotiated via {@link ModdedNetworkPayload}.
-     */
+    /// Indicates that the other end is Neo.
+    /// Modded channels will be negotiated via [ModdedNetworkPayload].
     NEOFORGE,
 
-    /**
-     * Indicates that the other end of the connection is not Neo. This may be a Vanilla connection, or another modded platform (such as Fabric or Bukkit).
-     * Modded channels will be negotiated via {@link MinecraftRegisterPayload}.
-     */
+    /// Indicates that the other end of the connection is not Neo. This may be a Vanilla connection, or another modded platform (such as Fabric or Bukkit).
+    /// Modded channels will be negotiated via [MinecraftRegisterPayload].
     OTHER;
 
     public boolean isOther() {

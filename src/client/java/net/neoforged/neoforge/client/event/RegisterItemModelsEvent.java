@@ -13,14 +13,12 @@ import net.neoforged.bus.api.Event;
 import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Event fired when item models are registered.
- * <p>
- * This event is fired during the model registration process for items.
- * It is used to register custom item model codecs which can be used to create custom item models.
- * <p>
- * This event is fired on the mod event bus.
- */
+/// Event fired when item models are registered.
+///
+/// This event is fired during the model registration process for items.
+/// It is used to register custom item model codecs which can be used to create custom item models.
+///
+/// This event is fired on the mod event bus.
 public class RegisterItemModelsEvent extends Event implements IModBusEvent {
     private final ExtraCodecs.LateBoundIdMapper<Identifier, MapCodec<? extends ItemModel.Unbaked>> idMapper;
 

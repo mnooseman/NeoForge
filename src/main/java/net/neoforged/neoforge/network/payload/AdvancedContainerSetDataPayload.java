@@ -14,13 +14,11 @@ import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * A custom payload that updates the full dataslot value instead of just the short value
- *
- * @param containerId The containerId for the container.
- * @param dataId      The ID of the dataslot.
- * @param value       The value of the dataslot.
- */
+/// A custom payload that updates the full dataslot value instead of just the short value
+///
+/// @param containerId The containerId for the container.
+/// @param dataId      The ID of the dataslot.
+/// @param value       The value of the dataslot.
 @ApiStatus.Internal
 public record AdvancedContainerSetDataPayload(byte containerId, short dataId, int value) implements CustomPacketPayload {
     public static final Type<AdvancedContainerSetDataPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(NeoForgeMod.MOD_ID, "advanced_container_set_data"));

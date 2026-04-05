@@ -14,9 +14,7 @@ import net.neoforged.neoforge.network.payload.FrozenRegistrySyncStartPayload;
 import net.neoforged.neoforge.registries.RegistryManager;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Syncs registries to the client
- */
+/// Syncs registries to the client
 @ApiStatus.Internal
 public record SyncRegistries() implements ICustomConfigurationTask {
     private static final Identifier ID = Identifier.fromNamespaceAndPath(NeoForgeMod.MOD_ID, "sync_registries");

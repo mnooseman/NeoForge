@@ -23,13 +23,13 @@ import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.conditions.WithConditions;
 import net.neoforged.neoforge.common.data.JsonCodecProvider;
 
-/**
- * <p>Data provider for atlas configuration files.<br>
- * An atlas configuration is bound to a specific texture atlas such as the {@code minecraft:blocks} atlas and
- * allows adding additional textures to the atlas by adding {@link SpriteSource}s to the configuration.</p>
- * <p>See {@link SpriteSources} for the available sources and the constants in {@link AtlasIds} for the
- * atlases used in vanilla Minecraft</p>
- */
+/// Data provider for atlas configuration files.
+///
+/// An atlas configuration is bound to a specific texture atlas such as the `minecraft:blocks` atlas and
+/// allows adding additional textures to the atlas by adding [SpriteSource]s to the configuration.
+///
+/// See [SpriteSources] for the available sources and the constants in [AtlasIds] for the
+/// atlases used in vanilla Minecraft
 public abstract class SpriteSourceProvider extends JsonCodecProvider<List<Optional<WithConditions<SpriteSource>>>> {
     private static final Codec<List<Optional<WithConditions<SpriteSource>>>> CODEC = ConditionalOps.createConditionalCodecWithConditions(SpriteSources.CODEC)
             .listOf()
@@ -42,13 +42,11 @@ public abstract class SpriteSourceProvider extends JsonCodecProvider<List<Option
         super(output, PackOutput.Target.RESOURCE_PACK, "atlases", CODEC, lookupProvider, modId);
     }
 
-    /**
-     * Get or create a {@link SourceList} for the given atlas
-     *
-     * @param id The texture atlas the sources should be added to, see constants at the top for the format
-     *           and the vanilla atlases
-     * @return an existing {@code SourceList} for the given atlas or a new one if not present yet
-     */
+    /// Get or create a [SourceList] for the given atlas
+    ///
+    /// @param id The texture atlas the sources should be added to, see constants at the top for the format
+    ///           and the vanilla atlases
+    /// @return an existing `SourceList` for the given atlas or a new one if not present yet
     protected final SourceList atlas(Identifier id) {
         return atlases.computeIfAbsent(id, i -> {
             SourceList newAtlas = new SourceList();
@@ -62,21 +60,17 @@ public abstract class SpriteSourceProvider extends JsonCodecProvider<List<Option
 
         private SourceList() {}
 
-        /**
-         * Add the given {@link SpriteSource} to this atlas configuration
-         *
-         * @param source The {@code SpriteSource} to be added
-         */
+        /// Add the given [SpriteSource] to this atlas configuration
+        ///
+        /// @param source The `SpriteSource` to be added
         public SourceList addSource(SpriteSource source) {
             sources.add(Optional.of(new WithConditions<>(source)));
             return this;
         }
 
-        /**
-         * Add the given {@link SpriteSource} to this atlas configuration with the given {@linkplain ICondition conditions}
-         *
-         * @param source The {@code SpriteSource} to be added
-         */
+        /// Add the given [SpriteSource] to this atlas configuration with the given [conditions][ICondition]
+        ///
+        /// @param source The `SpriteSource` to be added
         public SourceList addSource(SpriteSource source, ICondition... conditions) {
             sources.add(Optional.of(new WithConditions<>(source, conditions)));
             return this;

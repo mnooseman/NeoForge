@@ -11,12 +11,10 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.transfer.item.LivingEntityEquipmentWrapper;
 
-/**
- * Exposes the hands inventory of an {@link LivingEntity} as an {@link IItemHandler} using {@link LivingEntity#getItemBySlot(EquipmentSlot)} and
- * {@link LivingEntity#setItemSlot(EquipmentSlot, ItemStack)}.
- *
- * @deprecated Use {@link LivingEntityEquipmentWrapper} instead, with the {@link EquipmentSlot.Type#HAND} equipment type.
- */
+/// Exposes the hands inventory of an [LivingEntity] as an [IItemHandler] using [LivingEntity#getItemBySlot(EquipmentSlot)] and
+/// [LivingEntity#setItemSlot(EquipmentSlot, ItemStack)].
+///
+/// @deprecated Use [LivingEntityEquipmentWrapper] instead, with the [EquipmentSlot.Type#HAND] equipment type.
 @Deprecated(since = "1.21.9", forRemoval = true)
 public class EntityHandsInvWrapper extends EntityEquipmentInvWrapper {
     public EntityHandsInvWrapper(LivingEntity entity) {

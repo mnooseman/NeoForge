@@ -14,11 +14,9 @@ import net.minecraft.util.CommonColors;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.level.gamerules.GameRule;
 
-/**
- * Copy of {@link AbstractGameRulesScreen.IntegerRuleEntry} updated to be used in a static context for any {@link GameRule}
- * <p>
- * It is recommended for advanced types to make use of {@link RegisterGameRuleEntryFactoryEvent}
- */
+/// Copy of [AbstractGameRulesScreen.IntegerRuleEntry] updated to be used in a static context for any [GameRule]
+///
+/// It is recommended for advanced types to make use of [RegisterGameRuleEntryFactoryEvent]
 public class GenericGameRuleEntry<T> extends GameRuleEntry {
     private final EditBox input;
 

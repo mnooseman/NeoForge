@@ -20,19 +20,17 @@ import net.minecraft.resources.HolderSetCodec;
 import net.minecraft.resources.ResourceKey;
 import net.neoforged.neoforge.common.NeoForgeMod;
 
-/**
- * <p>Holderset that represents an intersection of other holdersets. Json format:</p>
- * 
- * <pre>
- * {
- *   "type": "neoforge:and",
- *   "values":
- *   [
- *      // list of sub-holdersets (strings, lists, or objects)
- *   ]
- * }
- * </pre>
- */
+/// Holderset that represents an intersection of other holdersets. Json format:
+///
+/// <pre>
+/// {
+///   "type": "neoforge:and",
+///   "values":
+///   [
+///      // list of sub-holdersets (strings, lists, or objects)
+///   ]
+/// }
+/// </pre>
 public class AndHolderSet<T> extends CompositeHolderSet<T> {
     public AndHolderSet(List<HolderSet<T>> values) {
         super(values);

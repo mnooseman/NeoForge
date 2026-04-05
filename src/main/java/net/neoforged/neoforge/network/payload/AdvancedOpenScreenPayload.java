@@ -18,14 +18,12 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * A custom payload that allows for opening screens with additional data.
- *
- * @param windowId       The window ID to use for the screen.
- * @param menuType       The menu type to open.
- * @param name           The name of the screen.
- * @param additionalData The additional data to pass to the screen.
- */
+/// A custom payload that allows for opening screens with additional data.
+///
+/// @param windowId       The window ID to use for the screen.
+/// @param menuType       The menu type to open.
+/// @param name           The name of the screen.
+/// @param additionalData The additional data to pass to the screen.
 @ApiStatus.Internal
 public record AdvancedOpenScreenPayload(int windowId, MenuType<?> menuType, Component name, byte[] additionalData) implements CustomPacketPayload {
     public static final Type<AdvancedOpenScreenPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(NeoForgeMod.MOD_ID, "advanced_open_screen"));

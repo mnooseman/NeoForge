@@ -17,11 +17,9 @@ import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Payload sent to the client when the server has failed to set up the modded network.
- *
- * @param failureReasons A map of mod ids to the reason why the modded network failed to set up.
- */
+/// Payload sent to the client when the server has failed to set up the modded network.
+///
+/// @param failureReasons A map of mod ids to the reason why the modded network failed to set up.
 @ApiStatus.Internal
 public record ModdedNetworkSetupFailedPayload(Map<Identifier, Component> failureReasons) implements CustomPacketPayload {
     public static final Identifier ID = Identifier.fromNamespaceAndPath(NeoForgeMod.MOD_ID, "modded_network_setup_failed");

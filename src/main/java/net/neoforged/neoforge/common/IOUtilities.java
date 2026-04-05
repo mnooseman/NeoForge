@@ -27,9 +27,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Contains helpers for performing file I/O in a resilient manner.
- */
+/// Contains helpers for performing file I/O in a resilient manner.
 public final class IOUtilities {
     private static final String TEMP_FILE_SUFFIX = ".neoforge-tmp";
     private static final OpenOption[] OPEN_OPTIONS = {
@@ -40,16 +38,14 @@ public final class IOUtilities {
 
     private IOUtilities() {}
 
-    /**
-     * Tries to clean up any temporary files that may have been left over from interrupted
-     * calls to {@link #atomicWrite(Path, WriteCallback)}.
-     * <p>
-     * Failures to find or remove the temporary files are logged instead of thrown.
-     *
-     * @param targetPath The target path to clean up temporary files in.
-     * @param prefix     The prefix of temporary files to clean up, or null if all
-     *                   temporary files should be removed.
-     */
+    /// Tries to clean up any temporary files that may have been left over from interrupted
+    /// calls to [#atomicWrite(Path, WriteCallback)].
+    ///
+    /// Failures to find or remove the temporary files are logged instead of thrown.
+    ///
+    /// @param targetPath The target path to clean up temporary files in.
+    /// @param prefix     The prefix of temporary files to clean up, or null if all
+    ///                   temporary files should be removed.
     public static void tryCleanupTempFiles(Path targetPath, @Nullable String prefix) {
         for (var file : tryListTempFiles(targetPath, prefix)) {
             try {
@@ -77,16 +73,14 @@ public final class IOUtilities {
         };
     }
 
-    /**
-     * Behaves much the same as {@link NbtIo#writeCompressed(CompoundTag, Path)},
-     * but uses {@link #atomicWrite(Path, WriteCallback)} behind the scenes to
-     * ensure the data is stored resiliently.
-     *
-     * @param tag  The tag to write.
-     * @param path The path to write the NBT to.
-     *
-     * @throws IOException if an I/O error occurs during writing.
-     */
+    /// Behaves much the same as [NbtIo#writeCompressed(CompoundTag, Path)],
+    /// but uses [#atomicWrite(Path, WriteCallback)] behind the scenes to
+    /// ensure the data is stored resiliently.
+    ///
+    /// @param tag  The tag to write.
+    /// @param path The path to write the NBT to.
+    ///
+    /// @throws IOException if an I/O error occurs during writing.
     public static void writeNbtCompressed(CompoundTag tag, Path path) throws IOException {
         atomicWrite(path, stream -> {
             try (var bufferedStream = new BufferedOutputStream(stream)) {
@@ -95,16 +89,14 @@ public final class IOUtilities {
         });
     }
 
-    /**
-     * Behaves much the same as {@link NbtIo#write(CompoundTag, Path)},
-     * but uses {@link #atomicWrite(Path, WriteCallback)} behind the scenes to
-     * ensure the data is stored resiliently.
-     *
-     * @param tag  The tag to write.
-     * @param path The path to write the NBT to.
-     *
-     * @throws IOException if an I/O error occurs during writing.
-     */
+    /// Behaves much the same as [NbtIo#write(CompoundTag, Path)],
+    /// but uses [#atomicWrite(Path, WriteCallback)] behind the scenes to
+    /// ensure the data is stored resiliently.
+    ///
+    /// @param tag  The tag to write.
+    /// @param path The path to write the NBT to.
+    ///
+    /// @throws IOException if an I/O error occurs during writing.
     public static void writeNbt(CompoundTag tag, Path path) throws IOException {
         atomicWrite(path, stream -> {
             try (var bufferedStream = new BufferedOutputStream(stream);
@@ -114,25 +106,23 @@ public final class IOUtilities {
         });
     }
 
-    /**
-     * Writes data to the given path "atomically", such that a crash will not
-     * leave the file containing corrupted or otherwise half-written data.
-     * <p>
-     * This method operates by creating a temporary file, writing to that file,
-     * and then moving the temporary file to the correct location after flushing.
-     * If a crash occurs during this process, the temporary file will be
-     * abandoned.
-     * <p>
-     * Furthermore, the stream passed to {@code writeCallback} is not buffered,
-     * and it is the handler's responsibility to implement any buffering on top
-     * of this method.
-     *
-     * @param targetPath    The desired path to write to.
-     * @param writeCallback A callback which receives the opened stream to write
-     *                      data to.
-     *
-     * @throws IOException if an I/O error occurs during writing.
-     */
+    /// Writes data to the given path "atomically", such that a crash will not
+    /// leave the file containing corrupted or otherwise half-written data.
+    ///
+    /// This method operates by creating a temporary file, writing to that file,
+    /// and then moving the temporary file to the correct location after flushing.
+    /// If a crash occurs during this process, the temporary file will be
+    /// abandoned.
+    ///
+    /// Furthermore, the stream passed to `writeCallback` is not buffered,
+    /// and it is the handler's responsibility to implement any buffering on top
+    /// of this method.
+    ///
+    /// @param targetPath    The desired path to write to.
+    /// @param writeCallback A callback which receives the opened stream to write
+    ///                      data to.
+    ///
+    /// @throws IOException if an I/O error occurs during writing.
     public static void atomicWrite(Path targetPath, WriteCallback writeCallback) throws IOException {
         final var tempPath = Files.createTempFile(
                 targetPath.getParent(),
@@ -168,10 +158,8 @@ public final class IOUtilities {
         }
     }
 
-    /**
-     * Declares an interface which is functionally equivalent to {@link Consumer},
-     * except supports the ability to throw IOExceptions that may occur.
-     */
+    /// Declares an interface which is functionally equivalent to [Consumer],
+    /// except supports the ability to throw IOExceptions that may occur.
     public interface WriteCallback {
         void write(OutputStream stream) throws IOException;
     }

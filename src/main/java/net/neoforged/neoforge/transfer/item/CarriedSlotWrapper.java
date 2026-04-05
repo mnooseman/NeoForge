@@ -12,24 +12,18 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 
-/**
- * {@code ResourceHandler<ItemResource>} implementation for the carried slot of an {@link AbstractContainerMenu}.
- */
+/// `ResourceHandler<ItemResource>` implementation for the carried slot of an [AbstractContainerMenu].
 public final class CarriedSlotWrapper extends ItemStackResourceHandler {
-    /**
-     * See {@link VanillaContainerWrapper#wrappers} which is similar.
-     *
-     * <p>We use weak keys and values to avoid keeping a strong reference to the {@link AbstractContainerMenu} until the next time the map is cleaned.
-     * As long as a wrapper is used, there is a strong reference to the {@link AbstractContainerMenu} class,
-     * which ensures that the entries remain in the map at least as long as the wrappers are in use.
-     */
+    /// See [VanillaContainerWrapper#wrappers] which is similar.
+    ///
+    /// We use weak keys and values to avoid keeping a strong reference to the [AbstractContainerMenu] until the next time the map is cleaned.
+    /// As long as a wrapper is used, there is a strong reference to the [AbstractContainerMenu] class,
+    /// which ensures that the entries remain in the map at least as long as the wrappers are in use.
     private static final Map<AbstractContainerMenu, CarriedSlotWrapper> wrappers = new MapMaker().weakKeys().weakValues().makeMap();
 
-    /**
-     * Return a wrapper around the carried slot of a menu,
-     * i.e. the stack that can be manipulated with {@link AbstractContainerMenu#getCarried}
-     * and {@link AbstractContainerMenu#setCarried}.
-     */
+    /// Return a wrapper around the carried slot of a menu,
+    /// i.e. the stack that can be manipulated with [AbstractContainerMenu#getCarried]
+    /// and [AbstractContainerMenu#setCarried].
     public static ResourceHandler<ItemResource> of(AbstractContainerMenu menu) {
         return wrappers.computeIfAbsent(menu, CarriedSlotWrapper::new);
     }

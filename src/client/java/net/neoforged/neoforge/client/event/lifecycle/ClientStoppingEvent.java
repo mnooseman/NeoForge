@@ -7,9 +7,7 @@ package net.neoforged.neoforge.client.event.lifecycle;
 
 import net.minecraft.client.Minecraft;
 
-/**
- * Called when the client begins an orderly shutdown, before {@link ClientStoppedEvent}.
- */
+/// Called when the client begins an orderly shutdown, before [ClientStoppedEvent].
 public class ClientStoppingEvent extends ClientLifecycleEvent {
     public ClientStoppingEvent(Minecraft client) {
         super(client);

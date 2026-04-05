@@ -8,11 +8,9 @@ package net.neoforged.neoforge.fluids.crafting.display;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-/**
- * Base fluid stack contents factory: directly returns the stacks.
- *
- * <p>Fluid equivalent of {@link SlotDisplay.ItemStackContentsFactory}.
- */
+/// Base fluid stack contents factory: directly returns the stacks.
+///
+/// Fluid equivalent of [SlotDisplay.ItemStackContentsFactory].
 public class FluidStackContentsFactory implements ForFluidStacks<FluidStack> {
     public static final FluidStackContentsFactory INSTANCE = new FluidStackContentsFactory();
 

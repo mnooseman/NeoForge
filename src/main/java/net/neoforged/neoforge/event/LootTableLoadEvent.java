@@ -18,18 +18,16 @@ import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Fired when a {@link LootTable} is loaded from JSON.
- * Can be used to modify the loot table, cancel loading it, or outright replace it.
- * This event is currently fired for all loot tables coming from vanilla, mods, and user datapacks.
- * This event is fired whenever server resources are loaded or reloaded.
- *
- * <p>This event is {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.
- * If the event is cancelled, the loot table will be made empty.</p>
- *
- * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
- * only on the {@linkplain LogicalSide#SERVER logical server}.</p>
- */
+/// Fired when a [LootTable] is loaded from JSON.
+/// Can be used to modify the loot table, cancel loading it, or outright replace it.
+/// This event is currently fired for all loot tables coming from vanilla, mods, and user datapacks.
+/// This event is fired whenever server resources are loaded or reloaded.
+///
+/// This event is [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+/// If the event is cancelled, the loot table will be made empty.
+///
+/// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+/// only on the [logical server][LogicalSide#SERVER].
 public class LootTableLoadEvent extends Event implements ICancellableEvent {
     private final HolderLookup.Provider registries;
     private final Identifier name;
@@ -45,9 +43,7 @@ public class LootTableLoadEvent extends Event implements ICancellableEvent {
         this.table = table;
     }
 
-    /**
-     * {@return a lookup provider that can be used to access registries}
-     */
+    /// {@return a lookup provider that can be used to access registries}
     public HolderLookup.Provider getRegistries() {
         return this.registries;
     }

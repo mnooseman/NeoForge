@@ -57,12 +57,10 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
-/**
- * A dynamic fluid container model, capable of re-texturing itself at runtime to match the contained fluid.
- * <p>
- * Composed of a base layer, a fluid layer (applied with a mask) and a cover layer (optionally applied with a mask).
- * The entire model may optionally be flipped if the fluid is gaseous, and the fluid layer may glow if light-emitting.
- */
+/// A dynamic fluid container model, capable of re-texturing itself at runtime to match the contained fluid.
+///
+/// Composed of a base layer, a fluid layer (applied with a mask) and a cover layer (optionally applied with a mask).
+/// The entire model may optionally be flipped if the fluid is gaseous, and the fluid layer may glow if light-emitting.
 @SuppressWarnings("deprecation")
 public class DynamicFluidContainerModel implements ItemModel {
     // Depth offsets to prevent Z-fighting

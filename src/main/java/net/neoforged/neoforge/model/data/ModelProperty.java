@@ -8,13 +8,11 @@ package net.neoforged.neoforge.model.data;
 import com.google.common.base.Predicates;
 import java.util.function.Predicate;
 
-/**
- * A property to be used in {@link ModelData}.
- * <p>
- * May optionally validate incoming values.
- *
- * @see ModelData
- */
+/// A property to be used in [ModelData].
+///
+/// May optionally validate incoming values.
+///
+/// @see ModelData
 public class ModelProperty<T> implements Predicate<T> {
     private final Predicate<T> predicate;
 

@@ -7,9 +7,7 @@ package net.neoforged.neoforge.network.handling;
 
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
-/**
- * Helper class that always executes the wrapped handler on the main thread.
- */
+/// Helper class that always executes the wrapped handler on the main thread.
 public record MainThreadPayloadHandler<T extends CustomPacketPayload>(IPayloadHandler<T> handler) implements IPayloadHandler<T> {
     @Override
     public void handle(T payload, IPayloadContext context) {

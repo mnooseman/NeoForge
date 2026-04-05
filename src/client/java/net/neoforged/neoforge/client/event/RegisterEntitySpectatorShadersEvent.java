@@ -14,14 +14,12 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Allows users to register custom shaders to be used when the player spectates a certain kind of entity.
- * Vanilla examples of this are the green effect for creepers and the invert effect for endermen.
- *
- * <p>This event is not {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.
- *
- * <p>This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- */
+/// Allows users to register custom shaders to be used when the player spectates a certain kind of entity.
+/// Vanilla examples of this are the green effect for creepers and the invert effect for endermen.
+///
+/// This event is not [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+///
+/// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
 public class RegisterEntitySpectatorShadersEvent extends Event implements IModBusEvent {
     private final Map<EntityType<?>, Identifier> shaders;
 
@@ -30,9 +28,7 @@ public class RegisterEntitySpectatorShadersEvent extends Event implements IModBu
         this.shaders = shaders;
     }
 
-    /**
-     * Registers a spectator shader for a given entity type.
-     */
+    /// Registers a spectator shader for a given entity type.
     public void register(EntityType<?> entityType, Identifier shader) {
         shaders.put(entityType, shader);
     }

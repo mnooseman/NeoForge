@@ -17,11 +17,9 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.material.Fluid;
 
-/**
- * Stock data component class to hold a {@link FluidStack}.
- *
- * <p>A corresponding {@link DataComponentType} must be registered to use this class.
- */
+/// Stock data component class to hold a [FluidStack].
+///
+/// A corresponding [DataComponentType] must be registered to use this class.
 public class SimpleFluidContent implements DataComponentHolder {
     public static final SimpleFluidContent EMPTY = new SimpleFluidContent(FluidStack.EMPTY);
     public static final Codec<SimpleFluidContent> CODEC = FluidStack.OPTIONAL_CODEC

@@ -14,31 +14,25 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent;
 import net.neoforged.neoforge.client.event.RegisterCustomEnvironmentEffectRendererEvent;
 
-/**
- * A custom renderer for snow and rain that can be registered using {@link RegisterCustomEnvironmentEffectRendererEvent#registerWeatherEffectRenderer}
- * and used with {@link net.neoforged.neoforge.common.world.NeoForgeEnvironmentAttributes#CUSTOM_WEATHER_EFFECTS}.
- * <p>
- * Custom render state needed for the various render methods must be extracted via {@link ExtractLevelRenderStateEvent}
- * and stored in the provided {@link LevelRenderState}.
- *
- * @see RegisterCustomEnvironmentEffectRendererEvent#registerWeatherEffectRenderer
- * @see net.neoforged.neoforge.common.world.NeoForgeEnvironmentAttributes#CUSTOM_WEATHER_EFFECTS
- */
+/// A custom renderer for snow and rain that can be registered using [RegisterCustomEnvironmentEffectRendererEvent#registerWeatherEffectRenderer]
+/// and used with [net.neoforged.neoforge.common.world.NeoForgeEnvironmentAttributes#CUSTOM\_WEATHER\_EFFECTS].
+///
+/// Custom render state needed for the various render methods must be extracted via [ExtractLevelRenderStateEvent]
+/// and stored in the provided [LevelRenderState].
+///
+/// @see RegisterCustomEnvironmentEffectRendererEvent#registerWeatherEffectRenderer
+/// @see net.neoforged.neoforge.common.world.NeoForgeEnvironmentAttributes#CUSTOM\_WEATHER\_EFFECTS
 public interface CustomWeatherEffectRenderer {
-    /**
-     * Renders the snow and rain effects of this dimension.
-     *
-     * @return true to prevent vanilla snow and rain rendering
-     */
+    /// Renders the snow and rain effects of this dimension.
+    ///
+    /// @return true to prevent vanilla snow and rain rendering
     default boolean renderSnowAndRain(LevelRenderState levelRenderState, WeatherRenderState weatherRenderState, MultiBufferSource bufferSource, Vec3 camPos) {
         return false;
     }
 
-    /**
-     * Ticks the rain of this dimension.
-     *
-     * @return true to prevent vanilla rain ticking
-     */
+    /// Ticks the rain of this dimension.
+    ///
+    /// @return true to prevent vanilla rain ticking
     default boolean tickRain(ClientLevel level, int ticks, Camera camera) {
         return false;
     }

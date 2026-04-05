@@ -10,11 +10,9 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 
-/**
- * This class provides a button that shows a string glyph at the beginning. The glyph can be scaled using the glyphScale parameter.
- *
- * @author bspkrs
- */
+/// This class provides a button that shows a string glyph at the beginning. The glyph can be scaled using the glyphScale parameter.
+///
+/// @author bspkrs
 public class UnicodeGlyphButton extends ExtendedButton {
     public String glyph;
     public float glyphScale;

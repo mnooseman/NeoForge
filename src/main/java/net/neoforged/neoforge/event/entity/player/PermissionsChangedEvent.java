@@ -9,11 +9,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.LevelBasedPermissionSet;
 import net.neoforged.bus.api.ICancellableEvent;
 
-/**
- * This event will fire when the player is opped or deopped.
- * <p>
- * This event is cancelable which will stop the op or deop from happening.
- */
+/// This event will fire when the player is opped or deopped.
+///
+/// This event is cancelable which will stop the op or deop from happening.
 public class PermissionsChangedEvent extends PlayerEvent implements ICancellableEvent {
     private final LevelBasedPermissionSet newLevel;
     private final LevelBasedPermissionSet oldLevel;
@@ -24,16 +22,12 @@ public class PermissionsChangedEvent extends PlayerEvent implements ICancellable
         this.newLevel = newLevel;
     }
 
-    /**
-     * @return The new permission level.
-     */
+    /// @return The new permission level.
     public LevelBasedPermissionSet getNewLevel() {
         return newLevel;
     }
 
-    /**
-     * @return The old permission level.
-     */
+    /// @return The old permission level.
     public LevelBasedPermissionSet getOldLevel() {
         return oldLevel;
     }

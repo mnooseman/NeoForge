@@ -19,12 +19,10 @@ import net.neoforged.neoforge.network.negotiation.NegotiationResult;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Represents a complete negotiated network, which is stored on the client and server.
- *
- * @param configuration The configuration channels.
- * @param play          The play channels.
- */
+/// Represents a complete negotiated network, which is stored on the client and server.
+///
+/// @param configuration The configuration channels.
+/// @param play          The play channels.
 @ApiStatus.Internal
 public record NetworkPayloadSetup(Map<ConnectionProtocol, Map<Identifier, NetworkChannel>> channels) {
     public static StreamCodec<FriendlyByteBuf, NetworkPayloadSetup> STREAM_CODEC = StreamCodec.composite(
@@ -42,16 +40,12 @@ public record NetworkPayloadSetup(Map<ConnectionProtocol, Map<Identifier, Networ
         return getChannels(protocol).get(id);
     }
 
-    /**
-     * {@return An empty modded network.}
-     */
+    /// {@return An empty modded network.}
     public static NetworkPayloadSetup empty() {
         return new NetworkPayloadSetup(Collections.emptyMap());
     }
 
-    /**
-     * {@return A modded network with the given configuration and play channels.}
-     */
+    /// {@return A modded network with the given configuration and play channels.}
     public static NetworkPayloadSetup from(Map<ConnectionProtocol, NegotiationResult> results) {
         ImmutableMap.Builder<ConnectionProtocol, Map<Identifier, NetworkChannel>> channels = ImmutableMap.builder();
 

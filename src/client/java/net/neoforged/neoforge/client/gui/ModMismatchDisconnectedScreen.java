@@ -144,15 +144,13 @@ public class ModMismatchDisconnectedScreen extends Screen {
             this.scrollDistance = 0;
         }
 
-        /**
-         * Iterates over the raw channel mismatch data and merges entries with the same reason component into one channel mismatch entry each.
-         * Due to the reason component always containing the display name of the mod that likely owns the associated channel, this step effectively groups channels by their most likely owning mod candidate,
-         * so users can see more easily which mods might be the culprits of the negotiation failure that caused this screen to appear.
-         *
-         * @param mismatchedChannelData The raw mismatched channel data received from the server, which might contain entries with duplicate channel mismatch reasons
-         * @return A map containing channel mismatch entries with unique reasons. Each channel mismatch entry contains the list of all channels that share the same reason component,
-         *         mapped to that reason component.
-         */
+        /// Iterates over the raw channel mismatch data and merges entries with the same reason component into one channel mismatch entry each.
+        /// Due to the reason component always containing the display name of the mod that likely owns the associated channel, this step effectively groups channels by their most likely owning mod candidate,
+        /// so users can see more easily which mods might be the culprits of the negotiation failure that caused this screen to appear.
+        ///
+        /// @param mismatchedChannelData The raw mismatched channel data received from the server, which might contain entries with duplicate channel mismatch reasons
+        /// @return A map containing channel mismatch entries with unique reasons. Each channel mismatch entry contains the list of all channels that share the same reason component,
+        ///         mapped to that reason component.
         private Map<List<Identifier>, Component> sortAndMergeChannelData(Map<Identifier, Component> mismatchedChannelData) {
             Map<Component, List<Identifier>> channelsByReason = new LinkedHashMap<>();
             List<Identifier> sortedChannels = mismatchedChannelData.keySet().stream().sorted(Comparator.comparing(Identifier::toString)).toList();
@@ -173,14 +171,12 @@ public class ModMismatchDisconnectedScreen extends Screen {
             return channelMismatchEntries;
         }
 
-        /**
-         * Splits the raw channel namespace and mismatch reason strings, making them use multiple lines if needed, to fit within the table dimensions.
-         * The style assigned to the name element is then applied to the entire content row.
-         *
-         * @param name   The first element of the content row, usually representing a table section header or a channel name entry
-         * @param reason The second element of the content row, usually representing the reason why the channel is mismatched
-         * @return A list of table rows consisting of 2 elements each which consist of the same content as was given by the parameters, but split up to fit within the table dimensions.
-         */
+        /// Splits the raw channel namespace and mismatch reason strings, making them use multiple lines if needed, to fit within the table dimensions.
+        /// The style assigned to the name element is then applied to the entire content row.
+        ///
+        /// @param name   The first element of the content row, usually representing a table section header or a channel name entry
+        /// @param reason The second element of the content row, usually representing the reason why the channel is mismatched
+        /// @return A list of table rows consisting of 2 elements each which consist of the same content as was given by the parameters, but split up to fit within the table dimensions.
         private List<Pair<FormattedCharSequence, FormattedCharSequence>> splitLineToWidth(MutableComponent name, MutableComponent reason) {
             Style style = name.getStyle();
             List<FormattedCharSequence> nameLines = font.split(name, nameWidth - 4);
@@ -194,15 +190,13 @@ public class ModMismatchDisconnectedScreen extends Screen {
             return splitLines;
         }
 
-        /**
-         * Formats the given list of channel ids to a component which, depending on the current display mode of the list, will list either the first or all channel ids.
-         * If only one channel id is shown, the amount of channels that have the same reason component will also be displayed next to the channel id.
-         * The component is colored in the given color, which will be used for the whole content row.
-         *
-         * @param ids   The list of channel ids to be formatted to the component. Depending on the current list mode, either the full list or the first entry will be used for the component text.
-         * @param color Defines the color of the returned component.
-         * @return A component with one or all entries of the channel id list as the main text component, and an assigned color which will be used for the whole content row.
-         */
+        /// Formats the given list of channel ids to a component which, depending on the current display mode of the list, will list either the first or all channel ids.
+        /// If only one channel id is shown, the amount of channels that have the same reason component will also be displayed next to the channel id.
+        /// The component is colored in the given color, which will be used for the whole content row.
+        ///
+        /// @param ids   The list of channel ids to be formatted to the component. Depending on the current list mode, either the full list or the first entry will be used for the component text.
+        /// @param color Defines the color of the returned component.
+        /// @return A component with one or all entries of the channel id list as the main text component, and an assigned color which will be used for the whole content row.
         private MutableComponent toChannelComponent(List<Identifier> ids, ChatFormatting color) {
             MutableComponent namespaceComponent;
             if (oneChannelPerEntry) {

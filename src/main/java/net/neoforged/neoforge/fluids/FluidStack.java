@@ -39,17 +39,13 @@ import net.neoforged.neoforge.common.MutableDataComponentHolder;
 import net.neoforged.neoforge.event.EventHooks;
 import org.jspecify.annotations.Nullable;
 
-/**
- * {@link ItemStack} equivalent for fluids.
- * The main difference is that a fluid stack is always required to have an amount, while an item stack defaults to 1.
- * Another difference is that the component prototype of a fluid stack is currently always empty, while an item stack gets its component prototype from the item.
- *
- * <p>Most methods in this class are adapted from {@link ItemStack}.
- */
+/// [ItemStack] equivalent for fluids.
+/// The main difference is that a fluid stack is always required to have an amount, while an item stack defaults to 1.
+/// Another difference is that the component prototype of a fluid stack is currently always empty, while an item stack gets its component prototype from the item.
+///
+/// Most methods in this class are adapted from [ItemStack].
 public final class FluidStack implements MutableDataComponentHolder, FluidInstance {
-    /**
-     * A standard map codec for fluid stacks that does not accept empty stacks.
-     */
+    /// A standard map codec for fluid stacks that does not accept empty stacks.
     public static final MapCodec<FluidStack> MAP_CODEC = MapCodec.recursive(
             "FluidStack",
             c -> RecordCodecBuilder.mapCodec(
@@ -59,17 +55,13 @@ public final class FluidStack implements MutableDataComponentHolder, FluidInstan
                             DataComponentPatch.CODEC.optionalFieldOf(FIELD_COMPONENTS, DataComponentPatch.EMPTY)
                                     .forGetter(stack -> stack.components.asPatch()))
                             .apply(instance, FluidStack::new)));
-    /**
-     * A standard codec for fluid stacks that does not accept empty stacks.
-     */
+    /// A standard codec for fluid stacks that does not accept empty stacks.
     public static final Codec<FluidStack> CODEC = Codec.lazyInitialized(MAP_CODEC::codec);
 
-    /**
-     * A standard codec for fluid stacks that always deserializes with a fixed amount,
-     * and does not accept empty stacks.
-     *
-     * <p>Fluid equivalent of {@link ItemStack#SINGLE_ITEM_CODEC}.
-     */
+    /// A standard codec for fluid stacks that always deserializes with a fixed amount,
+    /// and does not accept empty stacks.
+    ///
+    /// Fluid equivalent of [ItemStack#SINGLE\_ITEM\_CODEC].
     public static Codec<FluidStack> fixedAmountCodec(int amount) {
         return Codec.lazyInitialized(
                 () -> RecordCodecBuilder.create(
@@ -80,14 +72,10 @@ public final class FluidStack implements MutableDataComponentHolder, FluidInstan
                                 .apply(instance, (holder, patch) -> new FluidStack(holder, amount, patch))));
     }
 
-    /**
-     * A standard codec for fluid stacks that accepts empty stacks, serializing them as {@code {}}.
-     */
+    /// A standard codec for fluid stacks that accepts empty stacks, serializing them as `{}`.
     public static final Codec<FluidStack> OPTIONAL_CODEC = ExtraCodecs.optionalEmptyMap(CODEC)
             .xmap(optional -> optional.orElse(FluidStack.EMPTY), stack -> stack.isEmpty() ? Optional.empty() : Optional.of(stack));
-    /**
-     * A stream codec for fluid stacks that accepts empty stacks.
-     */
+    /// A stream codec for fluid stacks that accepts empty stacks.
     public static final StreamCodec<RegistryFriendlyByteBuf, FluidStack> OPTIONAL_STREAM_CODEC = new StreamCodec<>() {
         @Override
         public FluidStack decode(RegistryFriendlyByteBuf buf) {
@@ -112,9 +100,7 @@ public final class FluidStack implements MutableDataComponentHolder, FluidInstan
             }
         }
     };
-    /**
-     * A stream codec for fluid stacks that does not accept empty stacks.
-     */
+    /// A stream codec for fluid stacks that does not accept empty stacks.
     public static final StreamCodec<RegistryFriendlyByteBuf, FluidStack> STREAM_CODEC = new StreamCodec<>() {
         @Override
         public FluidStack decode(RegistryFriendlyByteBuf buf) {
@@ -192,16 +178,12 @@ public final class FluidStack implements MutableDataComponentHolder, FluidInstan
         this.components = new PatchedDataComponentMap(DataComponentMap.EMPTY);
     }
 
-    /**
-     * Checks if this fluid stack is empty.
-     */
+    /// Checks if this fluid stack is empty.
     public boolean isEmpty() {
         return this == EMPTY || fluid.value().isSame(Fluids.EMPTY) || this.amount <= 0;
     }
 
-    /**
-     * Splits off a stack of the given amount of this stack and reduces this stack by the amount.
-     */
+    /// Splits off a stack of the given amount of this stack and reduces this stack by the amount.
     public FluidStack split(int amount) {
         int i = Math.min(amount, getAmount());
         FluidStack fluidStack = this.copyWithAmount(i);
@@ -209,9 +191,7 @@ public final class FluidStack implements MutableDataComponentHolder, FluidInstan
         return fluidStack;
     }
 
-    /**
-     * Creates a copy of this stack with {@code 0} amount.
-     */
+    /// Creates a copy of this stack with `0` amount.
     public FluidStack copyAndClear() {
         if (this.isEmpty()) {
             return EMPTY;
@@ -222,9 +202,7 @@ public final class FluidStack implements MutableDataComponentHolder, FluidInstan
         }
     }
 
-    /**
-     * Returns the fluid in this stack, or {@link Fluids#EMPTY} if this stack is empty.
-     */
+    /// Returns the fluid in this stack, or [Fluids#EMPTY] if this stack is empty.
     public Fluid getFluid() {
         return typeHolder().value();
     }
@@ -238,9 +216,7 @@ public final class FluidStack implements MutableDataComponentHolder, FluidInstan
         return holderPredicate.test(this.typeHolder());
     }
 
-    /**
-     * Creates a copy of this fluid stack.
-     */
+    /// Creates a copy of this fluid stack.
     public FluidStack copy() {
         if (this.isEmpty()) {
             return EMPTY;
@@ -249,9 +225,7 @@ public final class FluidStack implements MutableDataComponentHolder, FluidInstan
         }
     }
 
-    /**
-     * Creates a copy of this fluid stack with the given amount.
-     */
+    /// Creates a copy of this fluid stack with the given amount.
     public FluidStack copyWithAmount(int amount) {
         if (this.isEmpty()) {
             return EMPTY;
@@ -274,11 +248,9 @@ public final class FluidStack implements MutableDataComponentHolder, FluidInstan
         return new FluidStack(newFluid, newAmount, components.asPatch());
     }
 
-    /**
-     * Checks if the two fluid stacks are equal. This checks the fluid, amount, and components.
-     *
-     * @return {@code true} if the two fluid stacks have equal fluid, amount, and components
-     */
+    /// Checks if the two fluid stacks are equal. This checks the fluid, amount, and components.
+    ///
+    /// @return `true` if the two fluid stacks have equal fluid, amount, and components
     public static boolean matches(FluidStack first, FluidStack second) {
         if (first == second) {
             return true;
@@ -296,20 +268,16 @@ public final class FluidStack implements MutableDataComponentHolder, FluidInstan
         return a.amount() == b.amount() && isSameFluidSameComponents(a, b);
     }
 
-    /**
-     * Checks if the two fluid stacks have the same fluid. Ignores amount and components.
-     *
-     * @return {@code true} if the two fluid stacks have the same fluid
-     */
+    /// Checks if the two fluid stacks have the same fluid. Ignores amount and components.
+    ///
+    /// @return `true` if the two fluid stacks have the same fluid
     public static boolean isSameFluid(FluidStack first, FluidStack second) {
         return first.is(second.getFluid());
     }
 
-    /**
-     * Checks if the two fluid stacks have the same fluid and components. Ignores amount.
-     *
-     * @return {@code true} if the two fluid stacks have the same fluid and components
-     */
+    /// Checks if the two fluid stacks have the same fluid and components. Ignores amount.
+    ///
+    /// @return `true` if the two fluid stacks have the same fluid and components
     public static boolean isSameFluidSameComponents(FluidStack first, FluidStack second) {
         if (!first.is(second.getFluid())) {
             return false;
@@ -339,9 +307,7 @@ public final class FluidStack implements MutableDataComponentHolder, FluidInstan
                 .xmap(optional -> optional.orElse(EMPTY), stack -> stack.isEmpty() ? Optional.empty() : Optional.of(stack));
     }
 
-    /**
-     * Hashes the fluid and components of this stack, ignoring the amount.
-     */
+    /// Hashes the fluid and components of this stack, ignoring the amount.
     public static int hashFluidAndComponents(@Nullable FluidStack stack) {
         if (stack != null) {
             int i = 31 + stack.getFluid().hashCode();
@@ -351,9 +317,7 @@ public final class FluidStack implements MutableDataComponentHolder, FluidInstan
         }
     }
 
-    /**
-     * Returns the {@link FluidType#getDescriptionId(FluidStack) description id} of this stack.
-     */
+    /// Returns the [`description id`][FluidType#getDescriptionId(FluidStack)] of this stack.
     public String getDescriptionId() {
         return this.getFluidType().getDescriptionId(this);
     }
@@ -363,31 +327,27 @@ public final class FluidStack implements MutableDataComponentHolder, FluidInstan
         return this.getAmount() + " " + this.getFluid();
     }
 
-    /**
-     * Builds the tooltip lines for this fluid stack, intended for use by mods
-     * rendering fluids in GUIs.
-     *
-     * <p>This mirrors the behavior of
-     * {@link ItemStack#getTooltipLines(Item.TooltipContext, Player, TooltipFlag)}
-     * as closely as possible for fluids.</p>
-     *
-     * <p>The tooltip consists of:
-     * <ul>
-     * <li>The styled hover name</li>
-     * <li>Additional lines provided by the fluid itself</li>
-     * <li>Lines added by {@link EventHooks#onFluidTooltip}</li>
-     * <li>The registry name when advanced tooltips are enabled</li>
-     * </ul>
-     * </p>
-     *
-     * <p>If tooltips are hidden via {@link TooltipDisplay} and the tooltip is not
-     * being rendered in creative mode, an empty list is returned.</p>
-     *
-     * @param context the tooltip context
-     * @param player  the player viewing the tooltip, or {@code null}
-     * @param flag    controls tooltip verbosity and advanced information
-     * @return a list of tooltip components, possibly empty
-     */
+    /// Builds the tooltip lines for this fluid stack, intended for use by mods
+    /// rendering fluids in GUIs.
+    ///
+    /// This mirrors the behavior of
+    /// [ItemStack#getTooltipLines(Item.TooltipContext, Player, TooltipFlag)]
+    /// as closely as possible for fluids.
+    ///
+    /// The tooltip consists of:
+    ///
+    ///   - The styled hover name
+    ///   - Additional lines provided by the fluid itself
+    ///   - Lines added by [EventHooks#onFluidTooltip]
+    ///   - The registry name when advanced tooltips are enabled
+    ///
+    /// If tooltips are hidden via [TooltipDisplay] and the tooltip is not
+    /// being rendered in creative mode, an empty list is returned.
+    ///
+    /// @param context the tooltip context
+    /// @param player  the player viewing the tooltip, or `null`
+    /// @param flag    controls tooltip verbosity and advanced information
+    /// @return a list of tooltip components, possibly empty
     public List<Component> getTooltipLines(Item.TooltipContext context, @Nullable Player player, TooltipFlag flag) {
         TooltipDisplay tooltipDisplay = this.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT);
         if (!flag.isCreative() && tooltipDisplay.hideTooltip()) {
@@ -409,9 +369,7 @@ public final class FluidStack implements MutableDataComponentHolder, FluidInstan
         }
     }
 
-    /**
-     * Sets a data component.
-     */
+    /// Sets a data component.
     @Nullable
     @Override
     public <T> T set(DataComponentType<T> type, @Nullable T component) {
@@ -422,34 +380,26 @@ public final class FluidStack implements MutableDataComponentHolder, FluidInstan
         return components.set(value);
     }
 
-    /**
-     * Removes a data component.
-     */
+    /// Removes a data component.
     @Nullable
     @Override
     public <T> T remove(DataComponentType<? extends T> type) {
         return this.components.remove(type);
     }
 
-    /**
-     * Applies a set of component changes to this stack.
-     */
+    /// Applies a set of component changes to this stack.
     @Override
     public void applyComponents(DataComponentPatch patch) {
         this.components.applyPatch(patch);
     }
 
-    /**
-     * Applies a set of component changes to this stack.
-     */
+    /// Applies a set of component changes to this stack.
     @Override
     public void applyComponents(DataComponentMap components) {
         this.components.setAll(components);
     }
 
-    /**
-     * Returns the hover name of this stack.
-     */
+    /// Returns the hover name of this stack.
     public Component getHoverName() {
         return getFluidType().getDescription(this);
     }
@@ -459,39 +409,29 @@ public final class FluidStack implements MutableDataComponentHolder, FluidInstan
         return this.isEmpty() ? 0 : this.amount;
     }
 
-    /**
-     * Returns the amount of this stack.
-     */
+    /// Returns the amount of this stack.
     public int getAmount() {
         return amount();
     }
 
-    /**
-     * Sets the amount of this stack.
-     */
+    /// Sets the amount of this stack.
     public void setAmount(int amount) {
         this.amount = amount;
     }
 
-    /**
-     * Limits the amount of this stack is at most the given amount.
-     */
+    /// Limits the amount of this stack is at most the given amount.
     public void limitSize(int amount) {
         if (!this.isEmpty() && this.getAmount() > amount) {
             this.setAmount(amount);
         }
     }
 
-    /**
-     * Adds the given amount to this stack.
-     */
+    /// Adds the given amount to this stack.
     public void grow(int addedAmount) {
         this.setAmount(this.getAmount() + addedAmount);
     }
 
-    /**
-     * Removes the given amount from this stack.
-     */
+    /// Removes the given amount from this stack.
     public void shrink(int removedAmount) {
         this.grow(-removedAmount);
     }

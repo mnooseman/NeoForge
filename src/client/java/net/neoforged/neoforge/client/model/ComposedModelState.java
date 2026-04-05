@@ -10,9 +10,7 @@ import net.minecraft.client.renderer.block.dispatch.ModelState;
 import net.minecraft.core.Direction;
 import org.joml.Matrix4fc;
 
-/**
- * Implementation of {@link ModelState} which prepends an additional transform onto the incoming {@link ModelState}.
- */
+/// Implementation of [ModelState] which prepends an additional transform onto the incoming [ModelState].
 public final class ComposedModelState implements ModelState {
     private final ModelState parent;
     private final Transformation transformation;

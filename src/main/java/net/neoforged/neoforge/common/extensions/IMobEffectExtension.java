@@ -13,13 +13,11 @@ public interface IMobEffectExtension {
         return (MobEffect) this;
     }
 
-    /**
-     * Used for determining {@link MobEffect} sort order in GUIs.
-     * Defaults to the {@link MobEffect}'s liquid color.
-     * 
-     * @param effectInstance the {@link MobEffectInstance} containing this {@link MobEffect}
-     * @return a value used to sort {@link MobEffect}s in GUIs
-     */
+    /// Used for determining [MobEffect] sort order in GUIs.
+    /// Defaults to the [MobEffect]'s liquid color.
+    ///
+    /// @param effectInstance the [MobEffectInstance] containing this [MobEffect]
+    /// @return a value used to sort [MobEffect]s in GUIs
     default int getSortOrder(MobEffectInstance effectInstance) {
         return self().getColor();
     }

@@ -15,10 +15,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.extensions.BlockStateModelExtension;
 
-/**
- * Convenience interface for block state models that wish to support the NeoForge-added context
- * in {@link BlockStateModelExtension#collectParts(BlockAndTintGetter, BlockPos, BlockState, RandomSource, List)}.
- */
+/// Convenience interface for block state models that wish to support the NeoForge-added context
+/// in [BlockStateModelExtension#collectParts(BlockAndTintGetter, BlockPos, BlockState, RandomSource, List)].
 public interface DynamicBlockStateModel extends BlockStateModel {
     @Override
     @Deprecated

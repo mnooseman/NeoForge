@@ -14,25 +14,27 @@ import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.NeoForge;
 
-/**
- * LivingKnockBackEvent is fired when a living entity is about to be knocked back. <br>
- * This event is fired whenever an Entity is knocked back in
- * {@link LivingEntity#hurt(DamageSource, float)},
- * {@code LivingEntity#blockUsingShield(LivingEntity)},
- * {@link Mob#doHurtTarget(Entity)} and
- * {@link Player#attack(Entity)} <br>
- * <br>
- * This event is fired via {@link CommonHooks#onLivingKnockBack(LivingEntity, float, double, double)} .<br>
- * <br>
- * {@link #strength} contains the strength of the knock back. <br>
- * {@link #ratioX} contains the x ratio of the knock back. <br>
- * {@link #ratioZ} contains the z ratio of the knock back. <br>
- * <br>
- * This event is {@link ICancellableEvent}.<br>
- * If this event is canceled, the entity is not knocked back.<br>
- * <br>
- * This event is fired on the {@link NeoForge#EVENT_BUS}.
- **/
+/// LivingKnockBackEvent is fired when a living entity is about to be knocked back.
+///
+/// This event is fired whenever an Entity is knocked back in
+/// [LivingEntity#hurt(DamageSource, float)],
+/// `LivingEntity#blockUsingShield(LivingEntity)`,
+/// [Mob#doHurtTarget(Entity)] and
+/// [Player#attack(Entity)]
+///
+/// This event is fired via [CommonHooks#onLivingKnockBack(LivingEntity, float, double, double)] .
+///
+/// [#strength] contains the strength of the knock back.
+///
+/// [#ratioX] contains the x ratio of the knock back.
+///
+/// [#ratioZ] contains the z ratio of the knock back.
+///
+/// This event is [ICancellableEvent].
+///
+/// If this event is canceled, the entity is not knocked back.
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
 public class LivingKnockBackEvent extends LivingEvent implements ICancellableEvent {
     protected float strength;
     protected double ratioX, ratioZ;

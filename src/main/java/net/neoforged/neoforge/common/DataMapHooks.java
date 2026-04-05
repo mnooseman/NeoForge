@@ -30,16 +30,16 @@ import org.jspecify.annotations.Nullable;
 // TODO: 1.21.2 remove fallback to vanilla map for waxing and oxidizing
 public class DataMapHooks {
     // will be removed in 1.21.2
-    /** Used in a gametest */
+    /// Used in a gametest
     @ApiStatus.Internal
     public static boolean didHaveToFallbackToVanillaMaps = false;
 
     private static final Map<Block, Block> INVERSE_OXIDIZABLES_DATAMAP_INTERNAL = new HashMap<>();
     private static final Map<Block, Block> INVERSE_WAXABLES_DATAMAP_INTERNAL = new HashMap<>();
 
-    /** The inverse map of the oxidizables data map, used in vanilla when scraping oxidization off of a block */
+    /// The inverse map of the oxidizables data map, used in vanilla when scraping oxidization off of a block
     public static final Map<Block, Block> INVERSE_OXIDIZABLES_DATAMAP = Collections.unmodifiableMap(INVERSE_OXIDIZABLES_DATAMAP_INTERNAL);
-    /** The inverse map of the waxables data map, used in vanilla when scraping wax off of a block */
+    /// The inverse map of the waxables data map, used in vanilla when scraping wax off of a block
     public static final Map<Block, Block> INVERSE_WAXABLES_DATAMAP = Collections.unmodifiableMap(INVERSE_WAXABLES_DATAMAP_INTERNAL);
 
     @Nullable

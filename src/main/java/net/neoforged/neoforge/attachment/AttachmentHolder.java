@@ -19,10 +19,8 @@ import org.jetbrains.annotations.MustBeInvokedByOverriders;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
-/**
- * Implementation class for objects that can hold data attachments.
- * For the user-facing methods, see {@link IAttachmentHolder}.
- */
+/// Implementation class for objects that can hold data attachments.
+/// For the user-facing methods, see [IAttachmentHolder].
 public abstract class AttachmentHolder implements IAttachmentHolder {
     public static final String ATTACHMENTS_NBT_KEY = "neoforge:attachments";
     private static final boolean IN_DEV = !FMLEnvironment.isProduction();
@@ -40,9 +38,7 @@ public abstract class AttachmentHolder implements IAttachmentHolder {
     @Nullable
     Map<AttachmentType<?>, Object> attachments = null;
 
-    /**
-     * Create the attachment map if it does not yet exist, or return the current map.
-     */
+    /// Create the attachment map if it does not yet exist, or return the current map.
     final Map<AttachmentType<?>, Object> getAttachmentMap() {
         if (attachments == null) {
             attachments = new IdentityHashMap<>(4);
@@ -50,11 +46,9 @@ public abstract class AttachmentHolder implements IAttachmentHolder {
         return attachments;
     }
 
-    /**
-     * Returns the attachment holder that is exposed to the user.
-     * This is the same as {@code this} for most cases,
-     * but when using {@link AsField} it is the field holder.
-     */
+    /// Returns the attachment holder that is exposed to the user.
+    /// This is the same as `this` for most cases,
+    /// but when using [AsField] it is the field holder.
     IAttachmentHolder getExposedHolder() {
         return this;
     }
@@ -114,9 +108,7 @@ public abstract class AttachmentHolder implements IAttachmentHolder {
         return previousData;
     }
 
-    /**
-     * Writes the serializable attachments to a tag.
-     */
+    /// Writes the serializable attachments to a tag.
     public final void serializeAttachments(ValueOutput tag) {
         if (attachments == null) return;
         for (var entry : attachments.entrySet()) {
@@ -136,11 +128,9 @@ public abstract class AttachmentHolder implements IAttachmentHolder {
         }
     }
 
-    /**
-     * Reads serializable attachments from a tag previously created via {@link #serializeAttachments(ValueOutput)}.
-     *
-     * <p>This does not trigger {@link IAttachmentHolder#syncData syncing} of the deserialized attachments.
-     */
+    /// Reads serializable attachments from a tag previously created via [#serializeAttachments(ValueOutput)].
+    ///
+    /// This does not trigger [`syncing`][IAttachmentHolder#syncData] of the deserialized attachments.
     protected final void deserializeAttachments(ValueInput input) {
         for (var key : input.keySet()) {
             // Use tryParse to not discard valid attachment type keys, even if there is a malformed key.
@@ -164,11 +154,9 @@ public abstract class AttachmentHolder implements IAttachmentHolder {
         }
     }
 
-    /**
-     * Version of the {@link AttachmentHolder} that is suitable for storing in a field.
-     * To be used when extending {@link AttachmentHolder} is not possible,
-     * for example because the class already has a supertype.
-     */
+    /// Version of the [AttachmentHolder] that is suitable for storing in a field.
+    /// To be used when extending [AttachmentHolder] is not possible,
+    /// for example because the class already has a supertype.
     public static class AsField extends AttachmentHolder {
         private final IAttachmentHolder exposedHolder;
 

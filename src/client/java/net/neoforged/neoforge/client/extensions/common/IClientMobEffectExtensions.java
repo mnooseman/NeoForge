@@ -12,11 +12,9 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.neoforged.fml.LogicalSide;
 
-/**
- * {@linkplain LogicalSide#CLIENT Client-only} extensions to {@link MobEffect}.
- *
- * @see RegisterClientExtensionsEvent
- */
+/// [Client-only][LogicalSide#CLIENT] extensions to [MobEffect].
+///
+/// @see RegisterClientExtensionsEvent
 public interface IClientMobEffectExtensions {
     IClientMobEffectExtensions DEFAULT = new IClientMobEffectExtensions() {};
 
@@ -28,68 +26,58 @@ public interface IClientMobEffectExtensions {
         return ClientExtensionsManager.MOB_EFFECT_EXTENSIONS.getOrDefault(effect, DEFAULT);
     }
 
-    /**
-     * Queries whether the given effect should be shown in the player's inventory.
-     * <p>
-     * By default, this returns {@code true}.
-     */
+    /// Queries whether the given effect should be shown in the player's inventory.
+    ///
+    /// By default, this returns `true`.
     default boolean isVisibleInInventory(MobEffectInstance instance) {
         return true;
     }
 
-    /**
-     * Queries whether the given effect should be shown in the HUD.
-     * <p>
-     * By default, this returns {@code true}.
-     */
+    /// Queries whether the given effect should be shown in the HUD.
+    ///
+    /// By default, this returns `true`.
     default boolean isVisibleInGui(MobEffectInstance instance) {
         return true;
     }
 
-    /**
-     * Renders the icon of the specified effect in the player's inventory.
-     * This can be used to render icons from your own texture sheet.
-     *
-     * @param instance    The effect instance
-     * @param screen      The effect-rendering screen
-     * @param guiGraphics The gui graphics
-     * @param x           The x coordinate
-     * @param y           The y coordinate
-     * @param blitOffset  The blit offset
-     * @return true to prevent default rendering, false otherwise
-     */
+    /// Renders the icon of the specified effect in the player's inventory.
+    /// This can be used to render icons from your own texture sheet.
+    ///
+    /// @param instance    The effect instance
+    /// @param screen      The effect-rendering screen
+    /// @param guiGraphics The gui graphics
+    /// @param x           The x coordinate
+    /// @param y           The y coordinate
+    /// @param blitOffset  The blit offset
+    /// @return true to prevent default rendering, false otherwise
     default boolean renderInventoryIcon(MobEffectInstance instance, AbstractContainerScreen<?> screen, GuiGraphicsExtractor guiGraphics, int x, int y, int blitOffset) {
         return false;
     }
 
-    /**
-     * Renders the text of the specified effect in the player's inventory.
-     *
-     * @param instance    The effect instance
-     * @param screen      The effect-rendering screen
-     * @param guiGraphics The gui graphics
-     * @param x           The x coordinate
-     * @param y           The y coordinate
-     * @param blitOffset  The blit offset
-     * @return true to prevent default rendering, false otherwise
-     */
+    /// Renders the text of the specified effect in the player's inventory.
+    ///
+    /// @param instance    The effect instance
+    /// @param screen      The effect-rendering screen
+    /// @param guiGraphics The gui graphics
+    /// @param x           The x coordinate
+    /// @param y           The y coordinate
+    /// @param blitOffset  The blit offset
+    /// @return true to prevent default rendering, false otherwise
     default boolean renderInventoryText(MobEffectInstance instance, AbstractContainerScreen<?> screen, GuiGraphicsExtractor guiGraphics, int x, int y, int blitOffset) {
         return false;
     }
 
-    /**
-     * Renders the icon of the specified effect on the player's HUD.
-     * This can be used to render icons from your own texture sheet.
-     *
-     * @param instance    The effect instance
-     * @param gui         The gui
-     * @param guiGraphics The gui graphics
-     * @param x           The x coordinate
-     * @param y           The y coordinate
-     * @param z           The z depth
-     * @param alpha       The alpha value. Blinks when the effect is about to run out
-     * @return true to prevent default rendering, false otherwise
-     */
+    /// Renders the icon of the specified effect on the player's HUD.
+    /// This can be used to render icons from your own texture sheet.
+    ///
+    /// @param instance    The effect instance
+    /// @param gui         The gui
+    /// @param guiGraphics The gui graphics
+    /// @param x           The x coordinate
+    /// @param y           The y coordinate
+    /// @param z           The z depth
+    /// @param alpha       The alpha value. Blinks when the effect is about to run out
+    /// @return true to prevent default rendering, false otherwise
     default boolean renderGuiIcon(MobEffectInstance instance, Gui gui, GuiGraphicsExtractor guiGraphics, int x, int y, float z, float alpha) {
         return false;
     }

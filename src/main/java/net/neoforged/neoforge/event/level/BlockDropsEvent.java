@@ -20,13 +20,11 @@ import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.common.loot.LootModifier;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Fired when a block is broken and the drops have been determined, but before they have been added to the world. This event can be used to manipulate the dropped items and experience.
- * <p>
- * No guarantees can be made about the block. It will either have already been removed from the world, or will be removed after the event terminates.
- * <p>
- * If you wish to edit the state of the block in-world, use {@link BreakEvent}.
- */
+/// Fired when a block is broken and the drops have been determined, but before they have been added to the world. This event can be used to manipulate the dropped items and experience.
+///
+/// No guarantees can be made about the block. It will either have already been removed from the world, or will be removed after the event terminates.
+///
+/// If you wish to edit the state of the block in-world, use [BreakEvent].
 public class BlockDropsEvent extends BlockEvent implements ICancellableEvent {
     @Nullable
     private final BlockEntity blockEntity;
@@ -36,17 +34,15 @@ public class BlockDropsEvent extends BlockEvent implements ICancellableEvent {
     private final ItemStack tool;
     private int experience;
 
-    /**
-     * Constructs a new BlockDropsEvent
-     *
-     * @param level       The level of the broken block
-     * @param pos         The position of the broken block
-     * @param state       The state of the broken block
-     * @param blockEntity The block entity of the broken block, if available
-     * @param drops       The list of drops from {@link Block#getDrops}
-     * @param breaker     The entity who broke the block, if any
-     * @param tool        The tool used to break the block. May be empty
-     */
+    /// Constructs a new BlockDropsEvent
+    ///
+    /// @param level       The level of the broken block
+    /// @param pos         The position of the broken block
+    /// @param state       The state of the broken block
+    /// @param blockEntity The block entity of the broken block, if available
+    /// @param drops       The list of drops from [Block#getDrops]
+    /// @param breaker     The entity who broke the block, if any
+    /// @param tool        The tool used to break the block. May be empty
     public BlockDropsEvent(ServerLevel level, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, List<ItemEntity> drops, @Nullable Entity breaker, ItemStack tool) {
         super(level, pos, state);
         this.blockEntity = blockEntity;
@@ -57,46 +53,36 @@ public class BlockDropsEvent extends BlockEvent implements ICancellableEvent {
         this.experience = EnchantmentHelper.processBlockExperience(level, tool, state.getExpDrop(level, pos, blockEntity, breaker, tool));
     }
 
-    /**
-     * Returns a mutable list of item entities that will be dropped by this block.
-     * <p>
-     * When this event completes successfully, all entities in this list will be added to the world.
-     * 
-     * @return A mutable list of item entities.
-     * @apiNote Prefer using {@link LootModifier}s to add additional loot drops.
-     */
+    /// Returns a mutable list of item entities that will be dropped by this block.
+    ///
+    /// When this event completes successfully, all entities in this list will be added to the world.
+    ///
+    /// @return A mutable list of item entities.
+    /// @apiNote Prefer using [LootModifier]s to add additional loot drops.
     public List<ItemEntity> getDrops() {
         return this.drops;
     }
 
-    /**
-     * {@return the block entity from the current position, if available}
-     */
+    /// {@return the block entity from the current position, if available}
     @Nullable
     public BlockEntity getBlockEntity() {
         return blockEntity;
     }
 
-    /**
-     * {@return the entity that broke the block, or null if unknown}
-     */
+    /// {@return the entity that broke the block, or null if unknown}
     @Nullable
     public Entity getBreaker() {
         return this.breaker;
     }
 
-    /**
-     * {@return the tool used when breaking this block; may be empty}
-     */
+    /// {@return the tool used when breaking this block; may be empty}
     public ItemStack getTool() {
         return this.tool;
     }
 
-    /**
-     * Cancels this event, preventing any drops from being spawned and preventing {@link Block#spawnAfterBreak} from being called.
-     * <p>
-     * Also prevents experience from being spawned.
-     */
+    /// Cancels this event, preventing any drops from being spawned and preventing [Block#spawnAfterBreak] from being called.
+    ///
+    /// Also prevents experience from being spawned.
     @Override
     public void setCanceled(boolean canceled) {
         ICancellableEvent.super.setCanceled(canceled);
@@ -107,19 +93,15 @@ public class BlockDropsEvent extends BlockEvent implements ICancellableEvent {
         return (ServerLevel) super.getLevel();
     }
 
-    /**
-     * {@return the amount of experience points that will be dropped by the block}
-     */
+    /// {@return the amount of experience points that will be dropped by the block}
     public int getDroppedExperience() {
         return experience;
     }
 
-    /**
-     * Set the amount of experience points that will be dropped by the block. This is the true value, after enchantments have been applied.
-     *
-     * @param experience The new amount. Must not be negative.
-     * @apiNote When cancelled, no experience is dropped, regardless of this value.
-     */
+    /// Set the amount of experience points that will be dropped by the block. This is the true value, after enchantments have been applied.
+    ///
+    /// @param experience The new amount. Must not be negative.
+    /// @apiNote When cancelled, no experience is dropped, regardless of this value.
     public void setDroppedExperience(int experience) {
         Preconditions.checkArgument(experience >= 0, "May not set a negative experience drop.");
         this.experience = experience;

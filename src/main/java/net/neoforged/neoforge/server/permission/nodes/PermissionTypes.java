@@ -8,9 +8,7 @@ package net.neoforged.neoforge.server.permission.nodes;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Default PermissionTypes, if you need additional ones, please PR it.
- */
+/// Default PermissionTypes, if you need additional ones, please PR it.
 public final class PermissionTypes {
     public static final PermissionType<Boolean> BOOLEAN = new PermissionType<>(Boolean.class, "boolean");
     public static final PermissionType<Integer> INTEGER = new PermissionType<>(Integer.class, "integer");

@@ -15,17 +15,15 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.EventHooks;
 import org.jspecify.annotations.Nullable;
 
-/**
- * {@link FurnaceFuelBurnTimeEvent} is fired when determining the fuel value for an ItemStack. <br>
- * <br>
- * To set the burn time of your own item, use {@link Item#getBurnTime(ItemStack, RecipeType, FuelValues)} instead.<br>
- * <br>
- * This event is fired from {@link EventHooks#getItemBurnTime(ItemStack, int, RecipeType, FuelValues)}.<br>
- * <br>
- * This event is {@link ICancellableEvent} to prevent later handlers from changing the value.<br>
- * <br>
- * This event is fired on the {@link NeoForge#EVENT_BUS}.
- **/
+/// [FurnaceFuelBurnTimeEvent] is fired when determining the fuel value for an ItemStack.
+///
+/// To set the burn time of your own item, use [Item#getBurnTime(ItemStack, RecipeType, FuelValues)] instead.
+///
+/// This event is fired from [EventHooks#getItemBurnTime(ItemStack, int, RecipeType, FuelValues)].
+///
+/// This event is [ICancellableEvent] to prevent later handlers from changing the value.
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
 public class FurnaceFuelBurnTimeEvent extends Event implements ICancellableEvent {
     private final ItemStack itemStack;
     @Nullable
@@ -40,33 +38,24 @@ public class FurnaceFuelBurnTimeEvent extends Event implements ICancellableEvent
         this.fuelValues = fuelValues;
     }
 
-    /**
-     * Get the ItemStack "fuel" in question.
-     */
+    /// Get the ItemStack "fuel" in question.
     public ItemStack getItemStack() {
         return itemStack;
     }
 
-    /**
-     *
-     * Get the recipe type for which to obtain the burn time, if known.
-     */
+    /// Get the recipe type for which to obtain the burn time, if known.
     @Nullable
     public RecipeType<?> getRecipeType() {
         return recipeType;
     }
 
-    /**
-     * Get the {@link FuelValues} populated from the {@link net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps#FURNACE_FUELS data map}
-     */
+    /// Get the [FuelValues] populated from the [`data map`][net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps#FURNACE\_FUELS]
     public FuelValues getFuelValues() {
         return fuelValues;
     }
 
-    /**
-     * Set the burn time for the given ItemStack.
-     * Setting it to 0 will prevent the item from being used as fuel, overriding vanilla's decision.
-     */
+    /// Set the burn time for the given ItemStack.
+    /// Setting it to 0 will prevent the item from being used as fuel, overriding vanilla's decision.
     public void setBurnTime(int burnTime) {
         if (burnTime >= 0) {
             this.burnTime = burnTime;
@@ -74,13 +63,11 @@ public class FurnaceFuelBurnTimeEvent extends Event implements ICancellableEvent
         }
     }
 
-    /**
-     * The resulting value of this event, the burn time for the ItemStack.
-     * A value of 0 will prevent the item from being used as fuel, overriding vanilla's decision.
-     * <p>
-     * The initial burn time can come from either the {@link net.neoforged.neoforge.common.extensions.IItemExtension#getBurnTime(ItemStack, RecipeType, FuelValues) extension method}
-     * or the {@link net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps#FURNACE_FUELS data map} through {@link FuelValues}.
-     */
+    /// The resulting value of this event, the burn time for the ItemStack.
+    /// A value of 0 will prevent the item from being used as fuel, overriding vanilla's decision.
+    ///
+    /// The initial burn time can come from either the [`extension method`][net.neoforged.neoforge.common.extensions.IItemExtension#getBurnTime(ItemStack, RecipeType, FuelValues)]
+    /// or the [`data map`][net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps#FURNACE\_FUELS] through [FuelValues].
     public int getBurnTime() {
         return burnTime;
     }

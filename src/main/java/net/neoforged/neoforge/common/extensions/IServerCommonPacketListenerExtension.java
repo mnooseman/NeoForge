@@ -12,30 +12,22 @@ import net.minecraft.network.protocol.common.ServerCommonPacketListener;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Extension interface for {@link ServerCommonPacketListener}
- */
+/// Extension interface for [ServerCommonPacketListener]
 public interface IServerCommonPacketListenerExtension extends ICommonPacketListener {
-    /**
-     * {@inheritDoc}
-     */
+    /// {@inheritDoc}
     @Override
     default void send(CustomPacketPayload payload) {
         this.send(new ClientboundCustomPayloadPacket(payload));
     }
 
-    /**
-     * Sends a packet to the client of this listener.
-     *
-     * @param listener An optional callback for when the payload is sent
-     */
+    /// Sends a packet to the client of this listener.
+    ///
+    /// @param listener An optional callback for when the payload is sent
     void send(Packet<?> packet, @Nullable ChannelFutureListener listener);
 
-    /**
-     * Sends a payload to the client of this listener.
-     *
-     * @param listener An optional callback for when the payload is sent
-     */
+    /// Sends a payload to the client of this listener.
+    ///
+    /// @param listener An optional callback for when the payload is sent
     default void send(CustomPacketPayload payload, @Nullable ChannelFutureListener listener) {
         this.send(new ClientboundCustomPayloadPacket(payload), listener);
     }

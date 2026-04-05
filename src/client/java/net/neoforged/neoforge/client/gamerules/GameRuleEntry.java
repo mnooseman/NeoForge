@@ -17,9 +17,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Copy of {@link AbstractGameRulesScreen.GameRuleEntry} modified to be used in a static context.
- */
+/// Copy of [AbstractGameRulesScreen.GameRuleEntry] modified to be used in a static context.
 public abstract class GameRuleEntry extends AbstractGameRulesScreen.RuleEntry {
     private final List<FormattedCharSequence> label;
     protected final List<AbstractWidget> children = Lists.newArrayList();

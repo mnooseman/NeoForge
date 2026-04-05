@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.common.NeoForgeMod;
 
-/** Ingredient that matches if all child ingredients match */
+/// Ingredient that matches if all child ingredients match
 public record IntersectionIngredient(List<Ingredient> children) implements ICustomIngredient {
     public IntersectionIngredient {
         if (children.isEmpty()) {
@@ -30,12 +30,10 @@ public record IntersectionIngredient(List<Ingredient> children) implements ICust
                             Ingredient.CODEC.listOf(1, Integer.MAX_VALUE).fieldOf("children").forGetter(IntersectionIngredient::children))
                     .apply(builder, IntersectionIngredient::new));
 
-    /**
-     * Gets an intersection ingredient
-     * 
-     * @param ingredients List of ingredients to match
-     * @return Ingredient that only matches if all the passed ingredients match
-     */
+    /// Gets an intersection ingredient
+    ///
+    /// @param ingredients List of ingredients to match
+    /// @return Ingredient that only matches if all the passed ingredients match
     public static Ingredient of(Ingredient... ingredients) {
         if (ingredients.length == 1)
             return ingredients[0];

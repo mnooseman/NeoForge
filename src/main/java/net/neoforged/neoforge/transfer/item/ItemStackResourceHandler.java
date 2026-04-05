@@ -16,58 +16,47 @@ import net.neoforged.neoforge.transfer.TransferPreconditions;
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
-/**
- * A <strong>single-index</strong> item resource handler, backed by an {@link ItemStack}.
- * Implementors should at least override {@link #getStack} and {@link #setStack},
- * and probably {@link #onRootCommit} as well for {@code setChanged()} and similar calls.
- *
- * <p>{@link #isValid} can be used for more precise control over which items may be stored.
- * {@link #getCapacity(ItemResource)} can be overridden to change the maximum capacity depending on the item resource.
- */
+/// A **single-index** item resource handler, backed by an [ItemStack].
+/// Implementors should at least override [#getStack] and [#setStack],
+/// and probably [#onRootCommit] as well for `setChanged()` and similar calls.
+///
+/// [#isValid] can be used for more precise control over which items may be stored.
+/// [#getCapacity(ItemResource)] can be overridden to change the maximum capacity depending on the item resource.
 public abstract class ItemStackResourceHandler extends SnapshotJournal<ItemStack> implements ResourceHandler<ItemResource>, ValueIOSerializable {
     public static final String VALUE_IO_KEY = "stack";
 
-    /**
-     * Return the stack of this handler. It will be modified directly sometimes to avoid needless copies.
-     * However, any mutation of the stack will directly be followed by a call to {@link #setStack}.
-     * This means that either returning the backing stack directly or a copy is safe.
-     * If returning a copy, consider overriding {@link #getAmountAsLong} and {@link #getResource} to avoid unnecessary copies.
-     *
-     * @return The current stack.
-     */
+    /// Return the stack of this handler. It will be modified directly sometimes to avoid needless copies.
+    /// However, any mutation of the stack will directly be followed by a call to [#setStack].
+    /// This means that either returning the backing stack directly or a copy is safe.
+    /// If returning a copy, consider overriding [#getAmountAsLong] and [#getResource] to avoid unnecessary copies.
+    ///
+    /// @return The current stack.
     protected abstract ItemStack getStack();
 
-    /**
-     * Set the stack of this handler.
-     */
+    /// Set the stack of this handler.
     protected abstract void setStack(ItemStack stack);
 
-    /**
-     * Return {@code true} if the passed non-empty item resource can fit in this handler, {@code false} otherwise.
-     *
-     * <p>The result of this function is used in the provided implementations of:
-     * <ul>
-     * <li>{@link #isValid(int, ItemResource)}, to report which items are valid;</li>
-     * <li>{@link #getCapacityAsLong(int, ItemResource)}, to report a capacity of {@code 0} for invalid items;</li>
-     * <li>{@link #insert(int, ItemResource, int, TransactionContext)}, to reject items that cannot fit in this handler.</li>
-     * </ul>
-     */
+    /// Return `true` if the passed non-empty item resource can fit in this handler, `false` otherwise.
+    ///
+    /// The result of this function is used in the provided implementations of:
+    ///
+    ///   - [#isValid(int, ItemResource)], to report which items are valid;
+    ///   - [#getCapacityAsLong(int, ItemResource)], to report a capacity of `0` for invalid items;
+    ///   - [#insert(int, ItemResource, int, TransactionContext)], to reject items that cannot fit in this handler.
     protected boolean isValid(ItemResource resource) {
         return true;
     }
 
-    /**
-     * Return the maximum capacity of this handler for the passed item resource.
-     * If the passed item resource is empty, an estimate should be returned.
-     *
-     * <p>If the capacity should be limited by the max stack size of the item, this function must take it into account.
-     * Additionally, the empty resource should be special-cased to return the intended maximum capacity of the handler,
-     * as it will otherwise report a {@linkplain ItemResource#getMaxStackSize() max stack size} of 1.
-     * For example, a handler with a maximum count of 4, or less for items that have a smaller max stack size,
-     * should override this to return {@code resource.isEmpty() ? 4 : Math.min(resource.getMaxStackSize(), 4)}.
-     *
-     * @return The maximum capacity of this handler for the passed item resource.
-     */
+    /// Return the maximum capacity of this handler for the passed item resource.
+    /// If the passed item resource is empty, an estimate should be returned.
+    ///
+    /// If the capacity should be limited by the max stack size of the item, this function must take it into account.
+    /// Additionally, the empty resource should be special-cased to return the intended maximum capacity of the handler,
+    /// as it will otherwise report a [max stack size][ItemResource#getMaxStackSize()] of 1.
+    /// For example, a handler with a maximum count of 4, or less for items that have a smaller max stack size,
+    /// should override this to return `resource.isEmpty() ? 4 : Math.min(resource.getMaxStackSize(), 4)`.
+    ///
+    /// @return The maximum capacity of this handler for the passed item resource.
     protected int getCapacity(ItemResource resource) {
         return resource.isEmpty() ? Item.ABSOLUTE_MAX_STACK_SIZE : Math.min(resource.getMaxStackSize(), Item.ABSOLUTE_MAX_STACK_SIZE);
     }

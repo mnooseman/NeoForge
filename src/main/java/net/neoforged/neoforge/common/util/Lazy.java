@@ -8,25 +8,19 @@ package net.neoforged.neoforge.common.util;
 import java.util.function.Supplier;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Proxy object for a value that is calculated on first access, and can be refreshed as well.
- * 
- * @param <T> The type of the value
- */
+/// Proxy object for a value that is calculated on first access, and can be refreshed as well.
+///
+/// @param <T> The type of the value
 public final class Lazy<T> implements Supplier<T> {
-    /**
-     * Constructs a lazy-initialized object.
-     *
-     * @param supplier The supplier for the value, to be called the first time the value is needed,
-     *                 or whenever the cache has been invalidated.
-     */
+    /// Constructs a lazy-initialized object.
+    ///
+    /// @param supplier The supplier for the value, to be called the first time the value is needed,
+    ///                 or whenever the cache has been invalidated.
     public static <T> Lazy<T> of(Supplier<T> supplier) {
         return new Lazy<>(supplier);
     }
 
-    /**
-     * Invalidates the cache, causing the supplier to be called again on the next access.
-     */
+    /// Invalidates the cache, causing the supplier to be called again on the next access.
     public synchronized void invalidate() {
         this.cachedValue = null;
     }

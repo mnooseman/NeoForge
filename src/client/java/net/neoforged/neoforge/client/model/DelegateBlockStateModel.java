@@ -15,13 +15,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 
-/**
- * A {@link BlockStateModel} that delegates all calls to another {@link BlockStateModel}.
- *
- * <p>There is one exception: the {@link #createGeometryKey} method, which is not delegated.
- * The default implementation of this method returns {@code null},
- * meaning that the geometry of the delegate model cannot be cached using the key.
- */
+/// A [BlockStateModel] that delegates all calls to another [BlockStateModel].
+///
+/// There is one exception: the [#createGeometryKey] method, which is not delegated.
+/// The default implementation of this method returns `null`,
+/// meaning that the geometry of the delegate model cannot be cached using the key.
 public abstract class DelegateBlockStateModel implements BlockStateModel {
     protected final BlockStateModel delegate;
 

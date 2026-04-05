@@ -13,16 +13,14 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Superclass for sound related events.
- *
- * <p>These events are fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
- * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- *
- * @see SoundSourceEvent
- * @see PlaySoundEvent
- * @see SoundEngineLoadEvent
- */
+/// Superclass for sound related events.
+///
+/// These events are fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+/// only on the [logical client][LogicalSide#CLIENT].
+///
+/// @see SoundSourceEvent
+/// @see PlaySoundEvent
+/// @see SoundEngineLoadEvent
 public abstract class SoundEvent extends Event {
     private final SoundEngine engine;
 
@@ -31,22 +29,18 @@ public abstract class SoundEvent extends Event {
         this.engine = engine;
     }
 
-    /**
-     * {@return the sound engine}
-     */
+    /// {@return the sound engine}
     public SoundEngine getEngine() {
         return engine;
     }
 
-    /**
-     * Superclass for when a sound has started to play on an audio channel.
-     *
-     * <p>These events are fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
-     * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
-     *
-     * @see PlaySoundSourceEvent
-     * @see PlayStreamingSourceEvent
-     */
+    /// Superclass for when a sound has started to play on an audio channel.
+    ///
+    /// These events are fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+    /// only on the [logical client][LogicalSide#CLIENT].
+    ///
+    /// @see PlaySoundSourceEvent
+    /// @see PlayStreamingSourceEvent
     public static abstract class SoundSourceEvent extends SoundEvent {
         private final SoundInstance sound;
         private final Channel channel;
@@ -60,23 +54,17 @@ public abstract class SoundEvent extends Event {
             this.channel = channel;
         }
 
-        /**
-         * {@return the sound being played}
-         */
+        /// {@return the sound being played}
         public SoundInstance getSound() {
             return sound;
         }
 
-        /**
-         * {@return the audio channel on which the sound is playing on}
-         */
+        /// {@return the audio channel on which the sound is playing on}
         public Channel getChannel() {
             return channel;
         }
 
-        /**
-         * {@return the name of the sound being played} This is equivalent to the path of the location of the original sound.
-         */
+        /// {@return the name of the sound being played} This is equivalent to the path of the location of the original sound.
         public String getName() {
             return name;
         }

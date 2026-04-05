@@ -27,14 +27,12 @@ import net.neoforged.fml.loading.progress.ProgressMeter;
 import net.neoforged.fml.loading.progress.StartupNotificationManager;
 import net.neoforged.neoforge.client.extensions.blaze3d.GlDeviceExtension;
 
-/**
- * This is an implementation of the LoadingOverlay that calls back into the early window rendering, as part of the
- * game loading cycle. We completely replace the {@link #render(GuiGraphicsExtractor, int, int, float)} call from the parent
- * with one of our own, that allows us to blend our early loading screen into the main window, in the same manner as
- * the Mojang screen. It also allows us to see and tick appropriately as the later stages of the loading system run.
- * <p>
- * It is somewhat a copy of the superclass render method.
- */
+/// This is an implementation of the LoadingOverlay that calls back into the early window rendering, as part of the
+/// game loading cycle. We completely replace the [#render(GuiGraphicsExtractor, int, int, float)] call from the parent
+/// with one of our own, that allows us to blend our early loading screen into the main window, in the same manner as
+/// the Mojang screen. It also allows us to see and tick appropriately as the later stages of the loading system run.
+///
+/// It is somewhat a copy of the superclass render method.
 @SuppressWarnings("UnstableApiUsage")
 public class NeoForgeLoadingOverlay extends LoadingOverlay {
     public static final Identifier LOADING_OVERLAY_TEXTURE_ID = Identifier.parse("neoforge:loading_overlay");

@@ -21,11 +21,9 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 
-/**
- * Utility class for various command-related operations.
- * <p>
- * <strong>For modders and NeoForge to both use.</strong>
- */
+/// Utility class for various command-related operations.
+///
+/// **For modders and NeoForge to both use.**
 public final class CommandUtils {
     private CommandUtils() {}
 

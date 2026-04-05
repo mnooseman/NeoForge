@@ -14,11 +14,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.Event;
 import net.neoforged.fml.event.IModBusEvent;
 
-/**
- * Fired in order to add additional {@link BlockState}s to foreign {@link PoiType}s.
- * <p>
- * This event is fired on the mod-specific event bus.
- */
+/// Fired in order to add additional [BlockState]s to foreign [PoiType]s.
+///
+/// This event is fired on the mod-specific event bus.
 public final class ExtendPoiTypesEvent extends Event implements IModBusEvent {
     private final BiConsumer<ResourceKey<PoiType>, Set<BlockState>> registrar;
 
@@ -26,22 +24,18 @@ public final class ExtendPoiTypesEvent extends Event implements IModBusEvent {
         this.registrar = registrar;
     }
 
-    /**
-     * Add the provided {@link Block}'s {@link BlockState}s to the {@link PoiType#matchingStates} of the provided {@link PoiType}
-     *
-     * @param typeKey The {@link ResourceKey} of the {@link PoiType} to append the states to
-     * @param block   The {@link Block} whose {@link BlockState}s to append to the PoI type
-     */
+    /// Add the provided [Block]'s [BlockState]s to the [PoiType#matchingStates] of the provided [PoiType]
+    ///
+    /// @param typeKey The [ResourceKey] of the [PoiType] to append the states to
+    /// @param block   The [Block] whose [BlockState]s to append to the PoI type
     public void addBlockToPoi(ResourceKey<PoiType> typeKey, Block block) {
         this.addStatesToPoi(typeKey, Set.copyOf(block.getStateDefinition().getPossibleStates()));
     }
 
-    /**
-     * Add the provided {@link BlockState}s to the {@link PoiType#matchingStates} of the provided {@link PoiType}
-     *
-     * @param typeKey The {@link ResourceKey} of the {@link PoiType} to append the states to
-     * @param states  The {@link BlockState}s to append to the PoI type
-     */
+    /// Add the provided [BlockState]s to the [PoiType#matchingStates] of the provided [PoiType]
+    ///
+    /// @param typeKey The [ResourceKey] of the [PoiType] to append the states to
+    /// @param states  The [BlockState]s to append to the PoI type
     public void addStatesToPoi(ResourceKey<PoiType> typeKey, Set<BlockState> states) {
         this.registrar.accept(typeKey, states);
     }

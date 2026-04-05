@@ -19,12 +19,10 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Composite holdersets have component holdersets and possibly owner holdersets
- * (which have this holderset as a component).
- * When their component holderset(s) invalidate, they clear any cached data and then
- * invalidate their owner holdersets.
- */
+/// Composite holdersets have component holdersets and possibly owner holdersets
+/// (which have this holderset as a component).
+/// When their component holderset(s) invalidate, they clear any cached data and then
+/// invalidate their owner holdersets.
 public abstract class CompositeHolderSet<T> implements ICustomHolderSet<T> {
     private final List<Runnable> owners = new ArrayList<>();
     private final List<HolderSet<T>> components;
@@ -41,9 +39,7 @@ public abstract class CompositeHolderSet<T> implements ICustomHolderSet<T> {
         }
     }
 
-    /**
-     * {@return immutable Set of Holders given this composite holderset's component holdersets}
-     */
+    /// {@return immutable Set of Holders given this composite holderset's component holdersets}
     protected abstract Set<Holder<T>> createSet();
 
     public List<HolderSet<T>> getComponents() {
@@ -139,20 +135,17 @@ public abstract class CompositeHolderSet<T> implements ICustomHolderSet<T> {
         return this.getList().iterator();
     }
 
-    /**
-     * Maps the sub-holdersets of this composite such that,
-     * if the list contains more than one element, and is non-homogenous,
-     * each element of the list will serialize as an object.
-     * Prevents crashes from trying to serialize non-homogenous lists to NBT.
-     * 
-     * Lists are considered non-homogenous if it contains more than one serialization type of holderset.
-     * Holdersets may be serialized as strings, lists, or maps.
-     * 
-     * @see {@link #isHomogenous}
-     * @return List of holdersets with homogenous serialization behavior.
-     *         Returns a new List if size > 1 and serialization would be non-homogenous,
-     *         otherwise returns the composite's existing List.
-     */
+    /// Maps the sub-holdersets of this composite such that,
+    /// if the list contains more than one element, and is non-homogenous,
+    /// each element of the list will serialize as an object.
+    /// Prevents crashes from trying to serialize non-homogenous lists to NBT.
+    /// Lists are considered non-homogenous if it contains more than one serialization type of holderset.
+    /// Holdersets may be serialized as strings, lists, or maps.
+    ///
+    /// @see [#isHomogenous]
+    /// @return List of holdersets with homogenous serialization behavior.
+    ///         Returns a new List if size > 1 and serialization would be non-homogenous,
+    ///         otherwise returns the composite's existing List.
     public List<HolderSet<T>> homogenize() {
         List<HolderSet<T>> components = this.getComponents();
 
@@ -173,11 +166,9 @@ public abstract class CompositeHolderSet<T> implements ICustomHolderSet<T> {
         return outputs;
     }
 
-    /**
-     * @return True if all of our sub-holdersets have the same {@link SerializationType} (string, list, or object).
-     *         False if we have more than one holderset AND if either we have more than one serialization type among them,
-     *         or any holderset is {@link SerializationType.UNKNOWN}.
-     */
+    /// @return True if all of our sub-holdersets have the same [SerializationType] (string, list, or object).
+    ///         False if we have more than one holderset AND if either we have more than one serialization type among them,
+    ///         or any holderset is [SerializationType.UNKNOWN].
     public boolean isHomogenous() {
         final List<HolderSet<T>> holderSets = this.getComponents();
 

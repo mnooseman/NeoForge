@@ -9,16 +9,13 @@ import net.minecraft.core.NonNullList;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.transfer.StacksResourceHandler;
 
-/**
- * Base implementation of a {@code ResourceHandler<FluidResource>} backed by a list of {@link FluidStack}s.
- *
- * <p>The following methods will typically be overridden:
- * <ul>
- * <li>(optional) {@link #isValid} to limit which resources are allowed in this handler; by default any resource is allowed.</li>
- * <li>(optional) {@link #getCapacity} to specify the capacity of this handler; by default the {@link #capacity} given in the constructor is used.</li>
- * <li>(recommended) {@link #onContentsChanged} to react to changes in this handler, for example to trigger {@code setChanged()}.</li>
- * </ul>
- */
+/// Base implementation of a `ResourceHandler<FluidResource>` backed by a list of [FluidStack]s.
+///
+/// The following methods will typically be overridden:
+///
+///   - (optional) [#isValid] to limit which resources are allowed in this handler; by default any resource is allowed.
+///   - (optional) [#getCapacity] to specify the capacity of this handler; by default the [#capacity] given in the constructor is used.
+///   - (recommended) [#onContentsChanged] to react to changes in this handler, for example to trigger `setChanged()`.
 public class FluidStacksResourceHandler extends StacksResourceHandler<FluidStack, FluidResource> {
     protected int capacity;
 

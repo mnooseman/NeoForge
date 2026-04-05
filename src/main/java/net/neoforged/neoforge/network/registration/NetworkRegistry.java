@@ -68,30 +68,24 @@ import org.jetbrains.annotations.VisibleForTesting;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
-/**
- * Core registry for all modded networking.
- * <p>
- * This registry is responsible for storing all known modded payloads, and for handling the negotiation of modded network channels between the client and the server.
- * <p>
- * Additionally, this registry is responsible for handling all packets that are not natively known once they arrive at the receiving end.
- * <p>
- * To prevent payloads from being send to a client that has no idea what to do with them, the registry provides endpoints for the vanilla code base to check if a packet can be send to a client.
- */
+/// Core registry for all modded networking.
+///
+/// This registry is responsible for storing all known modded payloads, and for handling the negotiation of modded network channels between the client and the server.
+///
+/// Additionally, this registry is responsible for handling all packets that are not natively known once they arrive at the receiving end.
+///
+/// To prevent payloads from being send to a client that has no idea what to do with them, the registry provides endpoints for the vanilla code base to check if a packet can be send to a client.
 @ApiStatus.Internal
 public class NetworkRegistry {
-    /**
-     * Declared common networking versions currently supported by NeoForge.
-     * <p>
-     * At the time of writing, the only version in existence is 1.
-     */
+    /// Declared common networking versions currently supported by NeoForge.
+    ///
+    /// At the time of writing, the only version in existence is 1.
     public static final List<Integer> SUPPORTED_COMMON_NETWORKING_VERSIONS = List.of(1);
 
     private static final Logger LOGGER = LogUtils.getLogger();
 
-    /**
-     * Map of NeoForge payloads that may be sent before channel negotiation.
-     * TODO: Separate by protocol + flow.
-     */
+    /// Map of NeoForge payloads that may be sent before channel negotiation.
+    /// TODO: Separate by protocol + flow.
     protected static final Map<Identifier, StreamCodec<FriendlyByteBuf, ? extends CustomPacketPayload>> BUILTIN_PAYLOADS = ImmutableMap.of(
             MinecraftRegisterPayload.ID, MinecraftRegisterPayload.STREAM_CODEC,
             MinecraftUnregisterPayload.ID, MinecraftUnregisterPayload.STREAM_CODEC,
@@ -101,10 +95,8 @@ public class NetworkRegistry {
             CommonVersionPayload.ID, CommonVersionPayload.STREAM_CODEC,
             CommonRegisterPayload.ID, CommonRegisterPayload.STREAM_CODEC);
 
-    /**
-     * Registry of all custom payload handlers. The initial state of this map should reflect the protocols which support custom payloads.
-     * TODO: Change key type to a combination of protocol + flow.
-     */
+    /// Registry of all custom payload handlers. The initial state of this map should reflect the protocols which support custom payloads.
+    /// TODO: Change key type to a combination of protocol + flow.
     protected static final Map<ConnectionProtocol, Map<Identifier, PayloadRegistration<?>>> PAYLOAD_REGISTRATIONS = ImmutableMap.of(
             ConnectionProtocol.CONFIGURATION, new HashMap<>(),
             ConnectionProtocol.PLAY, new HashMap<>());
@@ -119,9 +111,7 @@ public class NetworkRegistry {
 
     protected NetworkRegistry() {}
 
-    /**
-     * Sets up the network registry by firing {@link RegisterPayloadHandlersEvent}, storing the resulting payload registrations in {@link #PAYLOAD_REGISTRATIONS}.
-     */
+    /// Sets up the network registry by firing [RegisterPayloadHandlersEvent], storing the resulting payload registrations in [#PAYLOAD\_REGISTRATIONS].
     public static void setup() {
         if (setup) {
             throw new IllegalStateException("The network registry can only be setup once.");
@@ -132,20 +122,18 @@ public class NetworkRegistry {
         setup = true;
     }
 
-    /**
-     * Registers a new payload.
-     * 
-     * @param <T>           The class of the payload.
-     * @param <B>           The class of the ByteBuf. Only {@link ConnectionProtocol#PLAY play} payloads may use {@link RegistryFriendlyByteBuf}.
-     * @param type          The type of the payload.
-     * @param codec         The codec for the payload.
-     * @param serverHandler The server-side handler for the payload. This handler will be executed on the network thread.
-     * @param clientHandler The client-side handler for the payload. This handler will be executed on the network thread.
-     * @param protocols     The protocols this payload supports being sent over. Only {@link ConnectionProtocol#CONFIGURATION configuration} and {@link ConnectionProtocol#PLAY play} are supported.
-     * @param flow          The flow of this payload. Specify {@link Optional#empty()} to support sending in both directions.
-     * @param version       The version of the payload. Increase the payload version if the codec logic or handler logic changes. Neo-Neo connections with mismatched versions are denied.
-     * @param optional      If the payload is optional. Any connection with missing non-optional payloads is denied.
-     */
+    /// Registers a new payload.
+    ///
+    /// @param <T>           The class of the payload.
+    /// @param <B>           The class of the ByteBuf. Only [`play`][ConnectionProtocol#PLAY] payloads may use [RegistryFriendlyByteBuf].
+    /// @param type          The type of the payload.
+    /// @param codec         The codec for the payload.
+    /// @param serverHandler The server-side handler for the payload. This handler will be executed on the network thread.
+    /// @param clientHandler The client-side handler for the payload. This handler will be executed on the network thread.
+    /// @param protocols     The protocols this payload supports being sent over. Only [`configuration`][ConnectionProtocol#CONFIGURATION] and [`play`][ConnectionProtocol#PLAY] are supported.
+    /// @param flow          The flow of this payload. Specify [Optional#empty()] to support sending in both directions.
+    /// @param version       The version of the payload. Increase the payload version if the codec logic or handler logic changes. Neo-Neo connections with mismatched versions are denied.
+    /// @param optional      If the payload is optional. Any connection with missing non-optional payloads is denied.
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public static <T extends CustomPacketPayload, B extends FriendlyByteBuf> void register(
             CustomPacketPayload.Type<T> type,
@@ -218,23 +206,21 @@ public class NetworkRegistry {
         byProtocol.put(type.id(), handler);
     }
 
-    /**
-     * Attempts to retrieve the {@link StreamCodec} for a non-vanilla payload.
-     * <p>
-     * This method hardcodes NeoForge custom packets, stored in {@link #BUILTIN_PAYLOADS}, which may be sent before negotiation.
-     * <p>
-     * If none of the hardcoded matches succeed, we instead query the registered handlers.
-     * <p>
-     * The only validation this method performs is that the {@link PacketFlow} is correct. Other checks should be done externally.
-     *
-     * @param id       The id of the payload.
-     * @param protocol The protocol of the connection.
-     * @param flow     The flow of the connection.
-     * @return A codec for the payload, or null if the payload should be discarded on receipt.
-     * 
-     * @see {@link #hasChannel(Connection, ConnectionProtocol, Identifier)} to check if a packet can be sent/received.
-     * @apiNote This method must not throw exceptions, as it is called within another codec on the network thread.
-     */
+    /// Attempts to retrieve the [StreamCodec] for a non-vanilla payload.
+    ///
+    /// This method hardcodes NeoForge custom packets, stored in [#BUILTIN\_PAYLOADS], which may be sent before negotiation.
+    ///
+    /// If none of the hardcoded matches succeed, we instead query the registered handlers.
+    ///
+    /// The only validation this method performs is that the [PacketFlow] is correct. Other checks should be done externally.
+    ///
+    /// @param id       The id of the payload.
+    /// @param protocol The protocol of the connection.
+    /// @param flow     The flow of the connection.
+    /// @return A codec for the payload, or null if the payload should be discarded on receipt.
+    ///
+    /// @see [#hasChannel(Connection, ConnectionProtocol, Identifier)] to check if a packet can be sent/received.
+    /// @apiNote This method must not throw exceptions, as it is called within another codec on the network thread.
     @Nullable
     @SuppressWarnings("unchecked")
     public static StreamCodec<? super FriendlyByteBuf, ? extends CustomPacketPayload> getCodec(Identifier id, ConnectionProtocol protocol, PacketFlow flow) {
@@ -267,25 +253,21 @@ public class NetworkRegistry {
         }
     }
 
-    /**
-     * Checks if a payload is a modded payload. A modded payload is any payload that does not have `minecraft` as the domain, and is not a discarded payload.
-     * <p>
-     * The special handling for {@link DiscardedPayload} is because it falsely reports its type as the type that failed to decode.
-     * 
-     * @return True if the payload is modded, and modded payload handling should be invoked for it.
-     */
+    /// Checks if a payload is a modded payload. A modded payload is any payload that does not have \`minecraft\` as the domain, and is not a discarded payload.
+    ///
+    /// The special handling for [DiscardedPayload] is because it falsely reports its type as the type that failed to decode.
+    ///
+    /// @return True if the payload is modded, and modded payload handling should be invoked for it.
     public static boolean isModdedPayload(CustomPacketPayload payload) {
         return !(payload instanceof DiscardedPayload) && !"minecraft".equals(payload.type().id().getNamespace());
     }
 
-    /**
-     * Handles modded payloads on the server. Invoked after built-in handling.
-     * <p>
-     * Called on the network thread.
-     *
-     * @param listener The listener which received the packet.
-     * @param packet   The packet that was received.
-     */
+    /// Handles modded payloads on the server. Invoked after built-in handling.
+    ///
+    /// Called on the network thread.
+    ///
+    /// @param listener The listener which received the packet.
+    /// @param packet   The packet that was received.
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public static void handleModdedPayload(ServerCommonPacketListener listener, ServerboundCustomPayloadPacket packet) {
         NetworkPayloadSetup payloadSetup = ChannelAttributes.getPayloadSetup(listener.getConnection());
@@ -324,21 +306,19 @@ public class NetworkRegistry {
         }
     }
 
-    /**
-     * Invoked by the server when it completes the negotiation with the client during the configuration phase.
-     * <p>
-     * This method determines what the versions of each of the channels are, and checks if the client and server have a compatible set of network channels.
-     * <p>
-     * If the negotiation fails, a custom packet is sent to the client to inform it of the failure, and which will allow the client to disconnect gracefully with an indicative error screen.
-     * <p>
-     * This method should only be invoked for modded connections.
-     * Use {@link #initializeOtherConnection(ServerConfigurationPacketListener)} to indicate that during the configuration phase of the network handshake between a client and the server, a vanilla connection was detected.
-     * <p>
-     * Invoked on the network thread.
-     *
-     * @param listener       The listener which completed the negotiation.
-     * @param clientChannels The network channels that the client has available.
-     */
+    /// Invoked by the server when it completes the negotiation with the client during the configuration phase.
+    ///
+    /// This method determines what the versions of each of the channels are, and checks if the client and server have a compatible set of network channels.
+    ///
+    /// If the negotiation fails, a custom packet is sent to the client to inform it of the failure, and which will allow the client to disconnect gracefully with an indicative error screen.
+    ///
+    /// This method should only be invoked for modded connections.
+    /// Use [#initializeOtherConnection(ServerConfigurationPacketListener)] to indicate that during the configuration phase of the network handshake between a client and the server, a vanilla connection was detected.
+    ///
+    /// Invoked on the network thread.
+    ///
+    /// @param listener       The listener which completed the negotiation.
+    /// @param clientChannels The network channels that the client has available.
     public static void initializeNeoForgeConnection(ServerConfigurationPacketListener listener, Map<ConnectionProtocol, Set<ModdedNetworkQueryComponent>> clientChannels) {
         ChannelAttributes.setPayloadSetup(listener.getConnection(), NetworkPayloadSetup.empty());
         ChannelAttributes.setConnectionType(listener.getConnection(), listener.getConnectionType());
@@ -374,12 +354,10 @@ public class NetworkRegistry {
         listener.send(new MinecraftRegisterPayload(nowListeningOn.build()));
     }
 
-    /**
-     * Invoked by the {@link ServerConfigurationPacketListenerImpl} when a vanilla or other connection is detected.
-     *
-     * @param listener The listener which detected the vanilla connection during the configuration phase.
-     * @return True if the vanilla connection should be handled by the server, false otherwise.
-     */
+    /// Invoked by the [ServerConfigurationPacketListenerImpl] when a vanilla or other connection is detected.
+    ///
+    /// @param listener The listener which detected the vanilla connection during the configuration phase.
+    /// @return True if the vanilla connection should be handled by the server, false otherwise.
     public static boolean initializeOtherConnection(ServerConfigurationPacketListener listener) {
         NetworkFilters.cleanIfNecessary(listener.getConnection());
 
@@ -415,13 +393,11 @@ public class NetworkRegistry {
         return true;
     }
 
-    /**
-     * Validates that a {@link ClientboundCustomPayloadPacket} may be sent to the client.
-     *
-     * @param packet   The packet that is about to be sent.
-     * @param listener The listener that wants to send the packet.
-     * @throws UnsupportedOperationException if the packet may not be sent.
-     */
+    /// Validates that a [ClientboundCustomPayloadPacket] may be sent to the client.
+    ///
+    /// @param packet   The packet that is about to be sent.
+    /// @param listener The listener that wants to send the packet.
+    /// @throws UnsupportedOperationException if the packet may not be sent.
     public static void checkPacket(Packet<?> packet, ServerCommonPacketListener listener) {
         if (packet instanceof ClientboundCustomPayloadPacket customPayloadPacket) {
             Identifier id = customPayloadPacket.payload().type().id();
@@ -437,13 +413,11 @@ public class NetworkRegistry {
         }
     }
 
-    /**
-     * Validates that a {@link ServerboundCustomPayloadPacket} may be sent to the server.
-     *
-     * @param packet   The packet that is about to be sent.
-     * @param listener The listener that wants to send the packet.
-     * @throws UnsupportedOperationException if the packet may not be sent.
-     */
+    /// Validates that a [ServerboundCustomPayloadPacket] may be sent to the server.
+    ///
+    /// @param packet   The packet that is about to be sent.
+    /// @param listener The listener that wants to send the packet.
+    /// @throws UnsupportedOperationException if the packet may not be sent.
     public static void checkPacket(Packet<?> packet, ClientCommonPacketListener listener) {
         if (packet instanceof ServerboundCustomPayloadPacket customPayloadPacket) {
             Identifier id = customPayloadPacket.payload().type().id();
@@ -459,39 +433,33 @@ public class NetworkRegistry {
         }
     }
 
-    /**
-     * Checks if a given payload is ad-hoc readable, that is, may be read without a negotiated channel being present.
-     * <p>
-     * This is possible when an optional registration exists for the payload.
-     *
-     * @param id   The id of the packet.
-     * @param flow The flow of the packet.
-     * @return True if the packet is ad-hoc readable, false otherwise.
-     */
+    /// Checks if a given payload is ad-hoc readable, that is, may be read without a negotiated channel being present.
+    ///
+    /// This is possible when an optional registration exists for the payload.
+    ///
+    /// @param id   The id of the packet.
+    /// @param flow The flow of the packet.
+    /// @return True if the packet is ad-hoc readable, false otherwise.
     protected static boolean hasAdhocChannel(ConnectionProtocol protocol, Identifier id, PacketFlow flow) {
         PayloadRegistration<?> reg = PAYLOAD_REGISTRATIONS.getOrDefault(protocol, Collections.emptyMap()).get(id);
         return reg != null && reg.optional() && reg.matchesFlow(flow);
     }
 
-    /**
-     * Checks if the packet listener's connection can send/receive the given payload.
-     *
-     * @param listener  The listener to check.
-     * @param payloadId The payload id to check.
-     * @return True if the listener has a connection setup that can transmit the given payload id, false otherwise.
-     */
+    /// Checks if the packet listener's connection can send/receive the given payload.
+    ///
+    /// @param listener  The listener to check.
+    /// @param payloadId The payload id to check.
+    /// @return True if the listener has a connection setup that can transmit the given payload id, false otherwise.
     public static boolean hasChannel(ICommonPacketListener listener, Identifier payloadId) {
         return hasChannel(listener.getConnection(), listener.protocol(), payloadId);
     }
 
-    /**
-     * Indicates whether the given connection has a connection setup that can transmit the given payload id.
-     *
-     * @param connection The connection to check.
-     * @param protocol   The protocol to check. Pass null to check against all protocols.
-     * @param payloadId  The payload id to check.
-     * @return True if the connection has a connection setup that can transmit the given payload id, false otherwise.
-     */
+    /// Indicates whether the given connection has a connection setup that can transmit the given payload id.
+    ///
+    /// @param connection The connection to check.
+    /// @param protocol   The protocol to check. Pass null to check against all protocols.
+    /// @param payloadId  The payload id to check.
+    /// @return True if the connection has a connection setup that can transmit the given payload id, false otherwise.
     public static boolean hasChannel(Connection connection, @Nullable ConnectionProtocol protocol, Identifier payloadId) {
         NetworkPayloadSetup payloadSetup = ChannelAttributes.getPayloadSetup(connection);
         if (payloadSetup != null) {
@@ -513,14 +481,12 @@ public class NetworkRegistry {
         return ChannelAttributes.getOrCreateAdHocChannels(connection).contains(payloadId);
     }
 
-    /**
-     * Filters the given packets for a bundle packet in the game phase of the connection.
-     *
-     * @param context The context of the connection.
-     * @param packets The packets to filter.
-     * @param <T>     The type of the listener.
-     * @return The filtered packets.
-     */
+    /// Filters the given packets for a bundle packet in the game phase of the connection.
+    ///
+    /// @param context The context of the connection.
+    /// @param packets The packets to filter.
+    /// @param <T>     The type of the listener.
+    /// @return The filtered packets.
     public static <T extends PacketListener> List<Packet<?>> filterGameBundlePackets(ChannelHandlerContext context, Iterable<Packet<? super T>> packets) {
         NetworkPayloadSetup payloadSetup = context.channel().attr(ChannelAttributes.PAYLOAD_SETUP).get();
         if (payloadSetup == null) {
@@ -554,11 +520,9 @@ public class NetworkRegistry {
         return toSend;
     }
 
-    /**
-     * Configures a mock connection for use in game tests. The mock connection will act as if the server and client are fully compatible and both NeoForge.
-     *
-     * @param connection The connection to configure.
-     */
+    /// Configures a mock connection for use in game tests. The mock connection will act as if the server and client are fully compatible and both NeoForge.
+    ///
+    /// @param connection The connection to configure.
     @VisibleForTesting
     public static void configureMockConnection(Connection connection) {
         ChannelAttributes.setPayloadSetup(connection, NetworkPayloadSetup.empty());
@@ -575,33 +539,27 @@ public class NetworkRegistry {
         NetworkFilters.injectIfNecessary(connection);
     }
 
-    /**
-     * Invoked to add to the known ad-hoc channels on a connection.
-     * <p>
-     * Invoked on the network thread.
-     *
-     * @param connection        The connection to add the channels to.
-     * @param resourceLocations The resource locations to add.
-     */
+    /// Invoked to add to the known ad-hoc channels on a connection.
+    ///
+    /// Invoked on the network thread.
+    ///
+    /// @param connection        The connection to add the channels to.
+    /// @param resourceLocations The resource locations to add.
     public static void onMinecraftRegister(Connection connection, Set<Identifier> resourceLocations) {
         ChannelAttributes.getOrCreateAdHocChannels(connection).addAll(resourceLocations);
     }
 
-    /**
-     * Invoked to remove from the known ad-hoc channels on a connection.
-     * <p>
-     * Invoked on the network thread.
-     *
-     * @param connection        The connection to remove the channels from.
-     * @param resourceLocations The resource locations to remove.
-     */
+    /// Invoked to remove from the known ad-hoc channels on a connection.
+    ///
+    /// Invoked on the network thread.
+    ///
+    /// @param connection        The connection to remove the channels from.
+    /// @param resourceLocations The resource locations to remove.
     public static void onMinecraftUnregister(Connection connection, Set<Identifier> resourceLocations) {
         ChannelAttributes.getOrCreateAdHocChannels(connection).removeAll(resourceLocations);
     }
 
-    /**
-     * {@return the initial channels for the configuration phase.}
-     */
+    /// {@return the initial channels for the configuration phase.}
     public static Set<Identifier> getInitialListeningChannels(PacketFlow flow) {
         // TODO: Separate builtins by flow and return them appropriately here.
         return BUILTIN_PAYLOADS.keySet();
@@ -618,16 +576,14 @@ public class NetworkRegistry {
         return nowForgottenChannels.build();
     }
 
-    /**
-     * Called when a {@link CommonVersionPayload} is received.
-     * Triggers a disconnect if none of the supplied version match our supported ones.
-     * Since we only support one version, we don't need to do further handling or record the "active" version just yet.
-     * <p>
-     * Invoked on the network thread.
-     * 
-     * @param listener The receiving listener.
-     * @param payload  The incoming version payload.
-     */
+    /// Called when a [CommonVersionPayload] is received.
+    /// Triggers a disconnect if none of the supplied version match our supported ones.
+    /// Since we only support one version, we don't need to do further handling or record the "active" version just yet.
+    ///
+    /// Invoked on the network thread.
+    ///
+    /// @param listener The receiving listener.
+    /// @param payload  The incoming version payload.
     public static void checkCommonVersion(ICommonPacketListener listener, CommonVersionPayload payload) {
         List<Integer> otherVersions = payload.versions();
         if (otherVersions.stream().noneMatch(SUPPORTED_COMMON_NETWORKING_VERSIONS::contains)) {
@@ -644,14 +600,12 @@ public class NetworkRegistry {
         }
     }
 
-    /**
-     * Replaces any existing common channels with the incoming ones from a {@link CommonRegisterPayload}.
-     * <p>
-     * Invoked on the network thread.
-     *
-     * @param listener The receiving listener.
-     * @param payload  The incoming register payload.
-     */
+    /// Replaces any existing common channels with the incoming ones from a [CommonRegisterPayload].
+    ///
+    /// Invoked on the network thread.
+    ///
+    /// @param listener The receiving listener.
+    /// @param payload  The incoming register payload.
     public static void onCommonRegister(ICommonPacketListener listener, CommonRegisterPayload payload) {
         Set<Identifier> channels = ChannelAttributes.getOrCreateCommonChannels(listener.getConnection(), payload.protocol());
         channels.clear();
@@ -675,13 +629,11 @@ public class NetworkRegistry {
                 .collect(Collectors.toSet());
     }
 
-    /**
-     * Invoked when the configuration phase of a connection is completed.
-     * <p>
-     * Updates the ad-hoc channels to prepare for the game phase by removing the initial channels and building a new list based on the connection type.
-     * 
-     * @param listener The packet listener finishing the configuration phase
-     */
+    /// Invoked when the configuration phase of a connection is completed.
+    ///
+    /// Updates the ad-hoc channels to prepare for the game phase by removing the initial channels and building a new list based on the connection type.
+    ///
+    /// @param listener The packet listener finishing the configuration phase
     public static void onConfigurationFinished(ICommonPacketListener listener) {
         NetworkPayloadSetup setup = ChannelAttributes.getPayloadSetup(listener.getConnection());
         if (setup == null) {
@@ -710,9 +662,7 @@ public class NetworkRegistry {
         return Objects.requireNonNull(ChannelAttributes.getConnectionType(connection), "no connection type on connection!");
     }
 
-    /**
-     * Helper to guard futures generated by {@link IPayloadContext} against exceptions.
-     */
+    /// Helper to guard futures generated by [IPayloadContext] against exceptions.
     public static <T> CompletableFuture<T> guard(CompletableFuture<T> future, Identifier payloadId) {
         return future.exceptionally(
                 ex -> {
@@ -730,9 +680,7 @@ public class NetworkRegistry {
         }
     }
 
-    /**
-     * Used in place of {@link Thread#dumpStack()} as that logs to {@link System#err}.
-     */
+    /// Used in place of [Thread#dumpStack()] as that logs to [System#err].
     private static void dumpStackToLog() {
         LOGGER.error("", new Exception("Stack Trace"));
     }

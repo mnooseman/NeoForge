@@ -12,9 +12,7 @@ import net.minecraft.network.protocol.BundlePacket;
 import net.minecraft.network.protocol.Packet;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Utility class for dealing with {@link net.minecraft.network.protocol.BundlePacket}s.
- */
+/// Utility class for dealing with [net.minecraft.network.protocol.BundlePacket]s.
 @ApiStatus.Internal
 public class BundlePacketUtils {
     private BundlePacketUtils() {

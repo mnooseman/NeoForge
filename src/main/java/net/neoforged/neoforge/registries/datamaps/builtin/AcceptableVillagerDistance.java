@@ -8,11 +8,9 @@ package net.neoforged.neoforge.registries.datamaps.builtin;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-/**
- * Data map value for {@linkplain NeoForgeDataMaps#ACCEPTABLE_VILLAGER_DISTANCES acceptable villager distances}.
- *
- * @param distance the acceptable distance between the hostile mob and a villager
- */
+/// Data map value for [acceptable villager distances][NeoForgeDataMaps#ACCEPTABLE\_VILLAGER\_DISTANCES].
+///
+/// @param distance the acceptable distance between the hostile mob and a villager
 public record AcceptableVillagerDistance(float distance) {
     public static final Codec<AcceptableVillagerDistance> DISTANCE_CODEC = Codec.FLOAT
             .xmap(AcceptableVillagerDistance::new, AcceptableVillagerDistance::distance);

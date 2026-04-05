@@ -33,9 +33,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * A generic packet splitter that can be used to split packets that are too large to be sent in one go.
- */
+/// A generic packet splitter that can be used to split packets that are too large to be sent in one go.
 @ApiStatus.Internal
 @EventBusSubscriber(modid = NeoForgeMod.MOD_ID)
 public class GenericPacketSplitter extends MessageToMessageEncoder<Packet<?>> implements DynamicChannelHandler {

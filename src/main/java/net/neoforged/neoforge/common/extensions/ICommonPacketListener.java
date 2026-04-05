@@ -17,64 +17,44 @@ import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.network.connection.ConnectionType;
 import net.neoforged.neoforge.network.registration.NetworkRegistry;
 
-/**
- * Extension interface and functionality hoist for both {@link ServerCommonPacketListener}
- * and {@link ClientCommonPacketListener}.
- */
+/// Extension interface and functionality hoist for both [ServerCommonPacketListener]
+/// and [ClientCommonPacketListener].
 public interface ICommonPacketListener extends PacketListener {
-    /**
-     * Sends a packet to the target of this listener.
-     */
+    /// Sends a packet to the target of this listener.
     void send(Packet<?> packet);
 
-    /**
-     * Sends a payload to the target of this listener.
-     */
+    /// Sends a payload to the target of this listener.
     void send(CustomPacketPayload payload);
 
-    /**
-     * Triggers a disconnection with the given reason.
-     *
-     * @param reason The reason for the disconnection
-     */
+    /// Triggers a disconnection with the given reason.
+    ///
+    /// @param reason The reason for the disconnection
     void disconnect(Component reason);
 
-    /**
-     * {@return the connection this listener is attached to}
-     */
+    /// {@return the connection this listener is attached to}
     Connection getConnection();
 
-    /**
-     * {@return the main thread packet processor}
-     */
+    /// {@return the main thread packet processor}
     PacketProcessor getPacketProcessor();
 
-    /**
-     * Checks if the connection has negotiated and opened a channel for the payload.
-     *
-     * @param payloadId The payload id to check
-     * @returns true if a payload with this id may be sent over this connection.
-     */
+    /// Checks if the connection has negotiated and opened a channel for the payload.
+    ///
+    /// @param payloadId The payload id to check
+    /// @returns true if a payload with this id may be sent over this connection.
     default boolean hasChannel(final Identifier payloadId) {
         return NetworkRegistry.hasChannel(this.getConnection(), this.protocol(), payloadId);
     }
 
-    /**
-     * @see {@link #hasChannel(Identifier)}
-     */
+    /// @see [#hasChannel(Identifier)]
     default boolean hasChannel(final CustomPacketPayload.Type<?> type) {
         return hasChannel(type.id());
     }
 
-    /**
-     * @see {@link #hasChannel(Identifier)}
-     */
+    /// @see [#hasChannel(Identifier)]
     default boolean hasChannel(final CustomPacketPayload payload) {
         return hasChannel(payload.type());
     }
 
-    /**
-     * {@return the connection type of this packet listener}
-     */
+    /// {@return the connection type of this packet listener}
     ConnectionType getConnectionType();
 }

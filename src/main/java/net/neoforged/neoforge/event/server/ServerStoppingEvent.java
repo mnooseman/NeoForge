@@ -7,11 +7,9 @@ package net.neoforged.neoforge.event.server;
 
 import net.minecraft.server.MinecraftServer;
 
-/**
- * Called when the server begins an orderly shutdown, before {@link ServerStoppedEvent}.
- *
- * @author cpw
- */
+/// Called when the server begins an orderly shutdown, before [ServerStoppedEvent].
+///
+/// @author cpw
 public class ServerStoppingEvent extends ServerLifecycleEvent {
     public ServerStoppingEvent(MinecraftServer server) {
         super(server);

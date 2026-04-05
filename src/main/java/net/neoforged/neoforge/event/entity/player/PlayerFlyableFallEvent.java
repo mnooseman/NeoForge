@@ -7,12 +7,9 @@ package net.neoforged.neoforge.event.entity.player;
 
 import net.minecraft.world.entity.player.Player;
 
-/**
- * Occurs when a player falls, but is able to fly. Doesn't need to be cancelable, this is mainly for notification purposes.
- * 
- * @author Mithion
- *
- */
+/// Occurs when a player falls, but is able to fly. Doesn't need to be cancelable, this is mainly for notification purposes.
+///
+/// @author Mithion
 public class PlayerFlyableFallEvent extends PlayerEvent {
     private float distance;
     private float multiplier;

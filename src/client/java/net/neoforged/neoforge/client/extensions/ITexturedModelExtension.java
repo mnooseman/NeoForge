@@ -10,9 +10,7 @@ import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.TexturedModel;
 
 public interface ITexturedModelExtension {
-    /**
-     * Returns a new textured model holding the modified {@link ModelTemplate}
-     */
+    /// Returns a new textured model holding the modified [ModelTemplate]
     default TexturedModel updateTemplate(UnaryOperator<ModelTemplate> modifier) {
         return new TexturedModel(self().getMapping(), modifier.apply(self().getTemplate()));
     }
@@ -22,9 +20,7 @@ public interface ITexturedModelExtension {
     }
 
     interface Provider {
-        /**
-         * Returns a new provider which mutates the backing {@link ModelTemplate}
-         */
+        /// Returns a new provider which mutates the backing [ModelTemplate]
         default TexturedModel.Provider updateTemplate(UnaryOperator<ModelTemplate> modifier) {
             return block -> self().get(block).updateTemplate(modifier);
         }

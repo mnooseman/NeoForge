@@ -16,11 +16,8 @@ import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.Packet;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * A filter for vanilla impl packets.
- * 
- * TODO: Make non-internal when mods are able to register custom filters.
- */
+/// A filter for vanilla impl packets.
+/// TODO: Make non-internal when mods are able to register custom filters.
 @ApiStatus.Internal
 public abstract class VanillaPacketFilter extends MessageToMessageEncoder<Packet<?>> implements DynamicChannelHandler {
     protected final Map<Class<? extends Packet<?>>, BiConsumer<Packet<?>, List<? super Packet<?>>>> handlers;
@@ -29,23 +26,17 @@ public abstract class VanillaPacketFilter extends MessageToMessageEncoder<Packet
         this.handlers = handlers;
     }
 
-    /**
-     * Helper function for building the handler map.
-     */
+    /// Helper function for building the handler map.
     protected static <T extends Packet<?>> Map.Entry<Class<? extends Packet<?>>, BiConsumer<Packet<?>, List<? super Packet<?>>>> handler(Class<T> cls, Function<T, ? extends Packet<?>> function) {
         return handler(cls, (pkt, list) -> list.add(function.apply(cls.cast(pkt))));
     }
 
-    /**
-     * Helper function for building the handler map.
-     */
+    /// Helper function for building the handler map.
     protected static <T extends Packet<?>> Map.Entry<Class<? extends Packet<?>>, BiConsumer<Packet<?>, List<? super Packet<?>>>> handler(Class<T> cls, BiConsumer<Packet<?>, List<? super Packet<?>>> consumer) {
         return new AbstractMap.SimpleEntry<>(cls, consumer);
     }
 
-    /**
-     * Whether this filter is necessary on the given connection.
-     */
+    /// Whether this filter is necessary on the given connection.
     public abstract boolean isNecessary(Connection manager);
 
     @Override

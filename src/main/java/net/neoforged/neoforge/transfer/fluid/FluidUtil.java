@@ -39,17 +39,13 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
-/**
- * Helper functions to work with {@link ResourceHandler}s of {@link FluidResource}s.
- */
+/// Helper functions to work with [ResourceHandler]s of [FluidResource]s.
 public final class FluidUtil {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     private FluidUtil() {}
 
-    /**
-     * Returns a new fluid stack with the contents of the handler at the given index.
-     */
+    /// Returns a new fluid stack with the contents of the handler at the given index.
     public static FluidStack getStack(ResourceHandler<FluidResource> handler, int index) {
         var resource = handler.getResource(index);
         if (resource.isEmpty()) {
@@ -58,15 +54,13 @@ public final class FluidUtil {
         return resource.toStack(handler.getAmountAsInt(index));
     }
 
-    /**
-     * Returns a new fluid stack with the first fluid contents of the given item stack,
-     * ignoring the count of the stack.
-     *
-     * <p>The contents from the first non-empty index are returned.
-     * As such the returned contents might not be extractable, and the stack might contain additional contents.
-     *
-     * <p>{@link FluidStack#EMPTY} is returned if the given stack is {@linkplain ItemStack#EMPTY empty}.
-     */
+    /// Returns a new fluid stack with the first fluid contents of the given item stack,
+    /// ignoring the count of the stack.
+    ///
+    /// The contents from the first non-empty index are returned.
+    /// As such the returned contents might not be extractable, and the stack might contain additional contents.
+    ///
+    /// [FluidStack#EMPTY] is returned if the given stack is [empty][ItemStack#EMPTY].
     public static FluidStack getFirstStackContained(ItemStack stack) {
         if (stack.isEmpty()) {
             return FluidStack.EMPTY;
@@ -85,19 +79,17 @@ public final class FluidUtil {
         return FluidStack.EMPTY;
     }
 
-    /**
-     * Used to handle the common case of a player holding a fluid item and right-clicking on a fluid handler block.
-     * First it tries to fill the item from the block,
-     * if that action fails then it tries to drain the item into the block.
-     * Automatically updates the item in the player's hand and stashes any extra items created.
-     *
-     * @param player The player doing the interaction between the item and fluid handler block.
-     * @param hand   The player's hand that is holding an item that should interact with the fluid handler block.
-     * @param level  The level that contains the fluid handler block.
-     * @param pos    The position of the fluid handler block in the level.
-     * @param side   The side of the block to interact with. May be null.
-     * @return true if the interaction succeeded, false otherwise.
-     */
+    /// Used to handle the common case of a player holding a fluid item and right-clicking on a fluid handler block.
+    /// First it tries to fill the item from the block,
+    /// if that action fails then it tries to drain the item into the block.
+    /// Automatically updates the item in the player's hand and stashes any extra items created.
+    ///
+    /// @param player The player doing the interaction between the item and fluid handler block.
+    /// @param hand   The player's hand that is holding an item that should interact with the fluid handler block.
+    /// @param level  The level that contains the fluid handler block.
+    /// @param pos    The position of the fluid handler block in the level.
+    /// @param side   The side of the block to interact with. May be null.
+    /// @return true if the interaction succeeded, false otherwise.
     public static boolean interactWithFluidHandler(Player player, InteractionHand hand, Level level, BlockPos pos, @Nullable Direction side) {
         Preconditions.checkNotNull(level);
         Preconditions.checkNotNull(pos);
@@ -106,18 +98,16 @@ public final class FluidUtil {
         return fluidHandler != null && interactWithFluidHandler(player, hand, pos, fluidHandler);
     }
 
-    /**
-     * Used to handle the common case of a player holding a fluid item and right-clicking on a fluid handler.
-     * First it tries to fill the item from the handler,
-     * if that action fails then it tries to drain the item into the handler.
-     * Automatically updates the item in the player's hand and stashes any extra items created.
-     *
-     * @param player  The player doing the interaction between the item and fluid handler.
-     * @param hand    The player's hand that is holding an item that should interact with the fluid handler.
-     * @param pos     The position at which to send game events and play sounds. If {@code null}, the player's position will be used.
-     * @param handler The fluid handler.
-     * @return true if the interaction succeeded, false otherwise.
-     */
+    /// Used to handle the common case of a player holding a fluid item and right-clicking on a fluid handler.
+    /// First it tries to fill the item from the handler,
+    /// if that action fails then it tries to drain the item into the handler.
+    /// Automatically updates the item in the player's hand and stashes any extra items created.
+    ///
+    /// @param player  The player doing the interaction between the item and fluid handler.
+    /// @param hand    The player's hand that is holding an item that should interact with the fluid handler.
+    /// @param pos     The position at which to send game events and play sounds. If `null`, the player's position will be used.
+    /// @param handler The fluid handler.
+    /// @return true if the interaction succeeded, false otherwise.
     public static boolean interactWithFluidHandler(Player player, InteractionHand hand, @Nullable BlockPos pos, ResourceHandler<FluidResource> handler) {
         var itemAccess = ItemAccess.forPlayerInteraction(player, hand).oneByOne();
         var handHandler = itemAccess.getCapability(Capabilities.Fluid.ITEM);
@@ -153,15 +143,13 @@ public final class FluidUtil {
         triggerSoundAndGameEvent(resource, level, position, player, pickup);
     }
 
-    /**
-     * Triggers the appropriate sound effect and game event for an interaction with a fluid handler.
-     *
-     * @param resource The resource that was moved during the interaction.
-     * @param level    The level the interaction occurred in.
-     * @param position Where the interaction occurred at. The sound and game event will trigger here.
-     * @param player   The player that caused the interaction (optional). The game event will be attributed to them.
-     * @param pickup   True if the fluid was extracted from the handler, false if it was inserted.
-     */
+    /// Triggers the appropriate sound effect and game event for an interaction with a fluid handler.
+    ///
+    /// @param resource The resource that was moved during the interaction.
+    /// @param level    The level the interaction occurred in.
+    /// @param position Where the interaction occurred at. The sound and game event will trigger here.
+    /// @param player   The player that caused the interaction (optional). The game event will be attributed to them.
+    /// @param pickup   True if the fluid was extracted from the handler, false if it was inserted.
     public static void triggerSoundAndGameEvent(FluidResource resource, Level level, Vec3 position, @Nullable Player player, boolean pickup) {
         var stack = resource.toStack(FluidType.BUCKET_VOLUME);
         var soundEvent = resource.getFluidType().getSound(stack, pickup ? SoundActions.BUCKET_FILL : SoundActions.BUCKET_EMPTY);
@@ -171,18 +159,16 @@ public final class FluidUtil {
         level.gameEvent(player, pickup ? GameEvent.FLUID_PICKUP : GameEvent.FLUID_PLACE, position);
     }
 
-    /**
-     * Attempts to pick up a fluid in the level and put it into a fluid handler,
-     * first from a {@link BucketPickup} block (such as fluid sources and waterlogged blocks),
-     * or second from a {@link Capabilities.Fluid#BLOCK} capability instance.
-     *
-     * @param destination The destination for the picked up fluid. May be null.
-     * @param player      The player filling the container. Optional.
-     * @param level       The level the fluid is in.
-     * @param pos         The position of the fluid in the level.
-     * @param side        The side of the fluid that is being drained.
-     * @return a {@link FluidStack} holding a copy of the fluid stack that was picked up, or {@link FluidStack#EMPTY} if nothing was picked up
-     */
+    /// Attempts to pick up a fluid in the level and put it into a fluid handler,
+    /// first from a [BucketPickup] block (such as fluid sources and waterlogged blocks),
+    /// or second from a [Capabilities.Fluid#BLOCK] capability instance.
+    ///
+    /// @param destination The destination for the picked up fluid. May be null.
+    /// @param player      The player filling the container. Optional.
+    /// @param level       The level the fluid is in.
+    /// @param pos         The position of the fluid in the level.
+    /// @param side        The side of the fluid that is being drained.
+    /// @return a [FluidStack] holding a copy of the fluid stack that was picked up, or [FluidStack#EMPTY] if nothing was picked up
     public static FluidStack tryPickupFluid(@Nullable ResourceHandler<FluidResource> destination, @Nullable Player player, Level level, BlockPos pos, @Nullable Direction side) {
         if (destination == null) {
             return FluidStack.EMPTY;
@@ -239,23 +225,21 @@ public final class FluidUtil {
         }
     }
 
-    /**
-     * Tries to extract {@linkplain FluidType#BUCKET_VOLUME one bucket} of a fluid resource from a resource handler
-     * and place it into the level as a block.
-     * Unlike {@link #tryPlaceFluid(FluidResource, Player, Level, InteractionHand, BlockPos)},
-     * this function will modify the source handler directly and return what was placed.
-     *
-     * <p>Makes a fluid emptying or vaporization sound when successful.
-     * Honors the amount of fluid contained by the used container.
-     * Checks if water-like fluids should vaporize like in the nether.
-     *
-     * @param source The source for the placed fluid. May be null.
-     * @param player Player who places the fluid. May be null for blocks like dispensers.
-     * @param level  Level to place the fluid in
-     * @param hand   Hand of the player to place the fluid with
-     * @param pos    The position in the level to place the fluid block
-     * @return a {@link FluidStack} holding a copy of the fluid stack that was placed, or {@link FluidStack#EMPTY} if nothing was placed
-     */
+    /// Tries to extract [one bucket][FluidType#BUCKET\_VOLUME] of a fluid resource from a resource handler
+    /// and place it into the level as a block.
+    /// Unlike [#tryPlaceFluid(FluidResource, Player, Level, InteractionHand, BlockPos)],
+    /// this function will modify the source handler directly and return what was placed.
+    ///
+    /// Makes a fluid emptying or vaporization sound when successful.
+    /// Honors the amount of fluid contained by the used container.
+    /// Checks if water-like fluids should vaporize like in the nether.
+    ///
+    /// @param source The source for the placed fluid. May be null.
+    /// @param player Player who places the fluid. May be null for blocks like dispensers.
+    /// @param level  Level to place the fluid in
+    /// @param hand   Hand of the player to place the fluid with
+    /// @param pos    The position in the level to place the fluid block
+    /// @return a [FluidStack] holding a copy of the fluid stack that was placed, or [FluidStack#EMPTY] if nothing was placed
     public static FluidStack tryPlaceFluid(@Nullable ResourceHandler<FluidResource> source, @Nullable Player player, Level level, InteractionHand hand, BlockPos pos) {
         if (source == null) {
             return FluidStack.EMPTY;
@@ -281,24 +265,22 @@ public final class FluidUtil {
         return FluidStack.EMPTY;
     }
 
-    /**
-     * Tries to place {@linkplain FluidType#BUCKET_VOLUME one bucket} of a fluid resource into the level as a block.
-     * Note that e.g. extracting it from a handler on successful placement is the responsibility of the caller.
-     * See also {@link #tryPlaceFluid(ResourceHandler, Player, Level, InteractionHand, BlockPos)} to modify a source handler directly.
-     *
-     * <p>Makes a fluid emptying or vaporization sound when successful.
-     * Honors the amount of fluid contained by the used container.
-     * Checks if water-like fluids should vaporize like in the nether.
-     *
-     * <p>Modeled after {@link BucketItem#emptyContents(LivingEntity, Level, BlockPos, BlockHitResult, ItemStack)}.
-     *
-     * @param resource The fluid resource to place
-     * @param player   Player who places the fluid. May be null for blocks like dispensers.
-     * @param level    Level to place the fluid in
-     * @param hand     Hand of the player to place the fluid with
-     * @param pos      The position in the level to place the fluid block
-     * @return true if the placement was successful, false otherwise
-     */
+    /// Tries to place [one bucket][FluidType#BUCKET\_VOLUME] of a fluid resource into the level as a block.
+    /// Note that e.g. extracting it from a handler on successful placement is the responsibility of the caller.
+    /// See also [#tryPlaceFluid(ResourceHandler, Player, Level, InteractionHand, BlockPos)] to modify a source handler directly.
+    ///
+    /// Makes a fluid emptying or vaporization sound when successful.
+    /// Honors the amount of fluid contained by the used container.
+    /// Checks if water-like fluids should vaporize like in the nether.
+    ///
+    /// Modeled after [BucketItem#emptyContents(LivingEntity, Level, BlockPos, BlockHitResult, ItemStack)].
+    ///
+    /// @param resource The fluid resource to place
+    /// @param player   Player who places the fluid. May be null for blocks like dispensers.
+    /// @param level    Level to place the fluid in
+    /// @param hand     Hand of the player to place the fluid with
+    /// @param pos      The position in the level to place the fluid block
+    /// @return true if the placement was successful, false otherwise
     public static boolean tryPlaceFluid(FluidResource resource, @Nullable Player player, Level level, InteractionHand hand, BlockPos pos) {
         var stack = resource.toStack(FluidType.BUCKET_VOLUME);
         var fluidType = resource.getFluidType();

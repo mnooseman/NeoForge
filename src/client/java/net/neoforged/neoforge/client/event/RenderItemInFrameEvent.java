@@ -16,18 +16,16 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired before an item stack is rendered in an item frame.
- * This can be used to prevent normal rendering or add custom rendering.
- *
- * <p>This event is {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.
- * If the event is cancelled, then the item stack will not be rendered</p>
- *
- * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
- * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- *
- * @see ItemFrameRenderer
- */
+/// Fired before an item stack is rendered in an item frame.
+/// This can be used to prevent normal rendering or add custom rendering.
+///
+/// This event is [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+/// If the event is cancelled, then the item stack will not be rendered
+///
+/// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+/// only on the [logical client][LogicalSide#CLIENT].
+///
+/// @see ItemFrameRenderer
 public class RenderItemInFrameEvent extends Event implements ICancellableEvent {
     private final ItemStackRenderState itemStack;
     private final ItemFrameRenderState frameRenderState;
@@ -44,37 +42,27 @@ public class RenderItemInFrameEvent extends Event implements ICancellableEvent {
         this.submitNodeCollector = submitNodeCollector;
     }
 
-    /**
-     * {@return the item stack being rendered}
-     */
+    /// {@return the item stack being rendered}
     public ItemStackRenderState getItemStackRenderState() {
         return itemStack;
     }
 
-    /**
-     * {@return the item frame entity}
-     */
+    /// {@return the item frame entity}
     public ItemFrameRenderState getItemFrameRenderState() {
         return frameRenderState;
     }
 
-    /**
-     * {@return the renderer for the item frame entity}
-     */
+    /// {@return the renderer for the item frame entity}
     public ItemFrameRenderer<?> getRenderer() {
         return renderer;
     }
 
-    /**
-     * {@return the pose stack used for rendering}
-     */
+    /// {@return the pose stack used for rendering}
     public PoseStack getPoseStack() {
         return poseStack;
     }
 
-    /**
-     * {@return the submit node collector}
-     */
+    /// {@return the submit node collector}
     public SubmitNodeCollector getSubmitNodeCollector() {
         return submitNodeCollector;
     }

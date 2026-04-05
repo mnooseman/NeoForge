@@ -17,14 +17,12 @@ import net.neoforged.neoforge.client.CustomWeatherEffectRenderer;
 import net.neoforged.neoforge.common.world.NeoForgeEnvironmentAttributes;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Allows users to register custom environmental effect renderers, such as {@link CustomCloudsRenderer},
- * {@link CustomSkyboxRenderer} or {@link CustomWeatherEffectRenderer}.
- *
- * <p>This event is not {@linkplain ICancellableEvent cancellable}.
- *
- * <p>This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- */
+/// Allows users to register custom environmental effect renderers, such as [CustomCloudsRenderer],
+/// [CustomSkyboxRenderer] or [CustomWeatherEffectRenderer].
+///
+/// This event is not [cancellable][ICancellableEvent].
+///
+/// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
 public class RegisterCustomEnvironmentEffectRendererEvent extends Event implements IModBusEvent {
     private final Map<Identifier, CustomCloudsRenderer> cloudRenderers;
     private final Map<Identifier, CustomSkyboxRenderer> skyboxRenderers;
@@ -39,11 +37,9 @@ public class RegisterCustomEnvironmentEffectRendererEvent extends Event implemen
         this.weatherEffectsRenderers = weatherEffectsRenderers;
     }
 
-    /**
-     * Registers the renderer for a given custom clouds type.
-     *
-     * @see net.neoforged.neoforge.common.world.NeoForgeEnvironmentAttributes#CUSTOM_CLOUDS
-     */
+    /// Registers the renderer for a given custom clouds type.
+    ///
+    /// @see net.neoforged.neoforge.common.world.NeoForgeEnvironmentAttributes#CUSTOM\_CLOUDS
     public void registerCloudRenderer(Identifier id, CustomCloudsRenderer effects) {
         if (NeoForgeEnvironmentAttributes.DEFAULT_CUSTOM_CLOUDS.equals(id)) {
             throw new IllegalArgumentException("You cannot register a renderer for the default clouds");
@@ -51,11 +47,9 @@ public class RegisterCustomEnvironmentEffectRendererEvent extends Event implemen
         this.cloudRenderers.put(id, effects);
     }
 
-    /**
-     * Registers the renderer for a given custom skybox type.
-     *
-     * @see NeoForgeEnvironmentAttributes#CUSTOM_SKYBOX
-     */
+    /// Registers the renderer for a given custom skybox type.
+    ///
+    /// @see NeoForgeEnvironmentAttributes#CUSTOM\_SKYBOX
     public void registerSkyboxRenderer(Identifier id, CustomSkyboxRenderer effects) {
         if (NeoForgeEnvironmentAttributes.DEFAULT_CUSTOM_SKYBOX.equals(id)) {
             throw new IllegalArgumentException("You cannot register a renderer for the default skybox");
@@ -63,11 +57,9 @@ public class RegisterCustomEnvironmentEffectRendererEvent extends Event implemen
         this.skyboxRenderers.put(id, effects);
     }
 
-    /**
-     * Registers the renderer for a given custom weather effects type.
-     *
-     * @see NeoForgeEnvironmentAttributes#CUSTOM_WEATHER_EFFECTS
-     */
+    /// Registers the renderer for a given custom weather effects type.
+    ///
+    /// @see NeoForgeEnvironmentAttributes#CUSTOM\_WEATHER\_EFFECTS
     public void registerWeatherEffectRenderer(Identifier id, CustomWeatherEffectRenderer effects) {
         if (NeoForgeEnvironmentAttributes.DEFAULT_CUSTOM_WEATHER_EFFECTS.equals(id)) {
             throw new IllegalArgumentException("You cannot register a renderer for the default weather effects");

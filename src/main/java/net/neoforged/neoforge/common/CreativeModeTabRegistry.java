@@ -51,9 +51,7 @@ public final class CreativeModeTabRegistry {
     private static final List<CreativeModeTab> SORTED_TABS_VIEW = Collections.unmodifiableList(SORTED_TABS);
     private static final List<CreativeModeTab> DEFAULT_TABS = new ArrayList<>();
 
-    /**
-     * {@return an unmodifiable view of the sorted list of creative mode tabs in ascending order}
-     */
+    /// {@return an unmodifiable view of the sorted list of creative mode tabs in ascending order}
     public static List<CreativeModeTab> getSortedCreativeModeTabs() {
         return SORTED_TABS_VIEW;
     }
@@ -62,21 +60,17 @@ public final class CreativeModeTabRegistry {
         return Collections.unmodifiableList(DEFAULT_TABS);
     }
 
-    /**
-     * {@return the {@linkplain CreativeModeTab} with the given name, or null}
-     *
-     * @param name the name to look up
-     */
+    /// {@return the {@linkplain CreativeModeTab} with the given name, or null}
+    ///
+    /// @param name the name to look up
     @Nullable
     public static CreativeModeTab getTab(Identifier name) {
         return BuiltInRegistries.CREATIVE_MODE_TAB.getValue(name);
     }
 
-    /**
-     * {@return the name of the given {@linkplain CreativeModeTab}, or null}
-     *
-     * @param tab the tab to look up
-     */
+    /// {@return the name of the given {@linkplain CreativeModeTab}, or null}
+    ///
+    /// @param tab the tab to look up
     @Nullable
     public static Identifier getName(CreativeModeTab tab) {
         return BuiltInRegistries.CREATIVE_MODE_TAB.getKey(tab);

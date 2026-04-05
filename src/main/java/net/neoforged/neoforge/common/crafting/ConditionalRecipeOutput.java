@@ -15,10 +15,8 @@ import org.apache.commons.lang3.ArrayUtils;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Wrapper around a {@link RecipeOutput} that adds conditions to all received recipes.
- * Do not use directly, obtain via {@link RecipeOutput#withConditions(ICondition...)}.
- */
+/// Wrapper around a [RecipeOutput] that adds conditions to all received recipes.
+/// Do not use directly, obtain via [RecipeOutput#withConditions(ICondition...)].
 @ApiStatus.Internal
 public class ConditionalRecipeOutput implements RecipeOutput {
     private final RecipeOutput inner;

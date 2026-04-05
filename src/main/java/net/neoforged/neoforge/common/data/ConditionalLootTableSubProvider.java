@@ -12,9 +12,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.neoforge.common.conditions.ICondition;
 
-/**
- * Wrapper around a {@link LootTableSubProvider} that adds conditions to all loot tables generated in the wrapped provider.
- */
+/// Wrapper around a [LootTableSubProvider] that adds conditions to all loot tables generated in the wrapped provider.
 public record ConditionalLootTableSubProvider(LootTableSubProvider wrapped, List<ICondition> conditions) implements LootTableSubProvider {
     @Override
     public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {

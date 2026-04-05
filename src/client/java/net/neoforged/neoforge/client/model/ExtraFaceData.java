@@ -17,14 +17,13 @@ import net.minecraft.client.resources.model.cuboid.CuboidModelElement;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Holds extra data that may be injected into a face.<p>
- * Used by {@link ItemLayerModel}, {@link CuboidModelElement} and {@link CuboidFace}
- * 
- * @param color            Color in ARGB format
- * @param lightEmission    Light emission for the face or element from 0-15 (inclusive)
- * @param ambientOcclusion If this face has AO
- */
+/// Holds extra data that may be injected into a face.
+///
+/// Used by [ItemLayerModel], [CuboidModelElement] and [CuboidFace]
+///
+/// @param color            Color in ARGB format
+/// @param lightEmission    Light emission for the face or element from 0-15 (inclusive)
+/// @param ambientOcclusion If this face has AO
 public record ExtraFaceData(int color, int lightEmission, boolean ambientOcclusion) {
     public static final ExtraFaceData DEFAULT = new ExtraFaceData(0xFFFFFFFF, 0, true);
 
@@ -40,14 +39,12 @@ public record ExtraFaceData(int color, int lightEmission, boolean ambientOcclusi
                             Codec.BOOL.optionalFieldOf("ambient_occlusion", true).forGetter(ExtraFaceData::ambientOcclusion))
                     .apply(builder, ExtraFaceData::new));
 
-    /**
-     * Parses an ExtraFaceData from JSON
-     * 
-     * @param obj      The JsonObject to parse from, weakly-typed to JsonElement to reduce logic complexity.
-     * @param fallback What to return if the first parameter is null.
-     * @return The parsed ExtraFaceData, or the fallback parameter if the first parmeter is null.
-     * @throws JsonParseException
-     */
+    /// Parses an ExtraFaceData from JSON
+    ///
+    /// @param obj      The JsonObject to parse from, weakly-typed to JsonElement to reduce logic complexity.
+    /// @param fallback What to return if the first parameter is null.
+    /// @return The parsed ExtraFaceData, or the fallback parameter if the first parmeter is null.
+    /// @throws JsonParseException
     @Nullable
     @Contract("_,!null->!null")
     public static ExtraFaceData read(@Nullable JsonElement obj, @Nullable ExtraFaceData fallback) throws JsonParseException {

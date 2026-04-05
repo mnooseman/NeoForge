@@ -10,9 +10,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * General configuration that needs to be synchronized to the server and/or is desirable to be configurable per world
- */
+/// General configuration that needs to be synchronized to the server and/or is desirable to be configurable per world
 public final class NeoForgeServerConfig {
     @ApiStatus.Internal
     public static final ModConfigSpec SPEC;

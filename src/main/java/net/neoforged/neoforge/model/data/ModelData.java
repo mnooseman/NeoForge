@@ -17,16 +17,14 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.Nullable;
 
-/**
- * A container for data to be passed to {@code BlockStateModel} instances.
- * <p>
- * All objects stored in here <b>MUST BE IMMUTABLE OR THREAD-SAFE</b>.
- * Properties will be accessed from another thread.
- *
- * @see ModelProperty
- * @see BlockEntity#getModelData()
- * @see BlockGetter#getModelData(BlockPos)
- */
+/// A container for data to be passed to `BlockStateModel` instances.
+///
+/// All objects stored in here **MUST BE IMMUTABLE OR THREAD-SAFE**.
+/// Properties will be accessed from another thread.
+///
+/// @see ModelProperty
+/// @see BlockEntity#getModelData()
+/// @see BlockGetter#getModelData(BlockPos)
 public final class ModelData {
     public static final ModelData EMPTY = new ModelData(new Reference2ReferenceArrayMap<>());
 
@@ -64,10 +62,8 @@ public final class ModelData {
         return new Builder(null);
     }
 
-    /**
-     * Helper to create a {@link ModelData} instance for a single property-value pair, without the verbosity
-     * and runtime overhead of creating a builder object.
-     */
+    /// Helper to create a [ModelData] instance for a single property-value pair, without the verbosity
+    /// and runtime overhead of creating a builder object.
     public static <T> ModelData of(ModelProperty<T> property, T value) {
         Preconditions.checkState(property.test(value), "The provided value is invalid for this property.");
         // Must use one of the two map types from the builder to avoid megamorphic calls to Map.get() later
@@ -77,13 +73,11 @@ public final class ModelData {
     }
 
     public static final class Builder {
-        /**
-         * Hash maps are slower than array maps for *extremely* small maps (empty maps or singletons are the most
-         * extreme examples). Many block entities/models only use a single model data property, which means the
-         * overhead of hashing is quite wasteful. However, we do want to support any number of properties with
-         * reasonable performance. Therefore, we use an array map until the number of properties reaches this
-         * threshold, at which point we convert it to a hash map.
-         */
+        /// Hash maps are slower than array maps for \*extremely\* small maps (empty maps or singletons are the most
+        /// extreme examples). Many block entities/models only use a single model data property, which means the
+        /// overhead of hashing is quite wasteful. However, we do want to support any number of properties with
+        /// reasonable performance. Therefore, we use an array map until the number of properties reaches this
+        /// threshold, at which point we convert it to a hash map.
         private static final int HASH_THRESHOLD = 4;
 
         private Map<ModelProperty<?>, Object> properties;

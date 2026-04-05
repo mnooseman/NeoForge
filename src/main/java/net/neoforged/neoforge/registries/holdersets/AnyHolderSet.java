@@ -27,15 +27,13 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.Util;
 import net.neoforged.neoforge.common.NeoForgeMod;
 
-/**
- * <p>Holderset that represents all elements of a registry. Json format:</p>
- * 
- * <pre>
- * {
- *   "type": "neoforge:any"
- * }
- * </pre>
- */
+/// Holderset that represents all elements of a registry. Json format:
+///
+/// <pre>
+/// {
+///   "type": "neoforge:any"
+/// }
+/// </pre>
 public record AnyHolderSet<T>(HolderLookup.RegistryLookup<T> registryLookup) implements ICustomHolderSet<T> {
     @Override
     public HolderSetType type() {

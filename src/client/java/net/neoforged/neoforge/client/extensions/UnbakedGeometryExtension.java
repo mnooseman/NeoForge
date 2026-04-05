@@ -18,10 +18,8 @@ public interface UnbakedGeometryExtension {
         return (UnbakedGeometry) this;
     }
 
-    /**
-     * Version of {@link UnbakedGeometry#bake(TextureSlots, ModelBaker, ModelState, ModelDebugName)}
-     * that also receives additional properties sourced from {@link UnbakedModelExtension#fillAdditionalProperties}.
-     */
+    /// Version of [UnbakedGeometry#bake(TextureSlots, ModelBaker, ModelState, ModelDebugName)]
+    /// that also receives additional properties sourced from [UnbakedModelExtension#fillAdditionalProperties].
     default QuadCollection bake(TextureSlots textureSlots, ModelBaker baker, ModelState state, ModelDebugName debugName, ContextMap additionalProperties) {
         return self().bake(textureSlots, baker, state, debugName);
     }

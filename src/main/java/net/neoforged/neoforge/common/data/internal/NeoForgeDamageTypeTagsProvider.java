@@ -109,7 +109,7 @@ public final class NeoForgeDamageTypeTagsProvider extends DamageTypeTagsProvider
         tag(Tags.DamageTypes.NO_FLINCH);
     }
 
-    /** {@return an appender for vanilla tags that contain the given entry directly} */
+    /// {@return an appender for vanilla tags that contain the given entry directly}
     private TagAppender<ResourceKey<DamageType>, DamageType> addAsVanilla(ResourceKey<DamageType> entry) {
         final List<TagBuilder> builders = new ArrayList<>();
         vanillaBuilders.forEach((location, tagBuilder) -> {

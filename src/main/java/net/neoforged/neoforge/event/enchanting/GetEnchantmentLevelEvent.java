@@ -17,12 +17,11 @@ import net.neoforged.neoforge.common.extensions.IItemStackExtension;
 import net.neoforged.neoforge.common.extensions.ItemInstanceExtension;
 import org.jspecify.annotations.Nullable;
 
-/**
- * This event is fired whenever the enchantment level of a particular item is requested for gameplay purposes.<br>
- * It is called from {@link ItemInstanceExtension#getEnchantmentLevel(Holder)} and {@link IItemStackExtension#getAllEnchantments(RegistryLookup)}.
- * <p>
- * It is not fired for interactions with NBT, which means these changes will not reflect in the item tooltip.
- */
+/// This event is fired whenever the enchantment level of a particular item is requested for gameplay purposes.
+///
+/// It is called from [ItemInstanceExtension#getEnchantmentLevel(Holder)] and [IItemStackExtension#getAllEnchantments(RegistryLookup)].
+///
+/// It is not fired for interactions with NBT, which means these changes will not reflect in the item tooltip.
 public class GetEnchantmentLevelEvent extends Event {
     protected final ItemInstance stack;
     protected final ItemEnchantments.Mutable enchantments;
@@ -37,70 +36,56 @@ public class GetEnchantmentLevelEvent extends Event {
         this.lookup = lookup;
     }
 
-    /**
-     * Returns the item stack that is being queried against.
-     */
+    /// Returns the item stack that is being queried against.
     public ItemInstance getStack() {
         return this.stack;
     }
 
-    /**
-     * Returns the mutable enchantment->level map.
-     */
+    /// Returns the mutable enchantment->level map.
     public ItemEnchantments.Mutable getEnchantments() {
         return this.enchantments;
     }
 
-    /**
-     * This method returns the specific enchantment being queried from {@link ItemInstanceExtension#getEnchantmentLevel(Holder)}.
-     * <p>
-     * If this is value is present, you only need to adjust the level of that enchantment.
-     * <p>
-     * If this value is null, then the event was fired from {@link IItemStackExtension#getAllEnchantments(RegistryLookup)} and all enchantments should be populated.
-     * 
-     * @return The specific enchantment being queried, or null, if all enchantments are being requested.
-     */
+    /// This method returns the specific enchantment being queried from [ItemInstanceExtension#getEnchantmentLevel(Holder)].
+    ///
+    /// If this is value is present, you only need to adjust the level of that enchantment.
+    ///
+    /// If this value is null, then the event was fired from [IItemStackExtension#getAllEnchantments(RegistryLookup)] and all enchantments should be populated.
+    ///
+    /// @return The specific enchantment being queried, or null, if all enchantments are being requested.
     @Nullable
     public Holder<Enchantment> getTargetEnchant() {
         return this.targetEnchant;
     }
 
-    /**
-     * Helper method around {@link #getTargetEnchant()} that checks if the target is the specified enchantment, or if the target is null.
-     * 
-     * @param ench The enchantment to check.
-     * @return If modifications to the passed enchantment are relevant for this event.
-     * @see #getTargetEnchant() for more information about the target enchantment.
-     */
+    /// Helper method around [#getTargetEnchant()] that checks if the target is the specified enchantment, or if the target is null.
+    ///
+    /// @param ench The enchantment to check.
+    /// @return If modifications to the passed enchantment are relevant for this event.
+    /// @see #getTargetEnchant() for more information about the target enchantment.
     public boolean isTargetting(Holder<Enchantment> ench) {
         return this.targetEnchant == null || this.targetEnchant.is(ench);
     }
 
-    /**
-     * Helper method around {@link #getTargetEnchant()} that checks if the target is the specified enchantment, or if the target is null.
-     *
-     * @param ench The enchantment to check.
-     * @return If modifications to the passed enchantment are relevant for this event.
-     * @see #getTargetEnchant() for more information about the target enchantment.
-     */
+    /// Helper method around [#getTargetEnchant()] that checks if the target is the specified enchantment, or if the target is null.
+    ///
+    /// @param ench The enchantment to check.
+    /// @return If modifications to the passed enchantment are relevant for this event.
+    /// @see #getTargetEnchant() for more information about the target enchantment.
     public boolean isTargetting(ResourceKey<Enchantment> ench) {
         return this.targetEnchant == null || this.targetEnchant.is(ench);
     }
 
-    /**
-     * Attempts to resolve a {@link Holder.Reference} for a target enchantment.
-     * Since enchantments are data, they are not guaranteed to exist.
-     * 
-     * @param key The target resource key
-     * @return If the holder was available, an Optional containing it; otherwise an empty Optional.
-     */
+    /// Attempts to resolve a [Holder.Reference] for a target enchantment.
+    /// Since enchantments are data, they are not guaranteed to exist.
+    ///
+    /// @param key The target resource key
+    /// @return If the holder was available, an Optional containing it; otherwise an empty Optional.
     public Optional<Holder.Reference<Enchantment>> getHolder(ResourceKey<Enchantment> key) {
         return this.lookup.get(key);
     }
 
-    /**
-     * {@return the underlying registry lookup, which can be used to access enchantment Holders}
-     */
+    /// {@return the underlying registry lookup, which can be used to access enchantment Holders}
     public RegistryLookup<Enchantment> getLookup() {
         return lookup;
     }

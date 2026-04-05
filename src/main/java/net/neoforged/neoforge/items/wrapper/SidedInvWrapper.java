@@ -16,9 +16,7 @@ import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper;
 import org.jspecify.annotations.Nullable;
 
-/**
- * @deprecated Use {@link WorldlyContainerWrapper} instead.
- */
+/// @deprecated Use [WorldlyContainerWrapper] instead.
 @Deprecated(since = "1.21.9", forRemoval = true)
 public class SidedInvWrapper implements IItemHandlerModifiable {
     protected final WorldlyContainer inv;

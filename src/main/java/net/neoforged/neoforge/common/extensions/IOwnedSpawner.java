@@ -15,13 +15,11 @@ import net.minecraft.world.level.block.entity.trialspawner.TrialSpawner;
 import org.jspecify.annotations.Nullable;
 
 public interface IOwnedSpawner {
-    /**
-     * Returns the block entity or entity which owns this spawner object.
-     * <p>
-     * For a {@link BaseSpawner}, this is the {@link MobSpawnerBlockEntity} or {@link MinecartSpawner}.
-     * <p>
-     * For a {@link TrialSpawner}, this is the {@link TrialSpawnerBlockEntity}.
-     */
+    /// Returns the block entity or entity which owns this spawner object.
+    ///
+    /// For a [BaseSpawner], this is the [MobSpawnerBlockEntity] or [MinecartSpawner].
+    ///
+    /// For a [TrialSpawner], this is the [TrialSpawnerBlockEntity].
     @Nullable
     Either<BlockEntity, Entity> getOwner();
 }

@@ -11,43 +11,35 @@ import it.unimi.dsi.fastutil.objects.ObjectLinkedOpenCustomHashSet;
 import net.neoforged.neoforge.common.util.strategy.BasicStrategy;
 import net.neoforged.neoforge.common.util.strategy.IdentityStrategy;
 
-/**
- * Special linked hash set that allow changing the order of its entries and is strict to throw if attempting to add an entry that already exists.
- * Requires a strategy for the hashing behavior. Use {@link BasicStrategy#BASIC} or {@link IdentityStrategy#IDENTITY} if no special hashing needed.
- */
+/// Special linked hash set that allow changing the order of its entries and is strict to throw if attempting to add an entry that already exists.
+/// Requires a strategy for the hashing behavior. Use [BasicStrategy#BASIC] or [IdentityStrategy#IDENTITY] if no special hashing needed.
 public class InsertableLinkedOpenCustomHashSet<T> extends ObjectLinkedOpenCustomHashSet<T> {
-    /** The number of bits which take up the space for the previous or next position. */
+    /// The number of bits which take up the space for the previous or next position.
     private static final long LINK_BIT_SPACE = 32L;
-    /** The bitmask for the next element's position. */
+    /// The bitmask for the next element's position.
     private static final long NEXT_LINK = 0x00000000FFFFFFFFL;
-    /** The bitmask for the previous element's position. */
+    /// The bitmask for the previous element's position.
     private static final long PREV_LINK = 0xFFFFFFFF00000000L;
 
-    /**
-     * Constructs a new {@link InsertableLinkedOpenCustomHashSet} with a {@link BasicStrategy}.
-     */
+    /// Constructs a new [InsertableLinkedOpenCustomHashSet] with a [BasicStrategy].
     public InsertableLinkedOpenCustomHashSet() {
         super(BasicStrategy.BASIC);
     }
 
-    /**
-     * Constructs a new {@link InsertableLinkedOpenCustomHashSet} with the given {@link Hash.Strategy}.
-     * 
-     * @param strategy The strategy to use for adding and getting elements from the set.
-     */
+    /// Constructs a new [InsertableLinkedOpenCustomHashSet] with the given [Hash.Strategy].
+    ///
+    /// @param strategy The strategy to use for adding and getting elements from the set.
     public InsertableLinkedOpenCustomHashSet(Hash.Strategy<? super T> strategy) {
         super(strategy);
     }
 
-    /**
-     * This method will attempt to add {@code element} after the given element {@code insertAfter} in the set. If an
-     * element matching {@code insertAfter} cannot be found with this set's {@link Hash.Strategy}, then {@code element}
-     * will be added in insertion order. If {#code element} already exists in the set, then the set is not modified.
-     * 
-     * @param insertAfter The element to insert {@code element} after.
-     * @param element     The element to add into this set.
-     * @return {@code true} if the element was added to the set.
-     */
+    /// This method will attempt to add `element` after the given element `insertAfter` in the set. If an
+    /// element matching `insertAfter` cannot be found with this set's [Hash.Strategy], then `element`
+    /// will be added in insertion order. If {#code element} already exists in the set, then the set is not modified.
+    ///
+    /// @param insertAfter The element to insert `element` after.
+    /// @param element     The element to add into this set.
+    /// @return `true` if the element was added to the set.
     public boolean addAfter(T insertAfter, T element) {
         int afterPos;
         // Use the default return if afterPos == last. Otherwise, special checks would have to be done.
@@ -81,15 +73,13 @@ public class InsertableLinkedOpenCustomHashSet<T> extends ObjectLinkedOpenCustom
         return add(element);
     }
 
-    /**
-     * This method will attempt to add {@code element} before the given element {@code insertBefore} in the set. If an
-     * element matching {@code insertBefore} cannot be found with this set's {@link Hash.Strategy}, then {@code element}
-     * will be added in insertion order. If {#code element} already exists in the set, then the set is not modified.
-     * 
-     * @param insertBefore The element to insert {@code element} before.
-     * @param element      The element to add into this set.
-     * @return {@code true} if the element was added to the set.
-     */
+    /// This method will attempt to add `element` before the given element `insertBefore` in the set. If an
+    /// element matching `insertBefore` cannot be found with this set's [Hash.Strategy], then `element`
+    /// will be added in insertion order. If {#code element} already exists in the set, then the set is not modified.
+    ///
+    /// @param insertBefore The element to insert `element` before.
+    /// @param element      The element to add into this set.
+    /// @return `true` if the element was added to the set.
     public boolean addBefore(T insertBefore, T element) {
         if (contains(insertBefore)) {
             int beforePos = getPos(insertBefore);
@@ -139,9 +129,7 @@ public class InsertableLinkedOpenCustomHashSet<T> extends ObjectLinkedOpenCustom
         addAndMoveToLast(element);
     }
 
-    /**
-     * Requires that {@code existingElement} exists in the set already.
-     */
+    /// Requires that `existingElement` exists in the set already.
     private int getPos(T existingElement) {
         int pos = HashCommon.mix(strategy.hashCode(existingElement)) & mask;
         T curr = key[pos];

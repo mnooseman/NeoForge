@@ -11,11 +11,9 @@ import net.neoforged.bus.api.Event;
 import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired to allow modders to register custom {@link GameRuleCategory gamerule categories}.
- * <p>
- * This event is fired on the mod-specific event bus.
- */
+/// Fired to allow modders to register custom [`gamerule categories`][GameRuleCategory].
+///
+/// This event is fired on the mod-specific event bus.
 public final class RegisterGameRuleCategoryEvent extends Event implements IModBusEvent {
     private final Consumer<GameRuleCategory> registrar;
 

@@ -10,22 +10,18 @@ import java.util.function.Consumer;
 import net.neoforged.neoforge.common.FarmlandWaterManager;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Common class for a simple ticket based system.
- * 
- * @param <T> The type that will be used to check if your ticket matches
- */
+/// Common class for a simple ticket based system.
+///
+/// @param <T> The type that will be used to check if your ticket matches
 public abstract class SimpleTicket<T> {
     @Nullable
     private ITicketManager<T> masterManager;
     private ITicketManager<T>[] dummyManagers;
     protected boolean isValid = false;
 
-    /**
-     * Internal method that sets the collection from the managing system.
-     * <br>
-     * Should <b>not</b> be called if you just want to register a ticket to a system like the {@link FarmlandWaterManager}
-     */
+    /// Internal method that sets the collection from the managing system.
+    ///
+    /// Should **not** be called if you just want to register a ticket to a system like the [FarmlandWaterManager]
     @SafeVarargs
     public final void setManager(ITicketManager<T> masterManager, ITicketManager<T>... dummyManagers) {
         Preconditions.checkState(this.masterManager == null, "Ticket is already registered to a managing system");
@@ -33,17 +29,13 @@ public abstract class SimpleTicket<T> {
         this.dummyManagers = dummyManagers;
     }
 
-    /**
-     * Checks if your ticket is still registered in the system.
-     */
+    /// Checks if your ticket is still registered in the system.
     public boolean isValid() {
         return isValid;
     }
 
-    /**
-     * Removes the ticket from the managing system.
-     * After this call, any calls to {@link #isValid()} should return false unless it is registered again using {@link #validate()}
-     */
+    /// Removes the ticket from the managing system.
+    /// After this call, any calls to [#isValid()] should return false unless it is registered again using [#validate()]
     public void invalidate() {
         if (this.isValid()) {
             forEachManager(ticketManager -> ticketManager.remove(this));
@@ -51,14 +43,13 @@ public abstract class SimpleTicket<T> {
         this.isValid = false;
     }
 
-    /**
-     * Called by the managing system when a ticket wishes to unload all of it's tickets, e.g. on chunk unload
-     * <br>The ticket must not remove itself from the manager that is calling the unload!
-     * The ticket must ensure that it removes itself from all of it's dummies when returning true
-     * 
-     * @param unloadingManager The manager that is unloading this ticket
-     * @return true if this ticket can be removed, false if not.
-     */
+    /// Called by the managing system when a ticket wishes to unload all of it's tickets, e.g. on chunk unload
+    ///
+    /// The ticket must not remove itself from the manager that is calling the unload!
+    /// The ticket must ensure that it removes itself from all of it's dummies when returning true
+    ///
+    /// @param unloadingManager The manager that is unloading this ticket
+    /// @return true if this ticket can be removed, false if not.
     public boolean unload(ITicketManager<T> unloadingManager) {
         if (unloadingManager == masterManager) {
             for (ITicketManager<T> manager : dummyManagers) {
@@ -70,9 +61,7 @@ public abstract class SimpleTicket<T> {
         return false;
     }
 
-    /**
-     * Re-adds your ticket to the system.
-     */
+    /// Re-adds your ticket to the system.
     public void validate() {
         if (!this.isValid()) {
             forEachManager(ticketManager -> ticketManager.add(this));

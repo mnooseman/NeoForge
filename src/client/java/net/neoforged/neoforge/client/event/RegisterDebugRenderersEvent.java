@@ -14,13 +14,11 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * This event allows mods to register custom {@link DebugRenderer.SimpleDebugRenderer}s.
- * <p>
- * This event is fired during {@link DebugRenderer#refreshRendererList()}.
- * <p>
- * This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.
- */
+/// This event allows mods to register custom [DebugRenderer.SimpleDebugRenderer]s.
+///
+/// This event is fired during [DebugRenderer#refreshRendererList()].
+///
+/// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
 public final class RegisterDebugRenderersEvent extends Event implements IModBusEvent {
     private final Consumer<Function<Minecraft, DebugRenderer.SimpleDebugRenderer>> registrar;
 
@@ -29,20 +27,16 @@ public final class RegisterDebugRenderersEvent extends Event implements IModBusE
         this.registrar = registrar;
     }
 
-    /**
-     * Registers the given debug renderer
-     *
-     * @param factory Factory used to construct the debug renderer
-     */
+    /// Registers the given debug renderer
+    ///
+    /// @param factory Factory used to construct the debug renderer
     public void register(Function<Minecraft, DebugRenderer.SimpleDebugRenderer> factory) {
         registrar.accept(factory);
     }
 
-    /**
-     * Registers the given debug renderer
-     *
-     * @param renderer Debug renderer to be registered
-     */
+    /// Registers the given debug renderer
+    ///
+    /// @param renderer Debug renderer to be registered
     public void register(DebugRenderer.SimpleDebugRenderer renderer) {
         register(client -> renderer);
     }

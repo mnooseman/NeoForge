@@ -8,9 +8,7 @@ package net.neoforged.neoforge.items.wrapper;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper;
 
-/**
- * @deprecated Use {@link PlayerInventoryWrapper} instead, in particular {@link PlayerInventoryWrapper#getHandSlot} for the offhand only.
- */
+/// @deprecated Use [PlayerInventoryWrapper] instead, in particular [PlayerInventoryWrapper#getHandSlot] for the offhand only.
 @Deprecated(since = "1.21.9", forRemoval = true)
 public class PlayerOffhandInvWrapper extends RangedWrapper {
     public PlayerOffhandInvWrapper(Inventory inv) {

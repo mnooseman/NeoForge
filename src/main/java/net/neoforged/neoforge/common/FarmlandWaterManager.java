@@ -29,19 +29,17 @@ public class FarmlandWaterManager {
     private static final Map<LevelReader, Map<ChunkPos, ChunkTicketManager<Vec3>>> customWaterHandler = new WeakHashMap<>();
     private static final Logger LOGGER = LogManager.getLogger();
 
-    /**
-     * Adds a custom ticket.
-     * Use {@link #addAABBTicket(Level, AABB)} if you just need a ticket that can water a certain area.
-     * <br>
-     * If you don't want to water the region anymore, call {@link SimpleTicket#invalidate()}. Also call this
-     * when the region this is unloaded (e.g. your TE is unloaded or the block is removed), and validate once it is loaded
-     * 
-     * @param level            The level where the region should be marked. Only server-side worlds are allowed
-     * @param ticket           Your ticket you want to have registered
-     * @param masterChunk      The chunk pos that is controls when the ticket may be unloaded. The ticket should originate from here.
-     * @param additionalChunks The chunks in that this ticket wants to operate as well.
-     * @return The ticket for your requested region.
-     */
+    /// Adds a custom ticket.
+    /// Use [#addAABBTicket(Level, AABB)] if you just need a ticket that can water a certain area.
+    ///
+    /// If you don't want to water the region anymore, call [SimpleTicket#invalidate()]. Also call this
+    /// when the region this is unloaded (e.g. your TE is unloaded or the block is removed), and validate once it is loaded
+    ///
+    /// @param level            The level where the region should be marked. Only server-side worlds are allowed
+    /// @param ticket           Your ticket you want to have registered
+    /// @param masterChunk      The chunk pos that is controls when the ticket may be unloaded. The ticket should originate from here.
+    /// @param additionalChunks The chunks in that this ticket wants to operate as well.
+    /// @return The ticket for your requested region.
     @SuppressWarnings("unchecked")
     public static <T extends SimpleTicket<Vec3>> T addCustomTicket(Level level, T ticket, ChunkPos masterChunk, ChunkPos... additionalChunks) {
         Preconditions.checkArgument(!level.isClientSide(), "Water region is only determined server-side");
@@ -54,18 +52,16 @@ public class FarmlandWaterManager {
         return ticket;
     }
 
-    /**
-     * Convenience method to add a ticket that is backed by an AABB.
-     * <br>
-     * If you don't want to water the region anymore, call {@link SimpleTicket#invalidate()}. Also call this
-     * when the region this is unloaded (e.g. your TE is unloaded or the block is removed), and validate once it is loaded
-     * <br>
-     * The AABB in the ticket is immutable
-     * 
-     * @param level The level where the region should be marked. Only server-side worlds are allowed
-     * @param aabb  The region where blocks should be watered
-     * @return The ticket for your requested region.
-     */
+    /// Convenience method to add a ticket that is backed by an AABB.
+    ///
+    /// If you don't want to water the region anymore, call [SimpleTicket#invalidate()]. Also call this
+    /// when the region this is unloaded (e.g. your TE is unloaded or the block is removed), and validate once it is loaded
+    ///
+    /// The AABB in the ticket is immutable
+    ///
+    /// @param level The level where the region should be marked. Only server-side worlds are allowed
+    /// @param aabb  The region where blocks should be watered
+    /// @return The ticket for your requested region.
     public static AABBTicket addAABBTicket(Level level, AABB aabb) {
         if (DEBUG)
             LOGGER.info("FarmlandWaterManager: New AABBTicket, aabb={}", aabb);
@@ -105,11 +101,9 @@ public class FarmlandWaterManager {
         return d2 * d2 + d3 * d3;
     }
 
-    /**
-     * Tests if a block is in a region that is watered by blocks. This does not check vanilla water, see {@code net.minecraft.level.level.block.FarmlandBlock#isNearWater(LevelReader, BlockPos)}
-     * 
-     * @return true if there is a ticket with an AABB that includes your block
-     */
+    /// Tests if a block is in a region that is watered by blocks. This does not check vanilla water, see `net.minecraft.level.level.block.FarmlandBlock#isNearWater(LevelReader, BlockPos)`
+    ///
+    /// @return true if there is a ticket with an AABB that includes your block
     public static boolean hasBlockWaterTicket(LevelReader level, BlockPos pos) {
         ChunkTicketManager<Vec3> ticketManager = getTicketManager(new ChunkPos(pos.getX() >> 4, pos.getZ() >> 4), level);
         if (ticketManager != null) {

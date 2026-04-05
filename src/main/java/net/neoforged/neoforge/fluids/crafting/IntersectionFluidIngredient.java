@@ -17,9 +17,7 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 
-/**
- * FluidIngredient that matches if all child ingredients match
- */
+/// FluidIngredient that matches if all child ingredients match
 public final class IntersectionFluidIngredient extends FluidIngredient {
     public IntersectionFluidIngredient(List<FluidIngredient> children) {
         if (children.isEmpty()) {
@@ -35,12 +33,10 @@ public final class IntersectionFluidIngredient extends FluidIngredient {
                     .apply(builder, IntersectionFluidIngredient::new));
     private final List<FluidIngredient> children;
 
-    /**
-     * Gets an intersection fluid ingredient
-     *
-     * @param ingredients List of fluid ingredients to match
-     * @return FluidIngredient that only matches if all the passed ingredients match
-     */
+    /// Gets an intersection fluid ingredient
+    ///
+    /// @param ingredients List of fluid ingredients to match
+    /// @return FluidIngredient that only matches if all the passed ingredients match
     public static FluidIngredient of(FluidIngredient... ingredients) {
         if (ingredients.length == 0)
             throw new IllegalArgumentException("Cannot create an IntersectionFluidIngredient with no children, use FluidIngredient.of() to create an empty ingredient");

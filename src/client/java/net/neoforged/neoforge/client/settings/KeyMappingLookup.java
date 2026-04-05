@@ -24,25 +24,21 @@ public class KeyMappingLookup {
         }
     });
 
-    /**
-     * Returns all active keys associated with the given key code and the active
-     * modifiers and conflict context.
-     *
-     * @param keyCode the key being pressed
-     * @return the list of key mappings
-     */
+    /// Returns all active keys associated with the given key code and the active
+    /// modifiers and conflict context.
+    ///
+    /// @param keyCode the key being pressed
+    /// @return the list of key mappings
     public List<KeyMapping> getAll(InputConstants.Key keyCode) {
         return this.getAll(keyCode, false);
     }
 
-    /**
-     * Returns all active keys associated with the given key code and the active
-     * modifiers and conflict context.
-     *
-     * @param keyCode   the key being pressed
-     * @param releasing if the key is being released
-     * @return the list of key mappings
-     */
+    /// Returns all active keys associated with the given key code and the active
+    /// modifiers and conflict context.
+    ///
+    /// @param keyCode   the key being pressed
+    /// @param releasing if the key is being released
+    /// @return the list of key mappings
     public List<KeyMapping> getAll(InputConstants.Key keyCode, boolean releasing) {
         List<KeyMapping> matchingBindings = new ArrayList<>();
         // Get a list of all active modifiers

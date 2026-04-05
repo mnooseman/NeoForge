@@ -53,19 +53,15 @@ public abstract class BlockEvent extends Event {
         return state;
     }
 
-    /**
-     * This event is fired on the server when a player attempts to break a block, upon receipt of a block break packet.
-     *
-     * The following conditions may cause this event to fire in a cancelled state:
-     * <ul>
-     * <li>If {@link Player#blockActionRestricted} is true.</li>
-     * <li>If the target block is a {@link GameMasterBlock} and {@link Player#canUseGameMasterBlocks()} is false.</li>
-     * <li>If the the player is holding an item, and {@link Item#canAttackBlock} is false.</li>
-     * </ul>
-     *
-     * In the first two cases, un-cancelling the event will not permit the block to be broken.
-     * In the third case, un-cancelling will allow the break, bypassing the behavior of {@link Item#canAttackBlock}.
-     */
+    /// This event is fired on the server when a player attempts to break a block, upon receipt of a block break packet.
+    /// The following conditions may cause this event to fire in a cancelled state:
+    ///
+    ///   - If [Player#blockActionRestricted] is true.
+    ///   - If the target block is a [GameMasterBlock] and [Player#canUseGameMasterBlocks()] is false.
+    ///   - If the the player is holding an item, and [Item#canAttackBlock] is false.
+    ///
+    /// In the first two cases, un-cancelling the event will not permit the block to be broken.
+    /// In the third case, un-cancelling will allow the break, bypassing the behavior of [Item#canAttackBlock].
     public static class BreakEvent extends BlockEvent implements ICancellableEvent {
         private final Player player;
 
@@ -74,27 +70,20 @@ public abstract class BlockEvent extends Event {
             this.player = player;
         }
 
-        /**
-         * {@return the player who is attempting to break the block}
-         */
+        /// {@return the player who is attempting to break the block}
         public Player getPlayer() {
             return player;
         }
 
-        /**
-         * Cancelling this event will prevent the block from being broken, and notifies the client of the refusal.
-         */
+        /// Cancelling this event will prevent the block from being broken, and notifies the client of the refusal.
         @Override
         public void setCanceled(boolean canceled) {
             ICancellableEvent.super.setCanceled(canceled);
         }
     }
 
-    /**
-     * Called when a block is placed.
-     *
-     * If a Block Place event is cancelled, the block will not be placed.
-     */
+    /// Called when a block is placed.
+    /// If a Block Place event is cancelled, the block will not be placed.
     public static class EntityPlaceEvent extends BlockEvent implements ICancellableEvent {
         private final Entity entity;
         private final BlockSnapshot blockSnapshot;
@@ -131,13 +120,11 @@ public abstract class BlockEvent extends Event {
         }
     }
 
-    /**
-     * Fired when a single block placement triggers the
-     * creation of multiple blocks(e.g. placing a bed block). The block returned
-     * by {@link #state} and its related methods is the block where
-     * the placed block would exist if the placement only affected a single
-     * block.
-     */
+    /// Fired when a single block placement triggers the
+    /// creation of multiple blocks(e.g. placing a bed block). The block returned
+    /// by [#state] and its related methods is the block where
+    /// the placed block would exist if the placement only affected a single
+    /// block.
     public static class EntityMultiPlaceEvent extends EntityPlaceEvent implements ICancellableEvent {
         private final List<BlockSnapshot> blockSnapshots;
 
@@ -149,22 +136,18 @@ public abstract class BlockEvent extends Event {
             }
         }
 
-        /**
-         * Gets a list of BlockSnapshots for all blocks which were replaced by the
-         * placement of the new blocks. Most of these blocks will just be of type AIR.
-         *
-         * @return immutable list of replaced BlockSnapshots
-         */
+        /// Gets a list of BlockSnapshots for all blocks which were replaced by the
+        /// placement of the new blocks. Most of these blocks will just be of type AIR.
+        ///
+        /// @return immutable list of replaced BlockSnapshots
         public List<BlockSnapshot> getReplacedBlockSnapshots() {
             return blockSnapshots;
         }
     }
 
-    /**
-     * Fired when a physics update occurs on a block. This event acts as
-     * a way for mods to detect physics updates, in the same way a BUD switch
-     * does. This event is only called on the server.
-     */
+    /// Fired when a physics update occurs on a block. This event acts as
+    /// a way for mods to detect physics updates, in the same way a BUD switch
+    /// does. This event is only called on the server.
     public static class NeighborNotifyEvent extends BlockEvent implements ICancellableEvent {
         private final EnumSet<Direction> notifiedSides;
         private final boolean forceRedstoneUpdate;
@@ -175,33 +158,26 @@ public abstract class BlockEvent extends Event {
             this.forceRedstoneUpdate = forceRedstoneUpdate;
         }
 
-        /**
-         * Gets a list of directions from the base block that updates will occur upon.
-         *
-         * @return list of notified directions
-         */
+        /// Gets a list of directions from the base block that updates will occur upon.
+        ///
+        /// @return list of notified directions
         public EnumSet<Direction> getNotifiedSides() {
             return notifiedSides;
         }
 
-        /**
-         * Get if redstone update was forced during setBlock call (0x16 to flags)
-         * 
-         * @return if the flag was set
-         */
+        /// Get if redstone update was forced during setBlock call (0x16 to flags)
+        ///
+        /// @return if the flag was set
         public boolean getForceRedstoneUpdate() {
             return forceRedstoneUpdate;
         }
     }
 
-    /**
-     * Fired when a liquid places a block. Use {@link #setNewState(BlockState)} to change the result of
-     * a cobblestone generator or add variants of obsidian. Alternatively, you could execute
-     * arbitrary code when lava sets blocks on fire, even preventing it.
-     *
-     * {@link #getState()} will return the block that was originally going to be placed.
-     * {@link #getPos()} will return the position of the block to be changed.
-     */
+    /// Fired when a liquid places a block. Use [#setNewState(BlockState)] to change the result of
+    /// a cobblestone generator or add variants of obsidian. Alternatively, you could execute
+    /// arbitrary code when lava sets blocks on fire, even preventing it.
+    /// [#getState()] will return the block that was originally going to be placed.
+    /// [#getPos()] will return the position of the block to be changed.
     public static class FluidPlaceBlockEvent extends BlockEvent implements ICancellableEvent {
         private final BlockPos liquidPos;
         private BlockState newState;
@@ -214,16 +190,12 @@ public abstract class BlockEvent extends Event {
             this.origState = level.getBlockState(pos);
         }
 
-        /**
-         * @return The position of the liquid this event originated from. This may be the same as {@link #getPos()}.
-         */
+        /// @return The position of the liquid this event originated from. This may be the same as [#getPos()].
         public BlockPos getLiquidPos() {
             return liquidPos;
         }
 
-        /**
-         * @return The block state that will be placed after this event resolves.
-         */
+        /// @return The block state that will be placed after this event resolves.
         public BlockState getNewState() {
             return newState;
         }
@@ -232,18 +204,14 @@ public abstract class BlockEvent extends Event {
             this.newState = state;
         }
 
-        /**
-         * @return The state of the block to be changed before the event was fired.
-         */
+        /// @return The state of the block to be changed before the event was fired.
         public BlockState getOriginalState() {
             return origState;
         }
     }
 
-    /**
-     * Fired when when farmland gets trampled
-     * This event is {@link ICancellableEvent}
-     */
+    /// Fired when when farmland gets trampled
+    /// This event is [ICancellableEvent]
     public static class FarmlandTrampleEvent extends BlockEvent implements ICancellableEvent {
         private final Entity entity;
         private final double fallDistance;
@@ -263,12 +231,9 @@ public abstract class BlockEvent extends Event {
         }
     }
 
-    /**
-     * Fired when an attempt is made to spawn a nether portal from
-     * {@link BaseFireBlock#onPlace(BlockState, Level, BlockPos, BlockState, boolean)}.
-     *
-     * If cancelled, the portal will not be spawned.
-     */
+    /// Fired when an attempt is made to spawn a nether portal from
+    /// [BaseFireBlock#onPlace(BlockState, Level, BlockPos, BlockState, boolean)].
+    /// If cancelled, the portal will not be spawned.
     public static class PortalSpawnEvent extends BlockEvent implements ICancellableEvent {
         private final PortalShape size;
 
@@ -282,16 +247,14 @@ public abstract class BlockEvent extends Event {
         }
     }
 
-    /**
-     * Fired when a block is right-clicked by a tool to change its state.
-     * For example: Used to determine if {@link ItemAbilities#AXE_STRIP an axe can strip},
-     * {@link ItemAbilities#SHOVEL_FLATTEN a shovel can path}, or {@link ItemAbilities#HOE_TILL a hoe can till}.
-     * <p>
-     * Care must be taken to ensure level-modifying events are only performed if {@link #isSimulated()} returns {@code false}.
-     * <p>
-     * This event is {@link ICancellableEvent}. If canceled, this will prevent the tool
-     * from changing the block's state.
-     */
+    /// Fired when a block is right-clicked by a tool to change its state.
+    /// For example: Used to determine if [`an axe can strip`][ItemAbilities#AXE\_STRIP],
+    /// [`a shovel can path`][ItemAbilities#SHOVEL\_FLATTEN], or [`a hoe can till`][ItemAbilities#HOE\_TILL].
+    ///
+    /// Care must be taken to ensure level-modifying events are only performed if [#isSimulated()] returns `false`.
+    ///
+    /// This event is [ICancellableEvent]. If canceled, this will prevent the tool
+    /// from changing the block's state.
     public static class BlockToolModificationEvent extends BlockEvent implements ICancellableEvent {
         private final UseOnContext context;
         private final ItemAbility itemAbility;
@@ -306,66 +269,52 @@ public abstract class BlockEvent extends Event {
             this.simulate = simulate;
         }
 
-        /**
-         * @return the player using the tool.
-         *         May be null based on what was provided by {@link #getContext() the use on context}.
-         */
+        /// @return the player using the tool.
+        ///         May be null based on what was provided by [`the use on context`][#getContext()].
         @Nullable
         public Player getPlayer() {
             return this.context.getPlayer();
         }
 
-        /**
-         * @return the tool being used
-         */
+        /// @return the tool being used
         public ItemStack getHeldItemStack() {
             return this.context.getItemInHand();
         }
 
-        /**
-         * @return the ability being performed
-         */
+        /// @return the ability being performed
         public ItemAbility getItemAbility() {
             return this.itemAbility;
         }
 
-        /**
-         * Returns {@code true} if this event should not perform any actions that modify the level.
-         * If {@code false}, then level-modifying actions can be performed.
-         *
-         * @return {@code true} if this event should not perform any actions that modify the level.
-         *         If {@code false}, then level-modifying actions can be performed.
-         */
+        /// Returns `true` if this event should not perform any actions that modify the level.
+        /// If `false`, then level-modifying actions can be performed.
+        ///
+        /// @return `true` if this event should not perform any actions that modify the level.
+        ///         If `false`, then level-modifying actions can be performed.
         public boolean isSimulated() {
             return this.simulate;
         }
 
-        /**
-         * Returns the nonnull use on context that this event was performed in.
-         *
-         * @return the nonnull use on context that this event was performed in
-         */
+        /// Returns the nonnull use on context that this event was performed in.
+        ///
+        /// @return the nonnull use on context that this event was performed in
         public UseOnContext getContext() {
             return context;
         }
 
-        /**
-         * Sets the state to transform the block into after tool use.
-         *
-         * @param finalState the state to transform the block into after tool use
-         * @see #getFinalState()
-         */
+        /// Sets the state to transform the block into after tool use.
+        ///
+        /// @param finalState the state to transform the block into after tool use
+        /// @see #getFinalState()
         public void setFinalState(@Nullable BlockState finalState) {
             this.state = finalState;
         }
 
-        /**
-         * Returns the state to transform the block into after item ability use.
-         * If {@link #setFinalState(BlockState)} is not called, this will return the original state.
-         * If {@link #isCanceled()} is {@code true}, this value will be ignored and the item ability will be canceled.
-         *
-         * @return the state to transform the block into after tool use
-         */
+        /// Returns the state to transform the block into after item ability use.
+        /// If [#setFinalState(BlockState)] is not called, this will return the original state.
+        /// If [#isCanceled()] is `true`, this value will be ignored and the item ability will be canceled.
+        ///
+        /// @return the state to transform the block into after tool use
         public BlockState getFinalState() {
             return state;
         }

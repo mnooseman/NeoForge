@@ -19,10 +19,8 @@ public class FluidTooltipEvent extends PlayerEvent {
     private final List<Component> toolTip;
     private final TooltipContext context;
 
-    /**
-     * This event is fired in {@link FluidStack#getTooltipLines(TooltipContext, Player, TooltipFlag)}, which in turn is called from its respective modded GUI.
-     * Tooltips may also be gathered with a null player during startup by other mods.
-     */
+    /// This event is fired in [FluidStack#getTooltipLines(TooltipContext, Player, TooltipFlag)], which in turn is called from its respective modded GUI.
+    /// Tooltips may also be gathered with a null player during startup by other mods.
     public FluidTooltipEvent(FluidStack fluidStack, @Nullable Player player, List<Component> list, TooltipFlag flags, TooltipContext context) {
         super(player);
         this.fluidStack = fluidStack;
@@ -31,39 +29,29 @@ public class FluidTooltipEvent extends PlayerEvent {
         this.context = context;
     }
 
-    /**
-     * Use to determine if the advanced information on fluid tooltips is being shown, toggled by F3+H.
-     */
+    /// Use to determine if the advanced information on fluid tooltips is being shown, toggled by F3+H.
     public TooltipFlag getFlags() {
         return flags;
     }
 
-    /**
-     * The {@link FluidStack} with the tooltip.
-     */
+    /// The [FluidStack] with the tooltip.
     public FluidStack getFluidStack() {
         return fluidStack;
     }
 
-    /**
-     * The {@link FluidStack} tooltip.
-     */
+    /// The [FluidStack] tooltip.
     public List<Component> getToolTip() {
         return toolTip;
     }
 
-    /**
-     * This event is fired with a null player during startup when populating search trees for tooltips.
-     */
+    /// This event is fired with a null player during startup when populating search trees for tooltips.
     @Override
     @Nullable
     public Player getEntity() {
         return super.getEntity();
     }
 
-    /**
-     * The {@link TooltipContext tooltip context}.
-     */
+    /// The [`tooltip context`][TooltipContext].
     public TooltipContext getContext() {
         return context;
     }

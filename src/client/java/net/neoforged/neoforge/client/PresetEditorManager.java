@@ -36,11 +36,9 @@ public final class PresetEditorManager {
         editors = gatheredEditors;
     }
 
-    /**
-     * {@return the PresetEditor for the given WorldPreset key, or null if no such PresetEditor exists}
-     *
-     * @param key ResourceKey for the specified WorldPreset/PresetEditor.
-     */
+    /// {@return the PresetEditor for the given WorldPreset key, or null if no such PresetEditor exists}
+    ///
+    /// @param key ResourceKey for the specified WorldPreset/PresetEditor.
     @Nullable
     public static PresetEditor get(ResourceKey<WorldPreset> key) {
         return editors.get(key);

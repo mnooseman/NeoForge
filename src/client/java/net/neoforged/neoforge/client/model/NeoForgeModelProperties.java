@@ -18,25 +18,17 @@ import net.minecraft.util.context.ContextKey;
 import net.minecraft.util.context.ContextMap;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Properties that NeoForge adds for {@link CuboidModel}s and {@link UnbakedModel}s.
- */
+/// Properties that NeoForge adds for [CuboidModel]s and [UnbakedModel]s.
 public final class NeoForgeModelProperties {
     private NeoForgeModelProperties() {}
 
-    /**
-     * Root transform. For block models, this can be specified under the {@code transform} JSON key.
-     */
+    /// Root transform. For block models, this can be specified under the `transform` JSON key.
     public static final ContextKey<Transformation> TRANSFORM = ContextKey.vanilla("transform");
 
-    /**
-     * Part visibilities. For models with named parts (i.e. OBJ and composite), this can be specified under the {@code visibility} JSON key
-     */
+    /// Part visibilities. For models with named parts (i.e. OBJ and composite), this can be specified under the `visibility` JSON key
     public static final ContextKey<Map<String, Boolean>> PART_VISIBILITY = ContextKey.vanilla("part_visibility");
 
-    /**
-     * {@return a {@link Transformation} if the {@code transform} key is present, otherwise {@code null}}
-     */
+    /// {@return a {@link Transformation} if the {@code transform} key is present, otherwise {@code null}}
     @Nullable
     public static Transformation deserializeRootTransform(JsonObject jsonObject, JsonDeserializationContext context) {
         if (jsonObject.has("transform")) {
@@ -46,9 +38,7 @@ public final class NeoForgeModelProperties {
         return null;
     }
 
-    /**
-     * {@return a map of part visibilities if the {@code visibility} key is present, otherwise an empty map}
-     */
+    /// {@return a map of part visibilities if the {@code visibility} key is present, otherwise an empty map}
     public static Map<String, Boolean> deserializePartVisibility(JsonObject jsonObject) {
         Map<String, Boolean> partVisibility = new HashMap<>();
         if (jsonObject.has("visibility")) {
@@ -60,19 +50,15 @@ public final class NeoForgeModelProperties {
         return Map.copyOf(partVisibility);
     }
 
-    /**
-     * Puts the given {@linkplain Transformation root transform} into the given builder if present, overwriting any value specified in a parent model
-     */
+    /// Puts the given [root transform][Transformation] into the given builder if present, overwriting any value specified in a parent model
     public static void fillRootTransformProperty(ContextMap.Builder propertiesBuilder, @Nullable Transformation rootTransform) {
         if (rootTransform != null) {
             propertiesBuilder.withParameter(NeoForgeModelProperties.TRANSFORM, rootTransform);
         }
     }
 
-    /**
-     * Puts the given part visibility into the given builder if present, merging the with values from parent models
-     * on a per-key basis and overwriting existing keys
-     */
+    /// Puts the given part visibility into the given builder if present, merging the with values from parent models
+    /// on a per-key basis and overwriting existing keys
     public static void fillPartVisibilityProperty(ContextMap.Builder propertiesBuilder, Map<String, Boolean> partVisibility) {
         if (!partVisibility.isEmpty()) {
             Map<String, Boolean> visibility = propertiesBuilder.getOptionalParameter(NeoForgeModelProperties.PART_VISIBILITY);

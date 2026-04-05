@@ -17,26 +17,21 @@ import com.mojang.brigadier.tree.RootCommandNode;
 import java.util.Map;
 import java.util.function.Function;
 
-/**
- * Internal utility class for various command-related operations.
- *
- * <strong>For internal Forge use only.</strong>
- *
- * @hidden
- */
+/// Internal utility class for various command-related operations.
+/// **For internal Forge use only.**
+///
+/// @hidden
 public final class CommandHelper {
     private CommandHelper() {}
 
-    /**
-     * Deep copies the children of a command node and stores a link between the source and the copy
-     *
-     * @param sourceNode               the original command node
-     * @param resultNode               the result command node
-     * @param sourceToResult           a map storing the original command node as the key and the result command node as the value
-     * @param canUse                   used to check if the player can use the command
-     * @param execute                  the command to execute in place of the old command
-     * @param sourceToResultSuggestion a function to convert from the {@link SuggestionProvider} with the original source stack to the {@link SuggestionProvider} with the result source stack
-     */
+    /// Deep copies the children of a command node and stores a link between the source and the copy
+    ///
+    /// @param sourceNode               the original command node
+    /// @param resultNode               the result command node
+    /// @param sourceToResult           a map storing the original command node as the key and the result command node as the value
+    /// @param canUse                   used to check if the player can use the command
+    /// @param execute                  the command to execute in place of the old command
+    /// @param sourceToResultSuggestion a function to convert from the [SuggestionProvider] with the original source stack to the [SuggestionProvider] with the result source stack
     public static <S, T> void mergeCommandNode(CommandNode<S> sourceNode, CommandNode<T> resultNode, Map<CommandNode<S>, CommandNode<T>> sourceToResult,
             S canUse, Command<T> execute, Function<SuggestionProvider<S>, SuggestionProvider<T>> sourceToResultSuggestion) {
         sourceToResult.put(sourceNode, resultNode);
@@ -47,16 +42,14 @@ public final class CommandHelper {
         }
     }
 
-    /**
-     * Creates a deep copy of a command node with a different source stack
-     *
-     * @param sourceNode               the original command node
-     * @param sourceToResult           a map storing the original command node as the key and the result command node as the value
-     * @param canUse                   used to check if the player can use the command
-     * @param execute                  the command to execute in place of the old command
-     * @param sourceToResultSuggestion a function to convert from the {@link SuggestionProvider} with the original source stack to the {@link SuggestionProvider} with the result source stack
-     * @return the deep copied command node with the new source stack
-     */
+    /// Creates a deep copy of a command node with a different source stack
+    ///
+    /// @param sourceNode               the original command node
+    /// @param sourceToResult           a map storing the original command node as the key and the result command node as the value
+    /// @param canUse                   used to check if the player can use the command
+    /// @param execute                  the command to execute in place of the old command
+    /// @param sourceToResultSuggestion a function to convert from the [SuggestionProvider] with the original source stack to the [SuggestionProvider] with the result source stack
+    /// @return the deep copied command node with the new source stack
     private static <S, T> CommandNode<T> toResult(CommandNode<S> sourceNode, Map<CommandNode<S>, CommandNode<T>> sourceToResult, S canUse, Command<T> execute,
             Function<SuggestionProvider<S>, SuggestionProvider<T>> sourceToResultSuggestion) {
         if (sourceToResult.containsKey(sourceNode))

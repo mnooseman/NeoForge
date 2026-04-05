@@ -9,25 +9,17 @@ import java.util.SequencedCollection;
 import net.neoforged.neoforge.transfer.resource.Resource;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
-/**
- * A resource handler that wraps multiple resource handlers, concatenating all their indices into one large handler.
- * <p>
- * <strong>The size of the wrapper will not change in response to changes in the size of wrapped handlers.</strong>
- * This means that indices added to the wrapped handlers will not be visible and indices removed will appear empty and read-only.
- * To adjust to size changes of the wrapped handlers, the wrapper must be recreated.
- */
+/// A resource handler that wraps multiple resource handlers, concatenating all their indices into one large handler.
+///
+/// **The size of the wrapper will not change in response to changes in the size of wrapped handlers.**
+/// This means that indices added to the wrapped handlers will not be visible and indices removed will appear empty and read-only.
+/// To adjust to size changes of the wrapped handlers, the wrapper must be recreated.
 public class CombinedResourceHandler<T extends Resource> implements ResourceHandler<T> {
-    /**
-     * The wrapped handlers.
-     */
+    /// The wrapped handlers.
     private final ResourceHandler<T>[] handlers;
-    /**
-     * For each wrapped handler, the index at which it starts in the combined handler.
-     */
+    /// For each wrapped handler, the index at which it starts in the combined handler.
     private final int[] baseIndex;
-    /**
-     * The total number of indices in the combined handler, which is the sum of the sizes of all wrapped handlers.
-     */
+    /// The total number of indices in the combined handler, which is the sum of the sizes of all wrapped handlers.
     private final int sizeCache;
 
     @SuppressWarnings("unchecked")
@@ -47,9 +39,7 @@ public class CombinedResourceHandler<T extends Resource> implements ResourceHand
         this.sizeCache = index;
     }
 
-    /**
-     * Returns the index of the handler in {@link #handlers} that contains the given index.
-     */
+    /// Returns the index of the handler in [#handlers] that contains the given index.
     protected int getHandlerIndex(int index) {
         if (index < 0 || index >= sizeCache)
             throw new IndexOutOfBoundsException("Index " + index + " is out-of-bounds for combined handler with size " + sizeCache);

@@ -13,14 +13,12 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired to allow mods to register custom {@linkplain RenderPipeline pipelines}.
- * This event is fired after the default Minecraft pipelines have been registered.
- *
- * <p>This event is not {@linkplain ICancellableEvent cancellable}.</p>
- *
- * <p>This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- */
+/// Fired to allow mods to register custom [pipelines][RenderPipeline].
+/// This event is fired after the default Minecraft pipelines have been registered.
+///
+/// This event is not [cancellable][ICancellableEvent].
+///
+/// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
 public class RegisterRenderPipelinesEvent extends Event implements IModBusEvent {
     private final Consumer<RenderPipeline> registrar;
 
@@ -29,11 +27,9 @@ public class RegisterRenderPipelinesEvent extends Event implements IModBusEvent 
         this.registrar = registrar;
     }
 
-    /**
-     * Registers a {@link RenderPipeline}
-     *
-     * @param pipeline a pipeline
-     */
+    /// Registers a [RenderPipeline]
+    ///
+    /// @param pipeline a pipeline
     public void registerPipeline(RenderPipeline pipeline) {
         registrar.accept(pipeline);
     }

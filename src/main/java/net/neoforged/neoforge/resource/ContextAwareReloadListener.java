@@ -18,13 +18,11 @@ import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.conditions.ICondition.IContext;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Reload listeners that descend from this class will have the reload context automatically populated when it is available.
- * <p>
- * The context is guaranteed to be available for the duration of {@link PreparableReloadListener#reload}.
- * <p>
- * For children of {@link SimplePreparableReloadListener}, it will be available during both {@link SimplePreparableReloadListener#prepare} prepare()} and {@link SimplePreparableReloadListener#apply apply()}.
- */
+/// Reload listeners that descend from this class will have the reload context automatically populated when it is available.
+///
+/// The context is guaranteed to be available for the duration of [PreparableReloadListener#reload].
+///
+/// For children of [SimplePreparableReloadListener], it will be available during both [SimplePreparableReloadListener#prepare] prepare()} and [`apply()`][SimplePreparableReloadListener#apply].
 public abstract class ContextAwareReloadListener implements PreparableReloadListener {
     private ICondition.IContext conditionContext = ICondition.IContext.EMPTY;
 
@@ -36,23 +34,17 @@ public abstract class ContextAwareReloadListener implements PreparableReloadList
         this.registryLookup = registryLookup;
     }
 
-    /**
-     * Returns the condition context held by this listener, or {@link IContext#EMPTY} if it is unavailable.
-     */
+    /// Returns the condition context held by this listener, or [IContext#EMPTY] if it is unavailable.
     protected final ICondition.IContext getContext() {
         return this.conditionContext;
     }
 
-    /**
-     * Returns the registry access held by this listener, or {@link RegistryAccess#EMPTY} if it is unavailable.
-     */
+    /// Returns the registry access held by this listener, or [RegistryAccess#EMPTY] if it is unavailable.
     protected final HolderLookup.Provider getRegistryLookup() {
         return this.registryLookup;
     }
 
-    /**
-     * Creates a new {@link ConditionalOps} using {@link #getContext()} and {@link #getRegistryLookup()} ()}.
-     */
+    /// Creates a new [ConditionalOps] using [#getContext()] and [#getRegistryLookup()] ()}.
     protected final ConditionalOps<JsonElement> makeConditionalOps() {
         return new ConditionalOps<>(getRegistryLookup().createSerializationContext(JsonOps.INSTANCE), getContext());
     }

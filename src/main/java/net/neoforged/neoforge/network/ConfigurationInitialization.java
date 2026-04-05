@@ -30,10 +30,8 @@ import org.jetbrains.annotations.ApiStatus;
 @ApiStatus.Internal
 @EventBusSubscriber(modid = "neoforge")
 public class ConfigurationInitialization {
-    /**
-     * Method called to add configuration tasks that should run before all others,
-     * and most importantly before vanilla's own {@link SynchronizeRegistriesTask}.
-     */
+    /// Method called to add configuration tasks that should run before all others,
+    /// and most importantly before vanilla's own [SynchronizeRegistriesTask].
     public static void configureEarlyTasks(ServerConfigurationPacketListener listener, Consumer<ConfigurationTask> tasks) {
         if (listener.hasChannel(FrozenRegistrySyncStartPayload.TYPE) &&
                 listener.hasChannel(FrozenRegistryPayload.TYPE) &&

@@ -22,16 +22,14 @@ import net.neoforged.neoforge.client.model.quad.BakedNormals;
 import org.joml.Vector3fc;
 import org.slf4j.Logger;
 
-/**
- * Entrypoint and main class of our enhanced AO pipeline.
- *
- * <p>Vanilla's AO logic works well for faces that are axis-aligned.
- * That computation is replicated in {@link FullFaceCalculator}, with some bug fixes.
- * The job of the enhanced pipeline is to handle faces that are more complicated,
- * by combining multiple full faces as needed using interpolation.
- *
- * <p>Compared to vanilla, we also remove any assumption about vertex order in the quad.
- */
+/// Entrypoint and main class of our enhanced AO pipeline.
+///
+/// Vanilla's AO logic works well for faces that are axis-aligned.
+/// That computation is replicated in [FullFaceCalculator], with some bug fixes.
+/// The job of the enhanced pipeline is to handle faces that are more complicated,
+/// by combining multiple full faces as needed using interpolation.
+///
+/// Compared to vanilla, we also remove any assumption about vertex order in the quad.
 public class EnhancedBlockModelLighter extends BlockModelLighter {
     public static BlockModelLighter newInstance() {
         if (NeoForgeClientConfig.INSTANCE.enhancedLighting.getAsBoolean()) {
@@ -41,25 +39,19 @@ public class EnhancedBlockModelLighter extends BlockModelLighter {
         }
     }
 
-    /**
-     * Debug option to compare the emulated vanilla AO with the actual vanilla AO.
-     * Only does something if emulated AO is enabled.
-     */
+    /// Debug option to compare the emulated vanilla AO with the actual vanilla AO.
+    /// Only does something if emulated AO is enabled.
     private static final boolean COMPARE_WITH_VANILLA = Boolean.getBoolean("neoforge.ao.compareWithVanilla");
     private static final Logger LOGGER = LogUtils.getLogger();
 
-    /**
-     * Cache these objects so that they don't need to be reallocated for every {@link EnhancedBlockModelLighter}.
-     */
+    /// Cache these objects so that they don't need to be reallocated for every [EnhancedBlockModelLighter].
     private record AoObjectCache(FullFaceCalculator calculator, float[] weights) {}
 
     private static final ThreadLocal<AoObjectCache> AO_OBJECT_CACHE = ThreadLocal.withInitial(() -> new AoObjectCache(
             new FullFaceCalculator(),
             new float[4]));
 
-    /**
-     * Calculator for full faces.
-     */
+    /// Calculator for full faces.
     private final FullFaceCalculator calculator;
     // Avoid repeated allocations of this array
     private final float[] weights;
@@ -96,12 +88,10 @@ public class EnhancedBlockModelLighter extends BlockModelLighter {
         }
     }
 
-    /**
-     * Computes AO for an axis-aligned quad.
-     *
-     * <p>This is similar to vanilla in how we select whether to use the inside or outside light.
-     * However, we still use our own interpolation logic which does not make any assumption about vertex winding order.
-     */
+    /// Computes AO for an axis-aligned quad.
+    ///
+    /// This is similar to vanilla in how we select whether to use the inside or outside light.
+    /// However, we still use our own interpolation logic which does not make any assumption about vertex winding order.
     private void calculateAxisAligned(BlockAndTintGetter level, BlockState state, BlockPos pos, Direction direction, BakedQuad quad, QuadInstance outputInstance) {
         // Same logic as vanilla: sample outside if the depth is small, or force outside if we are a full block.
         // This is already stored in the faceCubic field.
@@ -149,10 +139,8 @@ public class EnhancedBlockModelLighter extends BlockModelLighter {
     private static final float AVERAGE_WEIGHT = 0.75f;
     private static final float MAX_WEIGHT = 1 - AVERAGE_WEIGHT;
 
-    /**
-     * Computes AO for a general quad.
-     * Projects onto each axis, computes the AO, then combines proportionally to the square of each normal component.
-     */
+    /// Computes AO for a general quad.
+    /// Projects onto each axis, computes the AO, then combines proportionally to the square of each normal component.
     private void calculateIrregular(BlockAndTintGetter level, BlockState state, BlockPos pos, BakedQuad quad, QuadInstance outputInstance) {
         boolean shade = quad.materialInfo().shade();
         int quadNormal = -1;
@@ -274,23 +262,17 @@ public class EnhancedBlockModelLighter extends BlockModelLighter {
         }
     }
 
-    /**
-     * Interpolates brightness from the 4 corners of a face.
-     */
+    /// Interpolates brightness from the 4 corners of a face.
     private static float interpolateBrightness(AoCalculatedFace in, float[] weights) {
         return Math.clamp(in.brightness0 * weights[0] + in.brightness1 * weights[1] + in.brightness2 * weights[2] + in.brightness3 * weights[3], 0.0F, 1.0F);
     }
 
-    /**
-     * Interpolates lightmap from the 4 corners of a face.
-     */
+    /// Interpolates lightmap from the 4 corners of a face.
     private static int interpolateLightmap(AoCalculatedFace in, float[] weights) {
         return LightCoordsUtil.smoothWeightedBlend(in.lightmap0, in.lightmap1, in.lightmap2, in.lightmap3, weights[0], weights[1], weights[2], weights[3]);
     }
 
-    /**
-     * Interpolates two lightmaps linearly.
-     */
+    /// Interpolates two lightmaps linearly.
     private static int lerpLightmap(int lightmap1, float w1, int lightmap2, float w2) {
         // Interpolate the two components separately
         int block1 = LightCoordsUtil.smoothBlock(lightmap1);

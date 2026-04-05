@@ -16,9 +16,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.ARGB;
 import org.joml.Vector3f;
 
-/**
- * Vertex pipeline element that remaps incoming data to another format.
- */
+/// Vertex pipeline element that remaps incoming data to another format.
 public class RemappingVertexPipeline implements VertexConsumer {
     private static final Set<VertexFormatElement> KNOWN_ELEMENTS = Set.of(VertexFormatElement.POSITION,
             VertexFormatElement.COLOR, VertexFormatElement.UV, VertexFormatElement.UV1,

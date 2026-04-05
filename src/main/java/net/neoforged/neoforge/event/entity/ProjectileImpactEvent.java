@@ -11,15 +11,15 @@ import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.EventHooks;
 
-/**
- * This event is fired on the {@link NeoForge#EVENT_BUS}.<br>
- * This event is fired when a projectile entity impacts something.<br>
- * This event is fired via {@link EventHooks#onProjectileImpact(Projectile, HitResult)}
- * This event is fired for all vanilla projectiles by Forge,
- * custom projectiles should fire this event and check the result in a similar fashion.
- * This event is cancelable. When canceled, the impact will not be processed and the projectile will continue flying.
- * Killing or other handling of the entity after event cancellation is up to the modder.
- */
+/// This event is fired on the [NeoForge#EVENT\_BUS].
+///
+/// This event is fired when a projectile entity impacts something.
+///
+/// This event is fired via [EventHooks#onProjectileImpact(Projectile, HitResult)]
+/// This event is fired for all vanilla projectiles by Forge,
+/// custom projectiles should fire this event and check the result in a similar fashion.
+/// This event is cancelable. When canceled, the impact will not be processed and the projectile will continue flying.
+/// Killing or other handling of the entity after event cancellation is up to the modder.
 public class ProjectileImpactEvent extends EntityEvent implements ICancellableEvent {
     private final HitResult ray;
     private final Projectile projectile;

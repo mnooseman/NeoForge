@@ -9,17 +9,13 @@ import java.util.Objects;
 import net.neoforged.neoforge.transfer.resource.Resource;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
-/**
- * A {@link ResourceHandler} that allows insertion and extraction of an unlimited amount of a specified resource.
- *
- * @param <T> The type of resource that this handler can accept.
- */
+/// A [ResourceHandler] that allows insertion and extraction of an unlimited amount of a specified resource.
+///
+/// @param <T> The type of resource that this handler can accept.
 public class InfiniteResourceHandler<T extends Resource> implements ResourceHandler<T> {
     protected final T infiniteResource;
 
-    /**
-     * @param infiniteResource The resource to be treated as infinite.
-     */
+    /// @param infiniteResource The resource to be treated as infinite.
     public InfiniteResourceHandler(T infiniteResource) {
         TransferPreconditions.checkNonEmpty(infiniteResource);
         this.infiniteResource = infiniteResource;

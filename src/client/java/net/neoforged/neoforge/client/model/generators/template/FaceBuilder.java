@@ -26,84 +26,68 @@ public final class FaceBuilder {
     private int lightEmission = 0;
     private boolean hasAmbientOcclusion = true;
 
-    /**
-     * Sets which direction should cull this face when fully occluded, or null to never cull.
-     */
+    /// Sets which direction should cull this face when fully occluded, or null to never cull.
     public FaceBuilder cullface(@Nullable Direction dir) {
         this.cullface = dir;
         return this;
     }
 
-    /**
-     * Sets the color index used when attempting to tint this face.
-     */
+    /// Sets the color index used when attempting to tint this face.
     public FaceBuilder tintindex(int index) {
         this.tintindex = index;
         return this;
     }
 
-    /**
-     * Set the texture for the current face.
-     *
-     * @param texture the texture
-     * @return this builder
-     * @throws NullPointerException if {@code texture} is {@code null}
-     */
+    /// Set the texture for the current face.
+    ///
+    /// @param texture the texture
+    /// @return this builder
+    /// @throws NullPointerException if `texture` is `null`
     public FaceBuilder texture(TextureSlot texture) {
         Preconditions.checkNotNull(texture, "Texture must not be null");
         this.texture = texture;
         return this;
     }
 
-    /**
-     * Sets the texture uv mapping for this face.
-     */
+    /// Sets the texture uv mapping for this face.
     public FaceBuilder uvs(float u1, float v1, float u2, float v2) {
         this.uvs = new CuboidFace.UVs(u1, v1, u2, v2);
         return this;
     }
 
-    /**
-     * Set the texture rotation for the current face.
-     *
-     * @param rot the rotation
-     * @return this builder
-     * @throws NullPointerException if {@code rot} is {@code null}
-     */
+    /// Set the texture rotation for the current face.
+    ///
+    /// @param rot the rotation
+    /// @return this builder
+    /// @throws NullPointerException if `rot` is `null`
     public FaceBuilder rotation(Quadrant rot) {
         Preconditions.checkNotNull(rot, "Rotation must not be null");
         this.rotation = rot;
         return this;
     }
 
-    /**
-     * Set the light emission of the face (0-15)
-     *
-     * @param lightEmission the light value
-     * @return this builder
-     */
+    /// Set the light emission of the face (0-15)
+    ///
+    /// @param lightEmission the light value
+    /// @return this builder
     public FaceBuilder lightEmission(int lightEmission) {
         this.lightEmission = lightEmission;
         return this;
     }
 
-    /**
-     * Sets the color of the face.
-     *
-     * @param color the color in ARGB format.
-     * @return this builder
-     */
+    /// Sets the color of the face.
+    ///
+    /// @param color the color in ARGB format.
+    /// @return this builder
     public FaceBuilder color(int color) {
         this.color = color;
         return this;
     }
 
-    /**
-     * Set the ambient occlusion of the face.
-     *
-     * @param ambientOcclusion the ambient occlusion
-     * @return this builder
-     */
+    /// Set the ambient occlusion of the face.
+    ///
+    /// @param ambientOcclusion the ambient occlusion
+    /// @return this builder
     public FaceBuilder ambientOcclusion(boolean ambientOcclusion) {
         this.hasAmbientOcclusion = ambientOcclusion;
         return this;

@@ -29,26 +29,24 @@ import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Base class of the events specific to Players.
- * 
- * @see PlayerEvent.HarvestCheck
- * @see PlayerEvent.BreakSpeed
- * @see PlayerEvent.NameFormat
- * @see PlayerEvent.TabListNameFormat
- * @see PlayerEvent.Clone
- * @see PlayerEvent.StartTracking
- * @see PlayerEvent.StopTracking
- * @see PlayerEvent.LoadFromFile
- * @see PlayerEvent.SaveToFile
- * @see PlayerEvent.ItemCraftedEvent
- * @see PlayerEvent.ItemSmeltedEvent
- * @see PlayerEvent.PlayerLoggedInEvent
- * @see PlayerEvent.PlayerLoggedOutEvent
- * @see PlayerEvent.PlayerRespawnEvent
- * @see PlayerEvent.PlayerChangedDimensionEvent
- * @see PlayerEvent.PlayerChangeGameModeEvent
- **/
+/// Base class of the events specific to Players.
+///
+/// @see PlayerEvent.HarvestCheck
+/// @see PlayerEvent.BreakSpeed
+/// @see PlayerEvent.NameFormat
+/// @see PlayerEvent.TabListNameFormat
+/// @see PlayerEvent.Clone
+/// @see PlayerEvent.StartTracking
+/// @see PlayerEvent.StopTracking
+/// @see PlayerEvent.LoadFromFile
+/// @see PlayerEvent.SaveToFile
+/// @see PlayerEvent.ItemCraftedEvent
+/// @see PlayerEvent.ItemSmeltedEvent
+/// @see PlayerEvent.PlayerLoggedInEvent
+/// @see PlayerEvent.PlayerLoggedOutEvent
+/// @see PlayerEvent.PlayerRespawnEvent
+/// @see PlayerEvent.PlayerChangedDimensionEvent
+/// @see PlayerEvent.PlayerChangeGameModeEvent
 public abstract class PlayerEvent extends LivingEvent {
     private final Player player;
 
@@ -62,21 +60,19 @@ public abstract class PlayerEvent extends LivingEvent {
         return player;
     }
 
-    /**
-     * HarvestCheck is fired when a player attempts to harvest a block.
-     * <p>
-     * This event is fired whenever a player attempts to harvest a block in
-     * {@link Player#hasCorrectToolForDrops(BlockState)}.
-     * <p>
-     * This event is fired via the {@link EventHooks#doPlayerHarvestCheck(Player, BlockState, BlockGetter, BlockPos)}.
-     * <ul>
-     * <li>{@link #state} contains the {@link BlockState} that is being checked for harvesting.</li>
-     * <li>{@link #success} contains the boolean value for whether the Block will be successfully harvested.</li>
-     * <li>{@link #getEntity} contains the player that caused this event to occur.</li>
-     * </ul>
-     * This event is not {@linkplain net.neoforged.bus.api.ICancellableEvent cancellable}, and is fired on the
-     * {@linkplain NeoForge#EVENT_BUS game event bus}.
-     **/
+    /// HarvestCheck is fired when a player attempts to harvest a block.
+    ///
+    /// This event is fired whenever a player attempts to harvest a block in
+    /// [Player#hasCorrectToolForDrops(BlockState)].
+    ///
+    /// This event is fired via the [EventHooks#doPlayerHarvestCheck(Player, BlockState, BlockGetter, BlockPos)].
+    ///
+    ///   - [#state] contains the [BlockState] that is being checked for harvesting.
+    ///   - [#success] contains the boolean value for whether the Block will be successfully harvested.
+    ///   - [#getEntity] contains the player that caused this event to occur.
+    ///
+    /// This event is not [cancellable][net.neoforged.bus.api.ICancellableEvent], and is fired on the
+    /// [game event bus][NeoForge#EVENT\_BUS].
     public static class HarvestCheck extends PlayerEvent {
         private final BlockState state;
         private final BlockGetter level;
@@ -112,25 +108,23 @@ public abstract class PlayerEvent extends LivingEvent {
         }
     }
 
-    /**
-     * BreakSpeed is fired when a player attempts to harvest a block.
-     * <p>
-     * This event is fired whenever a player attempts to harvest a block in
-     * {@link Player#getDigSpeed(BlockState, BlockPos)}.
-     * <p>
-     * This event is fired via the {@link EventHooks#getBreakSpeed(Player, BlockState, float, BlockPos)}.
-     * <ul>
-     * <li>{@link #state} contains the block being broken.</li>
-     * <li>{@link #originalSpeed} contains the original speed at which the player broke the block.</li>
-     * <li>{@link #newSpeed} contains the newSpeed at which the player will break the block.</li>
-     * <li>{@link #pos} contains the coordinates at which this event is occurring. Optional value.</li>
-     * <li>{@link #getEntity} contains the player that caused this event to occur.</li>
-     * </ul>
-     * This event is {@link net.neoforged.bus.api.ICancellableEvent}.
-     * If it is canceled, the player is unable to break the block.
-     * <p>
-     * This event is fired on the {@link NeoForge#EVENT_BUS}.
-     **/
+    /// BreakSpeed is fired when a player attempts to harvest a block.
+    ///
+    /// This event is fired whenever a player attempts to harvest a block in
+    /// [Player#getDigSpeed(BlockState, BlockPos)].
+    ///
+    /// This event is fired via the [EventHooks#getBreakSpeed(Player, BlockState, float, BlockPos)].
+    ///
+    ///   - [#state] contains the block being broken.
+    ///   - [#originalSpeed] contains the original speed at which the player broke the block.
+    ///   - [#newSpeed] contains the newSpeed at which the player will break the block.
+    ///   - [#pos] contains the coordinates at which this event is occurring. Optional value.
+    ///   - [#getEntity] contains the player that caused this event to occur.
+    ///
+    /// This event is [net.neoforged.bus.api.ICancellableEvent].
+    /// If it is canceled, the player is unable to break the block.
+    ///
+    /// This event is fired on the [NeoForge#EVENT\_BUS].
     public static class BreakSpeed extends PlayerEvent implements ICancellableEvent {
         private static final BlockPos LEGACY_UNKNOWN = new BlockPos(0, -1, 0);
         private final BlockState state;
@@ -167,20 +161,18 @@ public abstract class PlayerEvent extends LivingEvent {
         }
     }
 
-    /**
-     * NameFormat is fired when a player's display name is retrieved.
-     * <p>
-     * This event is fired whenever a player's name is retrieved in
-     * {@link Player#getDisplayName()} or {@link Player#refreshDisplayName()}.
-     * <p>
-     * This event is fired via the {@link EventHooks#getPlayerDisplayName(Player, Component)}.
-     * <ul>
-     * <li>{@link #username} contains the username of the player.</li>
-     * <li>{@link #displayname} contains the display name of the player.</li>
-     * </ul>
-     * This event is not {@linkplain net.neoforged.bus.api.ICancellableEvent cancellable}, and is fired on the
-     * {@linkplain NeoForge#EVENT_BUS game event bus}.
-     **/
+    /// NameFormat is fired when a player's display name is retrieved.
+    ///
+    /// This event is fired whenever a player's name is retrieved in
+    /// [Player#getDisplayName()] or [Player#refreshDisplayName()].
+    ///
+    /// This event is fired via the [EventHooks#getPlayerDisplayName(Player, Component)].
+    ///
+    ///   - [#username] contains the username of the player.
+    ///   - [#displayname] contains the display name of the player.
+    ///
+    /// This event is not [cancellable][net.neoforged.bus.api.ICancellableEvent], and is fired on the
+    /// [game event bus][NeoForge#EVENT\_BUS].
     public static class NameFormat extends PlayerEvent {
         private final Component username;
         private Component displayname;
@@ -204,19 +196,17 @@ public abstract class PlayerEvent extends LivingEvent {
         }
     }
 
-    /**
-     * TabListNameFormat is fired when a player's display name for the tablist is retrieved.
-     * <p>
-     * This event is fired whenever a player's display name for the tablist is retrieved in
-     * {@link ServerPlayer#getTabListDisplayName()} or {@link ServerPlayer#refreshTabListName()}.
-     * <p>
-     * This event is fired via the {@link EventHooks#getPlayerTabListDisplayName(Player)}.
-     * <p>
-     * {@link #getDisplayName()} contains the display name of the player or null if the client should determine the display name itself.
-     * <p>
-     * This event is not {@linkplain net.neoforged.bus.api.ICancellableEvent cancellable}, and is fired on the
-     * {@linkplain NeoForge#EVENT_BUS game event bus}.
-     **/
+    /// TabListNameFormat is fired when a player's display name for the tablist is retrieved.
+    ///
+    /// This event is fired whenever a player's display name for the tablist is retrieved in
+    /// [ServerPlayer#getTabListDisplayName()] or [ServerPlayer#refreshTabListName()].
+    ///
+    /// This event is fired via the [EventHooks#getPlayerTabListDisplayName(Player)].
+    ///
+    /// [#getDisplayName()] contains the display name of the player or null if the client should determine the display name itself.
+    ///
+    /// This event is not [cancellable][net.neoforged.bus.api.ICancellableEvent], and is fired on the
+    /// [game event bus][NeoForge#EVENT\_BUS].
     public static class TabListNameFormat extends PlayerEvent {
         @Nullable
         private Component displayName;
@@ -235,13 +225,11 @@ public abstract class PlayerEvent extends LivingEvent {
         }
     }
 
-    /**
-     * Fired when the player is cloned, typically caused by the impl sending a RESPAWN_PLAYER event.
-     * Either caused by death, or by traveling from the End to the overworld.
-     * <p>
-     * This event is not {@linkplain net.neoforged.bus.api.ICancellableEvent cancellable}, and is fired on the
-     * {@linkplain NeoForge#EVENT_BUS game event bus}.
-     */
+    /// Fired when the player is cloned, typically caused by the impl sending a RESPAWN\_PLAYER event.
+    /// Either caused by death, or by traveling from the End to the overworld.
+    ///
+    /// This event is not [cancellable][net.neoforged.bus.api.ICancellableEvent], and is fired on the
+    /// [game event bus][NeoForge#EVENT\_BUS].
     public static class Clone extends PlayerEvent {
         private final Player original;
         private final boolean wasDeath;
@@ -252,28 +240,22 @@ public abstract class PlayerEvent extends LivingEvent {
             this.wasDeath = wasDeath;
         }
 
-        /**
-         * The old Player that this new entity is a clone of.
-         */
+        /// The old Player that this new entity is a clone of.
         public Player getOriginal() {
             return original;
         }
 
-        /**
-         * True if this event was fired because the player died.
-         * False if it was fired because the entity switched dimensions.
-         */
+        /// True if this event was fired because the player died.
+        /// False if it was fired because the entity switched dimensions.
         public boolean isWasDeath() {
             return wasDeath;
         }
     }
 
-    /**
-     * Fired when an Entity is started to be "tracked" by this player (the player receives updates about this entity, e.g. motion).
-     * <p>
-     * This event is not {@linkplain net.neoforged.bus.api.ICancellableEvent cancellable}, and is fired on the
-     * {@linkplain NeoForge#EVENT_BUS game event bus}.
-     */
+    /// Fired when an Entity is started to be "tracked" by this player (the player receives updates about this entity, e.g. motion).
+    ///
+    /// This event is not [cancellable][net.neoforged.bus.api.ICancellableEvent], and is fired on the
+    /// [game event bus][NeoForge#EVENT\_BUS].
     public static class StartTracking extends PlayerEvent {
         private final Entity target;
 
@@ -282,20 +264,16 @@ public abstract class PlayerEvent extends LivingEvent {
             this.target = target;
         }
 
-        /**
-         * The Entity now being tracked.
-         */
+        /// The Entity now being tracked.
         public Entity getTarget() {
             return target;
         }
     }
 
-    /**
-     * Fired when an Entity is stopped to be "tracked" by this player (the player no longer receives updates about this entity, e.g. motion).
-     * <p>
-     * This event is not {@linkplain net.neoforged.bus.api.ICancellableEvent cancellable}, and is fired on the
-     * {@linkplain NeoForge#EVENT_BUS game event bus}.
-     */
+    /// Fired when an Entity is stopped to be "tracked" by this player (the player no longer receives updates about this entity, e.g. motion).
+    ///
+    /// This event is not [cancellable][net.neoforged.bus.api.ICancellableEvent], and is fired on the
+    /// [game event bus][NeoForge#EVENT\_BUS].
     public static class StopTracking extends PlayerEvent {
         private final Entity target;
 
@@ -304,24 +282,20 @@ public abstract class PlayerEvent extends LivingEvent {
             this.target = target;
         }
 
-        /**
-         * The Entity no longer being tracked.
-         */
+        /// The Entity no longer being tracked.
         public Entity getTarget() {
             return target;
         }
     }
 
-    /**
-     * The player is being loaded from the world save.
-     * <p>
-     * Note: The player won't have been added to the world yet. Intended to
-     * allow mods to load an additional file from the players directory
-     * containing additional mod related player data.
-     * <p>
-     * This event is not {@linkplain net.neoforged.bus.api.ICancellableEvent cancellable}, and is fired on the
-     * {@linkplain NeoForge#EVENT_BUS game event bus}.
-     */
+    /// The player is being loaded from the world save.
+    ///
+    /// Note: The player won't have been added to the world yet. Intended to
+    /// allow mods to load an additional file from the players directory
+    /// containing additional mod related player data.
+    ///
+    /// This event is not [cancellable][net.neoforged.bus.api.ICancellableEvent], and is fired on the
+    /// [game event bus][NeoForge#EVENT\_BUS].
     public static class LoadFromFile extends PlayerEvent {
         private final File playerDirectory;
         private final String playerUUID;
@@ -332,50 +306,42 @@ public abstract class PlayerEvent extends LivingEvent {
             this.playerUUID = playerUUID;
         }
 
-        /**
-         * Construct and return a recommended file for the supplied suffix
-         *
-         * @param suffix The suffix to use.
-         */
+        /// Construct and return a recommended file for the supplied suffix
+        ///
+        /// @param suffix The suffix to use.
         public File getPlayerFile(String suffix) {
             if ("dat".equals(suffix)) throw new IllegalArgumentException("The suffix 'dat' is reserved");
             return new File(this.getPlayerDirectory(), this.getPlayerUUID() + "." + suffix);
         }
 
-        /**
-         * The directory where player data is being stored. Use this
-         * to locate your mod additional file.
-         */
+        /// The directory where player data is being stored. Use this
+        /// to locate your mod additional file.
         public File getPlayerDirectory() {
             return playerDirectory;
         }
 
-        /**
-         * The UUID is the standard for player related file storage.
-         * It is broken out here for convenience for quick file generation.
-         */
+        /// The UUID is the standard for player related file storage.
+        /// It is broken out here for convenience for quick file generation.
         public String getPlayerUUID() {
             return playerUUID;
         }
     }
 
-    /**
-     * The player is being saved to the world store.
-     * <p>
-     * Note: The player may be in the process of logging out or otherwise
-     * departing from the world. Don't assume its association with the world.
-     * <p>
-     * This allows mods to load an additional file from the players directory
-     * containing additional mod related player data.
-     * <p>
-     * Use this event to save the additional mod related player data to the world.
-     * <p>
-     * <em>WARNING</em>: Do not overwrite the player's .dat file here. You will
-     * corrupt the world state.
-     * <p>
-     * This event is not {@linkplain net.neoforged.bus.api.ICancellableEvent cancellable}, and is fired on the
-     * {@linkplain NeoForge#EVENT_BUS game event bus}.
-     */
+    /// The player is being saved to the world store.
+    ///
+    /// Note: The player may be in the process of logging out or otherwise
+    /// departing from the world. Don't assume its association with the world.
+    ///
+    /// This allows mods to load an additional file from the players directory
+    /// containing additional mod related player data.
+    ///
+    /// Use this event to save the additional mod related player data to the world.
+    ///
+    /// _WARNING_: Do not overwrite the player's .dat file here. You will
+    /// corrupt the world state.
+    ///
+    /// This event is not [cancellable][net.neoforged.bus.api.ICancellableEvent], and is fired on the
+    /// [game event bus][NeoForge#EVENT\_BUS].
     public static class SaveToFile extends PlayerEvent {
         private final File playerDirectory;
         private final String playerUUID;
@@ -386,28 +352,22 @@ public abstract class PlayerEvent extends LivingEvent {
             this.playerUUID = playerUUID;
         }
 
-        /**
-         * Construct and return a recommended file for the supplied suffix
-         * 
-         * @param suffix The suffix to use.
-         */
+        /// Construct and return a recommended file for the supplied suffix
+        ///
+        /// @param suffix The suffix to use.
         public File getPlayerFile(String suffix) {
             if ("dat".equals(suffix)) throw new IllegalArgumentException("The suffix 'dat' is reserved");
             return new File(this.getPlayerDirectory(), this.getPlayerUUID() + "." + suffix);
         }
 
-        /**
-         * The directory where player data is being stored. Use this
-         * to locate your mod additional file.
-         */
+        /// The directory where player data is being stored. Use this
+        /// to locate your mod additional file.
         public File getPlayerDirectory() {
             return playerDirectory;
         }
 
-        /**
-         * The UUID is the standard for player related file storage.
-         * It is broken out here for convenience for quick file generation.
-         */
+        /// The UUID is the standard for player related file storage.
+        /// It is broken out here for convenience for quick file generation.
         public String getPlayerUUID() {
             return playerUUID;
         }
@@ -432,14 +392,12 @@ public abstract class PlayerEvent extends LivingEvent {
         }
     }
 
-    /**
-     * Fired when a player takes the resultant ItemStack from a furnace-like block.
-     * <p>
-     * This event is fired via the {@link EventHooks#firePlayerSmeltedEvent(Player, ItemStack, int)}.
-     * <p>
-     * This event is not {@linkplain net.neoforged.bus.api.ICancellableEvent cancellable}, and is fired on the
-     * {@linkplain NeoForge#EVENT_BUS game event bus}.
-     */
+    /// Fired when a player takes the resultant ItemStack from a furnace-like block.
+    ///
+    /// This event is fired via the [EventHooks#firePlayerSmeltedEvent(Player, ItemStack, int)].
+    ///
+    /// This event is not [cancellable][net.neoforged.bus.api.ICancellableEvent], and is fired on the
+    /// [game event bus][NeoForge#EVENT\_BUS].
     public static class ItemSmeltedEvent extends PlayerEvent {
         private final ItemStack smelting;
         private final int amountRemoved;
@@ -459,37 +417,31 @@ public abstract class PlayerEvent extends LivingEvent {
         }
     }
 
-    /**
-     * Fired when the player is placed into the server via {@link PlayerList#placeNewPlayer(Connection, ServerPlayer, CommonListenerCookie)}
-     * <p>
-     * This event is not {@linkplain net.neoforged.bus.api.ICancellableEvent cancellable}, and is fired on the
-     * {@linkplain NeoForge#EVENT_BUS game event bus}.
-     */
+    /// Fired when the player is placed into the server via [PlayerList#placeNewPlayer(Connection, ServerPlayer, CommonListenerCookie)]
+    ///
+    /// This event is not [cancellable][net.neoforged.bus.api.ICancellableEvent], and is fired on the
+    /// [game event bus][NeoForge#EVENT\_BUS].
     public static class PlayerLoggedInEvent extends PlayerEvent {
         public PlayerLoggedInEvent(Player player) {
             super(player);
         }
     }
 
-    /**
-     * Fired when the player is removed from the server via {@link PlayerList#remove(ServerPlayer)}
-     * <p>
-     * This event is not {@linkplain net.neoforged.bus.api.ICancellableEvent cancellable}, and is fired on the
-     * {@linkplain NeoForge#EVENT_BUS game event bus}.
-     */
+    /// Fired when the player is removed from the server via [PlayerList#remove(ServerPlayer)]
+    ///
+    /// This event is not [cancellable][net.neoforged.bus.api.ICancellableEvent], and is fired on the
+    /// [game event bus][NeoForge#EVENT\_BUS].
     public static class PlayerLoggedOutEvent extends PlayerEvent {
         public PlayerLoggedOutEvent(Player player) {
             super(player);
         }
     }
 
-    /**
-     * Fired when the player is respawned via {@link PlayerList#respawn(ServerPlayer, boolean)}
-     * after creating and initializing the new {@link ServerPlayer}.
-     * <p>
-     * This event is not {@linkplain net.neoforged.bus.api.ICancellableEvent cancellable}, and is fired on the
-     * {@linkplain NeoForge#EVENT_BUS game event bus}.
-     */
+    /// Fired when the player is respawned via [PlayerList#respawn(ServerPlayer, boolean)]
+    /// after creating and initializing the new [ServerPlayer].
+    ///
+    /// This event is not [cancellable][net.neoforged.bus.api.ICancellableEvent], and is fired on the
+    /// [game event bus][NeoForge#EVENT\_BUS].
     public static class PlayerRespawnEvent extends PlayerEvent {
         private final boolean endConquered;
 
@@ -498,22 +450,18 @@ public abstract class PlayerEvent extends LivingEvent {
             this.endConquered = endConquered;
         }
 
-        /**
-         * Did this respawn event come from the player conquering the end?
-         *
-         * @return if this respawn was because the player conquered the end
-         */
+        /// Did this respawn event come from the player conquering the end?
+        ///
+        /// @return if this respawn was because the player conquered the end
         public boolean isEndConquered() {
             return this.endConquered;
         }
     }
 
-    /**
-     * Fired when the player is teleported to a new dimension via {@link ServerPlayer#teleport(TeleportTransition)}
-     * <p>
-     * This event is not {@linkplain net.neoforged.bus.api.ICancellableEvent cancellable}, and is fired on the
-     * {@linkplain NeoForge#EVENT_BUS game event bus}.
-     */
+    /// Fired when the player is teleported to a new dimension via [ServerPlayer#teleport(TeleportTransition)]
+    ///
+    /// This event is not [cancellable][net.neoforged.bus.api.ICancellableEvent], and is fired on the
+    /// [game event bus][NeoForge#EVENT\_BUS].
     public static class PlayerChangedDimensionEvent extends PlayerEvent {
         private final ResourceKey<Level> fromDim;
         private final ResourceKey<Level> toDim;
@@ -533,13 +481,11 @@ public abstract class PlayerEvent extends LivingEvent {
         }
     }
 
-    /**
-     * Fired when the game type of a server player is changed to a different value than what it was previously. Eg Creative to Survival, not Survival to Survival.
-     * <p>
-     * If the event is cancelled the game mode of the player is not changed and the value of <code>newGameMode</code> is ignored.
-     * <p>
-     * This event is fired on the {@link NeoForge#EVENT_BUS}.
-     */
+    /// Fired when the game type of a server player is changed to a different value than what it was previously. Eg Creative to Survival, not Survival to Survival.
+    ///
+    /// If the event is cancelled the game mode of the player is not changed and the value of `newGameMode` is ignored.
+    ///
+    /// This event is fired on the [NeoForge#EVENT\_BUS].
     public static class PlayerChangeGameModeEvent extends PlayerEvent implements ICancellableEvent {
         private final GameType currentGameMode;
         private GameType newGameMode;
@@ -558,9 +504,7 @@ public abstract class PlayerEvent extends LivingEvent {
             return newGameMode;
         }
 
-        /**
-         * Sets the game mode the player will be changed to if this event is not cancelled.
-         */
+        /// Sets the game mode the player will be changed to if this event is not cancelled.
         public void setNewGameMode(GameType newGameMode) {
             this.newGameMode = newGameMode;
         }

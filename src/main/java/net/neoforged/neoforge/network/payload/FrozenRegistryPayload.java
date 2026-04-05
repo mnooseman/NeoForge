@@ -13,12 +13,10 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.registries.RegistrySnapshot;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Packet payload for sending a frozen registry to the client
- *
- * @param registryName The name of the registry
- * @param snapshot     The snapshot of the registry
- */
+/// Packet payload for sending a frozen registry to the client
+///
+/// @param registryName The name of the registry
+/// @param snapshot     The snapshot of the registry
 @ApiStatus.Internal
 public record FrozenRegistryPayload(Identifier registryName, RegistrySnapshot snapshot) implements CustomPacketPayload {
     public static final Type<FrozenRegistryPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(NeoForgeMod.MOD_ID, "frozen_registry"));

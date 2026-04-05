@@ -15,12 +15,10 @@ import java.util.function.BiPredicate;
 import net.neoforged.neoforge.common.util.strategy.BasicStrategy;
 import org.jspecify.annotations.Nullable;
 
-/**
- * A mutable linked map with a hashing strategy and a merge function.
- *
- * @param <K> the type of keys
- * @param <V> the type of mapped values
- */
+/// A mutable linked map with a hashing strategy and a merge function.
+///
+/// @param <K> the type of keys
+/// @param <V> the type of mapped values
 public class MutableHashedLinkedMap<K, V> implements Iterable<Map.Entry<K, V>> {
     private final Strategy<? super K> strategy;
     private final Map<K, Entry> entries;
@@ -34,49 +32,39 @@ public class MutableHashedLinkedMap<K, V> implements Iterable<Map.Entry<K, V>> {
      */
     private transient int changes = 0;
 
-    /**
-     * Creates a new instance using the {@link BasicStrategy#BASIC} strategy.
-     */
+    /// Creates a new instance using the [BasicStrategy#BASIC] strategy.
     public MutableHashedLinkedMap() {
         this(BasicStrategy.BASIC);
     }
 
-    /**
-     * Creates a mutable linked map with a default new-value-selecting merge function.
-     *
-     * @param strategy the hashing strategy
-     */
+    /// Creates a mutable linked map with a default new-value-selecting merge function.
+    ///
+    /// @param strategy the hashing strategy
     public MutableHashedLinkedMap(Strategy<? super K> strategy) {
         this(strategy, (k, v1, v2) -> v2);
     }
 
-    /**
-     * Creates a mutable linked map with a default new-value-selecting merge function.
-     *
-     * @param strategy the hashing strategy
-     * @param merge    the function used when merging an existing value and a new value
-     */
+    /// Creates a mutable linked map with a default new-value-selecting merge function.
+    ///
+    /// @param strategy the hashing strategy
+    /// @param merge    the function used when merging an existing value and a new value
     public MutableHashedLinkedMap(Strategy<? super K> strategy, MergeFunction<K, V> merge) {
         this(strategy, merge, (k, v) -> true);
     }
 
-    /**
-     * Creates a mutable linked map with a default new-value-selecting merge function.
-     *
-     * @param strategy   the hashing strategy
-     * @param insertTest the test to apply before inserting a key and value
-     */
+    /// Creates a mutable linked map with a default new-value-selecting merge function.
+    ///
+    /// @param strategy   the hashing strategy
+    /// @param insertTest the test to apply before inserting a key and value
     public MutableHashedLinkedMap(Strategy<? super K> strategy, BiPredicate<K, V> insertTest) {
         this(strategy, (k, v1, v2) -> v2, insertTest);
     }
 
-    /**
-     * Creates a mutable linked map with a custom merge function.
-     *
-     * @param strategy   the hashing strategy
-     * @param merge      the function used when merging an existing value and a new value
-     * @param insertTest the test to apply before inserting a key and value
-     */
+    /// Creates a mutable linked map with a custom merge function.
+    ///
+    /// @param strategy   the hashing strategy
+    /// @param merge      the function used when merging an existing value and a new value
+    /// @param insertTest the test to apply before inserting a key and value
     public MutableHashedLinkedMap(Strategy<? super K> strategy, MergeFunction<K, V> merge, BiPredicate<K, V> insertTest) {
         this.strategy = strategy;
         this.entries = new Object2ObjectOpenCustomHashMap<>(strategy);
@@ -84,17 +72,15 @@ public class MutableHashedLinkedMap<K, V> implements Iterable<Map.Entry<K, V>> {
         this.insertTest = insertTest;
     }
 
-    /**
-     * Inserts the mapping with the specified key and value pair.
-     *
-     * <p>If there is a mapping already associated with this key, then the previous value and the specified (new) value
-     * are merged according to this collection's merge function, and the position of the entry is not modified. If there
-     * is no such mapping, then the key-value mapping is inserted at the end of this collection.</p>
-     *
-     * @param key   key to be inserted
-     * @param value (new) value to be associated with the key
-     * @return the previous value associated with the specified key, or {@code null} if there was no mapping for the key
-     */
+    /// Inserts the mapping with the specified key and value pair.
+    ///
+    /// If there is a mapping already associated with this key, then the previous value and the specified (new) value
+    /// are merged according to this collection's merge function, and the position of the entry is not modified. If there
+    /// is no such mapping, then the key-value mapping is inserted at the end of this collection.
+    ///
+    /// @param key   key to be inserted
+    /// @param value (new) value to be associated with the key
+    /// @return the previous value associated with the specified key, or `null` if there was no mapping for the key
     @Nullable
     public V put(K key, V value) {
         var old = entries.get(key);
@@ -190,18 +176,16 @@ public class MutableHashedLinkedMap<K, V> implements Iterable<Map.Entry<K, V>> {
         };
     }
 
-    /**
-     * Inserts the mapping with the specified key and value pair at the beginning of this map.
-     *
-     * <p>If there is a mapping already associated with this key, then the previous value and the specified (new) value
-     * are first merged according to this map's merge function, then the entry is moved to the beginning of the map.</p>
-     *
-     * @param key   key to be inserted at the beginning
-     * @param value (new) value to be associated with the key
-     * @return the previous value associated with the specified key, or {@code null} if there was no mapping for the key
-     *
-     * @see #putBefore(Object, Object, Object)
-     */
+    /// Inserts the mapping with the specified key and value pair at the beginning of this map.
+    ///
+    /// If there is a mapping already associated with this key, then the previous value and the specified (new) value
+    /// are first merged according to this map's merge function, then the entry is moved to the beginning of the map.
+    ///
+    /// @param key   key to be inserted at the beginning
+    /// @param value (new) value to be associated with the key
+    /// @return the previous value associated with the specified key, or `null` if there was no mapping for the key
+    ///
+    /// @see #putBefore(Object, Object, Object)
     @Nullable
     public V putFirst(K key, V value) {
         if (head != null)
@@ -209,21 +193,19 @@ public class MutableHashedLinkedMap<K, V> implements Iterable<Map.Entry<K, V>> {
         return put(key, value);
     }
 
-    /**
-     * Inserts the mapping with this key and value pair immediately after the entry with the specified positioning key.
-     *
-     * <p>If the specified positioning key is not present within this map, then this method behaves like
-     * {@link #put(Object, Object)}. If there is a mapping already associated with this key, then the previous value
-     * and the specified (new) value are first merged according to this map's merge function, then the entry is
-     * moved to directly after the entry with the specified positioning key.</p>
-     *
-     * @param after the key to position this new entry afterwards
-     * @param key   key to be inserted at the beginning
-     * @param value (new) value to be associated with the key
-     * @return the previous value associated with the specified key, or {@code null} if there was no mapping for the key
-     *
-     * @see #putBefore(Object, Object, Object)
-     */
+    /// Inserts the mapping with this key and value pair immediately after the entry with the specified positioning key.
+    ///
+    /// If the specified positioning key is not present within this map, then this method behaves like
+    /// [#put(Object, Object)]. If there is a mapping already associated with this key, then the previous value
+    /// and the specified (new) value are first merged according to this map's merge function, then the entry is
+    /// moved to directly after the entry with the specified positioning key.
+    ///
+    /// @param after the key to position this new entry afterwards
+    /// @param key   key to be inserted at the beginning
+    /// @param value (new) value to be associated with the key
+    /// @return the previous value associated with the specified key, or `null` if there was no mapping for the key
+    ///
+    /// @see #putBefore(Object, Object, Object)
     @Nullable
     public V putAfter(K after, K key, V value) {
         var target = entries.get(after);
@@ -257,21 +239,19 @@ public class MutableHashedLinkedMap<K, V> implements Iterable<Map.Entry<K, V>> {
         return ret;
     }
 
-    /**
-     * Inserts the mapping with this key and value pair immediately before the entry with the specified positioning key.
-     *
-     * <p>If the specified positioning key is not present within this map, then this method behaves like
-     * {@link #put(Object, Object)}. If there is a mapping already associated with this key, then the previous value
-     * and the specified (new) value are first merged according to this map's merge function, then the entry is
-     * moved to directly before the entry with the specified positioning key.</p>
-     *
-     * @param before the key to position this new entry afterwards
-     * @param key    key to be inserted at the beginning
-     * @param value  (new) value to be associated with the key
-     * @return the previous value associated with the specified key, or {@code null} if there was no mapping for the key
-     *
-     * @see #putAfter(Object, Object, Object)
-     */
+    /// Inserts the mapping with this key and value pair immediately before the entry with the specified positioning key.
+    ///
+    /// If the specified positioning key is not present within this map, then this method behaves like
+    /// [#put(Object, Object)]. If there is a mapping already associated with this key, then the previous value
+    /// and the specified (new) value are first merged according to this map's merge function, then the entry is
+    /// moved to directly before the entry with the specified positioning key.
+    ///
+    /// @param before the key to position this new entry afterwards
+    /// @param key    key to be inserted at the beginning
+    /// @param value  (new) value to be associated with the key
+    /// @return the previous value associated with the specified key, or `null` if there was no mapping for the key
+    ///
+    /// @see #putAfter(Object, Object, Object)
     @Nullable
     public V putBefore(K before, K key, V value) {
         var target = entries.get(before);

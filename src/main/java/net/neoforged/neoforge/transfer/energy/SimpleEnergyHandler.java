@@ -12,14 +12,12 @@ import net.neoforged.neoforge.transfer.TransferPreconditions;
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
-/**
- * A simple implementation of {@link EnergyHandler}, that can store any level of energy up to a given capacity,
- * with per-operation insertion and extraction limits.
- *
- * <p>While new instances of {@link SimpleEnergyHandler} can be created and used directly,
- * overriding {@link #onEnergyChanged} to react to changes in the energy level is recommended,
- * for example to trigger {@code setChanged()}.
- */
+/// A simple implementation of [EnergyHandler], that can store any level of energy up to a given capacity,
+/// with per-operation insertion and extraction limits.
+///
+/// While new instances of [SimpleEnergyHandler] can be created and used directly,
+/// overriding [#onEnergyChanged] to react to changes in the energy level is recommended,
+/// for example to trigger `setChanged()`.
 public class SimpleEnergyHandler implements EnergyHandler, ValueIOSerializable {
     protected int energy;
     protected int capacity;
@@ -28,45 +26,37 @@ public class SimpleEnergyHandler implements EnergyHandler, ValueIOSerializable {
 
     private final EnergyJournal energyJournal = new EnergyJournal();
 
-    /**
-     * Creates a new {@link SimpleEnergyHandler} instance with {@code 0} stored energy,
-     * and no per-operation limit.
-     *
-     * @see SimpleEnergyHandler(int, int, int, int)
-     */
+    /// Creates a new [SimpleEnergyHandler] instance with `0` stored energy,
+    /// and no per-operation limit.
+    ///
+    /// @see SimpleEnergyHandler(int, int, int, int)
     public SimpleEnergyHandler(int capacity) {
         this(capacity, capacity);
     }
 
-    /**
-     * Creates a new {@link SimpleEnergyHandler} instance with {@code 0} stored energy,
-     * and the same per-insert and per-extraction limit.
-     *
-     * @see SimpleEnergyHandler(int, int, int, int)
-     */
+    /// Creates a new [SimpleEnergyHandler] instance with `0` stored energy,
+    /// and the same per-insert and per-extraction limit.
+    ///
+    /// @see SimpleEnergyHandler(int, int, int, int)
     public SimpleEnergyHandler(int capacity, int maxTransfer) {
         this(capacity, maxTransfer, maxTransfer);
     }
 
-    /**
-     * Creates a new {@link SimpleEnergyHandler} instance with {@code 0} stored energy.
-     *
-     * @see SimpleEnergyHandler(int, int, int, int)
-     */
+    /// Creates a new [SimpleEnergyHandler] instance with `0` stored energy.
+    ///
+    /// @see SimpleEnergyHandler(int, int, int, int)
     public SimpleEnergyHandler(int capacity, int maxInsert, int maxExtract) {
         this(capacity, maxInsert, maxExtract, 0);
     }
 
-    /**
-     * Creates a new {@link SimpleEnergyHandler} instance.
-     *
-     * @param capacity   maximum capacity of the handler
-     * @param maxInsert  maximum amount that can be accepted in each call to {@link #insert}
-     * @param maxExtract maximum amount that can be accepted in each call to {@link #extract}
-     * @param energy     current amount of energy in the handler. May be larger than the passed capacity,
-     *                   for example if the capacity changed since the energy was put into the handler.
-     * @throws IllegalArgumentException if any of the arguments is negative
-     */
+    /// Creates a new [SimpleEnergyHandler] instance.
+    ///
+    /// @param capacity   maximum capacity of the handler
+    /// @param maxInsert  maximum amount that can be accepted in each call to [#insert]
+    /// @param maxExtract maximum amount that can be accepted in each call to [#extract]
+    /// @param energy     current amount of energy in the handler. May be larger than the passed capacity,
+    ///                   for example if the capacity changed since the energy was put into the handler.
+    /// @throws IllegalArgumentException if any of the arguments is negative
     public SimpleEnergyHandler(int capacity, int maxInsert, int maxExtract, int energy) {
         TransferPreconditions.checkNonNegative(capacity);
         TransferPreconditions.checkNonNegative(maxInsert);
@@ -89,11 +79,9 @@ public class SimpleEnergyHandler implements EnergyHandler, ValueIOSerializable {
         energy = Math.max(0, input.getIntOr("energy", 0));
     }
 
-    /**
-     * Directly overwrites the energy amount of the handler.
-     *
-     * @throws IllegalArgumentException if the amount is negative
-     */
+    /// Directly overwrites the energy amount of the handler.
+    ///
+    /// @throws IllegalArgumentException if the amount is negative
     public void set(int amount) {
         TransferPreconditions.checkNonNegative(amount);
 
@@ -104,13 +92,11 @@ public class SimpleEnergyHandler implements EnergyHandler, ValueIOSerializable {
         }
     }
 
-    /**
-     * Called after the amount of energy in the handler changed.
-     *
-     * <p>For changes that happen through {@link #set}, this method is called immediately.
-     * For changes that happen through {@link #insert} or {@link #extract},
-     * this function will be called at the end of the transaction.
-     */
+    /// Called after the amount of energy in the handler changed.
+    ///
+    /// For changes that happen through [#set], this method is called immediately.
+    /// For changes that happen through [#insert] or [#extract],
+    /// this function will be called at the end of the transaction.
     protected void onEnergyChanged(int previousAmount) {}
 
     @Override

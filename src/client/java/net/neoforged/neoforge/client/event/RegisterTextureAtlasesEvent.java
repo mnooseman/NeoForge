@@ -20,15 +20,13 @@ import net.neoforged.fml.LogicalSide;
 import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * Fired for registering {@linkplain TextureAtlas texture atlases} to the {@link AtlasManager}.
- * <p>
- * This event fires during startup when the {@link AtlasManager} is constructed.
- * <p>
- * This event is not {@linkplain ICancellableEvent cancellable}.
- * <p>
- * This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.
- */
+/// Fired for registering [texture atlases][TextureAtlas] to the [AtlasManager].
+///
+/// This event fires during startup when the [AtlasManager] is constructed.
+///
+/// This event is not [cancellable][ICancellableEvent].
+///
+/// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
 public class RegisterTextureAtlasesEvent extends Event implements IModBusEvent {
     private final SequencedMap<Identifier, AtlasManager.AtlasConfig> atlases;
 
@@ -37,11 +35,9 @@ public class RegisterTextureAtlasesEvent extends Event implements IModBusEvent {
         this.atlases = atlases;
     }
 
-    /**
-     * Register a texture atlas with the given configuration
-     * 
-     * @param atlasConfig The configuration of the texture atlas
-     */
+    /// Register a texture atlas with the given configuration
+    ///
+    /// @param atlasConfig The configuration of the texture atlas
     public void register(AtlasManager.AtlasConfig atlasConfig) {
         AtlasManager.AtlasConfig oldConfig = this.atlases.putIfAbsent(atlasConfig.definitionLocation(), atlasConfig);
         if (oldConfig != null) {
@@ -53,12 +49,10 @@ public class RegisterTextureAtlasesEvent extends Event implements IModBusEvent {
         }
     }
 
-    /**
-     * Add an additional {@link MetadataSectionType} to be loaded for the sprites of the given texture atlas.
-     *
-     * @param atlasId         The ID of the texture atlas, see {@link AtlasIds} for vanilla IDs
-     * @param metaSectionType The metadata section type to add
-     */
+    /// Add an additional [MetadataSectionType] to be loaded for the sprites of the given texture atlas.
+    ///
+    /// @param atlasId         The ID of the texture atlas, see [AtlasIds] for vanilla IDs
+    /// @param metaSectionType The metadata section type to add
     public void addAdditionalMetadata(Identifier atlasId, MetadataSectionType<?> metaSectionType) {
         if (metaSectionType == AnimationMetadataSection.TYPE) {
             throw new IllegalArgumentException("Animation metadata is always loaded, it may not be added as additional metadata");

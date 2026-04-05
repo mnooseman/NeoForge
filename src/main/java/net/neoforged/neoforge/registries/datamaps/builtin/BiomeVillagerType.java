@@ -11,11 +11,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.npc.villager.VillagerType;
 
-/**
- * Data map value for {@linkplain NeoForgeDataMaps#VILLAGER_TYPES biome villager types}.
- *
- * @param type the type of the villagers present in this biome
- */
+/// Data map value for [biome villager types][NeoForgeDataMaps#VILLAGER\_TYPES].
+///
+/// @param type the type of the villagers present in this biome
 public record BiomeVillagerType(ResourceKey<VillagerType> type) {
     public static final Codec<BiomeVillagerType> TYPE_CODEC = ResourceKey.codec(Registries.VILLAGER_TYPE)
             .xmap(BiomeVillagerType::new, BiomeVillagerType::type);

@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.common.NeoForgeMod;
 
-/** Ingredient that matches everything from the first ingredient that is not included in the second ingredient */
+/// Ingredient that matches everything from the first ingredient that is not included in the second ingredient
 public record DifferenceIngredient(Ingredient base, Ingredient subtracted) implements ICustomIngredient {
     public static final MapCodec<DifferenceIngredient> CODEC = RecordCodecBuilder.mapCodec(
             builder -> builder
@@ -43,13 +43,11 @@ public record DifferenceIngredient(Ingredient base, Ingredient subtracted) imple
         return NeoForgeMod.DIFFERENCE_INGREDIENT_TYPE.get();
     }
 
-    /**
-     * Gets the difference from the two ingredients
-     * 
-     * @param base       Ingredient the item must match
-     * @param subtracted Ingredient the item must not match
-     * @return Ingredient that {@code base} anything in base that is not in {@code subtracted}
-     */
+    /// Gets the difference from the two ingredients
+    ///
+    /// @param base       Ingredient the item must match
+    /// @param subtracted Ingredient the item must not match
+    /// @return Ingredient that `base` anything in base that is not in `subtracted`
     public static Ingredient of(Ingredient base, Ingredient subtracted) {
         return new DifferenceIngredient(base, subtracted).toVanilla();
     }

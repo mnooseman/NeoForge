@@ -20,12 +20,10 @@ import net.minecraft.util.GsonHelper;
 import net.neoforged.neoforge.client.model.StandardModelParameters;
 import net.neoforged.neoforge.client.model.UnbakedModelLoader;
 
-/**
- * A loader for {@link ObjModel OBJ models}.
- * <p>
- * Allows the user to enable automatic face culling, toggle quad shading, flip UVs, render emissively and specify a
- * {@link ObjMaterialLibrary material library} override.
- */
+/// A loader for [`OBJ models`][ObjModel].
+///
+/// Allows the user to enable automatic face culling, toggle quad shading, flip UVs, render emissively and specify a
+/// [`material library`][ObjMaterialLibrary] override.
 public class ObjLoader implements UnbakedModelLoader<ObjModel>, ResourceManagerReloadListener {
     public static ObjLoader INSTANCE = new ObjLoader();
 

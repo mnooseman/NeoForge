@@ -22,24 +22,18 @@ import net.neoforged.neoforge.transfer.TransferPreconditions;
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
-/**
- * An implementation of {@code ResourceHandler<ItemResource>} for the {@link Inventory} of a {@link Player}.
- *
- * @see VanillaContainerWrapper
- * @see WorldlyContainerWrapper
- */
+/// An implementation of `ResourceHandler<ItemResource>` for the [Inventory] of a [Player].
+///
+/// @see VanillaContainerWrapper
+/// @see WorldlyContainerWrapper
 // TODO: do we want to "animate" client-side inserted items with setPopTime(POP_TIME_DURATION)?
 public final class PlayerInventoryWrapper extends VanillaContainerWrapper {
-    /**
-     * Gets the inventory wrapper for a {@link Player}.
-     */
+    /// Gets the inventory wrapper for a [Player].
     public static PlayerInventoryWrapper of(Player player) {
         return of(player.getInventory());
     }
 
-    /**
-     * Gets the inventory wrapper for a player's {@link Inventory}.
-     */
+    /// Gets the inventory wrapper for a player's [Inventory].
     public static PlayerInventoryWrapper of(Inventory inventory) {
         return (PlayerInventoryWrapper) VanillaContainerWrapper.of(inventory);
     }
@@ -77,16 +71,12 @@ public final class PlayerInventoryWrapper extends VanillaContainerWrapper {
         }
     }
 
-    /**
-     * Retrieves a wrapper for a specific slot.
-     */
+    /// Retrieves a wrapper for a specific slot.
     public ResourceHandler<ItemResource> getSlot(int slot) {
         return getSlotWrapper(slot);
     }
 
-    /**
-     * Retrieves a wrapper for the slot corresponding to the current main hand.
-     */
+    /// Retrieves a wrapper for the slot corresponding to the current main hand.
     public ResourceHandler<ItemResource> getMainHandSlot() {
         if (Inventory.isHotbarSlot(inventory.getSelectedSlot())) {
             return getSlot(inventory.getSelectedSlot());
@@ -95,9 +85,7 @@ public final class PlayerInventoryWrapper extends VanillaContainerWrapper {
         }
     }
 
-    /**
-     * Retrieves a wrapper for the slot corresponding to the given hand.
-     */
+    /// Retrieves a wrapper for the slot corresponding to the given hand.
     public ResourceHandler<ItemResource> getHandSlot(InteractionHand hand) {
         return switch (hand) {
             case MAIN_HAND -> getMainHandSlot();
@@ -105,23 +93,17 @@ public final class PlayerInventoryWrapper extends VanillaContainerWrapper {
         };
     }
 
-    /**
-     * Retrieves a wrapper around both hand slots.
-     */
+    /// Retrieves a wrapper around both hand slots.
     public ResourceHandler<ItemResource> getHandSlots() {
         return new CombinedResourceHandler<>(getMainHandSlot(), getHandSlot(InteractionHand.OFF_HAND));
     }
 
-    /**
-     * Retrieves a wrapper around the main slots only.
-     */
+    /// Retrieves a wrapper around the main slots only.
     public ResourceHandler<ItemResource> getMainSlots() {
         return RangedResourceHandler.of(this, 0, Inventory.INVENTORY_SIZE);
     }
 
-    /**
-     * Retrieves a wrapper around a single armor slot.
-     */
+    /// Retrieves a wrapper around a single armor slot.
     public ResourceHandler<ItemResource> getArmorSlot(EquipmentSlot slot) {
         if (slot.getType() != EquipmentSlot.Type.HUMANOID_ARMOR) {
             throw new IllegalArgumentException("EquipmentSlot is not an armor slot: " + slot);
@@ -129,17 +111,13 @@ public final class PlayerInventoryWrapper extends VanillaContainerWrapper {
         return getSlot(slot.getIndex(Inventory.INVENTORY_SIZE));
     }
 
-    /**
-     * Retrieves a wrapper around all 4 armor slots.
-     */
+    /// Retrieves a wrapper around all 4 armor slots.
     public ResourceHandler<ItemResource> getArmorSlots() {
         return RangedResourceHandler.of(this, Inventory.INVENTORY_SIZE, Inventory.SLOT_OFFHAND);
     }
 
-    /**
-     * Inserts items into this player inventory, trying to place items
-     * following the logic of {@link Inventory#placeItemBackInInventory}.
-     */
+    /// Inserts items into this player inventory, trying to place items
+    /// following the logic of [Inventory#placeItemBackInInventory].
     @Override
     public int insert(ItemResource resource, int amount, TransactionContext transaction) {
         TransferPreconditions.checkNonEmptyNonNegative(resource, amount);
@@ -164,10 +142,8 @@ public final class PlayerInventoryWrapper extends VanillaContainerWrapper {
         return inserted;
     }
 
-    /**
-     * Transactional version of {@link Inventory#placeItemBackInInventory}:
-     * tries to insert as much as possible into the player inventory, and drops the remainder.
-     */
+    /// Transactional version of [Inventory#placeItemBackInInventory]:
+    /// tries to insert as much as possible into the player inventory, and drops the remainder.
     public void placeItemBackInInventory(ItemResource resource, int amount, TransactionContext transactionContext) {
         int inserted = insert(resource, amount, transactionContext);
         if (inserted < amount) {
@@ -176,9 +152,7 @@ public final class PlayerInventoryWrapper extends VanillaContainerWrapper {
         }
     }
 
-    /**
-     * Transactionally drops an item in the world.
-     */
+    /// Transactionally drops an item in the world.
     public void drop(ItemResource resource, int amount, boolean dropAround, boolean includeThrowerName, TransactionContext transaction) {
         TransferPreconditions.checkNonEmptyNonNegative(resource, amount);
         if (amount == 0) return;
@@ -239,10 +213,8 @@ public final class PlayerInventoryWrapper extends VanillaContainerWrapper {
         private record DropInfo(ItemResource resource, int amount, boolean dropAround, boolean includeThrowerName) {}
     }
 
-    /**
-     * Specialized slot wrapper for one of the armor slots.
-     * Limits size to 1, disallows insertion of non-equippable items, and extraction of cursed items for non-creative players.
-     */
+    /// Specialized slot wrapper for one of the armor slots.
+    /// Limits size to 1, disallows insertion of non-equippable items, and extraction of cursed items for non-creative players.
     private class ArmorSlotWrapper extends SlotWrapper {
         private final EquipmentSlot slot;
 

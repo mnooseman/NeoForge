@@ -18,13 +18,11 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * <p>Event for registering {@link PresetEditor} screen factories for world presets.</p>
- *
- * <p>This event is not {@linkplain ICancellableEvent cancellable}, and does not {@linkplain HasResult have a result}.
- *
- * <p>This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- */
+/// Event for registering [PresetEditor] screen factories for world presets.
+///
+/// This event is not [cancellable][ICancellableEvent], and does not [have a result][HasResult].
+///
+/// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
 public class RegisterPresetEditorsEvent extends Event implements IModBusEvent {
     private static final Logger LOGGER = LogManager.getLogger();
 
@@ -35,9 +33,7 @@ public class RegisterPresetEditorsEvent extends Event implements IModBusEvent {
         this.editors = editors;
     }
 
-    /**
-     * Registers a PresetEditor for a given world preset key.
-     */
+    /// Registers a PresetEditor for a given world preset key.
     public void register(ResourceKey<WorldPreset> key, PresetEditor editor) {
         PresetEditor old = this.editors.put(key, editor);
         if (old != null) {

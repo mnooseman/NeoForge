@@ -8,12 +8,10 @@ package net.neoforged.neoforge.resource;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.common.NeoForgeMod;
 
-/**
- * Keys for Neo-added resource listeners, for use in dependency ordering in the relevant events.
- * 
- * @see {@link VanillaClientListeners} for vanilla client listener names.
- * @see {@link VanillaServerListeners} for vanilla server listener names.
- */
+/// Keys for Neo-added resource listeners, for use in dependency ordering in the relevant events.
+///
+/// @see [VanillaClientListeners] for vanilla client listener names.
+/// @see [VanillaServerListeners] for vanilla server listener names.
 public class NeoForgeReloadListeners {
 
     // Server Listeners

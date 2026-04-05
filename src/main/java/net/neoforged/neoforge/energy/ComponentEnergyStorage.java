@@ -13,16 +13,14 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.MutableDataComponentHolder;
 import net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler;
 
-/**
- * Variant of {@link EnergyStorage} for use with data components.
- * <p>
- * The actual data storage is managed by a data component, and all changes will write back to that component.
- * <p>
- * To use this class, register a new {@link DataComponentType} which holds an {@link Integer} for your item.
- * Then reference that component from your {@link ICapabilityProvider} passed to {@link RegisterCapabilitiesEvent#registerItem} to create an instance of this class.
- *
- * @deprecated Use {@link ItemAccessEnergyHandler} instead.
- */
+/// Variant of [EnergyStorage] for use with data components.
+///
+/// The actual data storage is managed by a data component, and all changes will write back to that component.
+///
+/// To use this class, register a new [DataComponentType] which holds an [Integer] for your item.
+/// Then reference that component from your [ICapabilityProvider] passed to [RegisterCapabilitiesEvent#registerItem] to create an instance of this class.
+///
+/// @deprecated Use [ItemAccessEnergyHandler] instead.
 @Deprecated(since = "1.21.9", forRemoval = true)
 public class ComponentEnergyStorage implements IEnergyStorage {
     protected final MutableDataComponentHolder parent;
@@ -31,15 +29,13 @@ public class ComponentEnergyStorage implements IEnergyStorage {
     protected final int maxReceive;
     protected final int maxExtract;
 
-    /**
-     * Creates a new ComponentEnergyStorage with a data component as the backing store for the energy value.
-     * 
-     * @param parent          The parent component holder, such as an {@link ItemStack}
-     * @param energyComponent The data component referencing the stored energy of the item stack
-     * @param capacity        The max capacity of the energy being stored
-     * @param maxReceive      The max per-transfer power input rate
-     * @param maxExtract      The max per-transfer power output rate
-     */
+    /// Creates a new ComponentEnergyStorage with a data component as the backing store for the energy value.
+    ///
+    /// @param parent          The parent component holder, such as an [ItemStack]
+    /// @param energyComponent The data component referencing the stored energy of the item stack
+    /// @param capacity        The max capacity of the energy being stored
+    /// @param maxReceive      The max per-transfer power input rate
+    /// @param maxExtract      The max per-transfer power output rate
     public ComponentEnergyStorage(MutableDataComponentHolder parent, DataComponentType<Integer> energyComponent, int capacity, int maxReceive, int maxExtract) {
         this.parent = parent;
         this.energyComponent = energyComponent;
@@ -48,20 +44,16 @@ public class ComponentEnergyStorage implements IEnergyStorage {
         this.maxExtract = maxExtract;
     }
 
-    /**
-     * Creates a new ItemEnergyStorage with a unified receive / extract rate.
-     * 
-     * @see ComponentEnergyStorage#ItemEnergyStorage(ItemStack, DataComponentType, int, int, int)
-     */
+    /// Creates a new ItemEnergyStorage with a unified receive / extract rate.
+    ///
+    /// @see ComponentEnergyStorage#ItemEnergyStorage(ItemStack, DataComponentType, int, int, int)
     public ComponentEnergyStorage(MutableDataComponentHolder parent, DataComponentType<Integer> energyComponent, int capacity, int maxTransfer) {
         this(parent, energyComponent, capacity, maxTransfer, maxTransfer);
     }
 
-    /**
-     * Creates a new ItemEnergyStorage with a transfer rate equivalent to the capacity.
-     * 
-     * @see ComponentEnergyStorage#ItemEnergyStorage(ItemStack, DataComponentType, int, int, int)
-     */
+    /// Creates a new ItemEnergyStorage with a transfer rate equivalent to the capacity.
+    ///
+    /// @see ComponentEnergyStorage#ItemEnergyStorage(ItemStack, DataComponentType, int, int, int)
     public ComponentEnergyStorage(MutableDataComponentHolder parent, DataComponentType<Integer> energyComponent, int capacity) {
         this(parent, energyComponent, capacity, capacity);
     }
@@ -115,11 +107,9 @@ public class ComponentEnergyStorage implements IEnergyStorage {
         return this.maxReceive > 0;
     }
 
-    /**
-     * Writes a new energy value to the data component. Clamps to [0, capacity]
-     * 
-     * @param energy The new energy value
-     */
+    /// Writes a new energy value to the data component. Clamps to [0, capacity]
+    ///
+    /// @param energy The new energy value
     protected void setEnergy(int energy) {
         int realEnergy = Mth.clamp(energy, 0, this.capacity);
         this.parent.set(this.energyComponent, realEnergy);

@@ -16,13 +16,11 @@ import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Common Register, used to send play-phase channels during the configuration phase.
- * 
- * @param version  Declared version of all contained channels. Currently unused by NeoForge.
- * @param protocol The {@link ConnectionProtocol} of the contained channels. One of "play" or "configuration". Currently NeoForge only expects and sends "play" channels via this payload.
- * @param channels A list of all named channels available for the declared phase.
- */
+/// Common Register, used to send play-phase channels during the configuration phase.
+///
+/// @param version  Declared version of all contained channels. Currently unused by NeoForge.
+/// @param protocol The [ConnectionProtocol] of the contained channels. One of "play" or "configuration". Currently NeoForge only expects and sends "play" channels via this payload.
+/// @param channels A list of all named channels available for the declared phase.
 @ApiStatus.Internal
 public record CommonRegisterPayload(int version, ConnectionProtocol protocol, Set<Identifier> channels) implements CustomPacketPayload {
     public static final Identifier ID = Identifier.fromNamespaceAndPath("c", "register");

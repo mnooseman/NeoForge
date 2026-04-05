@@ -5,11 +5,9 @@
 
 package net.neoforged.neoforge.client.model.quad;
 
-/**
- * Holds a static color modulator, either for the entire quad or for each vertex, in the ARGB format.
- * <p>
- * The stored color value is converted from ARGB to ABGR during buffering.
- */
+/// Holds a static color modulator, either for the entire quad or for each vertex, in the ARGB format.
+///
+/// The stored color value is converted from ARGB to ABGR during buffering.
 public sealed interface BakedColors {
     BakedColors DEFAULT = new PerQuad(0xFFFFFFFF);
 

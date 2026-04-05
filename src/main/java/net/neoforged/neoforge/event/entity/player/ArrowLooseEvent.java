@@ -13,20 +13,22 @@ import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
-/**
- * ArrowLooseEvent is fired when a player stops using a bow.<br>
- * This event is fired whenever a player stops using a bow in
- * {@link BowItem#releaseUsing(ItemStack, Level, LivingEntity, int)}.<br>
- * <br>
- * {@link #bow} contains the ItemBow ItemStack that was used in this event.<br>
- * {@link #charge} contains the value for how much the player had charged before stopping the shot.<br>
- * <br>
- * This event is {@link ICancellableEvent}.<br>
- * If this event is canceled, the player does not stop using the bow.<br>
- * For crossbows, the charge will always be 1; Set it to -1 in order to prevent firing the arrow. <br>
- * <br>
- * This event is fired on the {@link NeoForge#EVENT_BUS}.
- **/
+/// ArrowLooseEvent is fired when a player stops using a bow.
+///
+/// This event is fired whenever a player stops using a bow in
+/// [BowItem#releaseUsing(ItemStack, Level, LivingEntity, int)].
+///
+/// [#bow] contains the ItemBow ItemStack that was used in this event.
+///
+/// [#charge] contains the value for how much the player had charged before stopping the shot.
+///
+/// This event is [ICancellableEvent].
+///
+/// If this event is canceled, the player does not stop using the bow.
+///
+/// For crossbows, the charge will always be 1; Set it to -1 in order to prevent firing the arrow.
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
 public class ArrowLooseEvent extends PlayerEvent implements ICancellableEvent {
     private final ItemStack bow;
     private final Level level;

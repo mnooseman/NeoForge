@@ -21,15 +21,13 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Allows users to register custom {@link GuiLayer layers} for GUI rendering.
- *
- * <p>See also {@link RenderGuiLayerEvent} to intercept rendering of registered layers.
- *
- * <p>This event is not {@linkplain ICancellableEvent cancellable}.
- *
- * <p>This event is fired on the mod-specific event bus, only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
- */
+/// Allows users to register custom [`layers`][GuiLayer] for GUI rendering.
+///
+/// See also [RenderGuiLayerEvent] to intercept rendering of registered layers.
+///
+/// This event is not [cancellable][ICancellableEvent].
+///
+/// This event is fired on the mod-specific event bus, only on the [logical client][LogicalSide#CLIENT].
 public class RegisterGuiLayersEvent extends Event implements IModBusEvent {
     private final List<GuiLayerManager.NamedLayer> layers;
 
@@ -38,72 +36,60 @@ public class RegisterGuiLayersEvent extends Event implements IModBusEvent {
         this.layers = layers;
     }
 
-    /**
-     * Registers a layer that renders below all others.
-     *
-     * @param id    A unique resource id for this layer
-     * @param layer The layer
-     */
+    /// Registers a layer that renders below all others.
+    ///
+    /// @param id    A unique resource id for this layer
+    /// @param layer The layer
     public void registerBelowAll(Identifier id, GuiLayer layer) {
         register(Ordering.BEFORE, null, id, layer);
     }
 
-    /**
-     * Registers a layer that renders below another.
-     *
-     * @param other The id of the layer to render below. This must be a layer you have already registered or one of the
-     *              {@link VanillaGuiLayers vanilla layers}. Do not use other mods' layers.
-     * @param id    A unique resource id for this layer
-     * @param layer The layer
-     */
+    /// Registers a layer that renders below another.
+    ///
+    /// @param other The id of the layer to render below. This must be a layer you have already registered or one of the
+    ///              [`vanilla layers`][VanillaGuiLayers]. Do not use other mods' layers.
+    /// @param id    A unique resource id for this layer
+    /// @param layer The layer
     public void registerBelow(Identifier other, Identifier id, GuiLayer layer) {
         register(Ordering.BEFORE, other, id, layer);
     }
 
-    /**
-     * Registers an layer that renders above another.
-     *
-     * @param other The id of the layer to render above. This must be a layer you have already registered or one of the
-     *              {@link VanillaGuiLayers vanilla layers}. Do not use other mods' layers.
-     * @param id    A unique resource id for this layer
-     * @param layer The layer
-     */
+    /// Registers an layer that renders above another.
+    ///
+    /// @param other The id of the layer to render above. This must be a layer you have already registered or one of the
+    ///              [`vanilla layers`][VanillaGuiLayers]. Do not use other mods' layers.
+    /// @param id    A unique resource id for this layer
+    /// @param layer The layer
     public void registerAbove(Identifier other, Identifier id, GuiLayer layer) {
         register(Ordering.AFTER, other, id, layer);
     }
 
-    /**
-     * Registers a layer that renders above all others.
-     *
-     * @param id    A unique resource id for this layer
-     * @param layer The layer
-     */
+    /// Registers a layer that renders above all others.
+    ///
+    /// @param id    A unique resource id for this layer
+    /// @param layer The layer
     public void registerAboveAll(Identifier id, GuiLayer layer) {
         register(Ordering.AFTER, null, id, layer);
     }
 
-    /**
-     * Replace the layer with the given {@code id} with a new one.
-     *
-     * @param id          the id of the layer to replace
-     * @param replacement the layer to replace it with
-     * @throws IllegalArgumentException if a layer with the given {@code id} is not yet registered
-     * @see #wrapLayer(Identifier, UnaryOperator) use {@code wrapLayer} if you'd like to
-     *      wrap the layer to apply pose stack transformations
-     */
+    /// Replace the layer with the given `id` with a new one.
+    ///
+    /// @param id          the id of the layer to replace
+    /// @param replacement the layer to replace it with
+    /// @throws IllegalArgumentException if a layer with the given `id` is not yet registered
+    /// @see #wrapLayer(Identifier, UnaryOperator) use `wrapLayer` if you'd like to
+    ///      wrap the layer to apply pose stack transformations
     public void replaceLayer(Identifier id, GuiLayer replacement) {
         wrapLayer(id, old -> replacement);
     }
 
-    /**
-     * Wrap the layer with the given {@code id} in a new layer.
-     * <p>
-     * This can be used, for instance, to apply pose stack transformations to move the layer or resize it.
-     *
-     * @param id      the id of the layer to wrap
-     * @param wrapper an unary operator which takes in the old layer and returns the new layer that wraps the old one
-     * @throws IllegalArgumentException if a layer with the given {@code id} is not yet registered
-     */
+    /// Wrap the layer with the given `id` in a new layer.
+    ///
+    /// This can be used, for instance, to apply pose stack transformations to move the layer or resize it.
+    ///
+    /// @param id      the id of the layer to wrap
+    /// @param wrapper an unary operator which takes in the old layer and returns the new layer that wraps the old one
+    /// @throws IllegalArgumentException if a layer with the given `id` is not yet registered
     public void wrapLayer(Identifier id, UnaryOperator<GuiLayer> wrapper) {
         Objects.requireNonNull(id);
         Objects.requireNonNull(wrapper);

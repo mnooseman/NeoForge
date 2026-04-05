@@ -14,15 +14,13 @@ import net.neoforged.neoforge.transfer.item.ItemAccessItemHandler;
 import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Slot to handle immutable itemstack storages (Ex: {@link ItemAccessItemHandler}).
- * <p>
- * For an implementation for use with a {@link ResourceHandler} see {@link ResourceHandlerSlot}.
- * <p>
- * Vanilla MC code modifies the stack returned by {@link #getItem()} directly, but it
- * calls {@link #setChanged()} when that happens, so we just cache the returned stack,
- * and set it when {@link #setChanged()} is called.
- */
+/// Slot to handle immutable itemstack storages (Ex: [ItemAccessItemHandler]).
+///
+/// For an implementation for use with a [ResourceHandler] see [ResourceHandlerSlot].
+///
+/// Vanilla MC code modifies the stack returned by [#getItem()] directly, but it
+/// calls [#setChanged()] when that happens, so we just cache the returned stack,
+/// and set it when [#setChanged()] is called.
 public abstract class StackCopySlot extends Slot {
     private static final Container emptyInventory = new SimpleContainer(0);
 
@@ -33,18 +31,14 @@ public abstract class StackCopySlot extends Slot {
         super(emptyInventory, 0, x, y);
     }
 
-    /**
-     * Gets the itemstack from the storage.
-     *
-     * @return the stack in this slot
-     */
+    /// Gets the itemstack from the storage.
+    ///
+    /// @return the stack in this slot
     protected abstract ItemStack getStackCopy();
 
-    /**
-     * Sets the itemstack from the storage.
-     *
-     * @param stack the stack to put into this slot
-     */
+    /// Sets the itemstack from the storage.
+    ///
+    /// @param stack the stack to put into this slot
     protected abstract void setStackCopy(ItemStack stack);
 
     @Override

@@ -30,18 +30,16 @@ import net.minecraft.util.RandomSource;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import org.jspecify.annotations.Nullable;
 
-/**
- * <p>Holderset that represents all elements of a registry not present in another holderset.
- * neoforge:exclusion is preferable when the number of allowed elements is small relative to the size of the registry.
- * Json format:</p>
- * 
- * <pre>
- * {
- *   "type": "neoforge:not",
- *   "value": "not_this_holderset" // string, list, or object
- * }
- * </pre>
- */
+/// Holderset that represents all elements of a registry not present in another holderset.
+/// neoforge:exclusion is preferable when the number of allowed elements is small relative to the size of the registry.
+/// Json format:
+///
+/// <pre>
+/// {
+///   "type": "neoforge:not",
+///   "value": "not_this_holderset" // string, list, or object
+/// }
+/// </pre>
 // this doesn't extend CompositeHolderSet because it doesn't need to cache a set
 public class NotHolderSet<T> implements ICustomHolderSet<T> {
     private final List<Runnable> owners = new ArrayList<>();

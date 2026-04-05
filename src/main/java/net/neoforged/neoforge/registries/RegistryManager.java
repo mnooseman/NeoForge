@@ -47,9 +47,7 @@ public class RegistryManager {
     private static Map<Identifier, RegistrySnapshot> frozenSnapshot = null;
     private static Map<ResourceKey<Registry<?>>, Map<Identifier, DataMapType<?, ?>>> dataMaps = Map.of();
 
-    /**
-     * Called by {@link RegistryBuilder} to make sure that modders don't forget to register their registries.
-     */
+    /// Called by [RegistryBuilder] to make sure that modders don't forget to register their registries.
     static synchronized void trackModdedRegistry(Identifier registry) {
         Objects.requireNonNull(registry);
 
@@ -68,9 +66,7 @@ public class RegistryManager {
         return map == null ? null : (DataMapType<R, ?>) map.get(key);
     }
 
-    /**
-     * {@return a view of all registered data maps}
-     */
+    /// {@return a view of all registered data maps}
     public static Map<ResourceKey<Registry<?>>, Map<Identifier, DataMapType<?, ?>>> getDataMaps() {
         return dataMaps;
     }
@@ -120,13 +116,11 @@ public class RegistryManager {
         applySnapshot(frozenSnapshot, true);
     }
 
-    /**
-     * Applies the snapshot to the current state of the {@link BuiltInRegistries}.
-     *
-     * @param snapshots    the map of registry name to snapshot
-     * @param isLocalWorld changes the logging depending on if the snapshot is coming from a local save or a remote connection
-     * @return the set of unhandled missing registry entries after firing remapping events for mods
-     */
+    /// Applies the snapshot to the current state of the [BuiltInRegistries].
+    ///
+    /// @param snapshots    the map of registry name to snapshot
+    /// @param isLocalWorld changes the logging depending on if the snapshot is coming from a local save or a remote connection
+    /// @return the set of unhandled missing registry entries after firing remapping events for mods
     public static Set<ResourceKey<?>> applySnapshot(Map<Identifier, RegistrySnapshot> snapshots, boolean isLocalWorld) {
         Set<ResourceKey<?>> missingEntries = new HashSet<>();
 
@@ -201,13 +195,11 @@ public class RegistryManager {
         forgeRegistry.freeze();
     }
 
-    /**
-     * Takes a snapshot of the current registries registered to {@link BuiltInRegistries#REGISTRY}.
-     *
-     * @param snapshotType If {@link SnapshotType#SYNC_TO_CLIENT}, only takes a snapshot of registries set to {@linkplain IRegistryExtension#doesSync() sync to the client}.
-     *                     If {@link SnapshotType#FULL}, takes a snapshot of all registries including entries.
-     * @return the snapshot map of registry name to snapshot data
-     */
+    /// Takes a snapshot of the current registries registered to [BuiltInRegistries#REGISTRY].
+    ///
+    /// @param snapshotType If [SnapshotType#SYNC\_TO\_CLIENT], only takes a snapshot of registries set to [sync to the client][IRegistryExtension#doesSync()].
+    ///                     If [SnapshotType#FULL], takes a snapshot of all registries including entries.
+    /// @return the snapshot map of registry name to snapshot data
     public static Map<Identifier, RegistrySnapshot> takeSnapshot(SnapshotType snapshotType) {
         Map<Identifier, RegistrySnapshot> map = new HashMap<>();
         boolean full = snapshotType == SnapshotType.FULL;
@@ -248,14 +240,10 @@ public class RegistryManager {
     }
 
     public enum SnapshotType {
-        /**
-         * The snapshot can be synced to clients.
-         */
+        /// The snapshot can be synced to clients.
         SYNC_TO_CLIENT,
-        /**
-         * A full snapshot is being taken of all registries including entries,
-         * never sent to the client or saved to disk.
-         */
+        /// A full snapshot is being taken of all registries including entries,
+        /// never sent to the client or saved to disk.
         FULL
     }
 

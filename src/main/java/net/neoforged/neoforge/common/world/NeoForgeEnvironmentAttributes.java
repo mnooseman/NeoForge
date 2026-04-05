@@ -8,11 +8,9 @@ package net.neoforged.neoforge.common.world;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.attribute.EnvironmentAttribute;
 
-/**
- * NeoForge specific {@link net.minecraft.world.attribute.EnvironmentAttributes}.
- * <p>
- * These will be filtered out when syncing to vanilla clients.
- */
+/// NeoForge specific [net.minecraft.world.attribute.EnvironmentAttributes].
+///
+/// These will be filtered out when syncing to vanilla clients.
 public final class NeoForgeEnvironmentAttributes {
     public static Identifier DEFAULT_CUSTOM_CLOUDS = Identifier.withDefaultNamespace("default");
     public static EnvironmentAttribute<Identifier> CUSTOM_CLOUDS = EnvironmentAttribute.builder(NeoForgeAttributeTypes.IDENTIFIER)

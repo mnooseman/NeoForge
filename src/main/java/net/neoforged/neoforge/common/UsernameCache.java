@@ -28,14 +28,13 @@ import org.apache.logging.log4j.Marker;
 import org.apache.logging.log4j.MarkerManager;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Caches player's last known usernames
- * <p>
- * Modders should use {@link #getLastKnownUsername(UUID)} to determine a players
- * last known username.<br>
- * For convenience, {@link #getMap()} is provided to get an immutable copy of
- * the caches underlying map.
- */
+/// Caches player's last known usernames
+///
+/// Modders should use [#getLastKnownUsername(UUID)] to determine a players
+/// last known username.
+///
+/// For convenience, [#getMap()] is provided to get an immutable copy of
+/// the caches underlying map.
 public final class UsernameCache {
     private static Map<UUID, String> map = new HashMap<>();
 
@@ -47,14 +46,12 @@ public final class UsernameCache {
 
     private UsernameCache() {}
 
-    /**
-     * Set a player's current usernamee
-     *
-     * @param uuid
-     *                 the player's {@link java.util.UUID UUID}
-     * @param username
-     *                 the player's username
-     */
+    /// Set a player's current usernamee
+    ///
+    /// @param uuid
+    ///                 the player's [`UUID`][java.util.UUID]
+    /// @param username
+    ///                 the player's username
     protected static void setUsername(UUID uuid, String username) {
         Objects.requireNonNull(uuid);
         Objects.requireNonNull(username);
@@ -65,13 +62,11 @@ public final class UsernameCache {
         save();
     }
 
-    /**
-     * Remove a player's username from the cache
-     *
-     * @param uuid
-     *             the player's {@link java.util.UUID UUID}
-     * @return if the cache contained the user
-     */
+    /// Remove a player's username from the cache
+    ///
+    /// @param uuid
+    ///             the player's [`UUID`][java.util.UUID]
+    /// @return if the cache contained the user
     protected static boolean removeUsername(UUID uuid) {
         Objects.requireNonNull(uuid);
 
@@ -83,53 +78,43 @@ public final class UsernameCache {
         return false;
     }
 
-    /**
-     * Get the player's last known username
-     * <p>
-     * <b>May be <code>null</code></b>
-     *
-     * @param uuid
-     *             the player's {@link java.util.UUID UUID}
-     * @return the player's last known username, or <code>null</code> if the
-     *         cache doesn't have a record of the last username
-     */
+    /// Get the player's last known username
+    ///
+    /// **May be `null`**
+    ///
+    /// @param uuid
+    ///             the player's [`UUID`][java.util.UUID]
+    /// @return the player's last known username, or `null` if the
+    ///         cache doesn't have a record of the last username
     @Nullable
     public static String getLastKnownUsername(UUID uuid) {
         Objects.requireNonNull(uuid);
         return map.get(uuid);
     }
 
-    /**
-     * Check if the cache contains the given player's username
-     *
-     * @param uuid
-     *             the player's {@link java.util.UUID UUID}
-     * @return if the cache contains a username for the given player
-     */
+    /// Check if the cache contains the given player's username
+    ///
+    /// @param uuid
+    ///             the player's [`UUID`][java.util.UUID]
+    /// @return if the cache contains a username for the given player
     public static boolean containsUUID(UUID uuid) {
         Objects.requireNonNull(uuid);
         return map.containsKey(uuid);
     }
 
-    /**
-     * Get an immutable copy of the cache's underlying map
-     *
-     * @return the map
-     */
+    /// Get an immutable copy of the cache's underlying map
+    ///
+    /// @return the map
     public static Map<UUID, String> getMap() {
         return ImmutableMap.copyOf(map);
     }
 
-    /**
-     * Save the cache to file
-     */
+    /// Save the cache to file
     protected static void save() {
         new SaveThread(gson.toJson(map)).start();
     }
 
-    /**
-     * Load the cache from file
-     */
+    /// Load the cache from file
     protected static void load() {
         if (!Files.exists(saveFile)) return;
 
@@ -152,12 +137,10 @@ public final class UsernameCache {
         }
     }
 
-    /**
-     * Used for saving the {@link com.google.gson.Gson#toJson(Object) Gson}
-     * representation of the cache to disk
-     */
+    /// Used for saving the [`Gson`][com.google.gson.Gson#toJson(Object)]
+    /// representation of the cache to disk
     private static class SaveThread extends Thread {
-        /** The data that will be saved to disk */
+        /// The data that will be saved to disk
         private final String data;
 
         public SaveThread(String data) {

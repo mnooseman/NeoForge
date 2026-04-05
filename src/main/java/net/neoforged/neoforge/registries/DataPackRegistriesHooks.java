@@ -49,10 +49,8 @@ public final class DataPackRegistriesHooks {
         }
     }
 
-    /**
-     * {@return An unmodifiable view of the list of datapack registries}.
-     * These registries are loaded from per-world datapacks on server startup.
-     */
+    /// {@return An unmodifiable view of the list of datapack registries}.
+    /// These registries are loaded from per-world datapacks on server startup.
     public static List<RegistryDataLoader.RegistryData<?>> getDataPackRegistries() {
         return DATA_PACK_REGISTRIES_VIEW;
     }
@@ -61,11 +59,9 @@ public final class DataPackRegistriesHooks {
         return Stream.concat(DATA_PACK_REGISTRIES_VIEW.stream(), RegistryDataLoader.DIMENSION_REGISTRIES.stream());
     }
 
-    /**
-     * {@return An unmodifiable view of the set of synced non-vanilla datapack registry IDs}
-     * Clients must have each of a server's synced datapack registries to be able to connect to that server;
-     * vanilla clients therefore cannot connect if this list is non-empty on the server.
-     */
+    /// {@return An unmodifiable view of the set of synced non-vanilla datapack registry IDs}
+    /// Clients must have each of a server's synced datapack registries to be able to connect to that server;
+    /// vanilla clients therefore cannot connect if this list is non-empty on the server.
     public static Set<ResourceKey<? extends Registry<?>>> getSyncedCustomRegistries() {
         return SYNCED_CUSTOM_REGISTRIES_VIEW;
     }

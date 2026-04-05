@@ -44,28 +44,24 @@ import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 import org.jspecify.annotations.Nullable;
 
-/**
- * @deprecated Use {@link ResourceHandler} with a {@link FluidResource} instead of {@link IFluidHandler}.
- *             For available utils, see {@link ResourceHandlerUtil} as well as the new {@link net.neoforged.neoforge.transfer.fluid.FluidUtil}.
- */
+/// @deprecated Use [ResourceHandler] with a [FluidResource] instead of [IFluidHandler].
+///             For available utils, see [ResourceHandlerUtil] as well as the new [net.neoforged.neoforge.transfer.fluid.FluidUtil].
 @Deprecated(since = "1.21.9", forRemoval = true)
 public class FluidUtil {
     private FluidUtil() {}
 
-    /**
-     * Used to handle the common case of a player holding a fluid item and right-clicking on a fluid handler block.
-     * First it tries to fill the item from the block,
-     * if that action fails then it tries to drain the item into the block.
-     * Automatically updates the item in the player's hand and stashes any extra items created.
-     *
-     * @param player The player doing the interaction between the item and fluid handler block.
-     * @param hand   The player's hand that is holding an item that should interact with the fluid handler block.
-     * @param level  The level that contains the fluid handler block.
-     * @param pos    The position of the fluid handler block in the level.
-     * @param side   The side of the block to interact with. May be null.
-     * @return true if the interaction succeeded and updated the item held by the player, false otherwise.
-     * @deprecated Use {@link net.neoforged.neoforge.transfer.fluid.FluidUtil#interactWithFluidHandler} instead.
-     */
+    /// Used to handle the common case of a player holding a fluid item and right-clicking on a fluid handler block.
+    /// First it tries to fill the item from the block,
+    /// if that action fails then it tries to drain the item into the block.
+    /// Automatically updates the item in the player's hand and stashes any extra items created.
+    ///
+    /// @param player The player doing the interaction between the item and fluid handler block.
+    /// @param hand   The player's hand that is holding an item that should interact with the fluid handler block.
+    /// @param level  The level that contains the fluid handler block.
+    /// @param pos    The position of the fluid handler block in the level.
+    /// @param side   The side of the block to interact with. May be null.
+    /// @return true if the interaction succeeded and updated the item held by the player, false otherwise.
+    /// @deprecated Use [net.neoforged.neoforge.transfer.fluid.FluidUtil#interactWithFluidHandler] instead.
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static boolean interactWithFluidHandler(Player player, InteractionHand hand, Level level, BlockPos pos, @Nullable Direction side) {
         Preconditions.checkNotNull(level);
@@ -74,18 +70,16 @@ public class FluidUtil {
         return getFluidHandler(level, pos, side).map(handler -> interactWithFluidHandler(player, hand, handler)).orElse(false);
     }
 
-    /**
-     * Used to handle the common case of a player holding a fluid item and right-clicking on a fluid handler.
-     * First it tries to fill the item from the handler,
-     * if that action fails then it tries to drain the item into the handler.
-     * Automatically updates the item in the player's hand and stashes any extra items created.
-     *
-     * @param player  The player doing the interaction between the item and fluid handler.
-     * @param hand    The player's hand that is holding an item that should interact with the fluid handler.
-     * @param handler The fluid handler.
-     * @return true if the interaction succeeded and updated the item held by the player, false otherwise.
-     * @deprecated Use {@link net.neoforged.neoforge.transfer.fluid.FluidUtil#interactWithFluidHandler} instead.
-     */
+    /// Used to handle the common case of a player holding a fluid item and right-clicking on a fluid handler.
+    /// First it tries to fill the item from the handler,
+    /// if that action fails then it tries to drain the item into the handler.
+    /// Automatically updates the item in the player's hand and stashes any extra items created.
+    ///
+    /// @param player  The player doing the interaction between the item and fluid handler.
+    /// @param hand    The player's hand that is holding an item that should interact with the fluid handler.
+    /// @param handler The fluid handler.
+    /// @return true if the interaction succeeded and updated the item held by the player, false otherwise.
+    /// @deprecated Use [net.neoforged.neoforge.transfer.fluid.FluidUtil#interactWithFluidHandler] instead.
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static boolean interactWithFluidHandler(Player player, InteractionHand hand, IFluidHandler handler) {
         Preconditions.checkNotNull(player);
@@ -112,20 +106,18 @@ public class FluidUtil {
         }
     }
 
-    /**
-     * Fill a container from the given fluidSource.
-     *
-     * @param container   The container to be filled. Will not be modified.
-     *                    Separate handling must be done to reduce the stack size, stow containers, etc, on success.
-     *                    See {@link #tryFillContainerAndStow(ItemStack, IFluidHandler, IItemHandler, int, Player, boolean)}.
-     * @param fluidSource The fluid handler to be drained.
-     * @param maxAmount   The largest amount of fluid that should be transferred.
-     * @param player      The player to make the filling noise. Pass null for no noise.
-     * @param doFill      true if the container should actually be filled, false if it should be simulated.
-     * @return a {@link FluidActionResult} holding the filled container if successful.
-     * @deprecated Use {@link ResourceHandlerUtil#move} with an {@link ItemAccess}-backed handler as the destination.
-     *             Note that the item access will take care of "stowing" any extra items.
-     */
+    /// Fill a container from the given fluidSource.
+    ///
+    /// @param container   The container to be filled. Will not be modified.
+    ///                    Separate handling must be done to reduce the stack size, stow containers, etc, on success.
+    ///                    See [#tryFillContainerAndStow(ItemStack, IFluidHandler, IItemHandler, int, Player, boolean)].
+    /// @param fluidSource The fluid handler to be drained.
+    /// @param maxAmount   The largest amount of fluid that should be transferred.
+    /// @param player      The player to make the filling noise. Pass null for no noise.
+    /// @param doFill      true if the container should actually be filled, false if it should be simulated.
+    /// @return a [FluidActionResult] holding the filled container if successful.
+    /// @deprecated Use [ResourceHandlerUtil#move] with an [ItemAccess]-backed handler as the destination.
+    ///             Note that the item access will take care of "stowing" any extra items.
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static FluidActionResult tryFillContainer(ItemStack container, IFluidHandler fluidSource, int maxAmount, @Nullable Player player, boolean doFill) {
         ItemStack containerCopy = container.copyWithCount(1); // do not modify the input
@@ -156,21 +148,19 @@ public class FluidUtil {
                 .orElse(FluidActionResult.FAILURE);
     }
 
-    /**
-     * Takes a filled container and tries to empty it into the given tank.
-     *
-     * @param container        The filled container. Will not be modified.
-     *                         Separate handling must be done to reduce the stack size, stow containers, etc, on success.
-     *                         See {@link #tryEmptyContainerAndStow(ItemStack, IFluidHandler, IItemHandler, int, Player, boolean)}.
-     * @param fluidDestination The fluid handler to be filled by the container.
-     * @param maxAmount        The largest amount of fluid that should be transferred.
-     * @param player           Player for making the bucket drained sound. Pass null for no noise.
-     * @param doDrain          true if the container should actually be drained, false if it should be simulated.
-     * @return a {@link FluidActionResult} holding the empty container if the fluid handler was filled.
-     *         NOTE If the container is consumable, the empty container will be null on success.
-     * @deprecated Use {@link ResourceHandlerUtil#move} with an {@link ItemAccess}-backed handler as the source.
-     *             Note that the item access will take care of "stowing" any extra items.
-     */
+    /// Takes a filled container and tries to empty it into the given tank.
+    ///
+    /// @param container        The filled container. Will not be modified.
+    ///                         Separate handling must be done to reduce the stack size, stow containers, etc, on success.
+    ///                         See [#tryEmptyContainerAndStow(ItemStack, IFluidHandler, IItemHandler, int, Player, boolean)].
+    /// @param fluidDestination The fluid handler to be filled by the container.
+    /// @param maxAmount        The largest amount of fluid that should be transferred.
+    /// @param player           Player for making the bucket drained sound. Pass null for no noise.
+    /// @param doDrain          true if the container should actually be drained, false if it should be simulated.
+    /// @return a [FluidActionResult] holding the empty container if the fluid handler was filled.
+    ///         NOTE If the container is consumable, the empty container will be null on success.
+    /// @deprecated Use [ResourceHandlerUtil#move] with an [ItemAccess]-backed handler as the source.
+    ///             Note that the item access will take care of "stowing" any extra items.
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static FluidActionResult tryEmptyContainer(ItemStack container, IFluidHandler fluidDestination, int maxAmount, @Nullable Player player, boolean doDrain) {
         ItemStack containerCopy = container.copyWithCount(1); // do not modify the input
@@ -199,25 +189,23 @@ public class FluidUtil {
                 .orElse(FluidActionResult.FAILURE);
     }
 
-    /**
-     * Takes an Fluid Container Item and tries to fill it from the given tank.
-     * If the player is in creative mode, the container will not be modified on success, and no additional items created.
-     * If the input itemstack has a stacksize > 1 it will stow the filled container in the given inventory.
-     * If the inventory does not accept it, it will be given to the player or dropped at the players feet.
-     * If player is null in this case, the action will be aborted.
-     *
-     * @param container   The Fluid Container ItemStack to fill.
-     *                    Will not be modified directly, if modifications are necessary a modified copy is returned in the result.
-     * @param fluidSource The fluid source to fill from
-     * @param inventory   An inventory where any additionally created item (filled container if multiple empty are present) are put
-     * @param maxAmount   Maximum amount of fluid to take from the tank.
-     * @param player      The player that gets the items the inventory can't take.
-     *                    Can be null, only used if the inventory cannot take the filled stack.
-     * @param doFill      true if the container should actually be filled, false if it should be simulated.
-     * @return a {@link FluidActionResult} holding the result and the resulting container. The resulting container is empty on failure.
-     * @deprecated Use {@link ResourceHandlerUtil#move} with an {@link ItemAccess}-backed handler as the destination.
-     *             Note that the item access will take care of "stowing" any extra items.
-     */
+    /// Takes an Fluid Container Item and tries to fill it from the given tank.
+    /// If the player is in creative mode, the container will not be modified on success, and no additional items created.
+    /// If the input itemstack has a stacksize > 1 it will stow the filled container in the given inventory.
+    /// If the inventory does not accept it, it will be given to the player or dropped at the players feet.
+    /// If player is null in this case, the action will be aborted.
+    ///
+    /// @param container   The Fluid Container ItemStack to fill.
+    ///                    Will not be modified directly, if modifications are necessary a modified copy is returned in the result.
+    /// @param fluidSource The fluid source to fill from
+    /// @param inventory   An inventory where any additionally created item (filled container if multiple empty are present) are put
+    /// @param maxAmount   Maximum amount of fluid to take from the tank.
+    /// @param player      The player that gets the items the inventory can't take.
+    ///                    Can be null, only used if the inventory cannot take the filled stack.
+    /// @param doFill      true if the container should actually be filled, false if it should be simulated.
+    /// @return a [FluidActionResult] holding the result and the resulting container. The resulting container is empty on failure.
+    /// @deprecated Use [ResourceHandlerUtil#move] with an [ItemAccess]-backed handler as the destination.
+    ///             Note that the item access will take care of "stowing" any extra items.
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static FluidActionResult tryFillContainerAndStow(ItemStack container, IFluidHandler fluidSource, IItemHandler inventory, int maxAmount, @Nullable Player player, boolean doFill) {
         if (container.isEmpty()) {
@@ -259,24 +247,22 @@ public class FluidUtil {
         return FluidActionResult.FAILURE;
     }
 
-    /**
-     * Takes an Fluid Container Item, tries to empty it into the fluid handler, and stows it in the given inventory.
-     * If the player is in creative mode, the container will not be modified on success, and no additional items created.
-     * If the input itemstack has a stacksize > 1 it will stow the emptied container in the given inventory.
-     * If the inventory does not accept the emptied container, it will be given to the player or dropped at the players feet.
-     * If player is null in this case, the action will be aborted.
-     *
-     * @param container        The filled Fluid Container Itemstack to empty.
-     *                         Will not be modified directly, if modifications are necessary a modified copy is returned in the result.
-     * @param fluidDestination The fluid destination to fill from the fluid container.
-     * @param inventory        An inventory where any additionally created item (filled container if multiple empty are present) are put
-     * @param maxAmount        Maximum amount of fluid to take from the tank.
-     * @param player           The player that gets the items the inventory can't take. Can be null, only used if the inventory cannot take the filled stack.
-     * @param doDrain          true if the container should actually be drained, false if it should be simulated.
-     * @return a {@link FluidActionResult} holding the result and the resulting container. The resulting container is empty on failure.
-     * @deprecated Use {@link ResourceHandlerUtil#move} with an {@link ItemAccess}-backed handler as the source.
-     *             Note that the item access will take care of "stowing" any extra items.
-     */
+    /// Takes an Fluid Container Item, tries to empty it into the fluid handler, and stows it in the given inventory.
+    /// If the player is in creative mode, the container will not be modified on success, and no additional items created.
+    /// If the input itemstack has a stacksize > 1 it will stow the emptied container in the given inventory.
+    /// If the inventory does not accept the emptied container, it will be given to the player or dropped at the players feet.
+    /// If player is null in this case, the action will be aborted.
+    ///
+    /// @param container        The filled Fluid Container Itemstack to empty.
+    ///                         Will not be modified directly, if modifications are necessary a modified copy is returned in the result.
+    /// @param fluidDestination The fluid destination to fill from the fluid container.
+    /// @param inventory        An inventory where any additionally created item (filled container if multiple empty are present) are put
+    /// @param maxAmount        Maximum amount of fluid to take from the tank.
+    /// @param player           The player that gets the items the inventory can't take. Can be null, only used if the inventory cannot take the filled stack.
+    /// @param doDrain          true if the container should actually be drained, false if it should be simulated.
+    /// @return a [FluidActionResult] holding the result and the resulting container. The resulting container is empty on failure.
+    /// @deprecated Use [ResourceHandlerUtil#move] with an [ItemAccess]-backed handler as the source.
+    ///             Note that the item access will take care of "stowing" any extra items.
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static FluidActionResult tryEmptyContainerAndStow(ItemStack container, IFluidHandler fluidDestination, IItemHandler inventory, int maxAmount, @Nullable Player player, boolean doDrain) {
         if (container.isEmpty()) {
@@ -318,18 +304,16 @@ public class FluidUtil {
         return FluidActionResult.FAILURE;
     }
 
-    /**
-     * Fill a destination fluid handler from a source fluid handler with a max amount.
-     * To specify a fluid to transfer instead of max amount, use {@link #tryFluidTransfer(IFluidHandler, IFluidHandler, FluidStack, boolean)}
-     * To transfer as much as possible, use {@link Integer#MAX_VALUE} for maxAmount.
-     *
-     * @param fluidDestination The fluid handler to be filled.
-     * @param fluidSource      The fluid handler to be drained.
-     * @param maxAmount        The largest amount of fluid that should be transferred.
-     * @param doTransfer       True if the transfer should actually be done, false if it should be simulated.
-     * @return the fluidStack that was transferred from the source to the destination. null on failure.
-     * @deprecated Use {@link ResourceHandlerUtil#move} or {@link ResourceHandlerUtil#moveFirst} instead.
-     */
+    /// Fill a destination fluid handler from a source fluid handler with a max amount.
+    /// To specify a fluid to transfer instead of max amount, use [#tryFluidTransfer(IFluidHandler, IFluidHandler, FluidStack, boolean)]
+    /// To transfer as much as possible, use [Integer#MAX\_VALUE] for maxAmount.
+    ///
+    /// @param fluidDestination The fluid handler to be filled.
+    /// @param fluidSource      The fluid handler to be drained.
+    /// @param maxAmount        The largest amount of fluid that should be transferred.
+    /// @param doTransfer       True if the transfer should actually be done, false if it should be simulated.
+    /// @return the fluidStack that was transferred from the source to the destination. null on failure.
+    /// @deprecated Use [ResourceHandlerUtil#move] or [ResourceHandlerUtil#moveFirst] instead.
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static FluidStack tryFluidTransfer(IFluidHandler fluidDestination, IFluidHandler fluidSource, int maxAmount, boolean doTransfer) {
         FluidStack drainable = fluidSource.drain(maxAmount, IFluidHandler.FluidAction.SIMULATE);
@@ -339,18 +323,16 @@ public class FluidUtil {
         return FluidStack.EMPTY;
     }
 
-    /**
-     * Fill a destination fluid handler from a source fluid handler using a specific fluid.
-     * To specify a max amount to transfer instead of specific fluid, use {@link #tryFluidTransfer(IFluidHandler, IFluidHandler, int, boolean)}
-     * To transfer as much as possible, use {@link Integer#MAX_VALUE} for resource.amount.
-     *
-     * @param fluidDestination The fluid handler to be filled.
-     * @param fluidSource      The fluid handler to be drained.
-     * @param resource         The fluid that should be transferred. Amount represents the maximum amount to transfer.
-     * @param doTransfer       True if the transfer should actually be done, false if it should be simulated.
-     * @return the fluidStack that was transferred from the source to the destination. null on failure.
-     * @deprecated Use {@link ResourceHandlerUtil#move} or {@link ResourceHandlerUtil#moveFirst} instead.
-     */
+    /// Fill a destination fluid handler from a source fluid handler using a specific fluid.
+    /// To specify a max amount to transfer instead of specific fluid, use [#tryFluidTransfer(IFluidHandler, IFluidHandler, int, boolean)]
+    /// To transfer as much as possible, use [Integer#MAX\_VALUE] for resource.amount.
+    ///
+    /// @param fluidDestination The fluid handler to be filled.
+    /// @param fluidSource      The fluid handler to be drained.
+    /// @param resource         The fluid that should be transferred. Amount represents the maximum amount to transfer.
+    /// @param doTransfer       True if the transfer should actually be done, false if it should be simulated.
+    /// @return the fluidStack that was transferred from the source to the destination. null on failure.
+    /// @deprecated Use [ResourceHandlerUtil#move] or [ResourceHandlerUtil#moveFirst] instead.
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static FluidStack tryFluidTransfer(IFluidHandler fluidDestination, IFluidHandler fluidSource, FluidStack resource, boolean doTransfer) {
         FluidStack drainable = fluidSource.drain(resource, IFluidHandler.FluidAction.SIMULATE);
@@ -360,13 +342,10 @@ public class FluidUtil {
         return FluidStack.EMPTY;
     }
 
-    /**
-     * Internal method for filling a destination fluid handler from a source fluid handler using a specific fluid.
-     * Assumes that "drainable" can be drained from "fluidSource".
-     *
-     * Modders: Instead of this method, use {@link #tryFluidTransfer(IFluidHandler, IFluidHandler, FluidStack, boolean)}
-     * or {@link #tryFluidTransfer(IFluidHandler, IFluidHandler, int, boolean)}.
-     */
+    /// Internal method for filling a destination fluid handler from a source fluid handler using a specific fluid.
+    /// Assumes that "drainable" can be drained from "fluidSource".
+    /// Modders: Instead of this method, use [#tryFluidTransfer(IFluidHandler, IFluidHandler, FluidStack, boolean)]
+    /// or [#tryFluidTransfer(IFluidHandler, IFluidHandler, int, boolean)].
     private static FluidStack tryFluidTransfer_Internal(IFluidHandler fluidDestination, IFluidHandler fluidSource, FluidStack drainable, boolean doTransfer) {
         int fillableAmount = fluidDestination.fill(drainable, IFluidHandler.FluidAction.SIMULATE);
         if (fillableAmount > 0) {
@@ -384,22 +363,17 @@ public class FluidUtil {
         return FluidStack.EMPTY;
     }
 
-    /**
-     * Helper method to get an {@link IFluidHandlerItem} for an itemStack.
-     *
-     * The itemStack passed in here WILL be modified, the {@link IFluidHandlerItem} acts on it directly.
-     * Some {@link IFluidHandlerItem} will change the item entirely, always use {@link IFluidHandlerItem#getContainer()}
-     * after using the fluid handler to get the resulting item back.
-     *
-     * Note that the itemStack MUST have a stackSize of 1 if you want to fill or drain it.
-     * You can't fill or drain multiple items at once, if you do then liquid is multiplied or destroyed.
-     *
-     * Vanilla buckets will be converted to universal buckets if they are enabled.
-     *
-     * @deprecated Obtain an {@link ItemAccess}, and find a handler by calling {@link ItemAccess#getCapability} with {@link Capabilities.Fluid#ITEM}.
-     *             To ease migration, this method currently queries a {@link Capabilities.Fluid#ITEM} capability,
-     *             and wraps it in a legacy {@link IFluidHandlerItem adapter}.
-     */
+    /// Helper method to get an [IFluidHandlerItem] for an itemStack.
+    /// The itemStack passed in here WILL be modified, the [IFluidHandlerItem] acts on it directly.
+    /// Some [IFluidHandlerItem] will change the item entirely, always use [IFluidHandlerItem#getContainer()]
+    /// after using the fluid handler to get the resulting item back.
+    /// Note that the itemStack MUST have a stackSize of 1 if you want to fill or drain it.
+    /// You can't fill or drain multiple items at once, if you do then liquid is multiplied or destroyed.
+    /// Vanilla buckets will be converted to universal buckets if they are enabled.
+    ///
+    /// @deprecated Obtain an [ItemAccess], and find a handler by calling [ItemAccess#getCapability] with [Capabilities.Fluid#ITEM].
+    ///             To ease migration, this method currently queries a [Capabilities.Fluid#ITEM] capability,
+    ///             and wraps it in a legacy [`adapter`][IFluidHandlerItem].
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static Optional<IFluidHandlerItem> getFluidHandler(ItemStack itemStack) {
         // We essentially reuse the ability of the Container wrappers to mutate the original stack,
@@ -419,11 +393,9 @@ public class FluidUtil {
         return Optional.of(new FluidResourceHandlerItemAdapter(resourceHandler, itemAccess));
     }
 
-    /**
-     * Helper method to get the fluid contained in an itemStack
-     *
-     * @deprecated Use {@link net.neoforged.neoforge.transfer.fluid.FluidUtil#getFirstStackContained} instead.
-     */
+    /// Helper method to get the fluid contained in an itemStack
+    ///
+    /// @deprecated Use [net.neoforged.neoforge.transfer.fluid.FluidUtil#getFirstStackContained] instead.
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static Optional<FluidStack> getFluidContained(ItemStack container) {
         if (!container.isEmpty()) {
@@ -437,11 +409,9 @@ public class FluidUtil {
         return Optional.empty();
     }
 
-    /**
-     * Helper method to get an IFluidHandler for at a block position.
-     *
-     * @deprecated Use the {@link Capabilities.Fluid#BLOCK} capability directly.
-     */
+    /// Helper method to get an IFluidHandler for at a block position.
+    ///
+    /// @deprecated Use the [Capabilities.Fluid#BLOCK] capability directly.
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static Optional<IFluidHandler> getFluidHandler(Level level, BlockPos blockPos, @Nullable Direction side) {
         var resourceHandler = level.getCapability(Capabilities.Fluid.BLOCK, blockPos, side);
@@ -451,19 +421,17 @@ public class FluidUtil {
         return Optional.of(IFluidHandler.of(resourceHandler));
     }
 
-    /**
-     * Attempts to pick up a fluid in the level and put it in an empty container item.
-     *
-     * @param emptyContainer The empty container to fill.
-     *                       Will not be modified directly, if modifications are necessary a modified copy is returned in the result.
-     * @param playerIn       The player filling the container. Optional.
-     * @param level          The level the fluid is in.
-     * @param pos            The position of the fluid in the level.
-     * @param side           The side of the fluid that is being drained.
-     * @return a {@link FluidActionResult} holding the result and the resulting container.
-     *
-     * @deprecated Use {@link net.neoforged.neoforge.transfer.fluid.FluidUtil#tryPickupFluid} instead.
-     */
+    /// Attempts to pick up a fluid in the level and put it in an empty container item.
+    ///
+    /// @param emptyContainer The empty container to fill.
+    ///                       Will not be modified directly, if modifications are necessary a modified copy is returned in the result.
+    /// @param playerIn       The player filling the container. Optional.
+    /// @param level          The level the fluid is in.
+    /// @param pos            The position of the fluid in the level.
+    /// @param side           The side of the fluid that is being drained.
+    /// @return a [FluidActionResult] holding the result and the resulting container.
+    ///
+    /// @deprecated Use [net.neoforged.neoforge.transfer.fluid.FluidUtil#tryPickupFluid] instead.
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static FluidActionResult tryPickUpFluid(ItemStack emptyContainer, @Nullable Player playerIn, Level level, BlockPos pos, Direction side) {
         if (emptyContainer.isEmpty() || level == null || pos == null) {
@@ -485,20 +453,18 @@ public class FluidUtil {
         return tryFillContainer(emptyContainer, targetFluidHandler, Integer.MAX_VALUE, playerIn, true);
     }
 
-    /**
-     * ItemStack version of {@link #tryPlaceFluid(Player, Level, InteractionHand, BlockPos, IFluidHandler, FluidStack)}.
-     * Use the returned {@link FluidActionResult} to update the container ItemStack.
-     *
-     * @param player    Player who places the fluid. May be null for blocks like dispensers.
-     * @param level     Level to place the fluid in
-     * @param hand      hand of the player to place the fluid with
-     * @param pos       The position in the level to place the fluid block
-     * @param container The fluid container holding the fluidStack to place
-     * @param resource  The fluidStack to place
-     * @return the container's ItemStack with the remaining amount of fluid if the placement was successful, null otherwise
-     *
-     * @deprecated Use {@link net.neoforged.neoforge.transfer.fluid.FluidUtil#tryPlaceFluid} instead.
-     */
+    /// ItemStack version of [#tryPlaceFluid(Player, Level, InteractionHand, BlockPos, IFluidHandler, FluidStack)].
+    /// Use the returned [FluidActionResult] to update the container ItemStack.
+    ///
+    /// @param player    Player who places the fluid. May be null for blocks like dispensers.
+    /// @param level     Level to place the fluid in
+    /// @param hand      hand of the player to place the fluid with
+    /// @param pos       The position in the level to place the fluid block
+    /// @param container The fluid container holding the fluidStack to place
+    /// @param resource  The fluidStack to place
+    /// @return the container's ItemStack with the remaining amount of fluid if the placement was successful, null otherwise
+    ///
+    /// @deprecated Use [net.neoforged.neoforge.transfer.fluid.FluidUtil#tryPlaceFluid] instead.
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static FluidActionResult tryPlaceFluid(@Nullable Player player, Level level, InteractionHand hand, BlockPos pos, ItemStack container, FluidStack resource) {
         ItemStack containerCopy = container.copyWithCount(1); // do not modify the input
@@ -509,24 +475,21 @@ public class FluidUtil {
                 .orElse(FluidActionResult.FAILURE);
     }
 
-    /**
-     * Tries to place a fluid resource into the level as a block and drains the fluidSource.
-     * Makes a fluid emptying or vaporization sound when successful.
-     * Honors the amount of fluid contained by the used container.
-     * Checks if water-like fluids should vaporize like in the nether.
-     *
-     * Modeled after {@link BucketItem#emptyContents(Player, Level, BlockPos, BlockHitResult)}
-     *
-     * @param player      Player who places the fluid. May be null for blocks like dispensers.
-     * @param level       Level to place the fluid in
-     * @param hand        hand of the player to place the fluid with
-     * @param pos         The position in the level to place the fluid block
-     * @param fluidSource The fluid source holding the fluidStack to place
-     * @param resource    The fluidStack to place.
-     * @return true if the placement was successful, false otherwise
-     *
-     * @deprecated Use {@link net.neoforged.neoforge.transfer.fluid.FluidUtil#tryPlaceFluid} instead.
-     */
+    /// Tries to place a fluid resource into the level as a block and drains the fluidSource.
+    /// Makes a fluid emptying or vaporization sound when successful.
+    /// Honors the amount of fluid contained by the used container.
+    /// Checks if water-like fluids should vaporize like in the nether.
+    /// Modeled after [BucketItem#emptyContents(Player, Level, BlockPos, BlockHitResult)]
+    ///
+    /// @param player      Player who places the fluid. May be null for blocks like dispensers.
+    /// @param level       Level to place the fluid in
+    /// @param hand        hand of the player to place the fluid with
+    /// @param pos         The position in the level to place the fluid block
+    /// @param fluidSource The fluid source holding the fluidStack to place
+    /// @param resource    The fluidStack to place.
+    /// @return true if the placement was successful, false otherwise
+    ///
+    /// @deprecated Use [net.neoforged.neoforge.transfer.fluid.FluidUtil#tryPlaceFluid] instead.
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static boolean tryPlaceFluid(@Nullable Player player, Level level, InteractionHand hand, BlockPos pos, IFluidHandler fluidSource, FluidStack resource) {
         if (level == null || pos == null) {
@@ -581,26 +544,21 @@ public class FluidUtil {
         return false;
     }
 
-    /**
-     * Internal method for getting a fluid block handler for placing a fluid.
-     *
-     * Modders: Instead of this method, use {@link #tryPlaceFluid(Player, Level, InteractionHand, BlockPos, ItemStack, FluidStack)}
-     * or {@link #tryPlaceFluid(Player, Level, InteractionHand, BlockPos, IFluidHandler, FluidStack)}
-     */
+    /// Internal method for getting a fluid block handler for placing a fluid.
+    /// Modders: Instead of this method, use [#tryPlaceFluid(Player, Level, InteractionHand, BlockPos, ItemStack, FluidStack)]
+    /// or [#tryPlaceFluid(Player, Level, InteractionHand, BlockPos, IFluidHandler, FluidStack)]
     private static IFluidHandler getFluidBlockHandler(Fluid fluid, Level level, BlockPos pos) {
         BlockState state = fluid.getFluidType().getBlockForFluidState(level, pos, fluid.defaultFluidState());
         return new BlockWrapper(state, level, pos);
     }
 
-    /**
-     * Destroys a block when a fluid is placed in the same position.
-     * Modeled after {@link BucketItem#emptyContents(Player, Level, BlockPos, BlockHitResult)}
-     *
-     * @param level the level that the fluid will be placed in
-     * @param pos   the location that the fluid will be placed
-     *
-     * @deprecated Deprecated with no equivalent. Please open an issue on GitHub if you have a use for an equivalent of this method.
-     */
+    /// Destroys a block when a fluid is placed in the same position.
+    /// Modeled after [BucketItem#emptyContents(Player, Level, BlockPos, BlockHitResult)]
+    ///
+    /// @param level the level that the fluid will be placed in
+    /// @param pos   the location that the fluid will be placed
+    ///
+    /// @deprecated Deprecated with no equivalent. Please open an issue on GitHub if you have a use for an equivalent of this method.
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static void destroyBlockOnFluidPlacement(Level level, BlockPos pos) {
         if (!level.isClientSide()) {
@@ -613,14 +571,12 @@ public class FluidUtil {
         }
     }
 
-    /**
-     * @param fluidStack contents used to fill the bucket.
-     *                   FluidStack is used instead of Fluid to preserve fluid NBT, the amount is ignored.
-     * @return a filled vanilla bucket or filled universal bucket.
-     *         Returns empty itemStack if none of the enabled buckets can hold the fluid.
-     *
-     * @deprecated Use {@link FluidType#getBucket} instead.
-     */
+    /// @param fluidStack contents used to fill the bucket.
+    ///                   FluidStack is used instead of Fluid to preserve fluid NBT, the amount is ignored.
+    /// @return a filled vanilla bucket or filled universal bucket.
+    ///         Returns empty itemStack if none of the enabled buckets can hold the fluid.
+    ///
+    /// @deprecated Use [FluidType#getBucket] instead.
     @Deprecated(since = "1.21.9", forRemoval = true)
     public static ItemStack getFilledBucket(FluidStack fluidStack) {
         if (fluidStack.getComponents().isEmpty()) {

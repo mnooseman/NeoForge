@@ -224,27 +224,24 @@ public class EventHooks {
         NeoForge.EVENT_BUS.post(new PlayerDestroyItemEvent(player, stack, hand));
     }
 
-    /**
-     * Internal, should only be called via {@link SpawnPlacements#checkSpawnRules}.
-     * 
-     * @see SpawnPlacementCheck
-     */
+    /// Internal, should only be called via [SpawnPlacements#checkSpawnRules].
+    ///
+    /// @see SpawnPlacementCheck
     @ApiStatus.Internal
     public static boolean checkSpawnPlacements(EntityType<?> entityType, ServerLevelAccessor level, EntitySpawnReason spawnType, BlockPos pos, RandomSource random, boolean defaultResult) {
         var event = new SpawnPlacementCheck(entityType, level, spawnType, pos, random, defaultResult);
         return NeoForge.EVENT_BUS.post(event).getPlacementCheckResult();
     }
 
-    /**
-     * Checks if the current position of the passed mob is valid for spawning, by firing {@link PositionCheck}.<br>
-     * The default check is to perform the logical and of {@link Mob#checkSpawnRules} and {@link Mob#checkSpawnObstruction}.<br>
-     * 
-     * @param mob       The mob being spawned.
-     * @param level     The level the mob will be added to, if successful.
-     * @param spawnType The spawn type of the spawn.
-     * @return True, if the position is valid, as determined by the contract of {@link PositionCheck}.
-     * @see PositionCheck
-     */
+    /// Checks if the current position of the passed mob is valid for spawning, by firing [PositionCheck].
+    ///
+    /// The default check is to perform the logical and of [Mob#checkSpawnRules] and [Mob#checkSpawnObstruction].
+    ///
+    /// @param mob       The mob being spawned.
+    /// @param level     The level the mob will be added to, if successful.
+    /// @param spawnType The spawn type of the spawn.
+    /// @return True, if the position is valid, as determined by the contract of [PositionCheck].
+    /// @see PositionCheck
     public static boolean checkSpawnPosition(Mob mob, ServerLevelAccessor level, EntitySpawnReason spawnType) {
         var event = new PositionCheck(mob, level, spawnType, null);
         NeoForge.EVENT_BUS.post(event);
@@ -254,12 +251,10 @@ public class EventHooks {
         return event.getResult() == PositionCheck.Result.SUCCEED;
     }
 
-    /**
-     * Specialized variant of {@link #checkSpawnPosition} for spawners, as they have slightly different checks, and pass through the {@link BaseSpawner} to the event.
-     * 
-     * @see #checkSpawnPosition(Mob, ServerLevelAccessor, EntitySpawnReason)
-     * @implNote See in-line comments about custom spawn rules.
-     */
+    /// Specialized variant of [#checkSpawnPosition] for spawners, as they have slightly different checks, and pass through the [BaseSpawner] to the event.
+    ///
+    /// @see #checkSpawnPosition(Mob, ServerLevelAccessor, EntitySpawnReason)
+    /// @implNote See in-line comments about custom spawn rules.
     public static boolean checkSpawnPositionSpawner(Mob mob, ServerLevelAccessor level, EntitySpawnReason spawnType, SpawnData spawnData, BaseSpawner spawner) {
         var event = new PositionCheck(mob, level, spawnType, spawner);
         NeoForge.EVENT_BUS.post(event);
@@ -270,55 +265,53 @@ public class EventHooks {
         return event.getResult() == PositionCheck.Result.SUCCEED;
     }
 
-    /**
-     * Finalizes the spawn of a mob by firing the {@link FinalizeSpawnEvent} and calling {@link Mob#finalizeSpawn} with the result.
-     * <p>
-     * Mods should call this method in place of calling {@link Mob#finalizeSpawn}, unless calling super from within an override.
-     * Vanilla calls to {@link Mob#finalizeSpawn} are replaced with calls to this method via coremod, so calls to this method will not show in an IDE.
-     * <p>
-     * When interfacing with this event, write all code as normal, and replace the call to {@link Mob#finalizeSpawn} with a call to this method.<p>
-     * As an example, the following code block:
-     * <code>
-     * 
-     * <pre>
-     * var zombie = new Zombie(level);
-     * zombie.finalizeSpawn(level, difficulty, spawnType, spawnData);
-     * level.tryAddFreshEntityWithPassengers(zombie);
-     * if (zombie.isAddedToLevel()) {
-     *     // Do stuff with your new zombie
-     * }
-     * </pre>
-     * 
-     * </code>
-     * Would become:
-     * <code>
-     * 
-     * <pre>
-     * var zombie = new Zombie(level);
-     * EventHooks.finalizeMobSpawn(zombie, level, difficulty, spawnType, spawnData);
-     * level.tryAddFreshEntityWithPassengers(zombie);
-     * if (zombie.isAddedToLevel()) {
-     *     // Do stuff with your new zombie
-     * }
-     * </pre>
-     * 
-     * </code>
-     * The only code that changes is the {@link Mob#finalizeSpawn} call.
-     * 
-     * @param mob        The mob whose spawn is being finalized
-     * @param level      The level the mob will be spawned in
-     * @param difficulty The local difficulty at the position of the mob
-     * @param spawnType  The type of spawn that is occuring
-     * @param spawnData  Optional spawn data relevant to the mob being spawned
-     * @return The SpawnGroupData from the finalize, or null if it was canceled. The return value of this method has no bearing on if the entity will be spawned
-     * 
-     * @see FinalizeSpawnEvent
-     * @see Mob#finalizeSpawn(ServerLevelAccessor, DifficultyInstance, EntitySpawnReason, SpawnGroupData)
-     * 
-     * @apiNote Callers do not need to check if the entity's spawn was cancelled, as the spawn will be blocked by Forge.
-     * 
-     * @implNote Changes to the signature of this method must be reflected in the method redirector coremod.
-     */
+    /// Finalizes the spawn of a mob by firing the [FinalizeSpawnEvent] and calling [Mob#finalizeSpawn] with the result.
+    ///
+    /// Mods should call this method in place of calling [Mob#finalizeSpawn], unless calling super from within an override.
+    /// Vanilla calls to [Mob#finalizeSpawn] are replaced with calls to this method via coremod, so calls to this method will not show in an IDE.
+    ///
+    /// When interfacing with this event, write all code as normal, and replace the call to [Mob#finalizeSpawn] with a call to this method.
+    ///
+    /// As an example, the following code block:
+    /// `
+    /// `
+    ///
+    /// ```
+    /// var zombie = new Zombie(level);
+    /// zombie.finalizeSpawn(level, difficulty, spawnType, spawnData);
+    /// level.tryAddFreshEntityWithPassengers(zombie);
+    /// if (zombie.isAddedToLevel()) {
+    ///     // Do stuff with your new zombie
+    /// }
+    /// ```
+    /// `
+    /// `
+    /// Would become:
+    /// `
+    /// <pre>
+    /// var zombie = new Zombie(level);
+    /// EventHooks.finalizeMobSpawn(zombie, level, difficulty, spawnType, spawnData);
+    /// level.tryAddFreshEntityWithPassengers(zombie);
+    /// if (zombie.isAddedToLevel()) {
+    ///     // Do stuff with your new zombie
+    /// }
+    /// </pre>
+    /// `
+    /// The only code that changes is the [Mob#finalizeSpawn] call.
+    ///
+    /// @param mob        The mob whose spawn is being finalized
+    /// @param level      The level the mob will be spawned in
+    /// @param difficulty The local difficulty at the position of the mob
+    /// @param spawnType  The type of spawn that is occuring
+    /// @param spawnData  Optional spawn data relevant to the mob being spawned
+    /// @return The SpawnGroupData from the finalize, or null if it was canceled. The return value of this method has no bearing on if the entity will be spawned
+    ///
+    /// @see FinalizeSpawnEvent
+    /// @see Mob#finalizeSpawn(ServerLevelAccessor, DifficultyInstance, EntitySpawnReason, SpawnGroupData)
+    ///
+    /// @apiNote Callers do not need to check if the entity's spawn was cancelled, as the spawn will be blocked by Forge.
+    ///
+    /// @implNote Changes to the signature of this method must be reflected in the method redirector coremod.
     @Nullable
     @SuppressWarnings("deprecation") // Call to deprecated Mob#finalizeSpawn is expected.
     public static SpawnGroupData finalizeMobSpawn(Mob mob, ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnType, @Nullable SpawnGroupData spawnData) {
@@ -332,21 +325,19 @@ public class EventHooks {
         return null;
     }
 
-    /**
-     * Finalizes the spawn of a mob by firing the {@link FinalizeSpawnEvent} and calling {@link Mob#finalizeSpawn} with the result.
-     * <p>
-     * This method is separate since mob spawners perform special finalizeSpawn handling when NBT data is present, but we still want to fire the event.
-     * <p>
-     * This overload is also the only way to pass through an {@link IOwnedSpawner} instance.
-     * 
-     * @param mob        The mob whose spawn is being finalized
-     * @param level      The level the mob will be spawned in
-     * @param difficulty The local difficulty at the position of the mob
-     * @param spawnType  The type of spawn that is occuring
-     * @param spawnData  Optional spawn data relevant to the mob being spawned
-     * @param spawner    The spawner that is attempting to spawn the mob
-     * @param def        If the spawner would normally call finalizeSpawn, regardless of the event
-     */
+    /// Finalizes the spawn of a mob by firing the [FinalizeSpawnEvent] and calling [Mob#finalizeSpawn] with the result.
+    ///
+    /// This method is separate since mob spawners perform special finalizeSpawn handling when NBT data is present, but we still want to fire the event.
+    ///
+    /// This overload is also the only way to pass through an [IOwnedSpawner] instance.
+    ///
+    /// @param mob        The mob whose spawn is being finalized
+    /// @param level      The level the mob will be spawned in
+    /// @param difficulty The local difficulty at the position of the mob
+    /// @param spawnType  The type of spawn that is occuring
+    /// @param spawnData  Optional spawn data relevant to the mob being spawned
+    /// @param spawner    The spawner that is attempting to spawn the mob
+    /// @param def        If the spawner would normally call finalizeSpawn, regardless of the event
     @SuppressWarnings("deprecation") // Call to deprecated Mob#finalizeSpawn is expected.
     public static FinalizeSpawnEvent finalizeMobSpawnSpawner(Mob mob, ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnType, @Nullable SpawnGroupData spawnData, IOwnedSpawner spawner, boolean def) {
         var event = new FinalizeSpawnEvent(mob, level, mob.getX(), mob.getY(), mob.getZ(), difficulty, spawnType, spawnData, spawner.getOwner());
@@ -361,14 +352,12 @@ public class EventHooks {
         return event;
     }
 
-    /**
-     * Called from {@link PhantomSpawner#tick} just before the spawn conditions for phantoms are evaluated.
-     * Fires the {@link PlayerSpawnPhantomsEvent} and returns the event.
-     * 
-     * @param player The player for whom a spawn attempt is being made
-     * @param level  The level of the player
-     * @param pos    The block position of the player
-     */
+    /// Called from [PhantomSpawner#tick] just before the spawn conditions for phantoms are evaluated.
+    /// Fires the [PlayerSpawnPhantomsEvent] and returns the event.
+    ///
+    /// @param player The player for whom a spawn attempt is being made
+    /// @param level  The level of the player
+    /// @param pos    The block position of the player
     public static PlayerSpawnPhantomsEvent firePlayerSpawnPhantoms(ServerPlayer player, ServerLevel level, BlockPos pos) {
         Difficulty difficulty = level.getCurrentDifficultyAt(pos).getDifficulty();
         var event = new PlayerSpawnPhantomsEvent(player, 1 + level.getRandom().nextInt(difficulty.getId() + 1));
@@ -376,12 +365,10 @@ public class EventHooks {
         return event;
     }
 
-    /**
-     * Fires {@link MobDespawnEvent} and returns true if the default logic should be ignored.
-     * 
-     * @param mob The entity being despawned.
-     * @return True if the event result is not {@link MobDespawnEvent.Result#DEFAULT}, and the vanilla logic should be ignored.
-     */
+    /// Fires [MobDespawnEvent] and returns true if the default logic should be ignored.
+    ///
+    /// @param mob The entity being despawned.
+    /// @return True if the event result is not [MobDespawnEvent.Result#DEFAULT], and the vanilla logic should be ignored.
     public static boolean checkMobDespawn(Mob mob) {
         MobDespawnEvent event = new MobDespawnEvent(mob, (ServerLevel) mob.level());
         NeoForge.EVENT_BUS.post(event);
@@ -409,15 +396,13 @@ public class EventHooks {
         return event.getDroppedExperience();
     }
 
-    /**
-     * Fires {@link SpawnClusterSizeEvent} and returns the size as a result of the event.
-     * <p>
-     * Called in {@link NaturalSpawner#spawnCategoryForPosition} where {@link Mob#getMaxSpawnClusterSize()} would normally be called.
-     * 
-     * @param entity The entity whose max spawn cluster size is being queried.
-     * 
-     * @return The new spawn cluster size.
-     */
+    /// Fires [SpawnClusterSizeEvent] and returns the size as a result of the event.
+    ///
+    /// Called in [NaturalSpawner#spawnCategoryForPosition] where [Mob#getMaxSpawnClusterSize()] would normally be called.
+    ///
+    /// @param entity The entity whose max spawn cluster size is being queried.
+    ///
+    /// @return The new spawn cluster size.
     public static int getMaxSpawnClusterSize(Mob entity) {
         var event = new SpawnClusterSizeEvent(entity);
         NeoForge.EVENT_BUS.post(event);
@@ -500,16 +485,14 @@ public class EventHooks {
         return NeoForge.EVENT_BUS.post(event).isCanceled() ? null : event.getFinalState();
     }
 
-    /**
-     * Called when bone meal (or equivalent) is used on a block. Fires the {@link BonemealEvent} and returns the event.
-     * 
-     * @param player The player who used the item, if any
-     * @param level  The level
-     * @param pos    The position of the target block
-     * @param state  The state of the target block
-     * @param stack  The bone meal item stack
-     * @return The event
-     */
+    /// Called when bone meal (or equivalent) is used on a block. Fires the [BonemealEvent] and returns the event.
+    ///
+    /// @param player The player who used the item, if any
+    /// @param level  The level
+    /// @param pos    The position of the target block
+    /// @param state  The state of the target block
+    /// @param stack  The bone meal item stack
+    /// @return The event
     public static BonemealEvent fireBonemealEvent(@Nullable Player player, Level level, BlockPos pos, BlockState state, ItemStack stack) {
         return NeoForge.EVENT_BUS.post(new BonemealEvent(player, level, pos, state, stack));
     }
@@ -532,27 +515,23 @@ public class EventHooks {
         return event.getExtraLife();
     }
 
-    /**
-     * Called in {@link ItemEntity#playerTouch(Player)} before any other processing occurs.
-     * <p>
-     * Fires {@link ItemEntityPickupEvent.Pre} and returns the event.
-     * 
-     * @param itemEntity The item entity that a player collided with
-     * @param player     The player that collided with the item entity
-     */
+    /// Called in [ItemEntity#playerTouch(Player)] before any other processing occurs.
+    ///
+    /// Fires [ItemEntityPickupEvent.Pre] and returns the event.
+    ///
+    /// @param itemEntity The item entity that a player collided with
+    /// @param player     The player that collided with the item entity
     public static ItemEntityPickupEvent.Pre fireItemPickupPre(ItemEntity itemEntity, Player player) {
         return NeoForge.EVENT_BUS.post(new ItemEntityPickupEvent.Pre(player, itemEntity));
     }
 
-    /**
-     * Called in {@link ItemEntity#playerTouch(Player)} after an item was successfully picked up.
-     * <p>
-     * Fires {@link ItemEntityPickupEvent.Post}.
-     * 
-     * @param itemEntity The item entity that a player collided with
-     * @param player     The player that collided with the item entity
-     * @param copy       A copy of the item entity's item stack before the pickup
-     */
+    /// Called in [ItemEntity#playerTouch(Player)] after an item was successfully picked up.
+    ///
+    /// Fires [ItemEntityPickupEvent.Post].
+    ///
+    /// @param itemEntity The item entity that a player collided with
+    /// @param player     The player that collided with the item entity
+    /// @param copy       A copy of the item entity's item stack before the pickup
     public static void fireItemPickupPost(ItemEntity itemEntity, Player player, ItemStack copy) {
         NeoForge.EVENT_BUS.post(new ItemEntityPickupEvent.Post(player, itemEntity, copy));
     }
@@ -612,16 +591,14 @@ public class EventHooks {
         NeoForge.EVENT_BUS.post(new ExplosionEvent.Detonate(level, explosion, entities, blocks));
     }
 
-    /**
-     * To be called when an explosion has calculated the knockback velocity
-     * but has not yet added the knockback to the entity caught in blast.
-     *
-     * @param level           The level that the explosion is in
-     * @param explosion       Explosion that is happening
-     * @param entity          The entity caught in the explosion's blast
-     * @param initialVelocity The explosion calculated velocity for the entity
-     * @return The new explosion velocity to add to the entity's existing velocity
-     */
+    /// To be called when an explosion has calculated the knockback velocity
+    /// but has not yet added the knockback to the entity caught in blast.
+    ///
+    /// @param level           The level that the explosion is in
+    /// @param explosion       Explosion that is happening
+    /// @param entity          The entity caught in the explosion's blast
+    /// @param initialVelocity The explosion calculated velocity for the entity
+    /// @return The new explosion velocity to add to the entity's existing velocity
     public static Vec3 getExplosionKnockback(Level level, ServerExplosion explosion, Entity entity, Vec3 initialVelocity, List<BlockPos> blocks) {
         ExplosionKnockbackEvent event = new ExplosionKnockbackEvent(level, explosion, entity, initialVelocity, blocks);
         NeoForge.EVENT_BUS.post(event);
@@ -664,11 +641,9 @@ public class EventHooks {
         NeoForge.EVENT_BUS.post(new PlayerBrewedPotionEvent(player, stack));
     }
 
-    /**
-     * Checks if a sleeping entity can continue sleeping with the given sleeping problem.
-     * 
-     * @return true if the entity may continue sleeping
-     */
+    /// Checks if a sleeping entity can continue sleeping with the given sleeping problem.
+    ///
+    /// @return true if the entity may continue sleeping
     public static boolean canEntityContinueSleeping(LivingEntity sleeper, @Nullable BedSleepingProblem problem) {
         return NeoForge.EVENT_BUS.post(new CanContinueSleepingEvent(sleeper, problem)).mayContinueSleeping();
     }
@@ -691,11 +666,9 @@ public class EventHooks {
         return NeoForge.EVENT_BUS.post(new ProjectileImpactEvent(projectile, ray)).isCanceled();
     }
 
-    /**
-     * Fires the {@link LootTableLoadEvent} for non-empty loot tables and returns the table if the event was not
-     * canceled and the table was not set to {@link LootTable#EMPTY} in the event. Otherwise returns {@code null}
-     * which maps to an empty {@link Optional} in {@link LootDataType#deserialize(Identifier, DynamicOps, Object)}
-     */
+    /// Fires the [LootTableLoadEvent] for non-empty loot tables and returns the table if the event was not
+    /// canceled and the table was not set to [LootTable#EMPTY] in the event. Otherwise returns `null`
+    /// which maps to an empty [Optional] in [LootDataType#deserialize(Identifier, DynamicOps, Object)]
     @Nullable
     @ApiStatus.Internal
     public static LootTable loadLootTable(HolderLookup.Provider registries, Identifier name, LootTable table) {
@@ -707,10 +680,8 @@ public class EventHooks {
         return event.getTable();
     }
 
-    /**
-     * Checks if a fluid is allowed to create a fluid source. This fires the {@link CreateFluidSourceEvent}.
-     * By default, a fluid can create a source if it returns true to {@link IFluidStateExtension#canConvertToSource(Level, BlockPos)}
-     */
+    /// Checks if a fluid is allowed to create a fluid source. This fires the [CreateFluidSourceEvent].
+    /// By default, a fluid can create a source if it returns true to [IFluidStateExtension#canConvertToSource(Level, BlockPos)]
     public static boolean canCreateFluidSource(ServerLevel level, BlockPos pos, BlockState state) {
         return NeoForge.EVENT_BUS.post(new CreateFluidSourceEvent(level, pos, state)).canConvert();
     }
@@ -730,16 +701,14 @@ public class EventHooks {
         return !NeoForge.EVENT_BUS.post(new LivingDestroyBlockEvent(entity, pos, state)).isCanceled();
     }
 
-    /**
-     * Checks if an entity can perform a griefing action.
-     * <p>
-     * If an entity is provided, this method fires {@link EntityMobGriefingEvent}.
-     * If an entity is not provided, this method returns the value of {@link GameRules#MOB_GRIEFING}.
-     * 
-     * @param level  The level of the action
-     * @param entity The entity performing the action, or null if unknown.
-     * @return
-     */
+    /// Checks if an entity can perform a griefing action.
+    ///
+    /// If an entity is provided, this method fires [EntityMobGriefingEvent].
+    /// If an entity is not provided, this method returns the value of [GameRules#MOB\_GRIEFING].
+    ///
+    /// @param level  The level of the action
+    /// @param entity The entity performing the action, or null if unknown.
+    /// @return
     public static boolean canEntityGrief(ServerLevel level, @Nullable Entity entity) {
         if (entity == null)
             return level.getGameRules().get(GameRules.MOB_GRIEFING);
@@ -747,27 +716,23 @@ public class EventHooks {
         return NeoForge.EVENT_BUS.post(new EntityMobGriefingEvent(level, entity)).canGrief();
     }
 
-    /**
-     * Fires the {@link BlockGrowFeatureEvent} and returns the event object.
-     * 
-     * @param level  The level the feature will be grown in
-     * @param rand   The random source
-     * @param pos    The position the feature will be grown at
-     * @param holder The feature to be grown, if any
-     */
+    /// Fires the [BlockGrowFeatureEvent] and returns the event object.
+    ///
+    /// @param level  The level the feature will be grown in
+    /// @param rand   The random source
+    /// @param pos    The position the feature will be grown at
+    /// @param holder The feature to be grown, if any
     public static BlockGrowFeatureEvent fireBlockGrowFeature(LevelAccessor level, RandomSource rand, BlockPos pos, @Nullable Holder<ConfiguredFeature<?, ?>> holder) {
         return NeoForge.EVENT_BUS.post(new BlockGrowFeatureEvent(level, rand, pos, holder));
     }
 
-    /**
-     * Fires the {@link AlterGroundEvent} and retrieves the resulting {@link StateProvider}.
-     * 
-     * @param ctx       The tree decoration context for the current alteration.
-     * @param positions The list of positions that are considered roots.
-     * @param provider  The original {@link BlockStateProvider} from the {@link AlterGroundDecorator}.
-     * @return The (possibly event-modified) {@link StateProvider} to be used for ground alteration.
-     * @apiNote This method is called off-thread during world generation.
-     */
+    /// Fires the [AlterGroundEvent] and retrieves the resulting [StateProvider].
+    ///
+    /// @param ctx       The tree decoration context for the current alteration.
+    /// @param positions The list of positions that are considered roots.
+    /// @param provider  The original [BlockStateProvider] from the [AlterGroundDecorator].
+    /// @return The (possibly event-modified) [StateProvider] to be used for ground alteration.
+    /// @apiNote This method is called off-thread during world generation.
     public static StateProvider alterGround(TreeDecorator.Context ctx, List<BlockPos> positions, StateProvider provider) {
         if (positions.isEmpty()) return provider; // I don't think this list is ever empty, but if it is, firing the event is pointless anyway.
         AlterGroundEvent event = new AlterGroundEvent(ctx, positions, provider);
@@ -810,15 +775,13 @@ public class EventHooks {
         return event.getAdjustment();
     }
 
-    /**
-     * Fires the {@link AddServerReloadListenersEvent} and returns the sorted list of reload listeners.
-     * 
-     * @param serverResources The just-created {@link ReloadableServerResources} instance.
-     * @param registryAccess  The registry access from the {@link ReloadableServerRegistries.LoadResult}.
-     * @return The sorted list of reload listeners.
-     * 
-     * @throws IllegalArgumentException if {@link ReloadListenerSort#sort(SortedReloadListenerEvent)} detects a cycle.
-     */
+    /// Fires the [AddServerReloadListenersEvent] and returns the sorted list of reload listeners.
+    ///
+    /// @param serverResources The just-created [ReloadableServerResources] instance.
+    /// @param registryAccess  The registry access from the [ReloadableServerRegistries.LoadResult].
+    /// @return The sorted list of reload listeners.
+    ///
+    /// @throws IllegalArgumentException if [ReloadListenerSort#sort(SortedReloadListenerEvent)] detects a cycle.
     public static List<PreparableReloadListener> onResourceReload(ReloadableServerResources serverResources, RegistryAccess registryAccess) {
         AddServerReloadListenersEvent event = new AddServerReloadListenersEvent(serverResources, registryAccess);
         NeoForge.EVENT_BUS.post(event);
@@ -902,27 +865,23 @@ public class EventHooks {
         NeoForge.EVENT_BUS.post(new PlayerEvent.PlayerLoggedOutEvent(player));
     }
 
-    /**
-     * Called by {@link PlayerList#respawn(ServerPlayer, boolean)} before creating the new {@link ServerPlayer}
-     * to fire the {@link PlayerRespawnPositionEvent}
-     * 
-     * @param player          The old {@link ServerPlayer} that is being respawned
-     * @param respawnLevel    The default level the player will respawn into
-     * @param respawnAngle    The angle the player will face when they respawn
-     * @param respawnPosition The position in the level the player will respawn at
-     * @param fromEndFight    Whether the player is respawning because they jumped through the End return portal
-     * @return The event
-     */
+    /// Called by [PlayerList#respawn(ServerPlayer, boolean)] before creating the new [ServerPlayer]
+    /// to fire the [PlayerRespawnPositionEvent]
+    ///
+    /// @param player          The old [ServerPlayer] that is being respawned
+    /// @param respawnLevel    The default level the player will respawn into
+    /// @param respawnAngle    The angle the player will face when they respawn
+    /// @param respawnPosition The position in the level the player will respawn at
+    /// @param fromEndFight    Whether the player is respawning because they jumped through the End return portal
+    /// @return The event
     public static PlayerRespawnPositionEvent firePlayerRespawnPositionEvent(ServerPlayer player, TeleportTransition teleportTransition, boolean fromEndFight) {
         return NeoForge.EVENT_BUS.post(new PlayerRespawnPositionEvent(player, teleportTransition, fromEndFight));
     }
 
-    /**
-     * Called by {@link PlayerList#respawn(ServerPlayer, boolean)} after creating and initializing the new {@link ServerPlayer}.
-     * 
-     * @param player       The new player instance created by the respawn process
-     * @param fromEndFight Whether the player is respawning because they jumped through the End return portal
-     */
+    /// Called by [PlayerList#respawn(ServerPlayer, boolean)] after creating and initializing the new [ServerPlayer].
+    ///
+    /// @param player       The new player instance created by the respawn process
+    /// @param fromEndFight Whether the player is respawning because they jumped through the End return portal
     public static void firePlayerRespawnEvent(ServerPlayer player, boolean fromEndFight) {
         NeoForge.EVENT_BUS.post(new PlayerEvent.PlayerRespawnEvent(player, fromEndFight));
     }
@@ -935,79 +894,63 @@ public class EventHooks {
         NeoForge.EVENT_BUS.post(new PlayerEvent.ItemSmeltedEvent(player, smelted, amountRemoved));
     }
 
-    /**
-     * Fires {@link EntityTickEvent.Pre}. Called from the head of {@link LivingEntity#tick()}.
-     * 
-     * @param entity The entity being ticked
-     * @return The event
-     */
+    /// Fires [EntityTickEvent.Pre]. Called from the head of [LivingEntity#tick()].
+    ///
+    /// @param entity The entity being ticked
+    /// @return The event
     public static EntityTickEvent.Pre fireEntityTickPre(Entity entity) {
         return NeoForge.EVENT_BUS.post(new EntityTickEvent.Pre(entity));
     }
 
-    /**
-     * Fires {@link EntityTickEvent.Post}. Called from the tail of {@link LivingEntity#tick()}.
-     * 
-     * @param entity The entity being ticked
-     */
+    /// Fires [EntityTickEvent.Post]. Called from the tail of [LivingEntity#tick()].
+    ///
+    /// @param entity The entity being ticked
     public static void fireEntityTickPost(Entity entity) {
         NeoForge.EVENT_BUS.post(new EntityTickEvent.Post(entity));
     }
 
-    /**
-     * Fires {@link PlayerTickEvent.Pre}. Called from the head of {@link Player#tick()}.
-     * 
-     * @param player The player being ticked
-     */
+    /// Fires [PlayerTickEvent.Pre]. Called from the head of [Player#tick()].
+    ///
+    /// @param player The player being ticked
     public static void firePlayerTickPre(Player player) {
         NeoForge.EVENT_BUS.post(new PlayerTickEvent.Pre(player));
     }
 
-    /**
-     * Fires {@link PlayerTickEvent.Post}. Called from the tail of {@link Player#tick()}.
-     * 
-     * @param player The player being ticked
-     */
+    /// Fires [PlayerTickEvent.Post]. Called from the tail of [Player#tick()].
+    ///
+    /// @param player The player being ticked
     public static void firePlayerTickPost(Player player) {
         NeoForge.EVENT_BUS.post(new PlayerTickEvent.Post(player));
     }
 
-    /**
-     * Fires {@link LevelTickEvent.Pre}. Called from {@link Minecraft#tick()} and {@link MinecraftServer#tickChildren(BooleanSupplier)} just before the try block for level tick is entered.
-     * 
-     * @param level    The level being ticked
-     * @param haveTime The time supplier, indicating if there is remaining time to do work in the current tick.
-     */
+    /// Fires [LevelTickEvent.Pre]. Called from [Minecraft#tick()] and [MinecraftServer#tickChildren(BooleanSupplier)] just before the try block for level tick is entered.
+    ///
+    /// @param level    The level being ticked
+    /// @param haveTime The time supplier, indicating if there is remaining time to do work in the current tick.
     public static void fireLevelTickPre(Level level, BooleanSupplier haveTime) {
         NeoForge.EVENT_BUS.post(new LevelTickEvent.Pre(haveTime, level));
     }
 
-    /**
-     * Fires {@link LevelTickEvent.Post}. Called from {@link Minecraft#tick()} and {@link MinecraftServer#tickChildren(BooleanSupplier)} just after the try block for level tick is exited.
-     * 
-     * @param level    The level being ticked
-     * @param haveTime The time supplier, indicating if there is remaining time to do work in the current tick.
-     */
+    /// Fires [LevelTickEvent.Post]. Called from [Minecraft#tick()] and [MinecraftServer#tickChildren(BooleanSupplier)] just after the try block for level tick is exited.
+    ///
+    /// @param level    The level being ticked
+    /// @param haveTime The time supplier, indicating if there is remaining time to do work in the current tick.
     public static void fireLevelTickPost(Level level, BooleanSupplier haveTime) {
         NeoForge.EVENT_BUS.post(new LevelTickEvent.Post(haveTime, level));
     }
 
-    /**
-     * Fires {@link ServerTickEvent.Pre}. Called from the head of {@link MinecraftServer#tickServer(BooleanSupplier)}.
-     * 
-     * @param haveTime The time supplier, indicating if there is remaining time to do work in the current tick.
-     * @param server   The current server
-     */
+    /// Fires [ServerTickEvent.Pre]. Called from the head of [MinecraftServer#tickServer(BooleanSupplier)].
+    ///
+    /// @param haveTime The time supplier, indicating if there is remaining time to do work in the current tick.
+    /// @param server   The current server
     public static void fireServerTickPre(BooleanSupplier haveTime, MinecraftServer server) {
         NeoForge.EVENT_BUS.post(new ServerTickEvent.Pre(haveTime, server));
     }
 
-    /**
-     * Fires {@link ServerTickEvent.Post}. Called from the tail of {@link MinecraftServer#tickServer(BooleanSupplier)}.
-     * 
-     * @param haveTime The time supplier, indicating if there is remaining time to do work in the current tick.
-     * @param server   The current server
-     */
+    /// Fires [ServerTickEvent.Post]. Called from the tail of [MinecraftServer#tickServer(BooleanSupplier)].
+    ///
+    /// @param haveTime The time supplier, indicating if there is remaining time to do work in the current tick.
+    /// @param server   The current server
     public static void fireServerTickPost(BooleanSupplier haveTime, MinecraftServer server) {
         NeoForge.EVENT_BUS.post(new ServerTickEvent.Post(haveTime, server));
     }
@@ -1047,14 +990,12 @@ public class EventHooks {
         return NeoForge.EVENT_BUS.post(new MobEffectEvent.Remove(entity, effectInstance)).isCanceled();
     }
 
-    /**
-     * Fires {@link GetEnchantmentLevelEvent} and for a single enchantment, returning the (possibly event-modified) level.
-     * 
-     * @param level The original level of the enchantment as provided by the Item.
-     * @param stack The stack being queried against.
-     * @param ench  The enchantment being queried for.
-     * @return The new level of the enchantment.
-     */
+    /// Fires [GetEnchantmentLevelEvent] and for a single enchantment, returning the (possibly event-modified) level.
+    ///
+    /// @param level The original level of the enchantment as provided by the Item.
+    /// @param stack The stack being queried against.
+    /// @param ench  The enchantment being queried for.
+    /// @return The new level of the enchantment.
     public static int getEnchantmentLevelSpecific(int level, ItemInstance stack, Holder<Enchantment> ench) {
         RegistryLookup<Enchantment> lookup = ench.unwrapLookup();
         if (lookup == null) { // Pretty sure this is never null, but I can't *prove* that it isn't.
@@ -1068,13 +1009,11 @@ public class EventHooks {
         return enchantments.getLevel(ench);
     }
 
-    /**
-     * Fires {@link GetEnchantmentLevelEvent} and for all enchantments, returning the (possibly event-modified) enchantment map.
-     * 
-     * @param enchantments The original enchantment map as provided by the Item.
-     * @param stack        The stack being queried against.
-     * @return The new enchantment map.
-     */
+    /// Fires [GetEnchantmentLevelEvent] and for all enchantments, returning the (possibly event-modified) enchantment map.
+    ///
+    /// @param enchantments The original enchantment map as provided by the Item.
+    /// @param stack        The stack being queried against.
+    /// @return The new enchantment map.
     public static ItemEnchantments getAllEnchantmentLevels(ItemEnchantments enchantments, ItemStack stack, RegistryLookup<Enchantment> lookup) {
         var mutableEnchantments = new ItemEnchantments.Mutable(enchantments);
         var event = new GetEnchantmentLevelEvent(stack, mutableEnchantments, null, lookup);
@@ -1082,15 +1021,13 @@ public class EventHooks {
         return mutableEnchantments.toImmutable();
     }
 
-    /**
-     * Fires the {@link BuildCreativeModeTabContentsEvent}.
-     *
-     * @param tab               The tab that contents are being collected for.
-     * @param originalGenerator The display items generator that populates vanilla entries.
-     * @param params            Display parameters, controlling if certain items are hidden.
-     * @param output            The output acceptor.
-     * @apiNote Call via {@link CreativeModeTab#buildContents(CreativeModeTab.ItemDisplayParameters)}
-     */
+    /// Fires the [BuildCreativeModeTabContentsEvent].
+    ///
+    /// @param tab               The tab that contents are being collected for.
+    /// @param originalGenerator The display items generator that populates vanilla entries.
+    /// @param params            Display parameters, controlling if certain items are hidden.
+    /// @param output            The output acceptor.
+    /// @apiNote Call via [CreativeModeTab#buildContents(CreativeModeTab.ItemDisplayParameters)]
     @ApiStatus.Internal
     public static void onCreativeModeTabBuildContents(CreativeModeTab tab, CreativeModeTab.DisplayItemsGenerator originalGenerator, CreativeModeTab.ItemDisplayParameters params, CreativeModeTab.Output output) {
         var tabKey = BuiltInRegistries.CREATIVE_MODE_TAB.getResourceKey(tab).orElseThrow();
@@ -1122,26 +1059,22 @@ public class EventHooks {
         }
     }
 
-    /**
-     * Fires the mob split event. Returns the event for cancellation checking.
-     * 
-     * @param parent   The parent mob, which is in the process of being removed.
-     * @param children All child mobs that would have normally spawned.
-     * @return The event object.
-     */
+    /// Fires the mob split event. Returns the event for cancellation checking.
+    ///
+    /// @param parent   The parent mob, which is in the process of being removed.
+    /// @param children All child mobs that would have normally spawned.
+    /// @return The event object.
     public static MobSplitEvent onMobSplit(Mob parent, List<Mob> children) {
         var event = new MobSplitEvent(parent, children);
         NeoForge.EVENT_BUS.post(event);
         return event;
     }
 
-    /**
-     * Fires the {@link ModifyCustomSpawnersEvent}. Returns the custom spawners list.
-     * 
-     * @param serverLevel    The server level.
-     * @param customSpawners The original custom spawners.
-     * @return The new custom spawners list.
-     */
+    /// Fires the [ModifyCustomSpawnersEvent]. Returns the custom spawners list.
+    ///
+    /// @param serverLevel    The server level.
+    /// @param customSpawners The original custom spawners.
+    /// @return The new custom spawners list.
     public static List<CustomSpawner> getCustomSpawners(ServerLevel serverLevel, List<CustomSpawner> customSpawners) {
         ModifyCustomSpawnersEvent event = new ModifyCustomSpawnersEvent(serverLevel, new ArrayList<>(customSpawners));
         NeoForge.EVENT_BUS.post(event);

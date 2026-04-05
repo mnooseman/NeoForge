@@ -17,44 +17,39 @@ import net.neoforged.neoforge.common.util.NeoForgeExtraCodecs;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 
-/**
- * Standard implementation for a FluidIngredient with an amount.
- *
- * <p>{@link FluidIngredient}, like its item counterpart, explicitly does not perform count checks,
- * so this class is used to (a) wrap a standard FluidIngredient with an amount and (b) provide a
- * standard serialization format for mods to use.
- *
- * @see net.neoforged.neoforge.common.crafting.SizedIngredient
- */
+/// Standard implementation for a FluidIngredient with an amount.
+///
+/// [FluidIngredient], like its item counterpart, explicitly does not perform count checks,
+/// so this class is used to (a) wrap a standard FluidIngredient with an amount and (b) provide a
+/// standard serialization format for mods to use.
+///
+/// @see net.neoforged.neoforge.common.crafting.SizedIngredient
 public final class SizedFluidIngredient {
-    /**
-     * The codec for {@link SizedFluidIngredient}.
-     *
-     * <p>With this codec, the amount is serialized separately from the ingredient itself, for example:
-     *
-     * <pre>{@code
-     * {
-     *     "ingredient": "minecraft:lava",
-     *     "amount": 1000
-     * }
-     * }</pre>
-     *
-     * <p>
-     * or for custom ingredients:
-     *
-     * <pre>{@code
-     * {
-     *     "ingredient": {
-     *         "neoforge:type": "neoforge:intersection",
-     *         "children": [
-     *              "#example:tag1",
-     *              "#example:tag2"
-     *         ],
-     *     },
-     *     "amount": 4711
-     * }
-     * }</pre>
-     */
+    /// The codec for [SizedFluidIngredient].
+    ///
+    /// With this codec, the amount is serialized separately from the ingredient itself, for example:
+    ///
+    /// ```
+    /// {
+    ///     "ingredient": "minecraft:lava",
+    ///     "amount": 1000
+    /// }
+    /// ```
+    ///
+    /// or for custom ingredients:
+    ///
+    /// ```
+    /// {
+    ///     "ingredient": {
+    ///         "neoforge:type": "neoforge:intersection",
+    ///         "children": [
+    ///              "#example:tag1",
+    ///              "#example:tag2"
+    ///         ],
+    ///     },
+    ///     "amount": 4711
+    /// }
+    /// ```
     public static final Codec<SizedFluidIngredient> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             FluidIngredient.CODEC.fieldOf("ingredient").forGetter(SizedFluidIngredient::ingredient),
             NeoForgeExtraCodecs.optionalFieldAlwaysWrite(ExtraCodecs.POSITIVE_INT, "amount", FluidType.BUCKET_VOLUME).forGetter(SizedFluidIngredient::amount))
@@ -90,11 +85,9 @@ public final class SizedFluidIngredient {
         return amount;
     }
 
-    /**
-     * Performs a size-sensitive test on the given stack.
-     *
-     * @return {@code true} if the stack matches the ingredient and has at least the required amount.
-     */
+    /// Performs a size-sensitive test on the given stack.
+    ///
+    /// @return `true` if the stack matches the ingredient and has at least the required amount.
     public boolean test(FluidStack stack) {
         return ingredient.test(stack) && stack.getAmount() >= amount;
     }

@@ -15,15 +15,13 @@ import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jspecify.annotations.Nullable;
 
-/**
- * VanillaGameEvent is fired on the server whenever one of Vanilla's {@link GameEvent GameEvents} fire. <br>
- * <br>
- * This allows for listening to Vanilla's events in a more structured and global way that is not tied to needing a block entity listener. <br>
- * <br>
- * This event is fired on the {@link NeoForge#EVENT_BUS}. <br>
- * <br>
- * Cancel this event to prevent Vanilla from posting the {@link GameEvent} to all nearby {@link net.minecraft.world.level.gameevent.GameEventListener GameEventListeners}.
- **/
+/// VanillaGameEvent is fired on the server whenever one of Vanilla's [`GameEvents`][GameEvent] fire.
+///
+/// This allows for listening to Vanilla's events in a more structured and global way that is not tied to needing a block entity listener.
+///
+/// This event is fired on the [NeoForge#EVENT\_BUS].
+///
+/// Cancel this event to prevent Vanilla from posting the [GameEvent] to all nearby [`GameEventListeners`][net.minecraft.world.level.gameevent.GameEventListener].
 public class VanillaGameEvent extends Event implements ICancellableEvent {
     private final Level level;
     private final Holder<GameEvent> vanillaEvent;
@@ -37,38 +35,28 @@ public class VanillaGameEvent extends Event implements ICancellableEvent {
         this.context = context;
     }
 
-    /**
-     * @return The level the Vanilla {@link GameEvent} occurred.
-     */
+    /// @return The level the Vanilla [GameEvent] occurred.
     public Level getLevel() {
         return level;
     }
 
-    /**
-     * @return The entity that was the source or "cause" of the {@link GameEvent}.
-     */
+    /// @return The entity that was the source or "cause" of the [GameEvent].
     @Nullable
     public Entity getCause() {
         return context.sourceEntity();
     }
 
-    /**
-     * @return The Vanilla event.
-     */
+    /// @return The Vanilla event.
     public Holder<GameEvent> getVanillaEvent() {
         return vanillaEvent;
     }
 
-    /**
-     * @return The position the event took place at.
-     */
+    /// @return The position the event took place at.
     public Vec3 getEventPosition() {
         return position;
     }
 
-    /**
-     * @return the context of the vanilla event
-     */
+    /// @return the context of the vanilla event
     public GameEvent.Context getContext() {
         return context;
     }

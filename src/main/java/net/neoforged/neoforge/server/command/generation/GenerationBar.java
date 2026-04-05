@@ -16,10 +16,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.neoforged.neoforge.server.command.CommandUtils;
 
-/**
- * Special thanks to Jasmine and Gegy for allowing us to use their pregenerator mod as a model to use in NeoForge!
- * Original code: <a href="https://github.com/jaskarth/fabric-chunkpregenerator">https://github.com/jaskarth/fabric-chunkpregenerator</a>
- */
+/// Special thanks to Jasmine and Gegy for allowing us to use their pregenerator mod as a model to use in NeoForge!
+/// Original code: [https://github.com/jaskarth/fabric-chunkpregenerator](https://github.com/jaskarth/fabric-chunkpregenerator)
 public class GenerationBar implements AutoCloseable {
     private static final DecimalFormat PERCENT_FORMAT = new DecimalFormat("#.00");
 

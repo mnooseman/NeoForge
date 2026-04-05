@@ -12,9 +12,7 @@ import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import org.jetbrains.annotations.ApiStatus;
 
-/**
- * This payload is sent to the client when the server has finished sending all the frozen registries.
- */
+/// This payload is sent to the client when the server has finished sending all the frozen registries.
 @ApiStatus.Internal
 public final class FrozenRegistrySyncCompletedPayload implements CustomPacketPayload {
     public static final Type<FrozenRegistrySyncCompletedPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(NeoForgeMod.MOD_ID, "frozen_registry_sync_completed"));

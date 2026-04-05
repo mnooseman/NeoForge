@@ -13,9 +13,7 @@ import java.util.NoSuchElementException;
 import joptsimple.internal.Strings;
 import org.joml.Vector4f;
 
-/**
- * An OBJ material library (MTL), composed of named {@link Material materials}.
- */
+/// An OBJ material library (MTL), composed of named [`materials`][Material].
 public class ObjMaterialLibrary {
     public static final ObjMaterialLibrary EMPTY = new ObjMaterialLibrary();
     final Map<String, Material> materials = Maps.newHashMap();

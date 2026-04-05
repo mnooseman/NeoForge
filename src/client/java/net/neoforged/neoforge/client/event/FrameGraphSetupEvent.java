@@ -20,15 +20,13 @@ import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 import org.joml.Matrix4fc;
 
-/**
- * Fired when the {@linkplain FrameGraphBuilder frame graph} is set up at the start of level rendering, right before
- * the vanilla frame passes are set up.
- * <p>
- * This event is not {@linkplain ICancellableEvent cancellable}.
- * <p>
- * This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
- * only on the {@linkplain LogicalSide#CLIENT logical client}.
- */
+/// Fired when the [frame graph][FrameGraphBuilder] is set up at the start of level rendering, right before
+/// the vanilla frame passes are set up.
+///
+/// This event is not [cancellable][ICancellableEvent].
+///
+/// This event is fired on the [main Forge event bus][NeoForge#EVENT\_BUS],
+/// only on the [logical client][LogicalSide#CLIENT].
 public final class FrameGraphSetupEvent extends Event {
     private final FrameGraphBuilder builder;
     private final LevelTargetBundle targets;
@@ -59,72 +57,52 @@ public final class FrameGraphSetupEvent extends Event {
         this.profiler = profiler;
     }
 
-    /**
-     * {@return the {@link FrameGraphBuilder} used to set up the frame graph}
-     */
+    /// {@return the {@link FrameGraphBuilder} used to set up the frame graph}
     public FrameGraphBuilder getFrameGrapBuilder() {
         return builder;
     }
 
-    /**
-     * {@return the render targets used during level rendering}
-     */
+    /// {@return the render targets used during level rendering}
     public LevelTargetBundle getTargetBundle() {
         return targets;
     }
 
-    /**
-     * {@return the render target descriptor to use for creating full-screen render targets}
-     */
+    /// {@return the render target descriptor to use for creating full-screen render targets}
     public RenderTargetDescriptor getRenderTargetDescriptor() {
         return renderTargetDescriptor;
     }
 
-    /**
-     * {@return the culling frustum}
-     */
+    /// {@return the culling frustum}
     public Frustum getFrustum() {
         return frustum;
     }
 
-    /**
-     * {@return the {@link CameraRenderState}} extracted from the active {@link Camera}
-     */
+    /// {@return the {@link CameraRenderState}} extracted from the active [Camera]
     public CameraRenderState getCameraState() {
         return cameraState;
     }
 
-    /**
-     * {@return the model view matrix}
-     */
+    /// {@return the model view matrix}
     public Matrix4fc getModelViewMatrix() {
         return modelViewMatrix;
     }
 
-    /**
-     * {@return the {@link DeltaTracker}}
-     */
+    /// {@return the {@link DeltaTracker}}
     public DeltaTracker getDeltaTracker() {
         return deltaTracker;
     }
 
-    /**
-     * {@return the active {@linkplain ProfilerFiller profiler}}
-     */
+    /// {@return the active {@linkplain ProfilerFiller profiler}}
     public ProfilerFiller getProfiler() {
         return profiler;
     }
 
-    /**
-     * Enables the entity outline post-processing shader regardless of any entities having active outlines
-     */
+    /// Enables the entity outline post-processing shader regardless of any entities having active outlines
     public void enableOutlineProcessing() {
         this.enableOutline = true;
     }
 
-    /**
-     * {@return whether the entity outline post-processing shader will be enabled regardless of entities using it}
-     */
+    /// {@return whether the entity outline post-processing shader will be enabled regardless of entities using it}
     public boolean isOutlineProcessingEnabled() {
         return enableOutline;
     }

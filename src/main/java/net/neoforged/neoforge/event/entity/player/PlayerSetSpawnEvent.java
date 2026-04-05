@@ -13,10 +13,9 @@ import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.ICancellableEvent;
 import org.jspecify.annotations.Nullable;
 
-/**
- * This event is fired when a player's spawn point is set or reset.<br>
- * The event can be canceled, which will prevent the spawn point from being changed.
- */
+/// This event is fired when a player's spawn point is set or reset.
+///
+/// The event can be canceled, which will prevent the spawn point from being changed.
 public class PlayerSetSpawnEvent extends PlayerEvent implements ICancellableEvent {
     private final ResourceKey<Level> spawnLevel;
     private final boolean forced;
@@ -34,9 +33,7 @@ public class PlayerSetSpawnEvent extends PlayerEvent implements ICancellableEven
         return forced;
     }
 
-    /**
-     * The new spawn position, or null if the spawn position is being reset.
-     */
+    /// The new spawn position, or null if the spawn position is being reset.
     @Nullable
     public BlockPos getNewSpawn() {
         return newSpawn;
